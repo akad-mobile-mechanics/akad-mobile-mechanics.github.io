@@ -198,7 +198,6 @@
     .service-actions { padding: 0 14px 14px; display: flex; gap: 8px; flex-wrap: wrap; }
     .pay-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
 
-    /* MODALES (DETALLE DE SERVICIO Y VENTANA DE CARRITO / AGENDA) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -816,6 +815,10 @@
 
             <div class="grid-2">
               <div class="field">
+                <label for="editTelefono">Teléfono / WhatsApp del cliente</label>
+                <input type="text" id="editTelefono" placeholder="+1 3219146552" />
+              </div>
+              <div class="field">
                 <label for="editModelo">Modelo del vehículo</label>
                 <input type="text" id="editModelo" />
               </div>
@@ -833,7 +836,7 @@
               </div>
             </div>
 
-            <button class="btn btn-primary btn-sm" id="btnGuardarOrden" type="button" onclick="guardarCambiosOrden()">Guardar Modelo / Placa / Estatus</button>
+            <button class="btn btn-primary btn-sm" id="btnGuardarOrden" type="button" onclick="guardarCambiosOrden()">Guardar Cambios de la Orden</button>
             <span class="status-msg" id="editorStatusMsg" style="margin-left:8px;"></span>
 
             <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
@@ -1312,6 +1315,15 @@
     let ordenActivaId = null;
     let ultimoCodigoGenerado = "";
     let modalServicioId = null;
+
+    function limpiarTelefonoValido(raw, metaFallback) {
+      const s = String(raw || "").trim();
+      if (!s || s === "#ERROR!") {
+        const fb = String(metaFallback || "").trim();
+        return fb && fb !== "#ERROR!" ? fb.replace(/^'+/, "") : "";
+      }
+      return s.replace(/^'+/, "");
+    }
 
     function comprimirImagenDataUrl(file, maxW, maxH, quality) {
       return new Promise((resolve, reject) => {
@@ -2340,7 +2352,10 @@
       if (targetPanel) targetPanel.classList.add("active");
       const matchedBtn = btn || document.querySelector(`.tab-btn[onclick*="${id}"]`);
       if (matchedBtn) matchedBtn.classList.add("active");
-      if (id === "tabCola") cargarColaPublica(true);
+      if (id === "tabCola") {
+        document.getElementById("buscarCola").value = "";
+        cargarColaPublica(true);
+      }
     }
 
     async function crearTurno(ev) {
@@ -2487,8 +2502,9 @@
     }
 
     function irAColaConCodigo() {
-      document.getElementById("buscarCola").value = ultimoCodigoGenerado;
       switchTab("tabCola", document.getElementById("tabBtnCola"));
+      document.getElementById("buscarCola").value = ultimoCodigoGenerado;
+      renderColaPublica();
     }
 
     function badgeClass(estatus) {
@@ -2554,7 +2570,14 @@
         if (!res || !res.ok) {
           throw new Error((res && res.error) || "No se pudieron cargar las órdenes.");
         }
-        ordenesAdmin = Array.isArray(res.orders) ? res.orders.slice() : [];
+        const rawOrders = Array.isArray(res.orders) ? res.orders : [];
+        ordenesAdmin = rawOrders.map(o => {
+          const meta = ordersMeta[o.id] || {};
+          return Object.assign({}, o, {
+            cliente_telefono: limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono)
+          });
+        });
+
         if (Array.isArray(res.services) && res.services.length > 0) {
           servicesCatalog = res.services;
           guardarServicesCatalog();
@@ -2619,7 +2642,8 @@
     }
 
     function normalizarTel(t) {
-      return String(t || "").replace(/\D/g, "");
+      const clean = limpiarTelefonoValido(t, "");
+      return clean.replace(/\D/g, "");
     }
 
     function normalizarPlaca(p) {
@@ -2681,8 +2705,9 @@
       const rows = ordenesAdmin.filter(o => {
         const meta = ordersMeta[o.id] || { pago: o.metodo_pago || "POS", modalidad: o.modalidad || "En taller", direccionRef: o.direccion_referencia || "", items: [] };
         const dirRef = meta.direccionRef || o.direccion_referencia || "";
+        const telMostrar = limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono);
         const matchEst = est === "TODOS" || o.estatus === est;
-        const blob = `${o.id} ${o.cliente_nombre} ${o.cliente_telefono} ${o.modelo} ${o.placa} ${meta.modalidad || ""} ${dirRef} ${o.servicios || ""}`.toLowerCase();
+        const blob = `${o.id} ${o.cliente_nombre} ${telMostrar} ${o.modelo} ${o.placa} ${meta.modalidad || ""} ${dirRef} ${o.servicios || ""}`.toLowerCase();
         return matchEst && (!q || blob.includes(q));
       });
 
@@ -2694,8 +2719,9 @@
 
       body.innerHTML = rows.map(o => {
         const visitas = contarVisitas(o);
-        const waNum = normalizarTel(o.cliente_telefono);
         const meta = ordersMeta[o.id] || { pago: o.metodo_pago || "POS", modalidad: o.modalidad || "En taller", direccionRef: o.direccion_referencia || "", items: [] };
+        const telMostrar = limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono);
+        const waNum = normalizarTel(telMostrar);
         const modalidad = meta.modalidad || o.modalidad || "En taller";
         const dirRef = meta.direccionRef || o.direccion_referencia || "";
         const pago = meta.pago || o.metodo_pago || "POS";
@@ -2711,7 +2737,7 @@
             <td>
               <b>${esc(o.cliente_nombre)}</b>
               ${visitas > 1 ? `<span class="visits-pill">${visitas} visitas</span>` : ""}
-              <br><small>${esc(o.cliente_telefono)}</small>
+              <br><small>${esc(telMostrar || "Sin teléfono (editar)")}</small>
               ${waNum ? `<br><a class="btn-wa-mini" href="https://wa.me/${waNum}?text=${msgWa}" target="_blank" rel="noopener noreferrer">WhatsApp (+${waNum})</a>` : ""}
             </td>
             <td>
@@ -2739,8 +2765,10 @@
     function abrirEditor(id) {
       const o = ordenesAdmin.find(x => x.id === id);
       if (!o) return;
+      const meta = ordersMeta[o.id] || {};
       ordenActivaId = id;
       document.getElementById("editOrdenId").textContent = o.id;
+      document.getElementById("editTelefono").value = limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono);
       document.getElementById("editModelo").value = o.modelo || "";
       document.getElementById("editPlaca").value = o.placa || "";
       document.getElementById("editEstatus").value = STATUS_KEYS.includes(o.estatus) ? o.estatus : "En fila";
@@ -2761,6 +2789,7 @@
       const statusEl = document.getElementById("editorStatusMsg");
       statusEl.classList.remove("err-msg");
 
+      const cliente_telefono = limpiarTelefonoValido(document.getElementById("editTelefono").value, "");
       const modelo = document.getElementById("editModelo").value.trim();
       const placa = document.getElementById("editPlaca").value.trim().toUpperCase();
       const estatus = document.getElementById("editEstatus").value;
@@ -2774,6 +2803,7 @@
           action: "updateTurno",
           pin: AKAD_ADMIN_PIN,
           id: ordenActivaId,
+          cliente_telefono,
           modelo,
           placa,
           estatus,
@@ -2781,13 +2811,14 @@
         });
 
         if (!res || !res.ok) throw new Error((res && res.error) || "Error al guardar.");
-        if (ordersMeta[ordenActivaId]) {
-          ordersMeta[ordenActivaId].estatus = estatus;
-          ordersMeta[ordenActivaId].hora_aproximada = hora_aproximada;
-          ordersMeta[ordenActivaId].modelo = modelo;
-          ordersMeta[ordenActivaId].placa = placa;
-          guardarOrdersMeta();
-        }
+        if (!ordersMeta[ordenActivaId]) ordersMeta[ordenActivaId] = {};
+        if (cliente_telefono) ordersMeta[ordenActivaId].cliente_telefono = cliente_telefono;
+        ordersMeta[ordenActivaId].estatus = estatus;
+        ordersMeta[ordenActivaId].hora_aproximada = hora_aproximada;
+        ordersMeta[ordenActivaId].modelo = modelo;
+        ordersMeta[ordenActivaId].placa = placa;
+        guardarOrdersMeta();
+
         statusEl.textContent = "Guardado.";
         await cargarPanelTaller();
         await cargarColaPublica(false);
@@ -2851,7 +2882,9 @@
     function verHistorial(id) {
       const base = ordenesAdmin.find(x => x.id === id);
       if (!base) return;
-      const tel = normalizarTel(base.cliente_telefono);
+      const baseMeta = ordersMeta[base.id] || {};
+      const baseTel = limpiarTelefonoValido(base.cliente_telefono, baseMeta.cliente_telefono);
+      const tel = normalizarTel(baseTel);
       const placa = normalizarPlaca(base.placa);
 
       const matches = ordenesAdmin.filter(o => {
@@ -2860,7 +2893,7 @@
         return sameTel || samePlaca || o.id === id;
       });
 
-      document.getElementById("historialTitulo").textContent = `${base.cliente_nombre} (${base.cliente_telefono})`;
+      document.getElementById("historialTitulo").textContent = `${base.cliente_nombre}${baseTel ? ` (${baseTel})` : ""}`;
       document.getElementById("historialContenido").innerHTML = matches.map(m => {
         const meta = ordersMeta[m.id] || {};
         const mod = meta.modalidad || m.modalidad || "En taller";
