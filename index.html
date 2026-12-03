@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKAD Mobile Mechanics — Queue &amp; Services</title>
+  <title>AKAD Mobile Mechanics — Services, Cart &amp; Queue</title>
   <style>
     :root {
       --bg: #111114;
@@ -188,7 +188,7 @@
     .pay-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
 
     .cart-box {
-      margin-top: 16px;
+      margin-bottom: 16px;
       border: 1.5px solid var(--border);
       background: #FAF8F5;
       border-radius: 14px;
@@ -453,7 +453,7 @@
         </div>
         <div>
           <button type="button" class="entity-title-btn" id="entityTitleBtn" onclick="abrirAccesoAdminPorTitulo()">AKAD Mobile Mechanics</button>
-          <p id="tSubtitle">Turn Queue &amp; Live Status</p>
+          <p id="tSubtitle">Services, Cart &amp; Live Queue</p>
           <div class="header-links-row">
             <a class="location-link" id="tLocationLink" href="https://maps.app.goo.gl/8nC92cRb75KRz2Sa7" target="_blank" rel="noopener noreferrer">
               📍 AKAD Location · Google Maps
@@ -475,16 +475,22 @@
         </div>
 
         <nav class="nav-tabs">
-          <button class="tab-btn active" type="button" id="tabBtnTurno" onclick="switchTab('tabTurno', this)">1. Book Turn</button>
-          <button class="tab-btn" type="button" id="tabBtnCola" onclick="switchTab('tabCola', this)">2. Live Queue</button>
+          <button class="tab-btn active" type="button" id="tabBtnServicios" onclick="switchTab('tabServicios', this)">1. AKAD Services</button>
+          <button class="tab-btn" type="button" id="tabBtnCarrito" onclick="switchTab('tabCarrito', this)">2. Cart &amp; Schedule (<span id="navCartCount">0</span>)</button>
+          <button class="tab-btn" type="button" id="tabBtnCola" onclick="switchTab('tabCola', this)">3. Live Queue</button>
         </nav>
       </div>
     </header>
 
-    <!-- 1. BOOK TURN + SERVICES + CART -->
-    <section id="tabTurno" class="panel active">
+    <!-- 1. PRINCIPAL: SERVICIOS DE AKAD -->
+    <section id="tabServicios" class="panel active">
       <div class="card-light">
-        <h2 id="tFormTitle">Request a Turn</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <h2 style="margin-bottom:0;" id="tServicesTitle">AKAD Services</h2>
+          <button class="btn btn-soft btn-sm" type="button" id="btnGoCartTop" onclick="switchTab('tabCarrito', document.getElementById('tabBtnCarrito'))">
+            🛒 <span id="tGoCartLabel">Go to Cart &amp; Schedule</span> (<span id="topCartCount">0</span>)
+          </button>
+        </div>
 
         <div class="info-strip">
           <div class="info-chip">
@@ -504,6 +510,32 @@
             <strong id="tLocationInfoLabel">Location</strong>
             <a id="tLocationChipLink" href="https://maps.app.goo.gl/8nC92cRb75KRz2Sa7" target="_blank" rel="noopener noreferrer">Open in Google Maps 📍</a>
           </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+        <p class="pay-note" id="tPaymentNote">Payments accepted via <strong>POS</strong> and <strong>PayPal</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 2. CARRITO DE COMPRAS + AGENDA DE CITAS -->
+    <section id="tabCarrito" class="panel">
+      <div class="card-light">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <h2 style="margin-bottom:0;" id="tFormTitle">Cart &amp; Appointment Schedule</h2>
+          <button class="btn btn-soft btn-sm" type="button" id="btnAddMoreServices" onclick="switchTab('tabServicios', document.getElementById('tabBtnServicios'))">
+            + <span id="tAddMoreLabel">Add more services</span>
+          </button>
+        </div>
+
+        <div class="cart-box">
+          <div style="font-size:14px;font-weight:800;" id="tCartTitle">Selected Services Cart</div>
+          <div class="cart-list" id="cartList"></div>
+          <div class="cart-summary">
+            <span id="tCartTotalLabel">Estimated Total:</span>
+            <span id="cartTotalValue">$0</span>
+          </div>
+          <div class="status-msg" id="cartPostServiceNote" style="margin-top:6px;"></div>
+          <div class="status-msg err-msg" id="cartConflictMsg" style="margin-top:6px;"></div>
         </div>
 
         <form id="formTurno" onsubmit="crearTurno(event)">
@@ -582,17 +614,6 @@
             <input type="text" id="cliVehiculo" />
           </div>
 
-          <div class="cart-box">
-            <div style="font-size:14px;font-weight:800;" id="tCartTitle">Selected Services Cart</div>
-            <div class="cart-list" id="cartList"></div>
-            <div class="cart-summary">
-              <span id="tCartTotalLabel">Estimated Total:</span>
-              <span id="cartTotalValue">$0</span>
-            </div>
-            <div class="status-msg" id="cartPostServiceNote" style="margin-top:6px;"></div>
-            <div class="status-msg err-msg" id="cartConflictMsg" style="margin-top:6px;"></div>
-          </div>
-
           <div style="margin-top:14px;">
             <button class="btn btn-primary" id="btnCrearTurno" type="submit">Submit Order &amp; View Queue</button>
           </div>
@@ -611,15 +632,9 @@
           </div>
         </div>
       </div>
-
-      <div class="card-light">
-        <h2 id="tServicesTitle">AKAD Services</h2>
-        <div class="services-grid" id="servicesGrid"></div>
-        <p class="pay-note" id="tPaymentNote">Payments accepted via <strong>POS</strong> and <strong>PayPal</strong>.</p>
-      </div>
     </section>
 
-    <!-- 2. PUBLIC QUEUE -->
+    <!-- 3. COLA EN VIVO -->
     <section id="tabCola" class="panel">
       <div class="card-light">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -646,12 +661,12 @@
       </div>
     </section>
 
-    <!-- 3. PANEL ADMIN BLOQUEADO POR CLAVE -->
+    <!-- PANEL ADMIN BLOQUEADO POR CLAVE -->
     <section id="tabTaller" class="panel">
       <div class="card-light">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
           <h2 style="margin-bottom:0;">Panel Taller e Historial</h2>
-          <button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a turnos</button>
+          <button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a servicios</button>
         </div>
 
         <div id="loginTallerBox" style="max-width:420px;margin-bottom:16px;">
@@ -674,7 +689,6 @@
             </div>
           </div>
 
-          <!-- CORREO DE CONTACTO DE AKAD -->
           <div class="logo-admin-box">
             <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Correo Oficial de AKAD</h3>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -684,7 +698,6 @@
             </div>
           </div>
 
-          <!-- ADJUNTAR LOGO DESDE MODO ADMIN -->
           <div class="logo-admin-box">
             <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Adjuntar Logo de Marca (Admin)</h3>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -694,7 +707,6 @@
             </div>
           </div>
 
-          <!-- CREAR, EDITAR Y ELIMINAR SERVICIOS DE AKAD -->
           <div class="logo-admin-box">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear Nuevo Servicio en AKAD Services</h3>
@@ -769,7 +781,6 @@
             </table>
           </div>
 
-          <!-- EDITOR RÁPIDO DE ORDEN -->
           <div class="editor-box" id="editorOrdenBox">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <h3 style="font-size:15px;font-weight:800;">Editando Orden: <span id="editOrdenId"></span></h3>
@@ -816,7 +827,6 @@
             <div class="obs-list" id="obsLista"></div>
           </div>
 
-          <!-- HISTORIAL POR TELÉFONO O PLACA -->
           <div class="history-box" id="historialBox">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <h3 style="font-size:14.5px;font-weight:800;color:#0F172A;">Historial de Visitas: <span id="historialTitulo"></span></h3>
@@ -925,17 +935,20 @@
     const I18N = {
       en: {
         htmlLang: "en",
-        docTitle: "AKAD Mobile Mechanics — Queue & Services",
-        subtitle: "Turn Queue & Live Status",
+        docTitle: "AKAD Mobile Mechanics — Services, Cart & Queue",
+        subtitle: "Services, Cart & Live Queue",
         locationLink: "📍 AKAD Location · Google Maps",
         locationInfoLabel: "Location",
         locationChipText: "Open in Google Maps 📍",
         smsChipText: "SMS (3219146552)",
         smsClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
         waClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
-        tabTurno: "1. Book Turn",
-        tabCola: "2. Live Queue",
-        formTitle: "Request a Turn",
+        tabServicios: "1. AKAD Services",
+        tabCarrito: "2. Cart & Schedule",
+        tabCola: "3. Live Queue",
+        goCartLabel: "Go to Cart & Schedule",
+        addMoreLabel: "Add more services",
+        formTitle: "Cart & Appointment Schedule",
         hoursLabel: "Business Hours",
         hoursValue: "Mon – Sat · 8:30 AM – 6:00 PM",
         phoneInfoLabel: "Phone / SMS",
@@ -958,7 +971,7 @@
         lblVehiculo: "Vehicle (Optional)",
         lblPago: "Payment method *",
         cartTitle: "Selected Services Cart",
-        cartEmpty: "No services added yet. You can add one or more services below.",
+        cartEmpty: "No services added yet. Select a service from AKAD Services to start.",
         btnAddCart: "+ Add to cart",
         btnRemoveCart: "Remove",
         cartTotalLabel: "Estimated Total:",
@@ -1000,17 +1013,20 @@
       },
       es: {
         htmlLang: "es",
-        docTitle: "AKAD Mobile Mechanics — Cola de Órdenes y Servicios",
-        subtitle: "Turnos y Cola de Atención",
+        docTitle: "AKAD Mobile Mechanics — Servicios, Carrito y Cola",
+        subtitle: "Servicios, Carrito y Cola en Vivo",
         locationLink: "📍 Ubicación AKAD · Google Maps",
         locationInfoLabel: "Ubicación",
         locationChipText: "Ver en Google Maps 📍",
         smsChipText: "SMS (3219146552)",
         smsClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
         waClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
-        tabTurno: "1. Pedir Turno",
-        tabCola: "2. Cola en Vivo",
-        formTitle: "Tomar Turno",
+        tabServicios: "1. Servicios de AKAD",
+        tabCarrito: "2. Carrito y Agenda",
+        tabCola: "3. Cola en Vivo",
+        goCartLabel: "Ir al Carrito y Agenda",
+        addMoreLabel: "Agregar más servicios",
+        formTitle: "Carrito y Agenda de Citas",
         hoursLabel: "Horario de Atención",
         hoursValue: "Lun – Sáb · 8:30 AM – 6:00 PM",
         phoneInfoLabel: "Teléfono / SMS",
@@ -1033,7 +1049,7 @@
         lblVehiculo: "Vehículo (Opcional)",
         lblPago: "Método de pago *",
         cartTitle: "Carrito de Servicios",
-        cartEmpty: "Aún no has agregado servicios. Puedes sumar servicios desde el catálogo.",
+        cartEmpty: "Aún no has agregado servicios. Elige uno en Servicios de AKAD para comenzar.",
         btnAddCart: "+ Agregar al carrito",
         btnRemoveCart: "Quitar",
         cartTotalLabel: "Total estimado:",
@@ -1089,6 +1105,14 @@
     function setConflictWarning(msg) {
       const el = document.getElementById("cartConflictMsg");
       if (el) el.textContent = msg || "";
+    }
+
+    function updateCartCounters() {
+      const count = cartItems.length;
+      const navEl = document.getElementById("navCartCount");
+      const topEl = document.getElementById("topCartCount");
+      if (navEl) navEl.textContent = String(count);
+      if (topEl) topEl.textContent = String(count);
     }
 
     function cargarServicesCatalog() {
@@ -1422,11 +1446,13 @@
       if (esDomicilio) {
         if (cartHasShop || (!cartItems.length && currentMode === "En taller")) {
           setConflictWarning(d.errConflictShopInMobile);
+          switchTab("tabCarrito", document.getElementById("tabBtnCarrito"));
           return;
         }
       } else {
         if (cartHasMobile || (!cartItems.length && currentMode === "A domicilio")) {
           setConflictWarning(d.errConflictMobileInShop);
+          switchTab("tabCarrito", document.getElementById("tabBtnCarrito"));
           return;
         }
       }
@@ -1448,6 +1474,7 @@
       }
       toggleDireccionDomicilio();
       renderCart();
+      switchTab("tabCarrito", document.getElementById("tabBtnCarrito"));
     }
 
     function removeServiceFromCart(uid) {
@@ -1499,6 +1526,7 @@
     }
 
     function renderCart() {
+      updateCartCounters();
       const d = tClient(currentLang);
       const listEl = document.getElementById("cartList");
       const totalEl = document.getElementById("cartTotalValue");
@@ -1570,7 +1598,7 @@
               <p class="service-desc" style="margin-top:6px;">${esc(desc)}</p>
               <div style="margin-top:6px;">${modePill}</div>
             </div>
-            <button type="button" class="btn btn-soft btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button>
           </div>
         `;
       }).join("");
@@ -1619,8 +1647,13 @@
       document.getElementById("tHeaderWaLink").href = `https://wa.me/${AKAD_WA_NUMBER}?text=${encodeURIComponent(d.waClientMessage)}`;
       document.getElementById("tHeaderSmsLink").href = `sms:+1${AKAD_SMS_NUMBER}?body=${encodeURIComponent(d.smsClientMessage)}`;
 
-      setText("tabBtnTurno", d.tabTurno);
+      setText("tabBtnServicios", d.tabServicios);
+      const countVal = String(cartItems.length);
+      document.getElementById("tabBtnCarrito").innerHTML = `${esc(d.tabCarrito)} (<span id="navCartCount">${countVal}</span>)`;
       setText("tabBtnCola", d.tabCola);
+      setText("tGoCartLabel", d.goCartLabel);
+      setText("tAddMoreLabel", d.addMoreLabel);
+
       setText("tFormTitle", d.formTitle);
       setText("tHoursLabel", d.hoursLabel);
       setText("tHoursValue", d.hoursValue);
@@ -1700,7 +1733,7 @@
     }
 
     function volverAFormulario() {
-      switchTab("tabTurno", document.getElementById("tabBtnTurno"));
+      switchTab("tabServicios", document.getElementById("tabBtnServicios"));
     }
 
     function applySavedLogo() {
@@ -1823,8 +1856,10 @@
     function switchTab(id, btn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      if (btn) btn.classList.add("active");
+      const targetPanel = document.getElementById(id);
+      if (targetPanel) targetPanel.classList.add("active");
+      const matchedBtn = btn || document.querySelector(`.tab-btn[onclick*="${id}"]`);
+      if (matchedBtn) matchedBtn.classList.add("active");
       if (id === "tabCola") cargarColaPublica(true);
     }
 
