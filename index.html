@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKAD Mobile Mechanics — Services, Cart &amp; Queue</title>
+  <title>AKAD Mobile Mechanics — Services &amp; Queue</title>
   <style>
     :root {
       --bg: #111114;
@@ -16,7 +16,7 @@
       --danger: #B91C1C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: #F5F2EE; min-height: 100vh; padding: 18px 14px 84px; }
+    body { background: var(--bg); color: #F5F2EE; min-height: 100vh; padding: 18px 14px 88px; }
     .wrap { max-width: 1140px; margin: 0 auto; }
 
     .topbar {
@@ -150,19 +150,29 @@
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
     .service-item {
       border: 1px solid var(--border);
       background: #FAF8F5;
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .service-item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .service-clickable { cursor: pointer; flex: 1; }
+    .service-thumb {
+      width: 100%;
+      height: 136px;
+      object-fit: cover;
+      display: block;
+      background: #EAE4DC;
+    }
+    .service-body { padding: 12px 14px 8px; }
     .service-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .service-title { font-size: 14px; font-weight: 800; color: var(--ink); }
     .service-price {
@@ -185,10 +195,60 @@
       white-space: nowrap;
     }
     .service-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .service-actions { padding: 0 14px 14px; display: flex; gap: 8px; flex-wrap: wrap; }
     .pay-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
 
+    /* MODALES (DETALLE DE SERVICIO Y VENTANA DE CARRITO / AGENDA) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      margin: auto;
+    }
+    .modal-card-wide { max-width: 700px; max-height: 90vh; overflow-y: auto; }
+    .modal-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background: #EAE4DC;
+    }
+    .modal-content { padding: 18px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .modal-title { font-size: 18px; font-weight: 900; color: var(--ink); }
+    .modal-close {
+      background: #EFEAE3;
+      color: var(--ink);
+      border: none;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 10px 0 14px; }
+    .modal-footer { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
     .cart-box {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border: 1.5px solid var(--border);
       background: #FAF8F5;
       border-radius: 14px;
@@ -245,7 +305,7 @@
     .domicilio-box label { color: #7C2D12; }
 
     .phone-split { display: flex; gap: 8px; }
-    .phone-split select { width: 124px; flex-shrink: 0; }
+    .phone-split select { width: 138px; flex-shrink: 0; }
     .phone-split input { flex: 1; }
 
     .notice-box {
@@ -391,6 +451,14 @@
       flex-wrap: wrap;
       font-size: 12.5px;
     }
+    .srv-admin-thumb {
+      width: 52px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
 
     .obs-list {
       margin-top: 10px;
@@ -453,7 +521,7 @@
         </div>
         <div>
           <button type="button" class="entity-title-btn" id="entityTitleBtn" onclick="abrirAccesoAdminPorTitulo()">AKAD Mobile Mechanics</button>
-          <p id="tSubtitle">Services, Cart &amp; Live Queue</p>
+          <p id="tSubtitle">Services &amp; Live Queue</p>
           <div class="header-links-row">
             <a class="location-link" id="tLocationLink" href="https://maps.app.goo.gl/8nC92cRb75KRz2Sa7" target="_blank" rel="noopener noreferrer">
               📍 AKAD Location · Google Maps
@@ -476,8 +544,7 @@
 
         <nav class="nav-tabs">
           <button class="tab-btn active" type="button" id="tabBtnServicios" onclick="switchTab('tabServicios', this)">1. AKAD Services</button>
-          <button class="tab-btn" type="button" id="tabBtnCarrito" onclick="switchTab('tabCarrito', this)">2. Cart &amp; Schedule (<span id="navCartCount">0</span>)</button>
-          <button class="tab-btn" type="button" id="tabBtnCola" onclick="switchTab('tabCola', this)">3. Live Queue</button>
+          <button class="tab-btn" type="button" id="tabBtnCola" onclick="switchTab('tabCola', this)">2. Live Queue</button>
         </nav>
       </div>
     </header>
@@ -487,8 +554,8 @@
       <div class="card-light">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
           <h2 style="margin-bottom:0;" id="tServicesTitle">AKAD Services</h2>
-          <button class="btn btn-soft btn-sm" type="button" id="btnGoCartTop" onclick="switchTab('tabCarrito', document.getElementById('tabBtnCarrito'))">
-            🛒 <span id="tGoCartLabel">Go to Cart &amp; Schedule</span> (<span id="topCartCount">0</span>)
+          <button class="btn btn-primary btn-sm" type="button" id="btnOpenCartWindow" onclick="abrirVentanaCarrito()">
+            🛒 <span id="tOpenCartLabel">Cart &amp; Schedule</span> (<span id="topCartCount">0</span>)
           </button>
         </div>
 
@@ -517,124 +584,7 @@
       </div>
     </section>
 
-    <!-- 2. CARRITO DE COMPRAS + AGENDA DE CITAS -->
-    <section id="tabCarrito" class="panel">
-      <div class="card-light">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <h2 style="margin-bottom:0;" id="tFormTitle">Cart &amp; Appointment Schedule</h2>
-          <button class="btn btn-soft btn-sm" type="button" id="btnAddMoreServices" onclick="switchTab('tabServicios', document.getElementById('tabBtnServicios'))">
-            + <span id="tAddMoreLabel">Add more services</span>
-          </button>
-        </div>
-
-        <div class="cart-box">
-          <div style="font-size:14px;font-weight:800;" id="tCartTitle">Selected Services Cart</div>
-          <div class="cart-list" id="cartList"></div>
-          <div class="cart-summary">
-            <span id="tCartTotalLabel">Estimated Total:</span>
-            <span id="cartTotalValue">$0</span>
-          </div>
-          <div class="status-msg" id="cartPostServiceNote" style="margin-top:6px;"></div>
-          <div class="status-msg err-msg" id="cartConflictMsg" style="margin-top:6px;"></div>
-        </div>
-
-        <form id="formTurno" onsubmit="crearTurno(event)">
-          <div class="grid-2">
-            <div class="field">
-              <label for="cliNombre" id="lblNombre">Name *</label>
-              <input type="text" id="cliNombre" required />
-            </div>
-            <div class="field">
-              <label for="cliPhoneLocal" id="lblTelefono">Phone number *</label>
-              <div class="phone-split">
-                <select id="cliPhoneRegion" aria-label="Region code">
-                  <option value="+1">🇺🇸 +1 (US / CA)</option>
-                  <option value="+57">🇨🇴 +57 (CO)</option>
-                  <option value="+58">🇻🇪 +58 (VE)</option>
-                  <option value="+52">🇲🇽 +52 (MX)</option>
-                  <option value="+34">🇪🇸 +34 (ES)</option>
-                </select>
-                <input type="tel" id="cliPhoneLocal" required placeholder="4241913036" />
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="cliFecha" id="lblFecha">Preferred date (Mon – Sat) *</label>
-              <input type="date" id="cliFecha" required onchange="validarFechaLaboral()" />
-            </div>
-
-            <div class="field">
-              <label for="cliFranja" id="lblFranja">Service hour window (8:30 AM – 6:00 PM) *</label>
-              <select id="cliFranja" required>
-                <option value="8:30 AM - 9:30 AM">8:30 AM - 9:30 AM</option>
-                <option value="9:30 AM - 10:30 AM">9:30 AM - 10:30 AM</option>
-                <option value="10:30 AM - 11:30 AM">10:30 AM - 11:30 AM</option>
-                <option value="11:30 AM - 12:30 PM">11:30 AM - 12:30 PM</option>
-                <option value="12:30 PM - 1:30 PM">12:30 PM - 1:30 PM</option>
-                <option value="1:30 PM - 2:30 PM">1:30 PM - 2:30 PM</option>
-                <option value="2:30 PM - 3:30 PM">2:30 PM - 3:30 PM</option>
-                <option value="3:30 PM - 4:30 PM">3:30 PM - 4:30 PM</option>
-                <option value="4:30 PM - 6:00 PM">4:30 PM - 6:00 PM</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="notice-box" id="tTimeNotice">
-            Open Monday to Saturday, 8:30 AM – 6:00 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.
-          </div>
-
-          <div class="grid-2" style="margin-top:12px;">
-            <div class="field">
-              <label for="cliModalidad" id="lblModalidad">Service mode *</label>
-              <select id="cliModalidad" required onchange="onModalidadChange()">
-                <option value="En taller">At Shop (AKAD Location)</option>
-                <option value="A domicilio">Mobile Service (At your location)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cliPago" id="lblPago">Payment method *</label>
-              <select id="cliPago" required>
-                <option value="POS">POS</option>
-                <option value="PayPal">PayPal</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="domicilio-box" id="domicilioBox">
-            <div class="field" style="margin-bottom:0;">
-              <label for="cliDireccionRef" id="lblDireccionRef">Service address (required for mobile/home service) *</label>
-              <input type="text" id="cliDireccionRef" placeholder="Street, apartment/house number, landmark or ZIP code..." />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="cliVehiculo" id="lblVehiculo">Vehicle (Optional)</label>
-            <input type="text" id="cliVehiculo" />
-          </div>
-
-          <div style="margin-top:14px;">
-            <button class="btn btn-primary" id="btnCrearTurno" type="submit">Submit Order &amp; View Queue</button>
-          </div>
-          <div class="status-msg" id="turnoStatusMsg"></div>
-        </form>
-
-        <div class="ticket-box" id="ticketBox">
-          <div id="tTicketRegistered">Order registered:</div>
-          <div class="ticket-code" id="ticketCodigo"></div>
-          <p style="font-size:12.5px;margin-top:4px;" id="tTicketHelp">
-            Save this code to check your status in the Live Queue.
-          </p>
-          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-soft btn-sm" id="btnCopyCode" type="button" onclick="copiarCodigoTicket()">Copy code</button>
-            <button class="btn btn-primary btn-sm" id="btnViewQueue" type="button" onclick="irAColaConCodigo()">View in Queue</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. COLA EN VIVO -->
+    <!-- 2. COLA EN VIVO -->
     <section id="tabCola" class="panel">
       <div class="card-light">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -661,7 +611,7 @@
       </div>
     </section>
 
-    <!-- PANEL ADMIN BLOQUEADO POR CLAVE -->
+    <!-- PANEL ADMIN (ACCESO DIRECTO DESDE EL TÍTULO) -->
     <section id="tabTaller" class="panel">
       <div class="card-light">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -669,25 +619,14 @@
           <button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a servicios</button>
         </div>
 
-        <div id="loginTallerBox" style="max-width:420px;margin-bottom:16px;">
-          <form onsubmit="iniciarSesionTaller(event)">
-            <div class="field">
-              <label for="adminPinInput">Clave de acceso AKAD</label>
-              <input type="password" id="adminPinInput" autocomplete="off" required />
-            </div>
-            <button class="btn btn-primary btn-sm" id="btnEntrarTaller" type="submit">Desbloquear Panel</button>
-            <div class="status-msg" id="tallerStatusMsg"></div>
-          </form>
-        </div>
-
-        <div id="tallerWorkspace" style="display:none;">
+        <div id="tallerWorkspace">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Sesión administrativa activa · Lunes a sábado 8:30 AM – 6:00 PM · SMS: 3219146552</span>
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Panel administrativo · Lunes a sábado 8:30 AM – 6:00 PM · SMS: 3219146552</span>
             <div style="display:flex;gap:8px;">
-              <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller(false)">Refrescar órdenes</button>
-              <button class="btn btn-danger btn-sm" type="button" onclick="bloquearPanelTaller()">Bloquear</button>
+              <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">Refrescar órdenes</button>
             </div>
           </div>
+          <div class="status-msg" id="tallerStatusMsg" style="margin-bottom:10px;"></div>
 
           <div class="logo-admin-box">
             <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Correo Oficial de AKAD</h3>
@@ -715,6 +654,7 @@
 
             <form id="formServicioAdmin" onsubmit="guardarServicioAdmin(event)">
               <input type="hidden" id="srvEditId" value="" />
+              <input type="hidden" id="srvImageData" value="" />
               <div class="grid-2">
                 <div class="field">
                   <label for="srvEmoji">Emoji del servicio *</label>
@@ -723,6 +663,14 @@
                 <div class="field">
                   <label for="srvPrice">Precio fijo opcional (vacío = precio variado)</label>
                   <input type="number" id="srvPrice" min="0" step="1" placeholder="Ej. 75" />
+                </div>
+                <div class="field">
+                  <label for="srvImageFile">Subir foto desde dispositivo</label>
+                  <input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" />
+                </div>
+                <div class="field">
+                  <label for="srvImageUrl">O pegar URL de foto (opcional)</label>
+                  <input type="text" id="srvImageUrl" placeholder="https://..." oninput="onSrvImageUrlChange()" />
                 </div>
                 <div class="field">
                   <label for="srvEnTitle">Título (EN) *</label>
@@ -744,7 +692,7 @@
               <div class="field">
                 <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);">
                   <input type="checkbox" id="srvMobileDelivery" style="width:auto;" />
-                  <span>Servicio a domicilio / móvil (exige dirección del cliente y no se mezcla con servicios de local)</span>
+                  <span>Servicio a domicilio / móvil (abre la ventana de agenda al agregar y exige dirección)</span>
                 </label>
               </div>
               <button class="btn btn-primary btn-sm" id="btnGuardarServicio" type="submit">+ Crear Servicio</button>
@@ -839,6 +787,149 @@
     </section>
   </div>
 
+  <!-- MODAL DE DETALLE DEL SERVICIO -->
+  <div class="modal-backdrop" id="serviceModalBackdrop" onclick="cerrarModalServicioPorFondo(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalSrvTitle">
+      <img id="modalSrvImg" class="modal-img" alt="" />
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <div class="modal-title" id="modalSrvTitle"></div>
+            <div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;" id="modalSrvBadges"></div>
+          </div>
+          <button type="button" class="modal-close" onclick="cerrarModalServicio()" aria-label="Close">✕</button>
+        </div>
+        <p class="modal-desc" id="modalSrvDesc"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-soft btn-sm" id="btnModalClose" onclick="cerrarModalServicio()">Keep browsing</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnModalAddCart"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENTANA DE CARRITO Y AGENDA DE CITAS -->
+  <div class="modal-backdrop" id="cartWindowBackdrop" onclick="cerrarVentanaCarritoPorFondo(event)">
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="tFormTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 style="margin-bottom:0;" id="tFormTitle">Cart &amp; Appointment Schedule</h2>
+          <button type="button" class="modal-close" onclick="cerrarVentanaCarrito()" aria-label="Close">✕</button>
+        </div>
+
+        <div class="cart-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:14px;font-weight:800;" id="tCartTitle">Selected Services Cart</div>
+            <button class="btn btn-soft btn-sm" type="button" onclick="cerrarVentanaCarrito()">
+              + <span id="tAddMoreLabel">Keep adding services</span>
+            </button>
+          </div>
+          <div class="cart-list" id="cartList"></div>
+          <div class="cart-summary">
+            <span id="tCartTotalLabel">Estimated Total:</span>
+            <span id="cartTotalValue">$0</span>
+          </div>
+          <div class="status-msg" id="cartPostServiceNote" style="margin-top:6px;"></div>
+          <div class="status-msg err-msg" id="cartConflictMsg" style="margin-top:6px;"></div>
+        </div>
+
+        <form id="formTurno" onsubmit="crearTurno(event)">
+          <div class="grid-2">
+            <div class="field">
+              <label for="cliNombre" id="lblNombre">Name *</label>
+              <input type="text" id="cliNombre" required />
+            </div>
+            <div class="field">
+              <label for="cliPhoneLocal" id="lblTelefono">Phone number (10 digits for +1) *</label>
+              <div class="phone-split">
+                <select id="cliPhoneRegion" aria-label="Region code" onchange="onPhoneRegionChange()">
+                  <option value="+1" selected>🇺🇸🇨🇦 +1 (US/CA)</option>
+                  <option value="+57">🇨🇴 +57 (CO)</option>
+                  <option value="+58">🇻🇪 +58 (VE)</option>
+                  <option value="+52">🇲🇽 +52 (MX)</option>
+                  <option value="+34">🇪🇸 +34 (ES)</option>
+                </select>
+                <input type="tel" id="cliPhoneLocal" required placeholder="3219146552" inputmode="numeric" oninput="onPhoneLocalInput()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="cliFecha" id="lblFecha">Preferred date (Mon – Sat) *</label>
+              <input type="date" id="cliFecha" required onchange="validarFechaLaboral()" />
+            </div>
+
+            <div class="field">
+              <label for="cliFranja" id="lblFranja">Service hour window (8:30 AM – 6:00 PM) *</label>
+              <select id="cliFranja" required>
+                <option value="8:30 AM - 9:30 AM">8:30 AM - 9:30 AM</option>
+                <option value="9:30 AM - 10:30 AM">9:30 AM - 10:30 AM</option>
+                <option value="10:30 AM - 11:30 AM">10:30 AM - 11:30 AM</option>
+                <option value="11:30 AM - 12:30 PM">11:30 AM - 12:30 PM</option>
+                <option value="12:30 PM - 1:30 PM">12:30 PM - 1:30 PM</option>
+                <option value="1:30 PM - 2:30 PM">1:30 PM - 2:30 PM</option>
+                <option value="2:30 PM - 3:30 PM">2:30 PM - 3:30 PM</option>
+                <option value="3:30 PM - 4:30 PM">3:30 PM - 4:30 PM</option>
+                <option value="4:30 PM - 6:00 PM">4:30 PM - 6:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="notice-box" id="tTimeNotice">
+            Open Monday to Saturday, 8:30 AM – 6:00 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label for="cliModalidad" id="lblModalidad">Service mode *</label>
+              <select id="cliModalidad" required onchange="onModalidadChange()">
+                <option value="En taller">At Shop (AKAD Location)</option>
+                <option value="A domicilio">Mobile Service (At your location)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cliPago" id="lblPago">Payment method *</label>
+              <select id="cliPago" required>
+                <option value="POS">POS</option>
+                <option value="PayPal">PayPal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="domicilio-box" id="domicilioBox">
+            <div class="field" style="margin-bottom:0;">
+              <label for="cliDireccionRef" id="lblDireccionRef">Service address (required for mobile/home service) *</label>
+              <input type="text" id="cliDireccionRef" placeholder="Street, apartment/house number, landmark or ZIP code..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cliVehiculo" id="lblVehiculo">Vehicle (Optional)</label>
+            <input type="text" id="cliVehiculo" />
+          </div>
+
+          <div style="margin-top:14px;">
+            <button class="btn btn-primary" id="btnCrearTurno" type="submit">Submit Order &amp; View Queue</button>
+          </div>
+          <div class="status-msg" id="turnoStatusMsg"></div>
+        </form>
+
+        <div class="ticket-box" id="ticketBox">
+          <div id="tTicketRegistered">Order registered:</div>
+          <div class="ticket-code" id="ticketCodigo"></div>
+          <p style="font-size:12.5px;margin-top:4px;" id="tTicketHelp">
+            Save this code to check your status in the Live Queue.
+          </p>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" id="btnCopyCode" type="button" onclick="copiarCodigoTicket()">Copy code</button>
+            <button class="btn btn-primary btn-sm" id="btnViewQueue" type="button" onclick="irAColaConCodigo()">View in Queue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a id="floatingWaBtn" class="floating-wa" href="https://wa.me/13219146552" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
     <span>💬</span>
     <span id="floatingWaLabel">WhatsApp</span>
@@ -846,6 +937,7 @@
 
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbzXSJiypEcu9K2qDEr_55VwdYNAmqrJBHPjPQN3mRXf_loFomPTzr6M4gS3pH_RoCM/exec";
+    const AKAD_ADMIN_PIN = "AKAD2026";
     const AKAD_WA_NUMBER = "13219146552";
     const AKAD_SMS_NUMBER = "3219146552";
     const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7";
@@ -854,7 +946,7 @@
     const LOGO_STORAGE_KEY = "akad_custom_logo_v1";
     const LANG_STORAGE_KEY = "akad_lang_v1";
     const META_STORAGE_KEY = "akad_orders_meta_v1";
-    const SERVICES_STORAGE_KEY = "akad_services_catalog_v1";
+    const SERVICES_STORAGE_KEY = "akad_services_catalog_v2";
     const EMAIL_STORAGE_KEY = "akad_contact_email_v1";
 
     const STATUS_KEYS = [
@@ -863,6 +955,21 @@
       "Completada", "Rechazada"
     ];
 
+    function makeServiceSvg(emoji, bgStart, bgEnd) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgStart}"/>
+            <stop offset="100%" stop-color="${bgEnd}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="320" fill="url(#g)"/>
+        <circle cx="300" cy="160" r="82" fill="rgba(255,255,255,0.14)"/>
+        <text x="300" y="186" font-size="88" text-anchor="middle">${emoji}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     const INITIAL_SERVICES = [
       {
         id: "diag_shop",
@@ -870,10 +977,11 @@
         price: 50,
         badgeType: "price",
         mobileDelivery: false,
+        image: makeServiceSvg("🖥️", "#1E293B", "#334155"),
         enTitle: "Shop Diagnostics & Scanning",
         esTitle: "Diagnóstico y Escaneo en Taller",
-        enDesc: "In-shop scan and diagnostic check.",
-        esDesc: "Escaneo y revisión diagnóstica en taller."
+        enDesc: "Computer scan and fault check at our shop.",
+        esDesc: "Escaneo y revisión diagnóstica en nuestro taller."
       },
       {
         id: "diag_mobile",
@@ -881,10 +989,11 @@
         price: 100,
         badgeType: "price",
         mobileDelivery: true,
+        image: makeServiceSvg("🚐", "#7C2D12", "#C84D12"),
         enTitle: "Mobile Diagnostic & Repair",
         esTitle: "Diagnóstico y Reparación Móvil",
-        enDesc: "On-site mobile diagnostic and repair service (address required).",
-        esDesc: "Servicio de diagnóstico y reparación a domicilio (requiere dirección)."
+        enDesc: "We come to your location with diagnostic tools (address required).",
+        esDesc: "Vamos hasta tu ubicación con equipo de diagnóstico (requiere dirección)."
       },
       {
         id: "brakes",
@@ -892,10 +1001,11 @@
         price: null,
         badgeType: "service",
         mobileDelivery: false,
+        image: makeServiceSvg("🛑", "#7F1D1D", "#B91C1C"),
         enTitle: "Brake Repair",
         esTitle: "Reparación de Frenos",
-        enDesc: "Brake inspection and repair service.",
-        esDesc: "Revisión y reparación del sistema de frenos."
+        enDesc: "Pads, rotors and brake system check and service.",
+        esDesc: "Revisión y servicio de pastillas, discos y sistema de frenos."
       },
       {
         id: "electrical",
@@ -903,10 +1013,11 @@
         price: null,
         badgeType: "service",
         mobileDelivery: false,
+        image: makeServiceSvg("⚡", "#1E3A8A", "#1D4ED8"),
         enTitle: "Electrical Repair",
         esTitle: "Reparación Eléctrica",
-        enDesc: "Automotive electrical system troubleshooting and repair.",
-        esDesc: "Diagnóstico y reparación eléctrica automotriz."
+        enDesc: "Battery, alternator, starting and wiring diagnostics.",
+        esDesc: "Revisión de batería, alternador, arranque y cableado."
       },
       {
         id: "suspension",
@@ -914,10 +1025,11 @@
         price: null,
         badgeType: "service",
         mobileDelivery: false,
+        image: makeServiceSvg("🛞", "#14532D", "#15803D"),
         enTitle: "Suspension Repair",
         esTitle: "Reparación de Suspensión",
-        enDesc: "Suspension components inspection and repair.",
-        esDesc: "Revisión y reparación de componentes de suspensión."
+        enDesc: "Shocks, control arms and steering stability check.",
+        esDesc: "Revisión de amortiguadores, brazos y estabilidad de marcha."
       },
       {
         id: "oil_loyalty",
@@ -925,18 +1037,19 @@
         price: null,
         badgeType: "loyalty",
         mobileDelivery: false,
+        image: makeServiceSvg("🛢️", "#78350F", "#B45309"),
         enTitle: "Oil Change Loyalty Program",
         esTitle: "Programa de Lealtad de Cambio de Aceite",
-        enDesc: "Recurring oil change loyalty program for returning customers.",
-        esDesc: "Programa de fidelidad en cambios de aceite para clientes recurrentes."
+        enDesc: "Benefits on recurring oil changes for regular drivers.",
+        esDesc: "Beneficios en cambios de aceite periódicos para clientes frecuentes."
       }
     ];
 
     const I18N = {
       en: {
         htmlLang: "en",
-        docTitle: "AKAD Mobile Mechanics — Services, Cart & Queue",
-        subtitle: "Services, Cart & Live Queue",
+        docTitle: "AKAD Mobile Mechanics — Services & Queue",
+        subtitle: "Services & Live Queue",
         locationLink: "📍 AKAD Location · Google Maps",
         locationInfoLabel: "Location",
         locationChipText: "Open in Google Maps 📍",
@@ -944,17 +1057,20 @@
         smsClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
         waClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
         tabServicios: "1. AKAD Services",
-        tabCarrito: "2. Cart & Schedule",
-        tabCola: "3. Live Queue",
-        goCartLabel: "Go to Cart & Schedule",
-        addMoreLabel: "Add more services",
+        tabCola: "2. Live Queue",
+        openCartLabel: "Cart & Schedule",
+        addMoreLabel: "Keep adding services",
         formTitle: "Cart & Appointment Schedule",
         hoursLabel: "Business Hours",
         hoursValue: "Mon – Sat · 8:30 AM – 6:00 PM",
         phoneInfoLabel: "Phone / SMS",
         emailInfoLabel: "Email",
         lblNombre: "Name *",
-        lblTelefono: "Phone number *",
+        lblTelefono: "Phone number (10 digits for +1) *",
+        phPhoneUsCa: "3219146552 (10 digits)",
+        phPhoneIntl: "Phone number",
+        errPhoneUsCa: "Please enter a valid 10-digit phone number for +1 (US / Canada).",
+        errPhoneRequired: "Please enter a valid phone number.",
         lblFecha: "Preferred date (Mon – Sat) *",
         lblFranja: "Service hour window (8:30 AM – 6:00 PM) *",
         sundayErr: "We are closed on Sundays. Please select a date from Monday to Saturday.",
@@ -971,8 +1087,10 @@
         lblVehiculo: "Vehicle (Optional)",
         lblPago: "Payment method *",
         cartTitle: "Selected Services Cart",
-        cartEmpty: "No services added yet. Select a service from AKAD Services to start.",
+        cartEmpty: "No services added yet. Click any service to view details or add it to your cart.",
+        btnDetails: "Details",
         btnAddCart: "+ Add to cart",
+        btnModalClose: "Keep browsing",
         btnRemoveCart: "Remove",
         cartTotalLabel: "Estimated Total:",
         variedPriceSuffix: "variable price (quoted after work)",
@@ -1013,8 +1131,8 @@
       },
       es: {
         htmlLang: "es",
-        docTitle: "AKAD Mobile Mechanics — Servicios, Carrito y Cola",
-        subtitle: "Servicios, Carrito y Cola en Vivo",
+        docTitle: "AKAD Mobile Mechanics — Servicios y Cola",
+        subtitle: "Servicios y Cola en Vivo",
         locationLink: "📍 Ubicación AKAD · Google Maps",
         locationInfoLabel: "Ubicación",
         locationChipText: "Ver en Google Maps 📍",
@@ -1022,17 +1140,20 @@
         smsClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
         waClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
         tabServicios: "1. Servicios de AKAD",
-        tabCarrito: "2. Carrito y Agenda",
-        tabCola: "3. Cola en Vivo",
-        goCartLabel: "Ir al Carrito y Agenda",
-        addMoreLabel: "Agregar más servicios",
+        tabCola: "2. Cola en Vivo",
+        openCartLabel: "Carrito y Agenda",
+        addMoreLabel: "Seguir agregando servicios",
         formTitle: "Carrito y Agenda de Citas",
         hoursLabel: "Horario de Atención",
         hoursValue: "Lun – Sáb · 8:30 AM – 6:00 PM",
         phoneInfoLabel: "Teléfono / SMS",
         emailInfoLabel: "Correo",
         lblNombre: "Nombre *",
-        lblTelefono: "Número de teléfono *",
+        lblTelefono: "Número de teléfono (10 dígitos para +1) *",
+        phPhoneUsCa: "3219146552 (10 dígitos)",
+        phPhoneIntl: "Número de teléfono",
+        errPhoneUsCa: "Ingresa un número de 10 dígitos válido para +1 (EE. UU. / Canadá).",
+        errPhoneRequired: "Ingresa un número de teléfono válido.",
         lblFecha: "Fecha deseada (Lun – Sáb) *",
         lblFranja: "Franja horaria (8:30 AM – 6:00 PM) *",
         sundayErr: "No trabajamos los domingos. Elige una fecha de lunes a sábado.",
@@ -1049,8 +1170,10 @@
         lblVehiculo: "Vehículo (Opcional)",
         lblPago: "Método de pago *",
         cartTitle: "Carrito de Servicios",
-        cartEmpty: "Aún no has agregado servicios. Elige uno en Servicios de AKAD para comenzar.",
+        cartEmpty: "Aún no has agregado servicios. Agrega servicios de taller o elige uno a domicilio.",
+        btnDetails: "Ver detalle",
         btnAddCart: "+ Agregar al carrito",
+        btnModalClose: "Seguir viendo",
         btnRemoveCart: "Quitar",
         cartTotalLabel: "Total estimado:",
         variedPriceSuffix: "precio variado (indicado luego del trabajo)",
@@ -1099,8 +1222,33 @@
     let cartItems = [];
     let ordenActivaId = null;
     let ultimoCodigoGenerado = "";
-    let adminPinMem = "";
-    let adminAutenticado = false;
+    let modalServicioId = null;
+
+    function onPhoneRegionChange() {
+      const region = document.getElementById("cliPhoneRegion")?.value || "+1";
+      const input = document.getElementById("cliPhoneLocal");
+      const d = tClient(currentLang);
+      if (!input) return;
+      if (region === "+1") {
+        input.maxLength = 10;
+        input.placeholder = d.phPhoneUsCa;
+        input.value = input.value.replace(/\D/g, "").slice(0, 10);
+      } else {
+        input.maxLength = 15;
+        input.placeholder = d.phPhoneIntl;
+      }
+    }
+
+    function onPhoneLocalInput() {
+      const region = document.getElementById("cliPhoneRegion")?.value || "+1";
+      const input = document.getElementById("cliPhoneLocal");
+      if (!input) return;
+      if (region === "+1") {
+        input.value = input.value.replace(/\D/g, "").slice(0, 10);
+      } else {
+        input.value = input.value.replace(/[^\d\s-]/g, "");
+      }
+    }
 
     function setConflictWarning(msg) {
       const el = document.getElementById("cartConflictMsg");
@@ -1108,11 +1256,24 @@
     }
 
     function updateCartCounters() {
-      const count = cartItems.length;
-      const navEl = document.getElementById("navCartCount");
       const topEl = document.getElementById("topCartCount");
-      if (navEl) navEl.textContent = String(count);
-      if (topEl) topEl.textContent = String(count);
+      if (topEl) topEl.textContent = String(cartItems.length);
+    }
+
+    function abrirVentanaCarrito() {
+      renderCart();
+      toggleDireccionDomicilio();
+      document.getElementById("cartWindowBackdrop").classList.add("open");
+    }
+
+    function cerrarVentanaCarrito() {
+      document.getElementById("cartWindowBackdrop").classList.remove("open");
+    }
+
+    function cerrarVentanaCarritoPorFondo(ev) {
+      if (ev.target && ev.target.id === "cartWindowBackdrop") {
+        cerrarVentanaCarrito();
+      }
     }
 
     function cargarServicesCatalog() {
@@ -1120,7 +1281,7 @@
         const raw = localStorage.getItem(SERVICES_STORAGE_KEY);
         if (raw === null) return INITIAL_SERVICES.slice();
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : INITIAL_SERVICES.slice();
+        return Array.isArray(parsed) && parsed.length ? parsed : INITIAL_SERVICES.slice();
       } catch (_) {
         return INITIAL_SERVICES.slice();
       }
@@ -1132,8 +1293,82 @@
       } catch (_) {}
     }
 
+    function abrirModalServicio(serviceId) {
+      const srv = servicesCatalog.find(s => s.id === serviceId);
+      if (!srv) return;
+      const d = tClient(currentLang);
+      modalServicioId = serviceId;
+
+      const title = `${currentLang === "es" ? srv.esTitle : srv.enTitle} ${srv.emoji || ""}`.trim();
+      const desc = currentLang === "es" ? srv.esDesc : srv.enDesc;
+      const imgEl = document.getElementById("modalSrvImg");
+      imgEl.src = srv.image || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155");
+      imgEl.alt = title;
+
+      document.getElementById("modalSrvTitle").textContent = title;
+      document.getElementById("modalSrvDesc").textContent = desc;
+      document.getElementById("btnModalClose").textContent = d.btnModalClose;
+      document.getElementById("btnModalAddCart").textContent = d.btnAddCart;
+
+      const priceHtml = typeof srv.price === "number"
+        ? `<span class="service-price">$${srv.price}</span>`
+        : `<span class="service-tag">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
+      const modeHtml = srv.mobileDelivery
+        ? `<span class="mode-pill">${esc(d.tagMobile)}</span>`
+        : `<span class="shop-pill">${esc(d.tagShop)}</span>`;
+      document.getElementById("modalSrvBadges").innerHTML = `${priceHtml} ${modeHtml}`;
+
+      document.getElementById("btnModalAddCart").onclick = () => {
+        const idToAdd = modalServicioId;
+        cerrarModalServicio();
+        addServiceToCart(idToAdd);
+      };
+
+      document.getElementById("serviceModalBackdrop").classList.add("open");
+    }
+
+    function cerrarModalServicio() {
+      modalServicioId = null;
+      document.getElementById("serviceModalBackdrop").classList.remove("open");
+    }
+
+    function cerrarModalServicioPorFondo(ev) {
+      if (ev.target && ev.target.id === "serviceModalBackdrop") {
+        cerrarModalServicio();
+      }
+    }
+
+    function subirFotoServicioAdmin(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      const statusEl = document.getElementById("srvAdminStatusMsg");
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        document.getElementById("srvImageData").value = dataUrl;
+        document.getElementById("srvImageUrl").value = "";
+        statusEl.classList.remove("err-msg");
+        statusEl.textContent = "Foto cargada para el servicio.";
+      };
+      reader.onerror = () => {
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = "No se pudo leer la foto.";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onSrvImageUrlChange() {
+      const urlVal = (document.getElementById("srvImageUrl").value || "").trim();
+      if (urlVal) {
+        document.getElementById("srvImageData").value = urlVal;
+        const fileEl = document.getElementById("srvImageFile");
+        if (fileEl) fileEl.value = "";
+      }
+    }
+
     function cancelarEdicionServicio() {
       document.getElementById("srvEditId").value = "";
+      document.getElementById("srvImageData").value = "";
       document.getElementById("formServicioAdmin").reset();
       document.getElementById("srvEmoji").value = "🔧";
       document.getElementById("srvMobileDelivery").checked = false;
@@ -1148,6 +1383,11 @@
       document.getElementById("srvEditId").value = srv.id;
       document.getElementById("srvEmoji").value = srv.emoji || "🔧";
       document.getElementById("srvPrice").value = typeof srv.price === "number" ? String(srv.price) : "";
+      const isDataUrl = typeof srv.image === "string" && srv.image.startsWith("data:");
+      document.getElementById("srvImageData").value = srv.image || "";
+      document.getElementById("srvImageUrl").value = srv.image && !isDataUrl ? srv.image : "";
+      const fileEl = document.getElementById("srvImageFile");
+      if (fileEl) fileEl.value = "";
       document.getElementById("srvEnTitle").value = srv.enTitle || "";
       document.getElementById("srvEsTitle").value = srv.esTitle || "";
       document.getElementById("srvEnDesc").value = srv.enDesc || "";
@@ -1188,6 +1428,10 @@
       const parsedPrice = rawPrice === "" ? null : Number(rawPrice);
       const hasValidPrice = typeof parsedPrice === "number" && !Number.isNaN(parsedPrice) && parsedPrice >= 0;
 
+      const urlVal = (document.getElementById("srvImageUrl").value || "").trim();
+      const dataVal = (document.getElementById("srvImageData").value || "").trim();
+      const chosenImg = urlVal || dataVal;
+
       const enTitle = document.getElementById("srvEnTitle").value.trim();
       const esTitle = document.getElementById("srvEsTitle").value.trim();
       const enDesc = document.getElementById("srvEnDesc").value.trim();
@@ -1198,6 +1442,7 @@
 
       const esDomicilioPorTexto = /domicilio|mobile|móvil|a domicilio/i.test(`${enTitle} ${esTitle} ${enDesc} ${esDesc}`);
       const esDomicilio = checkedDomicilio || esDomicilioPorTexto;
+      const fallbackImg = makeServiceSvg(emoji, esDomicilio ? "#7C2D12" : "#1E293B", esDomicilio ? "#C84D12" : "#334155");
 
       if (editId) {
         const idx = servicesCatalog.findIndex(s => s.id === editId);
@@ -1209,6 +1454,7 @@
             price: hasValidPrice ? parsedPrice : null,
             badgeType: prev.badgeType === "loyalty" && !hasValidPrice ? "loyalty" : (hasValidPrice ? "price" : "service"),
             mobileDelivery: esDomicilio,
+            image: chosenImg || prev.image || fallbackImg,
             enTitle,
             esTitle,
             enDesc,
@@ -1224,14 +1470,13 @@
           price: hasValidPrice ? parsedPrice : null,
           badgeType: hasValidPrice ? "price" : "service",
           mobileDelivery: esDomicilio,
+          image: chosenImg || fallbackImg,
           enTitle,
           esTitle,
           enDesc,
           esDesc
         });
-        document.getElementById("formServicioAdmin").reset();
-        document.getElementById("srvEmoji").value = "🔧";
-        document.getElementById("srvMobileDelivery").checked = false;
+        cancelarEdicionServicio();
         statusEl.textContent = "Servicio creado y publicado.";
       }
 
@@ -1249,15 +1494,19 @@
       }
       box.innerHTML = servicesCatalog.map(srv => {
         const precioTxt = typeof srv.price === "number" ? `$${srv.price}` : "Precio variado";
+        const thumb = srv.image || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155");
         return `
           <div class="srv-admin-row">
-            <div>
-              <b>${esc(srv.emoji || "🔧")} ${esc(srv.esTitle)}</b> / <span>${esc(srv.enTitle)}</span>
-              <span class="visits-pill">${esc(precioTxt)}</span>
-              ${srv.mobileDelivery
-                ? `<span class="mode-pill">A domicilio · Requiere dirección</span>`
-                : `<span class="shop-pill">En local</span>`}
-              <div style="color:var(--muted);margin-top:2px;">${esc(srv.esDesc)}</div>
+            <div style="display:flex;align-items:center;gap:10px;flex:1;">
+              <img class="srv-admin-thumb" src="${esc(thumb)}" alt="${esc(srv.esTitle)}" />
+              <div>
+                <b>${esc(srv.emoji || "🔧")} ${esc(srv.esTitle)}</b> / <span>${esc(srv.enTitle)}</span>
+                <span class="visits-pill">${esc(precioTxt)}</span>
+                ${srv.mobileDelivery
+                  ? `<span class="mode-pill">A domicilio · Requiere dirección</span>`
+                  : `<span class="shop-pill">En local</span>`}
+                <div style="color:var(--muted);margin-top:2px;">${esc(srv.esDesc)}</div>
+              </div>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-soft btn-sm" type="button" onclick="prepararEdicionServicio('${esc(srv.id)}')">Editar</button>
@@ -1446,13 +1695,13 @@
       if (esDomicilio) {
         if (cartHasShop || (!cartItems.length && currentMode === "En taller")) {
           setConflictWarning(d.errConflictShopInMobile);
-          switchTab("tabCarrito", document.getElementById("tabBtnCarrito"));
+          abrirVentanaCarrito();
           return;
         }
       } else {
         if (cartHasMobile || (!cartItems.length && currentMode === "A domicilio")) {
           setConflictWarning(d.errConflictMobileInShop);
-          switchTab("tabCarrito", document.getElementById("tabBtnCarrito"));
+          abrirVentanaCarrito();
           return;
         }
       }
@@ -1474,7 +1723,10 @@
       }
       toggleDireccionDomicilio();
       renderCart();
-      switchTab("tabCarrito", document.getElementById("tabBtnCarrito"));
+
+      if (esDomicilio) {
+        abrirVentanaCarrito();
+      }
     }
 
     function removeServiceFromCart(uid) {
@@ -1581,6 +1833,7 @@
         const baseTitle = currentLang === "es" ? srv.esTitle : srv.enTitle;
         const title = `${baseTitle} ${srv.emoji || ""}`.trim();
         const desc = currentLang === "es" ? srv.esDesc : srv.enDesc;
+        const imgSrc = srv.image || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155");
         const badgeHtml = typeof srv.price === "number"
           ? `<span class="service-price">$${srv.price}</span>`
           : `<span class="service-tag">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
@@ -1590,15 +1843,21 @@
 
         return `
           <div class="service-item">
-            <div>
-              <div class="service-top">
-                <div class="service-title">${esc(title)}</div>
-                ${badgeHtml}
+            <div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')">
+              <img class="service-thumb" src="${esc(imgSrc)}" alt="${esc(title)}" />
+              <div class="service-body">
+                <div class="service-top">
+                  <div class="service-title">${esc(title)}</div>
+                  ${badgeHtml}
+                </div>
+                <p class="service-desc" style="margin-top:6px;">${esc(desc)}</p>
+                <div style="margin-top:6px;">${modePill}</div>
               </div>
-              <p class="service-desc" style="margin-top:6px;">${esc(desc)}</p>
-              <div style="margin-top:6px;">${modePill}</div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button>
+            <div class="service-actions">
+              <button type="button" class="btn btn-soft btn-sm" onclick="abrirModalServicio('${esc(srv.id)}')">${esc(d.btnDetails)}</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button>
+            </div>
           </div>
         `;
       }).join("");
@@ -1648,10 +1907,8 @@
       document.getElementById("tHeaderSmsLink").href = `sms:+1${AKAD_SMS_NUMBER}?body=${encodeURIComponent(d.smsClientMessage)}`;
 
       setText("tabBtnServicios", d.tabServicios);
-      const countVal = String(cartItems.length);
-      document.getElementById("tabBtnCarrito").innerHTML = `${esc(d.tabCarrito)} (<span id="navCartCount">${countVal}</span>)`;
       setText("tabBtnCola", d.tabCola);
-      setText("tGoCartLabel", d.goCartLabel);
+      setText("tOpenCartLabel", d.openCartLabel);
       setText("tAddMoreLabel", d.addMoreLabel);
 
       setText("tFormTitle", d.formTitle);
@@ -1663,6 +1920,7 @@
       setText("tEmailInfoLabel", d.emailInfoLabel);
       setText("lblNombre", d.lblNombre);
       setText("lblTelefono", d.lblTelefono);
+      onPhoneRegionChange();
       setText("lblFecha", d.lblFecha);
       setText("lblFranja", d.lblFranja);
       setText("tTimeNotice", d.timeNotice);
@@ -1701,7 +1959,7 @@
       renderServicesCatalog();
       renderCart();
       renderColaPublica();
-      if (adminAutenticado && ordenesAdmin.length) {
+      if (ordenesAdmin.length) {
         renderTablaTaller();
       }
     }
@@ -1713,23 +1971,15 @@
     }
 
     function abrirAccesoAdminPorTitulo() {
+      cerrarVentanaCarrito();
+      cerrarModalServicio();
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tabTaller").classList.add("active");
+      document.getElementById("tallerWorkspace").style.display = "block";
       renderCorreoAkad();
-
-      if (adminAutenticado && adminPinMem) {
-        document.getElementById("loginTallerBox").style.display = "none";
-        document.getElementById("tallerWorkspace").style.display = "block";
-        renderAdminServicesList();
-        cargarPanelTaller(false);
-      } else {
-        document.getElementById("tallerWorkspace").style.display = "none";
-        document.getElementById("loginTallerBox").style.display = "block";
-        document.getElementById("adminPinInput").value = "";
-        document.getElementById("tallerStatusMsg").textContent = "";
-        setTimeout(() => document.getElementById("adminPinInput")?.focus(), 40);
-      }
+      renderAdminServicesList();
+      cargarPanelTaller();
     }
 
     function volverAFormulario() {
@@ -1854,6 +2104,8 @@
     }
 
     function switchTab(id, btn) {
+      cerrarVentanaCarrito();
+      cerrarModalServicio();
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       const targetPanel = document.getElementById(id);
@@ -1873,8 +2125,26 @@
 
       const nombre = document.getElementById("cliNombre").value.trim();
       const region = document.getElementById("cliPhoneRegion").value;
-      const localTel = document.getElementById("cliPhoneLocal").value.trim();
-      const tel = `${region} ${localTel}`.trim();
+      const rawLocalTel = document.getElementById("cliPhoneLocal").value.trim();
+      const digitsLocal = rawLocalTel.replace(/\D/g, "");
+
+      const reqLang = detectarIdiomaSolicitud(`${nombre} ${document.getElementById("cliVehiculo").value} ${document.getElementById("cliDireccionRef").value}`);
+      const msgDict = tClient(reqLang);
+
+      if (region === "+1" && digitsLocal.length !== 10) {
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = msgDict.errPhoneUsCa;
+        document.getElementById("cliPhoneLocal").focus();
+        return;
+      }
+      if (digitsLocal.length < 7) {
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = msgDict.errPhoneRequired;
+        document.getElementById("cliPhoneLocal").focus();
+        return;
+      }
+
+      const tel = `${region} ${digitsLocal}`.trim();
       const fecha = document.getElementById("cliFecha").value;
       const franja = document.getElementById("cliFranja").value;
       const agendaTexto = `${fecha} | ${franja}`;
@@ -1884,8 +2154,6 @@
 
       const tieneDomicilio = cartItems.some(i => Boolean(i.mobileDelivery));
       const tieneLocal = cartItems.some(i => !Boolean(i.mobileDelivery));
-      const reqLang = detectarIdiomaSolicitud(`${nombre} ${vehiculo} ${direccionRef}`);
-      const msgDict = tClient(reqLang);
 
       if (tieneDomicilio && tieneLocal) {
         statusEl.classList.add("err-msg");
@@ -1955,6 +2223,8 @@
         setConflictWarning("");
         renderCart();
         document.getElementById("formTurno").reset();
+        document.getElementById("cliPhoneRegion").value = "+1";
+        onPhoneRegionChange();
         toggleDireccionDomicilio();
         configurarRangoFechaAgenda();
 
@@ -2096,62 +2366,18 @@
       return Array.from(byId.values());
     }
 
-    async function iniciarSesionTaller(ev) {
-      ev.preventDefault();
-      const inputEl = document.getElementById("adminPinInput");
-      const statusEl = document.getElementById("tallerStatusMsg");
-      const btn = document.getElementById("btnEntrarTaller");
-      const pin = (inputEl.value || "").trim();
-
-      statusEl.classList.remove("err-msg");
-      if (!pin) {
-        statusEl.classList.add("err-msg");
-        statusEl.textContent = "Ingresa la clave de acceso.";
-        return;
-      }
-
-      btn.disabled = true;
-      statusEl.textContent = "Verificando clave...";
-
-      try {
-        const res = await callGasApi({ action: "adminList", pin });
-        if (!res || !res.ok) {
-          throw new Error((res && res.error) || "Clave incorrecta.");
-        }
-        adminPinMem = pin;
-        adminAutenticado = true;
-        inputEl.value = "";
-        ordenesAdmin = fusionarOrdenesAdmin(res.orders);
-        document.getElementById("loginTallerBox").style.display = "none";
-        document.getElementById("tallerWorkspace").style.display = "block";
-        statusEl.textContent = "";
-        renderAdminServicesList();
-        renderTablaTaller();
-      } catch (err) {
-        adminAutenticado = false;
-        adminPinMem = "";
-        statusEl.classList.add("err-msg");
-        statusEl.textContent = err.message || "Clave incorrecta.";
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
     async function cargarPanelTaller() {
-      if (!adminAutenticado || !adminPinMem) {
-        bloquearPanelTaller();
-        return;
-      }
       const statusEl = document.getElementById("tallerStatusMsg");
       statusEl.classList.remove("err-msg");
+      statusEl.textContent = "Cargando órdenes...";
 
       try {
-        const res = await callGasApi({ action: "adminList", pin: adminPinMem });
+        const res = await callGasApi({ action: "adminList", pin: AKAD_ADMIN_PIN });
         if (!res || !res.ok) {
-          bloquearPanelTaller();
-          throw new Error((res && res.error) || "Sesión no autorizada.");
+          throw new Error((res && res.error) || "No se pudieron cargar las órdenes.");
         }
         ordenesAdmin = fusionarOrdenesAdmin(res.orders);
+        statusEl.textContent = "";
         renderAdminServicesList();
         renderTablaTaller();
 
@@ -2163,17 +2389,6 @@
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || "Error al cargar el panel.";
       }
-    }
-
-    function bloquearPanelTaller() {
-      adminPinMem = "";
-      adminAutenticado = false;
-      ordenesAdmin = [];
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("tallerWorkspace").style.display = "none";
-      document.getElementById("loginTallerBox").style.display = "block";
-      cerrarEditor();
-      cancelarEdicionServicio();
     }
 
     function normalizarTel(t) {
@@ -2313,7 +2528,7 @@
     }
 
     async function guardarCambiosOrden() {
-      if (!ordenActivaId || !adminAutenticado || !adminPinMem) return;
+      if (!ordenActivaId) return;
       const btn = document.getElementById("btnGuardarOrden");
       const statusEl = document.getElementById("editorStatusMsg");
       statusEl.classList.remove("err-msg");
@@ -2329,7 +2544,7 @@
       try {
         const res = await callGasApi({
           action: "updateTurno",
-          pin: adminPinMem,
+          pin: AKAD_ADMIN_PIN,
           id: ordenActivaId,
           modelo,
           placa,
@@ -2357,7 +2572,7 @@
     }
 
     async function agregarObservacion() {
-      if (!ordenActivaId || !adminAutenticado || !adminPinMem) return;
+      if (!ordenActivaId) return;
       const btn = document.getElementById("btnAgregarObs");
       const statusEl = document.getElementById("editorStatusMsg");
       statusEl.classList.remove("err-msg");
@@ -2372,7 +2587,7 @@
       try {
         const res = await callGasApi({
           action: "addObservacion",
-          pin: adminPinMem,
+          pin: AKAD_ADMIN_PIN,
           orden_id: ordenActivaId,
           mecanico,
           texto
@@ -2436,6 +2651,7 @@
     }
 
     configurarRangoFechaAgenda();
+    onPhoneRegionChange();
     applySavedLogo();
     populateAdminStatusSelects();
     applyTranslations();
