@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AKAD Mobile Mechanics — Services &amp; Queue</title>
   <style>
@@ -686,9 +687,9 @@
 
         <div id="tallerWorkspace">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Panel administrativo · Sincronizado en Google Sheets · SMS: 3219146552</span>
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Base de datos directa en Google Sheets · SMS: 3219146552</span>
             <div style="display:flex;gap:8px;">
-              <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">Refrescar todo</button>
+              <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">Refrescar desde Sheets</button>
             </div>
           </div>
           <div class="status-msg" id="tallerStatusMsg" style="margin-bottom:10px;"></div>
@@ -1033,12 +1034,19 @@
     const AKAD_SMS_NUMBER = "3219146552";
     const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7";
     const DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
-    const CACHE_QUEUE_KEY = "akad_queue_cache_v1";
-    const LOGO_STORAGE_KEY = "akad_custom_logo_v1";
-    const LANG_STORAGE_KEY = "akad_lang_v1";
-    const META_STORAGE_KEY = "akad_orders_meta_v1";
-    const SERVICES_STORAGE_KEY = "akad_services_catalog_v2";
-    const EMAIL_STORAGE_KEY = "akad_contact_email_v1";
+
+    // Limpiar cualquier caché viejo en la PC para que Google Sheets sea la única fuente de datos
+    (function limpiarStorageObsoleto() {
+      try {
+        [
+          "akad_queue_cache_v1",
+          "akad_orders_meta_v1",
+          "akad_services_catalog_v2",
+          "akad_custom_logo_v1",
+          "akad_contact_email_v1"
+        ].forEach(k => localStorage.removeItem(k));
+      } catch (_) {}
+    })();
 
     const STATUS_KEYS = [
       "En fila", "Aceptada", "Reprogramada", "En revisión",
@@ -1206,8 +1214,8 @@
         thApproxTime: "Date & Hour",
         thStatus: "Status",
         emptyQueue: "No orders in the queue to display.",
-        updatingQueue: "Updating queue...",
-        errQueue: "Could not refresh the queue.",
+        updatingQueue: "Loading live queue from Google Sheets...",
+        errQueue: "Could not load the queue from Google Sheets.",
         statuses: {
           "En fila": "In Queue",
           "Aceptada": "Accepted",
@@ -1289,8 +1297,8 @@
         thApproxTime: "Fecha y Hora",
         thStatus: "Estatus",
         emptyQueue: "No hay órdenes en la cola por mostrar.",
-        updatingQueue: "Actualizando cola...",
-        errQueue: "No se pudo actualizar la cola.",
+        updatingQueue: "Cargando cola desde Google Sheets...",
+        errQueue: "No se pudo cargar la cola desde Google Sheets.",
         statuses: {
           "En fila": "En fila",
           "Aceptada": "Aceptada",
@@ -1305,23 +1313,21 @@
       }
     };
 
-    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) === "es" ? "es" : "en";
-    let colaPublica = cargarCacheCola();
+    let currentLang = "en";
+    let colaPublica = [];
+    let colaCargadaDesdeSheets = false;
     let ordenesAdmin = [];
-    let ordersMeta = cargarOrdersMeta();
-    let servicesCatalog = cargarServicesCatalog();
-    let akadEmailConfig = cargarCorreoAkad();
+    let servicesCatalog = INITIAL_SERVICES.slice();
+    let akadEmailConfig = DEFAULT_AKAD_EMAIL;
+    let akadLogoConfig = "";
     let cartItems = [];
     let ordenActivaId = null;
     let ultimoCodigoGenerado = "";
     let modalServicioId = null;
 
-    function limpiarTelefonoValido(raw, metaFallback) {
+    function limpiarTelefonoValido(raw) {
       const s = String(raw || "").trim();
-      if (!s || s === "#ERROR!") {
-        const fb = String(metaFallback || "").trim();
-        return fb && fb !== "#ERROR!" ? fb.replace(/^'+/, "") : "";
-      }
+      if (!s || s === "#ERROR!") return "";
       return s.replace(/^'+/, "");
     }
 
@@ -1429,23 +1435,6 @@
       }
     }
 
-    function cargarServicesCatalog() {
-      try {
-        const raw = localStorage.getItem(SERVICES_STORAGE_KEY);
-        if (raw === null) return INITIAL_SERVICES.slice();
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : INITIAL_SERVICES.slice();
-      } catch (_) {
-        return INITIAL_SERVICES.slice();
-      }
-    }
-
-    function guardarServicesCatalog() {
-      try {
-        localStorage.setItem(SERVICES_STORAGE_KEY, JSON.stringify(servicesCatalog));
-      } catch (_) {}
-    }
-
     function abrirModalServicio(serviceId) {
       const srv = servicesCatalog.find(s => s.id === serviceId);
       if (!srv) return;
@@ -1502,7 +1491,7 @@
         document.getElementById("srvImageData").value = dataUrl;
         document.getElementById("srvImageUrl").value = "";
         actualizarVistaPreviaPortada(dataUrl);
-        statusEl.textContent = "Foto de portada lista para guardar.";
+        statusEl.textContent = "Foto de portada lista para guardar en Sheets.";
       } catch (_) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = "No se pudo procesar la foto.";
@@ -1560,24 +1549,24 @@
       const srv = servicesCatalog.find(s => s.id === serviceId);
       if (!srv) return;
       const nombre = srv.esTitle || srv.enTitle || serviceId;
-      if (!confirm(`¿Eliminar el servicio "${nombre}"?`)) return;
+      if (!confirm(`¿Eliminar el servicio "${nombre}" de Google Sheets?`)) return;
 
       const statusEl = document.getElementById("srvAdminStatusMsg");
       statusEl.classList.remove("err-msg");
-      statusEl.textContent = "Eliminando servicio...";
+      statusEl.textContent = "Eliminando servicio en Sheets...";
 
       try {
-        await callGasPost({ action: "deleteServicio", pin: AKAD_ADMIN_PIN, id: serviceId });
-      } catch (_) {}
-
-      servicesCatalog = servicesCatalog.filter(s => s.id !== serviceId);
-      guardarServicesCatalog();
-      if (document.getElementById("srvEditId").value === serviceId) {
-        cancelarEdicionServicio();
+        const res = await callGasPost({ action: "deleteServicio", pin: AKAD_ADMIN_PIN, id: serviceId });
+        if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo eliminar en Sheets.");
+        if (document.getElementById("srvEditId").value === serviceId) {
+          cancelarEdicionServicio();
+        }
+        await cargarPanelTaller();
+        statusEl.textContent = "Servicio eliminado de Google Sheets.";
+      } catch (err) {
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = err.message || "Error al eliminar servicio.";
       }
-      renderServicesCatalog();
-      renderAdminServicesList();
-      statusEl.textContent = "Servicio eliminado.";
     }
 
     async function guardarServicioAdmin(ev) {
@@ -1623,7 +1612,7 @@
       };
 
       btn.disabled = true;
-      statusEl.textContent = "Guardando servicio en la nube...";
+      statusEl.textContent = "Guardando servicio en Google Sheets...";
 
       try {
         const res = await callGasPost({
@@ -1645,19 +1634,9 @@
           throw new Error((res && res.error) || "No se pudo guardar en Sheets.");
         }
 
-        if (editId) {
-          const idx = servicesCatalog.findIndex(s => s.id === editId);
-          if (idx !== -1) servicesCatalog[idx] = srvObj;
-          statusEl.textContent = "Servicio actualizado y publicado.";
-        } else {
-          servicesCatalog.push(srvObj);
-          statusEl.textContent = "Servicio creado y publicado para todos los clientes.";
-        }
-
         cancelarEdicionServicio();
-        guardarServicesCatalog();
-        renderServicesCatalog();
-        renderAdminServicesList();
+        await cargarPanelTaller();
+        statusEl.textContent = editId ? "Servicio actualizado en Sheets." : "Servicio creado en Sheets.";
       } catch (err) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || "Error al guardar el servicio.";
@@ -1670,7 +1649,7 @@
       const box = document.getElementById("adminServicesList");
       if (!box) return;
       if (!servicesCatalog.length) {
-        box.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">No hay servicios registrados en el catálogo.</div>`;
+        box.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">No hay servicios registrados en Sheets.</div>`;
         return;
       }
       box.innerHTML = servicesCatalog.map(srv => {
@@ -1737,36 +1716,33 @@
       }
     }
 
-    function cargarCorreoAkad() {
-      const stored = localStorage.getItem(EMAIL_STORAGE_KEY);
-      return stored !== null ? stored.trim() : DEFAULT_AKAD_EMAIL;
-    }
-
     async function guardarCorreoAkad() {
-      const val = (document.getElementById("akadEmailInput").value || "").trim();
+      const val = (document.getElementById("akadEmailInput").value || "").trim() || DEFAULT_AKAD_EMAIL;
       const msgEl = document.getElementById("emailStatusMsg");
       msgEl.classList.remove("err-msg");
-      msgEl.textContent = "Guardando correo...";
+      msgEl.textContent = "Guardando correo en Google Sheets...";
 
       try {
-        await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_email", valor: val });
-      } catch (_) {}
-
-      akadEmailConfig = val || DEFAULT_AKAD_EMAIL;
-      localStorage.setItem(EMAIL_STORAGE_KEY, akadEmailConfig);
-      renderCorreoAkad();
-      msgEl.textContent = "Correo guardado.";
+        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_email", valor: val });
+        if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo guardar en Sheets.");
+        akadEmailConfig = val;
+        renderCorreoAkad();
+        msgEl.textContent = "Correo guardado en Sheets.";
+      } catch (err) {
+        msgEl.classList.add("err-msg");
+        msgEl.textContent = err.message || "Error al guardar correo.";
+      }
     }
 
     function renderCorreoAkad() {
-      const saved = akadEmailConfig || cargarCorreoAkad();
+      const saved = akadEmailConfig || DEFAULT_AKAD_EMAIL;
       const viewEl = document.getElementById("tEmailInfoValue");
       const inputEl = document.getElementById("akadEmailInput");
       if (inputEl && document.activeElement !== inputEl) {
         inputEl.value = saved;
       }
       if (viewEl) {
-        viewEl.textContent = saved || DEFAULT_AKAD_EMAIL;
+        viewEl.textContent = saved;
       }
     }
 
@@ -1853,22 +1829,6 @@
       return true;
     }
 
-    function cargarOrdersMeta() {
-      try {
-        const raw = localStorage.getItem(META_STORAGE_KEY);
-        const parsed = JSON.parse(raw || "{}");
-        return parsed && typeof parsed === "object" ? parsed : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function guardarOrdersMeta() {
-      try {
-        localStorage.setItem(META_STORAGE_KEY, JSON.stringify(ordersMeta));
-      } catch (_) {}
-    }
-
     function addServiceToCart(serviceId) {
       const srv = servicesCatalog.find(s => s.id === serviceId);
       if (!srv) return;
@@ -1929,38 +1889,16 @@
       if (!items || !items.length) {
         return {
           servicesText: isEs ? "Por definir en taller" : "To be determined at shop",
-          linesList: [],
-          hasFixedPrice: false,
-          hasPostServicePrice: true,
           fixedTotal: 0
         };
       }
       const names = items.map(i => `${i.emoji ? i.emoji + " " : ""}${isEs ? i.esTitle : i.enTitle}`);
-      const linesList = items.map(i => {
-        const label = `${i.emoji ? i.emoji + " " : ""}${isEs ? i.esTitle : i.enTitle}`;
-        const pricePart = typeof i.price === "number"
-          ? `$${i.price}`
-          : (isEs ? "Precio variado" : "Variable price");
-        return `- ${label} (${pricePart})`;
-      });
       let fixedTotal = 0;
-      let hasFixedPrice = false;
-      let hasPostServicePrice = false;
-
       items.forEach(i => {
-        if (typeof i.price === "number") {
-          fixedTotal += i.price;
-          hasFixedPrice = true;
-        } else {
-          hasPostServicePrice = true;
-        }
+        if (typeof i.price === "number") fixedTotal += i.price;
       });
-
       return {
         servicesText: names.join(", "),
-        linesList,
-        hasFixedPrice,
-        hasPostServicePrice,
         fixedTotal
       };
     }
@@ -2154,7 +2092,6 @@
 
     function setLang(lang) {
       currentLang = lang === "es" ? "es" : "en";
-      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
       applyTranslations();
     }
 
@@ -2165,8 +2102,6 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tabTaller").classList.add("active");
       document.getElementById("tallerWorkspace").style.display = "block";
-      renderCorreoAkad();
-      renderAdminServicesList();
       cargarPanelTaller();
     }
 
@@ -2177,7 +2112,7 @@
     function applySavedLogo(overrideSrc) {
       const slot = document.getElementById("brandLogoSlot");
       const img = document.getElementById("brandLogoImg");
-      const saved = overrideSrc !== undefined ? overrideSrc : localStorage.getItem(LOGO_STORAGE_KEY);
+      const saved = overrideSrc !== undefined ? overrideSrc : akadLogoConfig;
       if (saved) {
         img.src = saved;
         slot.classList.add("has-img");
@@ -2192,47 +2127,37 @@
       const msgEl = document.getElementById("logoStatusMsg");
       msgEl.classList.remove("err-msg");
       if (!file) return;
-      msgEl.textContent = "Subiendo logo...";
+      msgEl.textContent = "Guardando logo en Google Sheets...";
 
       try {
         const dataUrl = await comprimirImagenDataUrl(file, 260, 260, 0.82);
-        localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: dataUrl });
+        if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo guardar en Sheets.");
+        akadLogoConfig = dataUrl;
         applySavedLogo(dataUrl);
-        await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: dataUrl });
-        msgEl.textContent = "Logo actualizado y sincronizado.";
-      } catch (_) {
+        msgEl.textContent = "Logo actualizado en Sheets.";
+      } catch (err) {
         msgEl.classList.add("err-msg");
-        msgEl.textContent = "No se pudo cargar la imagen.";
+        msgEl.textContent = err.message || "No se pudo cargar la imagen.";
       }
     }
 
     async function resetearLogoAdmin() {
-      localStorage.removeItem(LOGO_STORAGE_KEY);
       const fileInput = document.getElementById("adminLogoFile");
       if (fileInput) fileInput.value = "";
-      applySavedLogo("");
       const msgEl = document.getElementById("logoStatusMsg");
       msgEl.classList.remove("err-msg");
+      msgEl.textContent = "Restaurando en Sheets...";
       try {
-        await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: "" });
-      } catch (_) {}
-      msgEl.textContent = "Logo por defecto restaurado.";
-    }
-
-    function cargarCacheCola() {
-      try {
-        const raw = localStorage.getItem(CACHE_QUEUE_KEY);
-        const parsed = JSON.parse(raw || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
+        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: "" });
+        if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo actualizar en Sheets.");
+        akadLogoConfig = "";
+        applySavedLogo("");
+        msgEl.textContent = "Logo por defecto restaurado en Sheets.";
+      } catch (err) {
+        msgEl.classList.add("err-msg");
+        msgEl.textContent = err.message || "Error al restaurar logo.";
       }
-    }
-
-    function guardarCacheCola(list) {
-      try {
-        localStorage.setItem(CACHE_QUEUE_KEY, JSON.stringify(list || []));
-      } catch (_) {}
     }
 
     function callGasJsonp(params) {
@@ -2259,7 +2184,7 @@
           resolve(payload);
         };
 
-        const qs = new URLSearchParams(Object.assign({}, params, { callback: cbName }));
+        const qs = new URLSearchParams(Object.assign({}, params, { callback: cbName, _ts: String(Date.now()) }));
         script.src = `${GAS_URL}?${qs.toString()}`;
         script.onerror = () => {
           clearTimeout(timer);
@@ -2314,7 +2239,6 @@
 
         if (Array.isArray(res.services) && res.services.length > 0) {
           servicesCatalog = res.services;
-          guardarServicesCatalog();
           renderServicesCatalog();
           renderAdminServicesList();
         }
@@ -2322,22 +2246,17 @@
         if (res.config && typeof res.config === "object") {
           if (res.config.akad_email) {
             akadEmailConfig = res.config.akad_email;
-            localStorage.setItem(EMAIL_STORAGE_KEY, akadEmailConfig);
             renderCorreoAkad();
           }
           if (res.config.akad_logo !== undefined) {
-            if (res.config.akad_logo) {
-              localStorage.setItem(LOGO_STORAGE_KEY, res.config.akad_logo);
-            } else {
-              localStorage.removeItem(LOGO_STORAGE_KEY);
-            }
-            applySavedLogo(res.config.akad_logo);
+            akadLogoConfig = res.config.akad_logo || "";
+            applySavedLogo(akadLogoConfig);
           }
         }
 
         if (Array.isArray(res.queue)) {
           colaPublica = res.queue.slice();
-          guardarCacheCola(colaPublica);
+          colaCargadaDesdeSheets = true;
           renderColaPublica();
         }
       } catch (_) {}
@@ -2422,7 +2341,7 @@
       statusEl.textContent = msgDict.submittingTurn;
 
       try {
-        const res = await callGasApi({
+        const res = await callGasPost({
           action: "createTurno",
           cliente_nombre: nombre,
           cliente_telefono: tel,
@@ -2439,28 +2358,6 @@
         }
 
         const createdId = res.data.id;
-        ordersMeta[createdId] = {
-          pago,
-          modalidad,
-          direccionRef: exigenDomicilio ? direccionRef : "",
-          cliente_nombre: nombre,
-          cliente_telefono: tel,
-          modelo: vehiculo,
-          hora_aproximada: res.data.hora_aproximada || agendaTexto,
-          estatus: res.data.estatus || "En fila",
-          items: cartItems.map(i => ({
-            id: i.id,
-            emoji: i.emoji,
-            price: i.price,
-            badgeType: i.badgeType,
-            mobileDelivery: Boolean(i.mobileDelivery),
-            enTitle: i.enTitle,
-            esTitle: i.esTitle
-          })),
-          lang: reqLang
-        };
-        guardarOrdersMeta();
-
         ultimoCodigoGenerado = createdId;
         cartItems = [];
         setConflictWarning("");
@@ -2479,15 +2376,7 @@
         document.getElementById("ticketBox").style.display = "block";
         statusEl.textContent = "";
 
-        const existeEnCola = colaPublica.some(x => x.id === createdId);
-        if (!existeEnCola) {
-          colaPublica.unshift({
-            id: createdId,
-            hora_aproximada: res.data.hora_aproximada || agendaTexto,
-            estatus: res.data.estatus || "En fila"
-          });
-          guardarCacheCola(colaPublica);
-        }
+        await cargarColaPublica(false);
       } catch (err) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || msgDict.errCreateTurn;
@@ -2522,16 +2411,21 @@
     async function cargarColaPublica(showLoading) {
       const d = tClient(currentLang);
       const statusEl = document.getElementById("colaStatusMsg");
+      const body = document.getElementById("colaBody");
       statusEl.classList.remove("err-msg");
-      if (showLoading) statusEl.textContent = d.updatingQueue;
-      renderColaPublica();
+
+      if (showLoading || !colaCargadaDesdeSheets) {
+        statusEl.textContent = d.updatingQueue;
+        if (!colaCargadaDesdeSheets && body) {
+          body.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`;
+        }
+      }
 
       try {
         const res = await callGasApi({ action: "queue" });
         if (!res || !res.ok) throw new Error((res && res.error) || d.errQueue);
-        const remoteQueue = Array.isArray(res.queue) ? res.queue : [];
-        colaPublica = remoteQueue.slice();
-        guardarCacheCola(colaPublica);
+        colaPublica = Array.isArray(res.queue) ? res.queue.slice() : [];
+        colaCargadaDesdeSheets = true;
         renderColaPublica();
         statusEl.textContent = "";
       } catch (err) {
@@ -2543,9 +2437,14 @@
     function renderColaPublica() {
       const d = tClient(currentLang);
       const q = (document.getElementById("buscarCola").value || "").trim().toLowerCase();
-      const rows = colaPublica.filter(o => !q || String(o.id || "").toLowerCase().includes(q));
       const body = document.getElementById("colaBody");
 
+      if (!colaCargadaDesdeSheets) {
+        body.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`;
+        return;
+      }
+
+      const rows = colaPublica.filter(o => !q || String(o.id || "").toLowerCase().includes(q));
       if (!rows.length) {
         body.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">${esc(d.emptyQueue)}</td></tr>`;
         return;
@@ -2563,7 +2462,7 @@
     async function cargarPanelTaller() {
       const statusEl = document.getElementById("tallerStatusMsg");
       statusEl.classList.remove("err-msg");
-      statusEl.textContent = "Cargando órdenes y catálogo...";
+      statusEl.textContent = "Cargando órdenes desde Google Sheets...";
 
       try {
         const res = await callGasApi({ action: "adminList", pin: AKAD_ADMIN_PIN });
@@ -2571,18 +2470,25 @@
           throw new Error((res && res.error) || "No se pudieron cargar las órdenes.");
         }
         const rawOrders = Array.isArray(res.orders) ? res.orders : [];
-        ordenesAdmin = rawOrders.map(o => {
-          const meta = ordersMeta[o.id] || {};
-          return Object.assign({}, o, {
-            cliente_telefono: limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono)
-          });
-        });
+        ordenesAdmin = rawOrders.map(o => Object.assign({}, o, {
+          cliente_telefono: limpiarTelefonoValido(o.cliente_telefono)
+        }));
 
         if (Array.isArray(res.services) && res.services.length > 0) {
           servicesCatalog = res.services;
-          guardarServicesCatalog();
           renderServicesCatalog();
         }
+        if (res.config && typeof res.config === "object") {
+          if (res.config.akad_email) {
+            akadEmailConfig = res.config.akad_email;
+            renderCorreoAkad();
+          }
+          if (res.config.akad_logo !== undefined) {
+            akadLogoConfig = res.config.akad_logo || "";
+            applySavedLogo(akadLogoConfig);
+          }
+        }
+
         statusEl.textContent = "";
         renderAdminServicesList();
         renderTablaTaller();
@@ -2601,13 +2507,13 @@
     async function borrarOrdenPermanente(id) {
       const targetId = String(id || "").trim();
       if (!targetId) return;
-      if (!confirm(`¿Borrar permanentemente el pedido ${targetId} de la cola y de Google Sheets? Esta acción no se puede deshacer.`)) {
+      if (!confirm(`¿Borrar permanentemente el pedido ${targetId} de Google Sheets? Esta acción no se puede deshacer.`)) {
         return;
       }
 
       const statusEl = document.getElementById("tallerStatusMsg");
       statusEl.classList.remove("err-msg");
-      statusEl.textContent = `Eliminando ${targetId} permanentemente...`;
+      statusEl.textContent = `Eliminando ${targetId} en Google Sheets...`;
 
       try {
         const res = await callGasPost({
@@ -2617,24 +2523,16 @@
         });
 
         if (!res || !res.ok) {
-          throw new Error((res && res.error) || "No se pudo borrar el pedido.");
+          throw new Error((res && res.error) || "No se pudo borrar el pedido en Google Sheets.");
         }
-
-        if (ordersMeta[targetId]) {
-          delete ordersMeta[targetId];
-          guardarOrdersMeta();
-        }
-        ordenesAdmin = ordenesAdmin.filter(o => o.id !== targetId);
-        colaPublica = colaPublica.filter(o => o.id !== targetId);
-        guardarCacheCola(colaPublica);
 
         if (ordenActivaId === targetId) {
           cerrarEditor();
         }
 
-        renderTablaTaller();
-        renderColaPublica();
-        statusEl.textContent = `Pedido ${targetId} borrado permanentemente.`;
+        await cargarPanelTaller();
+        await cargarColaPublica(false);
+        statusEl.textContent = `Pedido ${targetId} eliminado permanentemente de Google Sheets.`;
       } catch (err) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || "Error al borrar el pedido.";
@@ -2642,8 +2540,7 @@
     }
 
     function normalizarTel(t) {
-      const clean = limpiarTelefonoValido(t, "");
-      return clean.replace(/\D/g, "");
+      return limpiarTelefonoValido(t).replace(/\D/g, "");
     }
 
     function normalizarPlaca(p) {
@@ -2660,10 +2557,9 @@
       }).length;
     }
 
-    function construirMensajeCliente(orden, meta) {
-      const items = (meta && Array.isArray(meta.items)) ? meta.items : [];
-      const modalidad = (meta && meta.modalidad) || orden.modalidad || "En taller";
-      const direccionRef = (meta && meta.direccionRef) || orden.direccion_referencia || "";
+    function construirMensajeCliente(orden) {
+      const modalidad = orden.modalidad || "En taller";
+      const direccionRef = orden.direccion_referencia || "";
       const cli = String(orden.cliente_nombre || "").trim();
       const ordenId = String(orden.id || "").trim();
 
@@ -2673,14 +2569,7 @@
         : ["", rawAgenda];
       const fechaAgenda = partesAgenda[0] || "";
       const horarioAgenda = partesAgenda[1] || rawAgenda;
-
-      const serviciosLista = items.length
-        ? items.map(i => {
-            const nombreSrv = String(i.esTitle || i.enTitle || "").trim();
-            const precioTxt = typeof i.price === "number" ? ` ($${i.price})` : "";
-            return `${nombreSrv}${precioTxt}`;
-          }).join(", ")
-        : String(orden.servicios || "Servicio de taller").trim();
+      const serviciosLista = String(orden.servicios || "Servicio de taller").trim();
 
       const saludo = cli
         ? `Hola ${cli}, te escribimos de AKAD Mobile Mechanics`
@@ -2703,31 +2592,28 @@
       const est = document.getElementById("filtroEstatusTaller").value;
 
       const rows = ordenesAdmin.filter(o => {
-        const meta = ordersMeta[o.id] || { pago: o.metodo_pago || "POS", modalidad: o.modalidad || "En taller", direccionRef: o.direccion_referencia || "", items: [] };
-        const dirRef = meta.direccionRef || o.direccion_referencia || "";
-        const telMostrar = limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono);
+        const dirRef = o.direccion_referencia || "";
+        const telMostrar = limpiarTelefonoValido(o.cliente_telefono);
         const matchEst = est === "TODOS" || o.estatus === est;
-        const blob = `${o.id} ${o.cliente_nombre} ${telMostrar} ${o.modelo} ${o.placa} ${meta.modalidad || ""} ${dirRef} ${o.servicios || ""}`.toLowerCase();
+        const blob = `${o.id} ${o.cliente_nombre} ${telMostrar} ${o.modelo} ${o.placa} ${o.modalidad || ""} ${dirRef} ${o.servicios || ""}`.toLowerCase();
         return matchEst && (!q || blob.includes(q));
       });
 
       const body = document.getElementById("tallerBody");
       if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Sin resultados.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Sin órdenes en Google Sheets.</td></tr>`;
         return;
       }
 
       body.innerHTML = rows.map(o => {
         const visitas = contarVisitas(o);
-        const meta = ordersMeta[o.id] || { pago: o.metodo_pago || "POS", modalidad: o.modalidad || "En taller", direccionRef: o.direccion_referencia || "", items: [] };
-        const telMostrar = limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono);
+        const telMostrar = limpiarTelefonoValido(o.cliente_telefono);
         const waNum = normalizarTel(telMostrar);
-        const modalidad = meta.modalidad || o.modalidad || "En taller";
-        const dirRef = meta.direccionRef || o.direccion_referencia || "";
-        const pago = meta.pago || o.metodo_pago || "POS";
-        const summary = getCartSummaryText(meta.items, "es");
-        const serviciosMostrar = meta.items && meta.items.length ? summary.servicesText : (o.servicios || summary.servicesText);
-        const msgCliente = construirMensajeCliente(o, meta);
+        const modalidad = o.modalidad || "En taller";
+        const dirRef = o.direccion_referencia || "";
+        const pago = o.metodo_pago || "POS";
+        const serviciosMostrar = o.servicios || "Por definir en taller";
+        const msgCliente = construirMensajeCliente(o);
         const msgWa = encodeURIComponent(msgCliente);
         const msgSms = encodeURIComponent(msgCliente);
 
@@ -2737,7 +2623,7 @@
             <td>
               <b>${esc(o.cliente_nombre)}</b>
               ${visitas > 1 ? `<span class="visits-pill">${visitas} visitas</span>` : ""}
-              <br><small>${esc(telMostrar || "Sin teléfono (editar)")}</small>
+              <br><small>${esc(telMostrar || "Sin teléfono (clic en Editar)")}</small>
               ${waNum ? `<br><a class="btn-wa-mini" href="https://wa.me/${waNum}?text=${msgWa}" target="_blank" rel="noopener noreferrer">WhatsApp (+${waNum})</a>` : ""}
             </td>
             <td>
@@ -2765,10 +2651,9 @@
     function abrirEditor(id) {
       const o = ordenesAdmin.find(x => x.id === id);
       if (!o) return;
-      const meta = ordersMeta[o.id] || {};
       ordenActivaId = id;
       document.getElementById("editOrdenId").textContent = o.id;
-      document.getElementById("editTelefono").value = limpiarTelefonoValido(o.cliente_telefono, meta.cliente_telefono);
+      document.getElementById("editTelefono").value = limpiarTelefonoValido(o.cliente_telefono);
       document.getElementById("editModelo").value = o.modelo || "";
       document.getElementById("editPlaca").value = o.placa || "";
       document.getElementById("editEstatus").value = STATUS_KEYS.includes(o.estatus) ? o.estatus : "En fila";
@@ -2789,17 +2674,17 @@
       const statusEl = document.getElementById("editorStatusMsg");
       statusEl.classList.remove("err-msg");
 
-      const cliente_telefono = limpiarTelefonoValido(document.getElementById("editTelefono").value, "");
+      const cliente_telefono = limpiarTelefonoValido(document.getElementById("editTelefono").value);
       const modelo = document.getElementById("editModelo").value.trim();
       const placa = document.getElementById("editPlaca").value.trim().toUpperCase();
       const estatus = document.getElementById("editEstatus").value;
       const hora_aproximada = document.getElementById("editHora").value.trim();
 
       btn.disabled = true;
-      statusEl.textContent = "Guardando...";
+      statusEl.textContent = "Guardando en Google Sheets...";
 
       try {
-        const res = await callGasApi({
+        const res = await callGasPost({
           action: "updateTurno",
           pin: AKAD_ADMIN_PIN,
           id: ordenActivaId,
@@ -2811,15 +2696,7 @@
         });
 
         if (!res || !res.ok) throw new Error((res && res.error) || "Error al guardar.");
-        if (!ordersMeta[ordenActivaId]) ordersMeta[ordenActivaId] = {};
-        if (cliente_telefono) ordersMeta[ordenActivaId].cliente_telefono = cliente_telefono;
-        ordersMeta[ordenActivaId].estatus = estatus;
-        ordersMeta[ordenActivaId].hora_aproximada = hora_aproximada;
-        ordersMeta[ordenActivaId].modelo = modelo;
-        ordersMeta[ordenActivaId].placa = placa;
-        guardarOrdersMeta();
-
-        statusEl.textContent = "Guardado.";
+        statusEl.textContent = "Guardado en Google Sheets.";
         await cargarPanelTaller();
         await cargarColaPublica(false);
       } catch (err) {
@@ -2841,10 +2718,10 @@
       if (!texto) return;
 
       btn.disabled = true;
-      statusEl.textContent = "Agregando observación...";
+      statusEl.textContent = "Guardando observación en Google Sheets...";
 
       try {
-        const res = await callGasApi({
+        const res = await callGasPost({
           action: "addObservacion",
           pin: AKAD_ADMIN_PIN,
           orden_id: ordenActivaId,
@@ -2854,7 +2731,7 @@
 
         if (!res || !res.ok) throw new Error((res && res.error) || "Error al agregar observación.");
         document.getElementById("obsTexto").value = "";
-        statusEl.textContent = "Observación guardada.";
+        statusEl.textContent = "Observación guardada en Sheets.";
         await cargarPanelTaller();
       } catch (err) {
         statusEl.classList.add("err-msg");
@@ -2882,8 +2759,7 @@
     function verHistorial(id) {
       const base = ordenesAdmin.find(x => x.id === id);
       if (!base) return;
-      const baseMeta = ordersMeta[base.id] || {};
-      const baseTel = limpiarTelefonoValido(base.cliente_telefono, baseMeta.cliente_telefono);
+      const baseTel = limpiarTelefonoValido(base.cliente_telefono);
       const tel = normalizarTel(baseTel);
       const placa = normalizarPlaca(base.placa);
 
@@ -2895,9 +2771,8 @@
 
       document.getElementById("historialTitulo").textContent = `${base.cliente_nombre}${baseTel ? ` (${baseTel})` : ""}`;
       document.getElementById("historialContenido").innerHTML = matches.map(m => {
-        const meta = ordersMeta[m.id] || {};
-        const mod = meta.modalidad || m.modalidad || "En taller";
-        const dir = meta.direccionRef || m.direccion_referencia || "";
+        const mod = m.modalidad || "En taller";
+        const dir = m.direccion_referencia || "";
         const obsHtml = (m.observaciones || []).map(x => `<div>• [${esc(x.fecha_hora)} - ${esc(x.mecanico)}] ${esc(x.texto)}</div>`).join("");
         return `
           <div style="padding:8px 0;border-bottom:1px solid #E2E8F0;">
