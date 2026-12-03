@@ -167,7 +167,7 @@
     .service-clickable { cursor: pointer; flex: 1; }
     .service-thumb {
       width: 100%;
-      height: 136px;
+      height: 146px;
       object-fit: cover;
       display: block;
       background: #EAE4DC;
@@ -225,7 +225,7 @@
     .modal-card-wide { max-width: 700px; max-height: 90vh; overflow-y: auto; }
     .modal-img {
       width: 100%;
-      height: 210px;
+      height: 220px;
       object-fit: cover;
       display: block;
       background: #EAE4DC;
@@ -452,8 +452,8 @@
       font-size: 12.5px;
     }
     .srv-admin-thumb {
-      width: 52px;
-      height: 38px;
+      width: 56px;
+      height: 40px;
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid var(--border);
@@ -621,9 +621,9 @@
 
         <div id="tallerWorkspace">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Panel administrativo · Lunes a sábado 8:30 AM – 6:00 PM · SMS: 3219146552</span>
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Panel administrativo · Sincronizado en Google Sheets · SMS: 3219146552</span>
             <div style="display:flex;gap:8px;">
-              <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">Refrescar órdenes</button>
+              <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">Refrescar todo</button>
             </div>
           </div>
           <div class="status-msg" id="tallerStatusMsg" style="margin-bottom:10px;"></div>
@@ -936,7 +936,7 @@
   </a>
 
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbzXSJiypEcu9K2qDEr_55VwdYNAmqrJBHPjPQN3mRXf_loFomPTzr6M4gS3pH_RoCM/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyg3wEgSSW5V-MrYnZv7BA0v9JFlrhDbB4E3rwl4Ii5sYSLJk3FMH68zWFVlPKr6H75/exec";
     const AKAD_ADMIN_PIN = "AKAD2026";
     const AKAD_WA_NUMBER = "13219146552";
     const AKAD_SMS_NUMBER = "3219146552";
@@ -1219,10 +1219,39 @@
     let ordenesAdmin = [];
     let ordersMeta = cargarOrdersMeta();
     let servicesCatalog = cargarServicesCatalog();
+    let akadEmailConfig = cargarCorreoAkad();
     let cartItems = [];
     let ordenActivaId = null;
     let ultimoCodigoGenerado = "";
     let modalServicioId = null;
+
+    function comprimirImagenDataUrl(file, maxW, maxH, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW || h > maxH) {
+              const ratio = Math.min(maxW / w, maxH / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("Imagen no válida."));
+          img.src = String(reader.result || "");
+        };
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+        reader.readAsDataURL(file);
+      });
+    }
 
     function onPhoneRegionChange() {
       const region = document.getElementById("cliPhoneRegion")?.value || "+1";
@@ -1338,23 +1367,21 @@
       }
     }
 
-    function subirFotoServicioAdmin(ev) {
+    async function subirFotoServicioAdmin(ev) {
       const file = ev.target.files && ev.target.files[0];
       const statusEl = document.getElementById("srvAdminStatusMsg");
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || "");
+      statusEl.classList.remove("err-msg");
+      statusEl.textContent = "Optimizando foto...";
+      try {
+        const dataUrl = await comprimirImagenDataUrl(file, 640, 420, 0.78);
         document.getElementById("srvImageData").value = dataUrl;
         document.getElementById("srvImageUrl").value = "";
-        statusEl.classList.remove("err-msg");
-        statusEl.textContent = "Foto cargada para el servicio.";
-      };
-      reader.onerror = () => {
+        statusEl.textContent = "Foto lista para guardar.";
+      } catch (_) {
         statusEl.classList.add("err-msg");
-        statusEl.textContent = "No se pudo leer la foto.";
-      };
-      reader.readAsDataURL(file);
+        statusEl.textContent = "No se pudo procesar la foto.";
+      }
     }
 
     function onSrvImageUrlChange() {
@@ -1399,11 +1426,19 @@
       document.getElementById("srvEsTitle").focus();
     }
 
-    function eliminarServicioAdmin(serviceId) {
+    async function eliminarServicioAdmin(serviceId) {
       const srv = servicesCatalog.find(s => s.id === serviceId);
       if (!srv) return;
       const nombre = srv.esTitle || srv.enTitle || serviceId;
       if (!confirm(`¿Eliminar el servicio "${nombre}"?`)) return;
+
+      const statusEl = document.getElementById("srvAdminStatusMsg");
+      statusEl.classList.remove("err-msg");
+      statusEl.textContent = "Eliminando servicio...";
+
+      try {
+        await callGasPost({ action: "deleteServicio", pin: AKAD_ADMIN_PIN, id: serviceId });
+      } catch (_) {}
 
       servicesCatalog = servicesCatalog.filter(s => s.id !== serviceId);
       guardarServicesCatalog();
@@ -1412,13 +1447,12 @@
       }
       renderServicesCatalog();
       renderAdminServicesList();
-      const statusEl = document.getElementById("srvAdminStatusMsg");
-      statusEl.classList.remove("err-msg");
       statusEl.textContent = "Servicio eliminado.";
     }
 
-    function guardarServicioAdmin(ev) {
+    async function guardarServicioAdmin(ev) {
       ev.preventDefault();
+      const btn = document.getElementById("btnGuardarServicio");
       const statusEl = document.getElementById("srvAdminStatusMsg");
       statusEl.classList.remove("err-msg");
 
@@ -1444,45 +1478,62 @@
       const esDomicilio = checkedDomicilio || esDomicilioPorTexto;
       const fallbackImg = makeServiceSvg(emoji, esDomicilio ? "#7C2D12" : "#1E293B", esDomicilio ? "#C84D12" : "#334155");
 
-      if (editId) {
-        const idx = servicesCatalog.findIndex(s => s.id === editId);
-        if (idx !== -1) {
-          const prev = servicesCatalog[idx];
-          servicesCatalog[idx] = {
-            id: prev.id,
-            emoji,
-            price: hasValidPrice ? parsedPrice : null,
-            badgeType: prev.badgeType === "loyalty" && !hasValidPrice ? "loyalty" : (hasValidPrice ? "price" : "service"),
-            mobileDelivery: esDomicilio,
-            image: chosenImg || prev.image || fallbackImg,
-            enTitle,
-            esTitle,
-            enDesc,
-            esDesc
-          };
-          statusEl.textContent = "Servicio actualizado.";
-        }
-        cancelarEdicionServicio();
-      } else {
-        servicesCatalog.push({
-          id: "srv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          emoji,
-          price: hasValidPrice ? parsedPrice : null,
-          badgeType: hasValidPrice ? "price" : "service",
-          mobileDelivery: esDomicilio,
-          image: chosenImg || fallbackImg,
-          enTitle,
-          esTitle,
-          enDesc,
-          esDesc
-        });
-        cancelarEdicionServicio();
-        statusEl.textContent = "Servicio creado y publicado.";
-      }
+      const prev = editId ? servicesCatalog.find(s => s.id === editId) : null;
+      const srvObj = {
+        id: editId || ("srv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        emoji,
+        price: hasValidPrice ? parsedPrice : null,
+        badgeType: prev && prev.badgeType === "loyalty" && !hasValidPrice ? "loyalty" : (hasValidPrice ? "price" : "service"),
+        mobileDelivery: esDomicilio,
+        image: chosenImg || (prev && prev.image) || fallbackImg,
+        enTitle,
+        esTitle,
+        enDesc,
+        esDesc
+      };
 
-      guardarServicesCatalog();
-      renderServicesCatalog();
-      renderAdminServicesList();
+      btn.disabled = true;
+      statusEl.textContent = "Guardando servicio en la nube...";
+
+      try {
+        const res = await callGasPost({
+          action: "saveServicio",
+          pin: AKAD_ADMIN_PIN,
+          id: srvObj.id,
+          emoji: srvObj.emoji,
+          price: srvObj.price === null ? "" : srvObj.price,
+          badgeType: srvObj.badgeType,
+          mobileDelivery: srvObj.mobileDelivery,
+          image: srvObj.image,
+          enTitle: srvObj.enTitle,
+          esTitle: srvObj.esTitle,
+          enDesc: srvObj.enDesc,
+          esDesc: srvObj.esDesc
+        });
+
+        if (!res || !res.ok) {
+          throw new Error((res && res.error) || "No se pudo guardar en Sheets.");
+        }
+
+        if (editId) {
+          const idx = servicesCatalog.findIndex(s => s.id === editId);
+          if (idx !== -1) servicesCatalog[idx] = srvObj;
+          statusEl.textContent = "Servicio actualizado y publicado.";
+        } else {
+          servicesCatalog.push(srvObj);
+          statusEl.textContent = "Servicio creado y publicado para todos los clientes.";
+        }
+
+        cancelarEdicionServicio();
+        guardarServicesCatalog();
+        renderServicesCatalog();
+        renderAdminServicesList();
+      } catch (err) {
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = err.message || "Error al guardar el servicio.";
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function renderAdminServicesList() {
@@ -1561,17 +1612,24 @@
       return stored !== null ? stored.trim() : DEFAULT_AKAD_EMAIL;
     }
 
-    function guardarCorreoAkad() {
+    async function guardarCorreoAkad() {
       const val = (document.getElementById("akadEmailInput").value || "").trim();
       const msgEl = document.getElementById("emailStatusMsg");
       msgEl.classList.remove("err-msg");
-      localStorage.setItem(EMAIL_STORAGE_KEY, val);
+      msgEl.textContent = "Guardando correo...";
+
+      try {
+        await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_email", valor: val });
+      } catch (_) {}
+
+      akadEmailConfig = val || DEFAULT_AKAD_EMAIL;
+      localStorage.setItem(EMAIL_STORAGE_KEY, akadEmailConfig);
       renderCorreoAkad();
-      msgEl.textContent = val ? "Correo guardado." : "Correo limpiado.";
+      msgEl.textContent = "Correo guardado.";
     }
 
     function renderCorreoAkad() {
-      const saved = cargarCorreoAkad();
+      const saved = akadEmailConfig || cargarCorreoAkad();
       const viewEl = document.getElementById("tEmailInfoValue");
       const inputEl = document.getElementById("akadEmailInput");
       if (inputEl && document.activeElement !== inputEl) {
@@ -1986,10 +2044,10 @@
       switchTab("tabServicios", document.getElementById("tabBtnServicios"));
     }
 
-    function applySavedLogo() {
+    function applySavedLogo(overrideSrc) {
       const slot = document.getElementById("brandLogoSlot");
       const img = document.getElementById("brandLogoImg");
-      const saved = localStorage.getItem(LOGO_STORAGE_KEY);
+      const saved = overrideSrc !== undefined ? overrideSrc : localStorage.getItem(LOGO_STORAGE_KEY);
       if (saved) {
         img.src = saved;
         slot.classList.add("has-img");
@@ -1999,37 +2057,35 @@
       }
     }
 
-    function subirLogoAdmin(ev) {
+    async function subirLogoAdmin(ev) {
       const file = ev.target.files && ev.target.files[0];
       const msgEl = document.getElementById("logoStatusMsg");
       msgEl.classList.remove("err-msg");
       if (!file) return;
+      msgEl.textContent = "Subiendo logo...";
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem(LOGO_STORAGE_KEY, String(reader.result || ""));
-          applySavedLogo();
-          msgEl.textContent = "Logo actualizado.";
-        } catch (_) {
-          msgEl.classList.add("err-msg");
-          msgEl.textContent = "No se pudo cargar la imagen.";
-        }
-      };
-      reader.onerror = () => {
+      try {
+        const dataUrl = await comprimirImagenDataUrl(file, 260, 260, 0.82);
+        localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+        applySavedLogo(dataUrl);
+        await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: dataUrl });
+        msgEl.textContent = "Logo actualizado y sincronizado.";
+      } catch (_) {
         msgEl.classList.add("err-msg");
         msgEl.textContent = "No se pudo cargar la imagen.";
-      };
-      reader.readAsDataURL(file);
+      }
     }
 
-    function resetearLogoAdmin() {
+    async function resetearLogoAdmin() {
       localStorage.removeItem(LOGO_STORAGE_KEY);
       const fileInput = document.getElementById("adminLogoFile");
       if (fileInput) fileInput.value = "";
-      applySavedLogo();
+      applySavedLogo("");
       const msgEl = document.getElementById("logoStatusMsg");
       msgEl.classList.remove("err-msg");
+      try {
+        await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: "" });
+      } catch (_) {}
       msgEl.textContent = "Logo por defecto restaurado.";
     }
 
@@ -2101,6 +2157,60 @@
         } catch (_) {}
       }
       return callGasJsonp(params);
+    }
+
+    async function callGasPost(payload) {
+      if (typeof fetch === "function") {
+        try {
+          const resp = await fetch(GAS_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            redirect: "follow"
+          });
+          if (resp.ok) {
+            const text = await resp.text();
+            return JSON.parse(text);
+          }
+        } catch (_) {}
+      }
+      return callGasApi(payload);
+    }
+
+    async function sincronizarBootstrapNube() {
+      try {
+        const res = await callGasApi({ action: "bootstrap" });
+        if (!res || !res.ok) return;
+
+        if (Array.isArray(res.services) && res.services.length > 0) {
+          servicesCatalog = res.services;
+          guardarServicesCatalog();
+          renderServicesCatalog();
+          renderAdminServicesList();
+        }
+
+        if (res.config && typeof res.config === "object") {
+          if (res.config.akad_email) {
+            akadEmailConfig = res.config.akad_email;
+            localStorage.setItem(EMAIL_STORAGE_KEY, akadEmailConfig);
+            renderCorreoAkad();
+          }
+          if (res.config.akad_logo !== undefined) {
+            if (res.config.akad_logo) {
+              localStorage.setItem(LOGO_STORAGE_KEY, res.config.akad_logo);
+            } else {
+              localStorage.removeItem(LOGO_STORAGE_KEY);
+            }
+            applySavedLogo(res.config.akad_logo);
+          }
+        }
+
+        if (Array.isArray(res.queue)) {
+          colaPublica = res.queue.length ? fusionarConOrdenesLocales(res.queue) : [];
+          guardarCacheCola(colaPublica);
+          renderColaPublica();
+        }
+      } catch (_) {}
     }
 
     function switchTab(id, btn) {
@@ -2369,7 +2479,7 @@
     async function cargarPanelTaller() {
       const statusEl = document.getElementById("tallerStatusMsg");
       statusEl.classList.remove("err-msg");
-      statusEl.textContent = "Cargando órdenes...";
+      statusEl.textContent = "Cargando órdenes y catálogo...";
 
       try {
         const res = await callGasApi({ action: "adminList", pin: AKAD_ADMIN_PIN });
@@ -2377,6 +2487,11 @@
           throw new Error((res && res.error) || "No se pudieron cargar las órdenes.");
         }
         ordenesAdmin = fusionarOrdenesAdmin(res.orders);
+        if (Array.isArray(res.services) && res.services.length > 0) {
+          servicesCatalog = res.services;
+          guardarServicesCatalog();
+          renderServicesCatalog();
+        }
         statusEl.textContent = "";
         renderAdminServicesList();
         renderTablaTaller();
@@ -2656,7 +2771,7 @@
     populateAdminStatusSelects();
     applyTranslations();
     toggleDireccionDomicilio();
-    cargarColaPublica(false);
+    sincronizarBootstrapNube();
   </script>
 </body>
 </html>
