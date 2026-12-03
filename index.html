@@ -4,47 +4,72 @@
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKAD Mobile Mechanics — Services &amp; Queue</title>
+  <title>AKAD Mobile Mechanics — Services, Loyalty &amp; Queue</title>
+  <meta name="description" content="AKAD Mobile Mechanics — Services, appointment scheduling, oil change loyalty program, live queue, and workshop portal." />
+  <meta property="og:title" content="AKAD Mobile Mechanics — Services, Loyalty & Queue" />
+  <meta property="og:description" content="Book shop or mobile mechanic services, track your order, and join our 5+1 FREE oil change loyalty program." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111114'/%3E%3Cpath d='M39 17a2.5 2.5 0 0 0 0 3.5l4 4a2.5 2.5 0 0 0 3.5 0l8.2-8.2a14 14 0 0 1-18.5 18.5L20 51a5 5 0 1 1-7-7l16.2-16.2A14 14 0 0 1 47.7 9.3L39 17z' fill='none' stroke='%23F26522' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    window.addEventListener("error", function (ev) {
+      if (ev && typeof ev.filename === "string" && ev.filename.indexOf("chrome-extension://") === 0) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+      }
+    }, true);
+  </script>
   <style>
     :root {
-      --bg: #111114;
+      --bg: #0D0D10;
+      --bg-elevated: #17171C;
       --surface: #FFFFFF;
+      --surface-soft: #FAF8F5;
       --ink: #141417;
-      --muted: #5C5854;
-      --border: #E3DDD5;
+      --muted: #5E5954;
+      --border: #E4DDD4;
       --accent: #F26522;
       --accent-dark: #C84D12;
       --danger: #B91C1C;
+      --success: #15803D;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: #F5F2EE; min-height: 100vh; padding: 18px 14px 140px; }
-    .wrap { max-width: 1140px; margin: 0 auto; }
+    body {
+      background:
+        radial-gradient(circle at 12% -5%, rgba(242, 101, 34, 0.20), transparent 36%),
+        radial-gradient(circle at 88% 0%, rgba(242, 101, 34, 0.10), transparent 32%),
+        var(--bg);
+      color: #F5F2EE;
+      min-height: 100vh;
+      padding: 18px 14px 150px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
 
     .topbar {
-      background: linear-gradient(135deg, #0E0E11 0%, #221914 68%, var(--accent) 160%);
-      border: 1px solid rgba(242, 101, 34, 0.38);
-      border-radius: 16px;
-      padding: 16px 20px;
+      background: linear-gradient(135deg, #0D0D11 0%, #1F1713 62%, rgba(242, 101, 34, 0.48) 140%);
+      border: 1px solid rgba(242, 101, 34, 0.42);
+      border-radius: 18px;
+      padding: 18px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.45);
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     .logo-slot {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
       background: rgba(255,255,255,0.08);
-      border: 1.5px solid rgba(255,255,255,0.22);
+      border: 1.5px solid rgba(255,255,255,0.24);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
     }
     .logo-slot img { width: 100%; height: 100%; object-fit: contain; display: none; }
     .logo-slot.has-img img { display: block; }
@@ -54,21 +79,21 @@
       background: none;
       border: none;
       color: #FFF;
-      font-size: 19px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
       letter-spacing: 0.2px;
       cursor: pointer;
       text-align: left;
       padding: 0;
     }
-    .entity-title-btn:hover { color: #FFD7C2; text-decoration: underline; text-underline-offset: 3px; }
-    .brand p { font-size: 12.5px; color: #E7DFD8; margin-top: 2px; }
+    .entity-title-btn:hover { color: #FFD7C2; text-decoration: underline; text-underline-offset: 4px; }
+    .brand p { font-size: 13px; color: #E7DFD8; margin-top: 2px; }
     .header-links-row {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 5px;
+      margin-top: 6px;
     }
     .location-link, .header-contact-link {
       display: inline-flex;
@@ -87,7 +112,7 @@
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(0,0,0,0.25);
+      background: rgba(0,0,0,0.32);
     }
     .lang-btn {
       border: none;
@@ -113,8 +138,10 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #FFF; }
+    .tab-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #FFF; box-shadow: 0 4px 14px rgba(242, 101, 34, 0.35); }
 
     .panel { display: none; }
     .panel.active { display: block; }
@@ -123,86 +150,242 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
-      margin-bottom: 16px;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      margin-bottom: 18px;
     }
-    .card-light h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+    .card-light h2 { font-size: 18px; font-weight: 900; margin-bottom: 12px; }
 
     .info-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .info-chip {
-      background: #FAF8F5;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       font-size: 12.5px;
     }
-    .info-chip strong { display: block; font-size: 11.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .info-chip strong { display: block; font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
     .info-chip span, .info-chip a { font-weight: 700; color: var(--ink); }
     .info-chip a { text-decoration: none; }
     .info-chip a:hover { color: var(--accent-dark); text-decoration: underline; }
     .chip-sublink { display: inline-block; margin-left: 8px; font-size: 11.5px; color: var(--accent-dark) !important; }
 
+    .loyalty-promo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #16161B 0%, #2B1B12 100%);
+      color: #FFF;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(242, 101, 34, 0.45);
+    }
+    .loyalty-promo-banner strong { color: #FFB996; font-size: 14px; display: block; }
+    .loyalty-promo-banner p { font-size: 12.5px; color: #E5DDD5; margin-top: 2px; }
+
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
     }
     .service-item {
       border: 1px solid var(--border);
-      background: #FAF8F5;
-      border-radius: 14px;
+      background: var(--surface-soft);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .service-item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .service-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.10);
+      border-color: #FDBA74;
+    }
     .service-clickable { cursor: pointer; flex: 1; }
+    .service-media-wrap {
+      position: relative;
+      width: 100%;
+      height: 196px;
+      overflow: hidden;
+      background: #1B1B20;
+    }
     .service-thumb {
       width: 100%;
-      height: 146px;
+      height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
-      background: #EAE4DC;
+      transition: transform 0.25s ease;
     }
-    .service-body { padding: 12px 14px 8px; }
+    .service-item:hover .service-thumb { transform: scale(1.03); }
+    .service-media-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    }
+    .service-body { padding: 14px 15px 10px; }
     .service-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .service-title { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .service-title { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.25; }
     .service-price {
       background: #FFF7ED;
       color: var(--accent-dark);
       border: 1px solid #FDBA74;
       font-weight: 900;
       font-size: 13px;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .service-tag {
       background: #EEF2FF;
       color: #1E40AF;
+      border: 1px solid #C7D2FE;
       font-weight: 800;
       font-size: 11px;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .service-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-    .service-actions { padding: 0 14px 14px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .pay-note { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+    .service-desc { font-size: 13px; color: var(--muted); line-height: 1.54; }
+    .service-actions { padding: 0 15px 15px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .pay-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+
+    /* TARJETA VIRTUAL DE FIDELIDAD */
+    .loyalty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .loyalty-subcard {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .virtual-card {
+      background: linear-gradient(135deg, #101014 0%, #241913 62%, #47210D 100%);
+      color: #FFF;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1.5px solid rgba(242, 101, 34, 0.55);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.26);
+      margin-top: 12px;
+    }
+    .vc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .vc-title { font-size: 15px; font-weight: 900; letter-spacing: 0.3px; color: #FFF; }
+    .vc-sub { font-size: 11.5px; color: #FFD7C2; margin-top: 2px; }
+    .vc-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .vc-pill.active { background: #16A34A; color: #FFF; }
+    .vc-pill.inactive { background: rgba(255,255,255,0.16); color: #E5E7EB; }
+    .vc-meta { font-size: 13px; margin-bottom: 12px; line-height: 1.45; }
+    .vc-stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vc-stamp {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.68);
+      text-align: center;
+      padding: 4px;
+    }
+    .vc-stamp.filled {
+      border-style: solid;
+      border-color: #FDBA74;
+      background: linear-gradient(135deg, #F26522, #C84D12);
+      color: #FFF;
+      box-shadow: 0 4px 10px rgba(242, 101, 34, 0.45);
+    }
+    .vc-stamp.free-slot {
+      border-color: #FACC15;
+      color: #FDE047;
+    }
+    .vc-stamp.free-slot.filled {
+      background: linear-gradient(135deg, #16A34A, #15803D);
+      border-color: #86EFAC;
+      color: #FFF;
+    }
+    .vc-stamp-icon { font-size: 17px; line-height: 1.1; }
+
+    /* ADMIN LOYALTY CHECK BAR */
+    .admin-stamp-bar {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .stamp-check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFF;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stamp-check-btn.checked {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      color: #FFF;
+    }
+    .stamp-check-btn.free-btn.checked {
+      background: #16A34A;
+      border-color: #15803D;
+      color: #FFF;
+    }
+    .check-pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+    }
+    .check-pill-label input { width: auto; cursor: pointer; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       z-index: 1200;
       display: none;
       align-items: center;
@@ -214,23 +397,24 @@
     .modal-card {
       background: var(--surface);
       color: var(--ink);
-      border-radius: 16px;
+      border-radius: 18px;
       max-width: 540px;
       width: 100%;
       overflow: hidden;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
       border: 1px solid var(--border);
       margin: auto;
     }
-    .modal-card-wide { max-width: 700px; max-height: 90vh; overflow-y: auto; }
+    .modal-card-wide { max-width: 720px; max-height: 92vh; overflow-y: auto; }
+    .modal-card-sm { max-width: 440px; }
     .modal-img {
       width: 100%;
-      height: 220px;
+      height: 240px;
       object-fit: cover;
       display: block;
-      background: #EAE4DC;
+      background: #1B1B20;
     }
-    .modal-content { padding: 18px; }
+    .modal-content { padding: 20px; }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .modal-title { font-size: 18px; font-weight: 900; color: var(--ink); }
     .modal-close {
@@ -238,8 +422,8 @@
       color: var(--ink);
       border: none;
       border-radius: 8px;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
@@ -250,7 +434,7 @@
     .cart-box {
       margin-bottom: 14px;
       border: 1.5px solid var(--border);
-      background: #FAF8F5;
+      background: var(--surface-soft);
       border-radius: 14px;
       padding: 14px;
     }
@@ -281,16 +465,20 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
+    .field input, .field select, .field textarea, .admin-inline-input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      background: #FAF8F5;
+      background: var(--surface-soft);
       color: var(--ink);
       font-size: 13.5px;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: #FFF; }
+    .field input:focus, .field select:focus, .field textarea:focus, .admin-inline-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFF;
+    }
 
     .cover-preview-wrap {
       display: none;
@@ -338,6 +526,18 @@
       margin-top: 6px;
       line-height: 1.4;
     }
+    .time-closed-alert {
+      display: none;
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .time-closed-alert.show { display: block; }
 
     .ticket-box {
       display: none;
@@ -349,6 +549,27 @@
       color: #065F46;
     }
     .ticket-code { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; }
+
+    .order-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .order-detail-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+    .order-detail-item strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
 
     .btn {
       border: none;
@@ -362,15 +583,21 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-primary { background: var(--accent); color: #FFF; }
-    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn-dark { background: #141417; color: #FFF; }
+    .btn-dark:hover:not(:disabled) { background: #27272E; }
     .btn-soft { background: #EFEAE3; color: var(--ink); }
-    .btn-soft:hover { background: #E3DDD5; }
+    .btn-soft:hover:not(:disabled) { background: #E3DDD5; }
     .btn-danger { background: #FEE2E2; color: var(--danger); }
-    .btn-danger:hover { background: #FECACA; }
+    .btn-danger:hover:not(:disabled) { background: #FECACA; }
+    .btn-danger-solid { background: var(--danger); color: #FFF; }
+    .btn-danger-solid:hover:not(:disabled) { background: #991B1B; }
     .btn-wa-mini {
       background: #25D366;
       color: #FFF;
@@ -391,6 +618,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--ink); }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { background: #F4F0EA; font-weight: 800; font-size: 12px; text-transform: uppercase; color: var(--muted); }
+    .action-btns { display: flex; gap: 5px; flex-wrap: wrap; }
 
     .badge {
       display: inline-block;
@@ -444,7 +672,7 @@
     }
 
     .editor-box, .logo-admin-box {
-      background: #FAF8F5;
+      background: var(--surface-soft);
       border: 1.5px solid var(--accent);
       border-radius: 14px;
       padding: 16px;
@@ -471,10 +699,10 @@
       font-size: 12.5px;
     }
     .srv-admin-thumb {
-      width: 56px;
-      height: 40px;
+      width: 68px;
+      height: 48px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       flex-shrink: 0;
     }
@@ -507,7 +735,30 @@
     .status-msg { font-size: 12.5px; font-weight: 700; margin-top: 8px; color: var(--muted); }
     .err-msg { color: var(--danger); }
 
-    /* PILA FLOTANTE: WHATSAPP ARRIBA Y CARRITO DE PROGRAMACIÓN DEBAJO */
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: #141417;
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 1500;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      max-width: calc(100vw - 32px);
+    }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-banner.error { background: #991B1B; border-color: #FCA5A5; }
+    .toast-banner.success { background: #065F46; border-color: #6EE7B7; }
+
+    /* PILA FLOTANTE: WHATSAPP ARRIBA Y CARRITO NEGRO DEBAJO */
     .floating-stack {
       position: fixed;
       right: 18px;
@@ -536,8 +787,8 @@
     .floating-wa:hover { background: #1FB858; transform: translateY(-2px); }
 
     .floating-cart-btn {
-      background: linear-gradient(135deg, #FF7A1A 0%, var(--accent) 55%, #D9480F 100%);
-      color: #FFF;
+      background: #0B0B0E;
+      color: #FFFFFF;
       border-radius: 999px;
       padding: 13px 18px;
       font-size: 14px;
@@ -547,34 +798,56 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 12px 28px rgba(242, 101, 34, 0.55);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
     .floating-cart-btn:hover {
+      background: #1B1B22;
       transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 32px rgba(242, 101, 34, 0.72);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.8);
     }
     .floating-cart-btn.has-items {
-      animation: cartPulse 2s infinite;
+      border-color: var(--accent);
+      animation: cartPulseBlack 2s infinite;
     }
     .floating-cart-badge {
-      background: #FFF;
-      color: var(--accent-dark);
+      background: var(--accent);
+      color: #FFFFFF;
       font-size: 12px;
       font-weight: 900;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    @keyframes cartPulse {
-      0% { box-shadow: 0 0 0 0 rgba(242, 101, 34, 0.72), 0 12px 26px rgba(0, 0, 0, 0.4); }
-      70% { box-shadow: 0 0 0 12px rgba(242, 101, 34, 0), 0 12px 26px rgba(0, 0, 0, 0.4); }
-      100% { box-shadow: 0 0 0 0 rgba(242, 101, 34, 0), 0 12px 26px rgba(0, 0, 0, 0.4); }
+    .floating-cart-price {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFD7C2;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: none;
+    }
+    .floating-cart-price.show { display: inline-flex; align-items: center; }
+    .queue-price-pill {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #141417;
+      color: #FFD7C2;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    @keyframes cartPulseBlack {
+      0% { box-shadow: 0 0 0 0 rgba(242, 101, 34, 0.72), 0 12px 26px rgba(0, 0, 0, 0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(242, 101, 34, 0), 0 12px 26px rgba(0, 0, 0, 0.65); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 101, 34, 0), 0 12px 26px rgba(0, 0, 0, 0.65); }
     }
   </style>
 </head>
@@ -590,7 +863,7 @@
         </div>
         <div>
           <button type="button" class="entity-title-btn" id="entityTitleBtn" onclick="abrirAccesoAdminPorTitulo()">AKAD Mobile Mechanics</button>
-          <p id="tSubtitle">Services &amp; Live Queue</p>
+          <p id="tSubtitle">Reliable Mobile &amp; Shop Mechanics · Quality Service &amp; Fair Prices</p>
           <div class="header-links-row">
             <a class="location-link" id="tLocationLink" href="https://maps.app.goo.gl/8nC92cRb75KRz2Sa7" target="_blank" rel="noopener noreferrer">
               📍 AKAD Location · Google Maps
@@ -614,6 +887,7 @@
         <nav class="nav-tabs">
           <button class="tab-btn active" type="button" id="tabBtnServicios" onclick="switchTab('tabServicios', this)">1. AKAD Services</button>
           <button class="tab-btn" type="button" id="tabBtnCola" onclick="switchTab('tabCola', this)">2. Live Queue</button>
+          <button class="tab-btn" type="button" id="tabBtnFidelidad" onclick="switchTab('tabFidelidad', this)">3. Oil Loyalty (5+1 Free)</button>
         </nav>
       </div>
     </header>
@@ -645,8 +919,18 @@
           </div>
         </div>
 
+        <div class="loyalty-promo-banner">
+          <div>
+            <strong id="tLoyaltyBannerTitle">🛢️ Oil Change Loyalty Club — Buy 5, Get the 6th FREE!</strong>
+            <p id="tLoyaltyBannerDesc">Register as an AKAD client, track your 6-stamp virtual card, and download your JPG loyalty card anytime.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnBannerLoyalty" onclick="switchTab('tabFidelidad', document.getElementById('tabBtnFidelidad'))">
+            Register / View My Card
+          </button>
+        </div>
+
         <div class="services-grid" id="servicesGrid"></div>
-        <p class="pay-note" id="tPaymentNote">Payments accepted via <strong>POS</strong> and <strong>PayPal</strong>.</p>
+        <p class="pay-note" id="tPaymentNote">Payments accepted via <strong>Card / POS Terminal</strong>, <strong>PayPal</strong>, <strong>Cash App</strong>, and <strong>Cash</strong>.</p>
       </div>
     </section>
 
@@ -657,9 +941,14 @@
           <h2 style="margin-bottom:0;" id="tQueueTitle">Orders Queue</h2>
           <button class="btn btn-soft btn-sm" id="btnRefreshQueue" type="button" onclick="cargarColaPublica(true)">Refresh queue</button>
         </div>
-        <div class="field">
-          <label for="buscarCola" id="lblSearchQueue">Search by order code</label>
-          <input type="text" id="buscarCola" placeholder="ORD-1001" oninput="renderColaPublica()" />
+        <div class="grid-2" style="margin-bottom:10px;align-items:end;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="buscarCola" id="lblSearchQueue">Search by order code</label>
+            <input type="text" id="buscarCola" placeholder="ORD-1001" oninput="renderColaPublica()" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btnLookupOrderDirect" type="button" onclick="verOrdenDesdeBuscador()">View Order Details</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -668,6 +957,7 @@
                 <th id="thOrder">Order</th>
                 <th id="thApproxTime">Date &amp; Hour</th>
                 <th id="thStatus">Status</th>
+                <th id="thOrderAction">Details</th>
               </tr>
             </thead>
             <tbody id="colaBody"></tbody>
@@ -677,11 +967,80 @@
       </div>
     </section>
 
+    <!-- 3. REGISTRO DE CLIENTE & FIDELIDAD CAMBIO DE ACEITE (5 + 6° GRATIS) -->
+    <section id="tabFidelidad" class="panel">
+      <div class="card-light">
+        <h2 id="tLoyaltyTabTitle">Client Registration &amp; Oil Change Loyalty (5 + 6th FREE)</h2>
+        <div class="loyalty-grid">
+          <div class="loyalty-subcard">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;" id="tRegCardTitle">Register as an AKAD Client</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;" id="tRegCardDesc">
+              Create your client profile and join our Oil Change Loyalty Program: complete 5 oil changes and your 6th is completely FREE.
+            </p>
+            <form id="formRegistroCliente" onsubmit="registrarClientePublico(event)">
+              <div class="field">
+                <label for="regNombre" id="lblRegNombre">Full Name *</label>
+                <input type="text" id="regNombre" required />
+              </div>
+              <div class="field">
+                <label for="regPhoneLocal" id="lblRegTelefono">Phone number (10 digits for +1) *</label>
+                <div class="phone-split">
+                  <select id="regPhoneRegion" aria-label="Region code" onchange="onRegPhoneRegionChange()">
+                    <option value="+1" selected>🇺🇸🇨🇦 +1 (US/CA)</option>
+                    <option value="+57">🇨🇴 +57 (CO)</option>
+                    <option value="+58">🇻🇪 +58 (VE)</option>
+                    <option value="+52">🇲🇽 +52 (MX)</option>
+                    <option value="+34">🇪🇸 +34 (ES)</option>
+                  </select>
+                  <input type="tel" id="regPhoneLocal" required placeholder="3219146552" inputmode="numeric" oninput="onRegPhoneLocalInput()" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="regEmail" id="lblRegEmail">Email (Optional)</label>
+                  <input type="email" id="regEmail" placeholder="name@email.com" />
+                </div>
+                <div class="field">
+                  <label for="regPlaca" id="lblRegPlaca">License Plate (Optional)</label>
+                  <input type="text" id="regPlaca" placeholder="ABC1234" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="regVehiculo" id="lblRegVehiculo">Vehicle Model / Year (Optional)</label>
+                <input type="text" id="regVehiculo" placeholder="e.g. 2019 Honda Civic" />
+              </div>
+              <div class="field">
+                <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);">
+                  <input type="checkbox" id="regOilLoyaltyCheck" checked style="width:auto;margin-top:3px;" />
+                  <span id="lblRegOilCheck">Enroll me in the Oil Change Loyalty Program (5 paid + 6th FREE)</span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btnRegCliente">Register &amp; Get Virtual Card</button>
+              <div class="status-msg" id="regClienteMsg"></div>
+            </form>
+          </div>
+
+          <div class="loyalty-subcard">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;" id="tLookupCardTitle">Check My Virtual Loyalty Card</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;" id="tLookupCardDesc">
+              Already registered? Search by phone number, license plate, or Client ID (e.g. CLI-101).
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input class="admin-inline-input" type="text" id="lookupClienteInput" placeholder="3219146552 or ABC1234" style="flex:1;min-width:180px;" />
+              <button type="button" class="btn btn-dark btn-sm" id="btnLookupCliente" onclick="buscarTarjetaFidelidadPublica()">Check Card</button>
+            </div>
+            <div class="status-msg" id="lookupClienteMsg"></div>
+            <div id="publicVirtualCardContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PANEL ADMIN (ACCESO DIRECTO DESDE EL TÍTULO) -->
     <section id="tabTaller" class="panel">
       <div class="card-light">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <h2 style="margin-bottom:0;">Panel Taller e Historial</h2>
+          <h2 style="margin-bottom:0;">Panel Taller, Inventario &amp; Fidelidad</h2>
           <button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a servicios</button>
         </div>
 
@@ -697,7 +1056,7 @@
           <div class="logo-admin-box">
             <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Correo Oficial de AKAD</h3>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input type="email" id="akadEmailInput" placeholder="akadmechanics@gmail.com" style="max-width:320px;" />
+              <input class="admin-inline-input" type="email" id="akadEmailInput" placeholder="akadmechanics@gmail.com" style="max-width:320px;" />
               <button class="btn btn-primary btn-sm" type="button" onclick="guardarCorreoAkad()">Guardar correo</button>
               <span class="status-msg" id="emailStatusMsg" style="margin-top:0;"></span>
             </div>
@@ -712,11 +1071,15 @@
             </div>
           </div>
 
-          <div class="logo-admin-box">
+          <!-- INVENTARIO DE SERVICIOS Y FOTOS -->
+          <div class="logo-admin-box" id="adminServiciosBox">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear Nuevo Servicio en AKAD Services</h3>
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear o Editar Servicio / Foto en Inventario</h3>
               <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
             </div>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+              Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del inventario para cambiarle la foto, precio o descripción, o crea uno nuevo aquí.
+            </p>
 
             <form id="formServicioAdmin" onsubmit="guardarServicioAdmin(event)">
               <input type="hidden" id="srvEditId" value="" />
@@ -735,8 +1098,8 @@
                   <input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" />
                 </div>
                 <div class="field">
-                  <label for="srvImageUrl">O pegar URL de foto de portada (opcional)</label>
-                  <input type="text" id="srvImageUrl" placeholder="https://..." oninput="onSrvImageUrlChange()" />
+                  <label for="srvImageUrl">O pegar URL / ruta de foto de portada (opcional)</label>
+                  <input type="text" id="srvImageUrl" placeholder="https://... o assets/..." oninput="onSrvImageUrlChange()" />
                 </div>
                 <div class="field">
                   <label for="srvEnTitle">Título (EN) *</label>
@@ -748,11 +1111,11 @@
                 </div>
                 <div class="field">
                   <label for="srvEnDesc">Descripción (EN) *</label>
-                  <input type="text" id="srvEnDesc" required />
+                  <textarea id="srvEnDesc" rows="3" required></textarea>
                 </div>
                 <div class="field">
                   <label for="srvEsDesc">Descripción (ES) *</label>
-                  <input type="text" id="srvEsDesc" required />
+                  <textarea id="srvEsDesc" rows="3" required></textarea>
                 </div>
               </div>
 
@@ -778,9 +1141,76 @@
             <div class="srv-admin-list" id="adminServicesList"></div>
           </div>
 
-          <div class="grid-2" style="margin-top:14px;margin-bottom:12px;">
+          <!-- CLIENTES & SISTEMA CHECK FIDELIDAD CAMBIO DE ACEITE -->
+          <div class="logo-admin-box" id="adminLoyaltyBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h3 style="font-size:15px;font-weight:800;margin-bottom:2px;">🛢️ Clientes &amp; Check Fidelidad Cambio de Aceite (5 + 6° Gratis)</h3>
+                <span style="font-size:12px;color:var(--muted);">Marca el check de inscripción, suma los sellos del 1 al 6 y genera la tarjeta virtual .JPG con el nombre del cliente.</span>
+              </div>
+            </div>
+
+            <form id="formAdminCliente" onsubmit="guardarClienteAdmin(event)" style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+              <input type="hidden" id="admCliId" value="" />
+              <div class="grid-2">
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="admCliNombre">Nombre del cliente *</label>
+                  <input type="text" id="admCliNombre" required placeholder="Ej. Carlos Pérez" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="admCliTel">Teléfono / WhatsApp *</label>
+                  <input type="text" id="admCliTel" required placeholder="+1 3219146552" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="admCliVehiculo">Vehículo</label>
+                  <input type="text" id="admCliVehiculo" placeholder="Ej. 2020 Toyota Corolla" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="admCliPlaca">Placa</label>
+                  <input type="text" id="admCliPlaca" placeholder="ABC1234" />
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="admCliSellos">Sellos iniciales (0 a 6)</label>
+                  <input type="number" id="admCliSellos" min="0" max="6" value="0" />
+                </div>
+                <div class="field" style="margin-bottom:8px;display:flex;align-items:flex-end;">
+                  <label class="check-pill-label" style="width:100%;padding:9px 12px;">
+                    <input type="checkbox" id="admCliFidelidad" checked />
+                    <span>Activo en Fidelidad Cambio de Aceite</span>
+                  </label>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="submit" class="btn btn-primary btn-sm" id="btnGuardarCliAdmin">+ Registrar / Actualizar Cliente</button>
+                <button type="button" class="btn btn-soft btn-sm" id="btnCancelarCliAdmin" style="display:none;" onclick="limpiarFormClienteAdmin()">Cancelar</button>
+                <span class="status-msg" id="admCliStatusMsg" style="margin-top:0;"></span>
+              </div>
+            </form>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label for="filtroClientesAdmin">Buscar cliente por nombre, teléfono, placa o código</label>
+              <input type="text" id="filtroClientesAdmin" placeholder="Buscar cliente..." oninput="renderTablaClientesAdmin()" />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cliente / Vehículo</th>
+                    <th>Check Fidelidad Aceite</th>
+                    <th>Sellos (1–5 + 6° Gratis)</th>
+                    <th>Tarjeta .JPG / Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="adminClientesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ÓRDENES DEL TALLER -->
+          <div class="grid-2" style="margin-top:16px;margin-bottom:12px;">
             <div class="field" style="margin-bottom:0;">
-              <label for="filtroTaller">Filtrar por Orden, Cliente, Teléfono, Modelo, Placa o Dirección</label>
+              <label for="filtroTaller">Filtrar órdenes por Código, Cliente, Teléfono, Modelo, Placa o Dirección</label>
               <input type="text" id="filtroTaller" placeholder="Placa, teléfono, nombre, dirección o código..." oninput="renderTablaTaller()" />
             </div>
             <div class="field" style="margin-bottom:0;">
@@ -835,6 +1265,10 @@
                 <label for="editHora">Fecha y franja (ajustable si se reprograma)</label>
                 <input type="text" id="editHora" />
               </div>
+              <div class="field">
+                <label for="editPrecioFinal">Precio final / estimado (se muestra en la cola)</label>
+                <input type="text" id="editPrecioFinal" placeholder="Ej. $185 o $50 + Variable" />
+              </div>
             </div>
 
             <button class="btn btn-primary btn-sm" id="btnGuardarOrden" type="button" onclick="guardarCambiosOrden()">Guardar Cambios de la Orden</button>
@@ -868,6 +1302,43 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" onclick="cerrarConfirmModalPorFondo(event)">
+    <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title" id="confirmModalTitle">Confirmar acción</div>
+          <button type="button" class="modal-close" onclick="resolverConfirmModal(false)" aria-label="Close">✕</button>
+        </div>
+        <p class="modal-desc" id="confirmModalMsg"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-soft btn-sm" onclick="resolverConfirmModal(false)">Cancelar</button>
+          <button type="button" class="btn btn-danger-solid btn-sm" id="confirmModalOkBtn" onclick="resolverConfirmModal(true)">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE VER MI ORDEN -->
+  <div class="modal-backdrop" id="orderDetailModalBackdrop" onclick="cerrarModalOrdenPorFondo(event)">
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <div class="modal-title" id="orderModalTitle">Order Details</div>
+            <div id="orderModalStatusWrap" style="margin-top:6px;"></div>
+          </div>
+          <button type="button" class="modal-close" onclick="cerrarModalOrden()" aria-label="Close">✕</button>
+        </div>
+        <div id="orderModalBody"></div>
+        <div class="modal-footer" style="margin-top:14px;">
+          <button type="button" class="btn btn-soft btn-sm" id="btnOrderModalQueue" onclick="irAColaDesdeDetalle()">View in Queue</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOrderModalClose" onclick="cerrarModalOrden()">Close</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL DE DETALLE DEL SERVICIO -->
@@ -940,24 +1411,16 @@
           <div class="grid-2">
             <div class="field">
               <label for="cliFecha" id="lblFecha">Preferred date (Mon – Sat) *</label>
-              <input type="date" id="cliFecha" required onchange="validarFechaLaboral()" />
+              <input type="date" id="cliFecha" required onchange="onFechaChange()" />
             </div>
 
             <div class="field">
               <label for="cliFranja" id="lblFranja">Service hour window (8:30 AM – 6:00 PM) *</label>
-              <select id="cliFranja" required>
-                <option value="8:30 AM - 9:30 AM">8:30 AM - 9:30 AM</option>
-                <option value="9:30 AM - 10:30 AM">9:30 AM - 10:30 AM</option>
-                <option value="10:30 AM - 11:30 AM">10:30 AM - 11:30 AM</option>
-                <option value="11:30 AM - 12:30 PM">11:30 AM - 12:30 PM</option>
-                <option value="12:30 PM - 1:30 PM">12:30 PM - 1:30 PM</option>
-                <option value="1:30 PM - 2:30 PM">1:30 PM - 2:30 PM</option>
-                <option value="2:30 PM - 3:30 PM">2:30 PM - 3:30 PM</option>
-                <option value="3:30 PM - 4:30 PM">3:30 PM - 4:30 PM</option>
-                <option value="4:30 PM - 6:00 PM">4:30 PM - 6:00 PM</option>
-              </select>
+              <select id="cliFranja" required></select>
             </div>
           </div>
+
+          <div class="time-closed-alert" id="timeClosedAlert"></div>
 
           <div class="notice-box" id="tTimeNotice">
             Open Monday to Saturday, 8:30 AM – 6:00 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.
@@ -974,8 +1437,10 @@
             <div class="field">
               <label for="cliPago" id="lblPago">Payment method *</label>
               <select id="cliPago" required>
-                <option value="POS">POS</option>
+                <option value="POS">Card / POS Terminal (Debit &amp; Credit)</option>
                 <option value="PayPal">PayPal</option>
+                <option value="Cash App">Cash App</option>
+                <option value="Cash">Cash</option>
               </select>
             </div>
           </div>
@@ -992,6 +1457,13 @@
             <input type="text" id="cliVehiculo" />
           </div>
 
+          <div class="field">
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);">
+              <input type="checkbox" id="cliInscribirFidelidad" style="width:auto;margin-top:3px;" />
+              <span id="lblCliFidelidad">Also register me in the Oil Change Loyalty Program (5 paid + 6th FREE)</span>
+            </label>
+          </div>
+
           <div style="margin-top:14px;">
             <button class="btn btn-primary" id="btnCrearTurno" type="submit">Submit Order &amp; View Queue</button>
           </div>
@@ -1002,9 +1474,10 @@
           <div id="tTicketRegistered">Order registered:</div>
           <div class="ticket-code" id="ticketCodigo"></div>
           <p style="font-size:12.5px;margin-top:4px;" id="tTicketHelp">
-            Save this code to check your status in the Live Queue.
+            Save this code to view your order or check your status in the Live Queue.
           </p>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-dark btn-sm" id="btnViewMyOrder" type="button" onclick="verMiOrdenGenerada()">👁️ View My Order</button>
             <button class="btn btn-soft btn-sm" id="btnCopyCode" type="button" onclick="copiarCodigoTicket()">Copy code</button>
             <button class="btn btn-primary btn-sm" id="btnViewQueue" type="button" onclick="irAColaConCodigo()">View in Queue</button>
           </div>
@@ -1013,7 +1486,10 @@
     </div>
   </div>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP Y CARRITO DE PROGRAMACIÓN DEBAJO -->
+  <!-- TOAST DE ESTADO -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP Y CARRITO NEGRO DEBAJO -->
   <div class="floating-stack">
     <a id="floatingWaBtn" class="floating-wa" href="https://wa.me/13219146552" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       <span>💬</span>
@@ -1021,14 +1497,19 @@
     </a>
 
     <button type="button" id="floatingCartBtn" class="floating-cart-btn" onclick="abrirVentanaCarrito()">
-      <span>🛒</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
       <span id="tOpenCartLabel">Cart &amp; Schedule</span>
+      <span class="floating-cart-price" id="floatingCartPricePill"></span>
       <span class="floating-cart-badge" id="floatingCartCount">0</span>
     </button>
   </div>
 
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbyg3wEgSSW5V-MrYnZv7BA0v9JFlrhDbB4E3rwl4Ii5sYSLJk3FMH68zWFVlPKr6H75/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzu758idmuKL3f5f_klTXEcpsUI_pqSLMfg782K9SvoPzWjUWcIvL3LYU3tsQOt5xzy/exec";
     const AKAD_ADMIN_PIN = "AKAD2026";
     const AKAD_WA_NUMBER = "13219146552";
     const AKAD_SMS_NUMBER = "3219146552";
@@ -1054,6 +1535,18 @@
       "Completada", "Rechazada"
     ];
 
+    const BUSINESS_TIME_SLOTS = [
+      { value: "8:30 AM - 9:30 AM", startMin: 8 * 60 + 30, endMin: 9 * 60 + 30 },
+      { value: "9:30 AM - 10:30 AM", startMin: 9 * 60 + 30, endMin: 10 * 60 + 30 },
+      { value: "10:30 AM - 11:30 AM", startMin: 10 * 60 + 30, endMin: 11 * 60 + 30 },
+      { value: "11:30 AM - 12:30 PM", startMin: 11 * 60 + 30, endMin: 12 * 60 + 30 },
+      { value: "12:30 PM - 1:30 PM", startMin: 12 * 60 + 30, endMin: 13 * 60 + 30 },
+      { value: "1:30 PM - 2:30 PM", startMin: 13 * 60 + 30, endMin: 14 * 60 + 30 },
+      { value: "2:30 PM - 3:30 PM", startMin: 14 * 60 + 30, endMin: 15 * 60 + 30 },
+      { value: "3:30 PM - 4:30 PM", startMin: 15 * 60 + 30, endMin: 16 * 60 + 30 },
+      { value: "4:30 PM - 6:00 PM", startMin: 16 * 60 + 30, endMin: 18 * 60 }
+    ];
+
     function makeServiceSvg(emoji, bgStart, bgEnd) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
         <defs>
@@ -1069,6 +1562,21 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
+    const LEGACY_SHORT_DESCS = new Set([
+      "Computer scan and fault check at our shop.",
+      "Escaneo y revisión diagnóstica en nuestro taller.",
+      "We come to your location with diagnostic tools (address required).",
+      "Vamos hasta tu ubicación con equipo de diagnóstico (requiere dirección).",
+      "Pads, rotors and brake system check and service.",
+      "Revisión y servicio de pastillas, discos y sistema de frenos.",
+      "Battery, alternator, starting and wiring diagnostics.",
+      "Revisión de batería, alternador, arranque y cableado.",
+      "Shocks, control arms and steering stability check.",
+      "Revisión de amortiguadores, brazos y estabilidad de marcha.",
+      "Complete 5 oil changes and get your 6th oil change completely FREE.",
+      "Completa 5 cambios de aceite y recibe el 6° cambio totalmente GRATIS."
+    ]);
+
     const INITIAL_SERVICES = [
       {
         id: "diag_shop",
@@ -1076,11 +1584,11 @@
         price: 50,
         badgeType: "price",
         mobileDelivery: false,
-        image: makeServiceSvg("🖥️", "#1E293B", "#334155"),
+        image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.36_ce090fc7.jpeg",
         enTitle: "Shop Diagnostics & Scanning",
         esTitle: "Diagnóstico y Escaneo en Taller",
-        enDesc: "Computer scan and fault check at our shop.",
-        esDesc: "Escaneo y revisión diagnóstica en nuestro taller."
+        enDesc: "Full OBD-II computer scan, live sensor data reading, check-engine light fault tracing, and mechanic inspection at our AKAD workshop so you know the exact root cause before approving any repair.",
+        esDesc: "Escaneo computarizado OBD-II completo, lectura de sensores en tiempo real, detección de códigos de falla (Check Engine) e inspección mecánica en nuestro taller AKAD para darte un diagnóstico preciso antes de reparar."
       },
       {
         id: "diag_mobile",
@@ -1088,11 +1596,11 @@
         price: 100,
         badgeType: "price",
         mobileDelivery: true,
-        image: makeServiceSvg("🚐", "#7C2D12", "#C84D12"),
+        image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__3__87758c78.jpeg",
         enTitle: "Mobile Diagnostic & Repair",
         esTitle: "Diagnóstico y Reparación Móvil",
-        enDesc: "We come to your location with diagnostic tools (address required).",
-        esDesc: "Vamos hasta tu ubicación con equipo de diagnóstico (requiere dirección)."
+        enDesc: "Our AKAD Mobile Rescue Unit comes directly to your home, workplace, or roadside location equipped with professional diagnostic scanners and tools for on-site inspection and repairs (service address required).",
+        esDesc: "Nuestra unidad móvil AKAD va directamente a tu casa, trabajo o ubicación equipada con escáner profesional y herramientas especializadas para diagnosticar y resolver fallas en el sitio (requiere dirección)."
       },
       {
         id: "brakes",
@@ -1100,11 +1608,11 @@
         price: null,
         badgeType: "service",
         mobileDelivery: false,
-        image: makeServiceSvg("🛑", "#7F1D1D", "#B91C1C"),
+        image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__1__93fb977d.jpeg",
         enTitle: "Brake Repair",
         esTitle: "Reparación de Frenos",
-        enDesc: "Pads, rotors and brake system check and service.",
-        esDesc: "Revisión y servicio de pastillas, discos y sistema de frenos."
+        enDesc: "Complete brake system inspection and service including front or rear brake pads, rotors, calipers, brake fluid condition, and safety road-check to stop squeaks, vibration, and long stopping distances.",
+        esDesc: "Inspección y servicio integral del sistema de frenos: reemplazo de pastillas y discos delanteros o traseros, revisión de mordazas (calipers), líquido de frenos y prueba de seguridad para eliminar ruidos y vibraciones."
       },
       {
         id: "electrical",
@@ -1112,11 +1620,11 @@
         price: null,
         badgeType: "service",
         mobileDelivery: false,
-        image: makeServiceSvg("⚡", "#1E3A8A", "#1D4ED8"),
+        image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.36.49_c0beb250.jpeg",
         enTitle: "Electrical Repair",
         esTitle: "Reparación Eléctrica",
-        enDesc: "Battery, alternator, starting and wiring diagnostics.",
-        esDesc: "Revisión de batería, alternador, arranque y cableado."
+        enDesc: "Specialized testing and repair for batteries, alternators, starter motors, parasitic battery drains, relays, fuses, and automotive wiring harnesses using precision digital multimeters and circuit testers.",
+        esDesc: "Diagnóstico y reparación especializada de batería, alternador, motor de arranque, fugas de corriente, fusibles, relés y cableado automotriz con equipos de medición eléctrica de alta precisión."
       },
       {
         id: "suspension",
@@ -1124,11 +1632,11 @@
         price: null,
         badgeType: "service",
         mobileDelivery: false,
-        image: makeServiceSvg("🛞", "#14532D", "#15803D"),
+        image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__2__fdee0da9.jpeg",
         enTitle: "Suspension Repair",
         esTitle: "Reparación de Suspensión",
-        enDesc: "Shocks, control arms and steering stability check.",
-        esDesc: "Revisión de amortiguadores, brazos y estabilidad de marcha."
+        enDesc: "Thorough inspection and replacement of shocks, struts, control arms, ball joints, tie rods, and sway bar links to eliminate clunking noises, uneven tire wear, and restore smooth steering stability.",
+        esDesc: "Revisión y reemplazo de amortiguadores, espirales, brazos de control, rótulas, terminales y bieletas para eliminar ruidos en baches, evitar desgaste irregular de llantas y devolver estabilidad a la dirección."
       },
       {
         id: "oil_loyalty",
@@ -1136,19 +1644,19 @@
         price: null,
         badgeType: "loyalty",
         mobileDelivery: false,
-        image: makeServiceSvg("🛢️", "#78350F", "#B45309"),
+        image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07_263b6079.jpeg",
         enTitle: "Oil Change Loyalty Program",
         esTitle: "Programa de Lealtad de Cambio de Aceite",
-        enDesc: "Benefits on recurring oil changes for regular drivers.",
-        esDesc: "Beneficios en cambios de aceite periódicos para clientes frecuentes."
+        enDesc: "Full synthetic or conventional engine oil and filter replacement plus multi-point fluid check. Every paid oil change earns a stamp on your AKAD virtual card—complete 5 oil changes and get your 6th FREE.",
+        esDesc: "Cambio completo de aceite de motor y filtro junto con inspección preventiva de fluidos. Con cada servicio acumulas un sello en tu tarjeta virtual AKAD: al completar 5 cambios pagados, tu 6° cambio es totalmente GRATIS."
       }
     ];
 
     const I18N = {
       en: {
         htmlLang: "en",
-        docTitle: "AKAD Mobile Mechanics — Services & Queue",
-        subtitle: "Services & Live Queue",
+        docTitle: "AKAD Mobile Mechanics — Services, Loyalty & Queue",
+        subtitle: "Reliable Mobile & Shop Mechanics · Quality Service & Fair Prices",
         locationLink: "📍 AKAD Location · Google Maps",
         locationInfoLabel: "Location",
         locationChipText: "Open in Google Maps 📍",
@@ -1157,6 +1665,33 @@
         waClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
         tabServicios: "1. AKAD Services",
         tabCola: "2. Live Queue",
+        tabFidelidad: "3. Oil Loyalty (5+1 Free)",
+        loyaltyBannerTitle: "🛢️ Oil Change Loyalty Club — Buy 5, Get the 6th FREE!",
+        loyaltyBannerDesc: "Register as an AKAD client, track your 6-stamp virtual card, and download your JPG loyalty card anytime.",
+        btnBannerLoyalty: "Register / View My Card",
+        loyaltyTabTitle: "Client Registration & Oil Change Loyalty (5 + 6th FREE)",
+        regCardTitle: "Register as an AKAD Client",
+        regCardDesc: "Create your client profile and join our Oil Change Loyalty Program: complete 5 oil changes and your 6th is completely FREE.",
+        lblRegNombre: "Full Name *",
+        lblRegTelefono: "Phone number (10 digits for +1) *",
+        lblRegEmail: "Email (Optional)",
+        lblRegPlaca: "License Plate (Optional)",
+        lblRegVehiculo: "Vehicle Model / Year (Optional)",
+        lblRegOilCheck: "Enroll me in the Oil Change Loyalty Program (5 paid + 6th FREE)",
+        btnRegCliente: "Register & Get Virtual Card",
+        lookupCardTitle: "Check My Virtual Loyalty Card",
+        lookupCardDesc: "Already registered? Search by phone number, license plate, or Client ID (e.g. CLI-101).",
+        btnLookupCliente: "Check Card",
+        regSuccessMsg: "Client profile ready! Here is your Oil Change Loyalty virtual card.",
+        lookupNotFound: "No registered client found with that phone, plate, or ID.",
+        vcTitle: "AKAD OIL CHANGE LOYALTY CARD",
+        vcSub: "5 Paid Oil Changes = 6th Oil Change FREE",
+        vcEnrolled: "Oil Loyalty Active",
+        vcNotEnrolled: "Standard Client",
+        vcFreeSlot: "6th FREE",
+        vcDownloadJpg: "⬇️ Download Virtual Card (.JPG)",
+        vcNextFreeBanner: "🎉 5/5 Oil Changes completed! Your 6th Oil Change is FREE!",
+        vcFullBanner: "🏆 6/6 Card Complete! Ready to start your next cycle!",
         openCartLabel: "Cart & Schedule",
         addMoreLabel: "Keep adding services",
         formTitle: "Cart & Appointment Schedule",
@@ -1173,6 +1708,9 @@
         lblFecha: "Preferred date (Mon – Sat) *",
         lblFranja: "Service hour window (8:30 AM – 6:00 PM) *",
         sundayErr: "We are closed on Sundays. Please select a date from Monday to Saturday.",
+        noHoursTodayErr: "No business-hour windows remain for today. Please select another day (Mon – Sat).",
+        noHoursOption: "No hours available left today — pick another date",
+        pastSlotErr: "That time window has already passed for today. Please choose an upcoming time window.",
         timeNotice: "Open Monday to Saturday, 8:30 AM – 6:00 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.",
         lblModalidad: "Service mode *",
         optTaller: "At Shop (AKAD Location)",
@@ -1184,7 +1722,12 @@
         errConflictShopInMobile: "You cannot mix a Shop service with Mobile/Home services in the same order. Please place a separate order.",
         errConflictModeShop: "Your cart contains a Mobile Service. Switch Service mode to Mobile Service or remove the mobile service first.",
         lblVehiculo: "Vehicle (Optional)",
+        lblCliFidelidad: "Also register me in the Oil Change Loyalty Program (5 paid + 6th FREE)",
         lblPago: "Payment method *",
+        payPosLabel: "Card / POS Terminal (Debit & Credit)",
+        payPaypalLabel: "PayPal",
+        payCashAppLabel: "Cash App",
+        payCashLabel: "Cash",
         cartTitle: "Selected Services Cart",
         cartEmpty: "No services added yet. Click any service to view details or add it to your cart.",
         btnDetails: "Details",
@@ -1193,29 +1736,36 @@
         btnRemoveCart: "Remove",
         cartTotalLabel: "Estimated Total:",
         variedPriceSuffix: "variable price (quoted after work)",
+        variedShort: "Variable",
         cartPostServiceNote: "Fixed-price services are summed above. Varied prices are indicated after completing the work.",
-        paymentNoteHtml: "Payments accepted via <strong>POS</strong> and <strong>PayPal</strong>.",
+        paymentNoteHtml: "Payments accepted via <strong>Card / POS Terminal</strong>, <strong>PayPal</strong>, <strong>Cash App</strong>, and <strong>Cash</strong>.",
         tagService: "Service",
-        tagLoyalty: "Loyalty",
+        tagLoyalty: "5+1 Free",
         tagMobile: "Mobile / Address req.",
         tagShop: "At Shop",
         btnCrearTurno: "Submit Order & View Queue",
         submittingTurn: "Registering your order...",
         errCreateTurn: "Could not register the order.",
         ticketRegistered: "Order registered:",
-        ticketHelp: "Save this code to check your status in the Live Queue.",
+        ticketHelp: "Save this code to view your order details or check your status in the Live Queue.",
+        btnViewMyOrder: "👁️ View My Order",
         btnCopyCode: "Copy code",
         btnViewQueue: "View in Queue",
         servicesTitle: "AKAD Services",
         queueTitle: "Orders Queue",
         btnRefreshQueue: "Refresh queue",
         lblSearchQueue: "Search by order code",
+        btnLookupOrderDirect: "View Order Details",
         thOrder: "Order",
         thApproxTime: "Date & Hour",
         thStatus: "Status",
+        thOrderAction: "Details",
+        btnRowViewOrder: "View Order",
         emptyQueue: "No orders in the queue to display.",
         updatingQueue: "Loading live queue from Google Sheets...",
         errQueue: "Could not load the queue from Google Sheets.",
+        orderModalTitle: "Order Details",
+        orderModalClose: "Close",
         statuses: {
           "En fila": "In Queue",
           "Aceptada": "Accepted",
@@ -1230,8 +1780,8 @@
       },
       es: {
         htmlLang: "es",
-        docTitle: "AKAD Mobile Mechanics — Servicios y Cola",
-        subtitle: "Servicios y Cola en Vivo",
+        docTitle: "AKAD Mobile Mechanics — Servicios, Fidelidad y Cola",
+        subtitle: "Mecánica Confiable a Domicilio y en Taller · Servicio, Calidad y Buenos Precios",
         locationLink: "📍 Ubicación AKAD · Google Maps",
         locationInfoLabel: "Ubicación",
         locationChipText: "Ver en Google Maps 📍",
@@ -1240,6 +1790,33 @@
         waClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
         tabServicios: "1. Servicios de AKAD",
         tabCola: "2. Cola en Vivo",
+        tabFidelidad: "3. Fidelidad (5+1 Gratis)",
+        loyaltyBannerTitle: "🛢️ Club de Fidelidad Cambio de Aceite — ¡5 servicios y el 6° es GRATIS!",
+        loyaltyBannerDesc: "Regístrate como cliente de AKAD, lleva tu tarjeta virtual de 6 sellos y descárgala en JPG cuando quieras.",
+        btnBannerLoyalty: "Registrarme / Ver Tarjeta",
+        loyaltyTabTitle: "Registro de Cliente y Fidelidad de Cambio de Aceite (5 + 6° Gratis)",
+        regCardTitle: "Regístrate como Cliente AKAD",
+        regCardDesc: "Crea tu perfil de cliente y únete al Programa de Fidelidad de Cambio de Aceite: luego de 5 servicios, el 6° cambio es GRATIS.",
+        lblRegNombre: "Nombre completo *",
+        lblRegTelefono: "Número de teléfono (10 dígitos para +1) *",
+        lblRegEmail: "Correo (Opcional)",
+        lblRegPlaca: "Placa (Opcional)",
+        lblRegVehiculo: "Vehículo / Año (Opcional)",
+        lblRegOilCheck: "Inscribirme en el Programa de Fidelidad de Cambio de Aceite (5 pagados + 6° GRATIS)",
+        btnRegCliente: "Registrarme y Ver Mi Tarjeta",
+        lookupCardTitle: "Consultar Mi Tarjeta Virtual",
+        lookupCardDesc: "¿Ya estás registrado? Busca por tu número de teléfono, placa o código de cliente (ej. CLI-101).",
+        btnLookupCliente: "Ver Mi Tarjeta",
+        regSuccessMsg: "¡Registro listo! Aquí tienes tu tarjeta virtual de fidelidad.",
+        lookupNotFound: "No encontramos un cliente registrado con ese teléfono, placa o código.",
+        vcTitle: "TARJETA DE FIDELIDAD AKAD ACEITE",
+        vcSub: "5 Cambios Pagados = 6° Cambio GRATIS",
+        vcEnrolled: "Fidelidad Activa",
+        vcNotEnrolled: "Cliente Regular",
+        vcFreeSlot: "6° GRATIS",
+        vcDownloadJpg: "⬇️ Descargar Tarjeta Virtual (.JPG)",
+        vcNextFreeBanner: "🎉 ¡5/5 completados! ¡Tu 6° Cambio de Aceite es GRATIS!",
+        vcFullBanner: "🏆 ¡Tarjeta 6/6 completa! Lista para iniciar tu nuevo ciclo.",
         openCartLabel: "Carrito y Agenda",
         addMoreLabel: "Seguir agregando servicios",
         formTitle: "Carrito y Agenda de Citas",
@@ -1256,6 +1833,9 @@
         lblFecha: "Fecha deseada (Lun – Sáb) *",
         lblFranja: "Franja horaria (8:30 AM – 6:00 PM) *",
         sundayErr: "No trabajamos los domingos. Elige una fecha de lunes a sábado.",
+        noHoursTodayErr: "Ya no quedan horarios laborales disponibles para hoy. Por favor elige otro día (Lun – Sáb).",
+        noHoursOption: "Sin horarios disponibles hoy — elige otra fecha",
+        pastSlotErr: "Ese horario de hoy ya pasó. Elige un horario laboral futuro.",
         timeNotice: "Atención de lunes a sábado de 8:30 AM a 6:00 PM. La fecha y franja horaria seleccionadas son aproximadas y están sujetas a cambios o reprogramación. Te contactaremos al tomar tu orden.",
         lblModalidad: "Modalidad de atención *",
         optTaller: "En taller (Ubicación AKAD)",
@@ -1267,7 +1847,12 @@
         errConflictShopInMobile: "No puedes mezclar un servicio de local/taller con servicios a domicilio en la misma orden. Haz una orden aparte.",
         errConflictModeShop: "Tienes un servicio a domicilio en el carrito. Cambia la modalidad a A domicilio o quita primero el servicio a domicilio.",
         lblVehiculo: "Vehículo (Opcional)",
+        lblCliFidelidad: "También inscribirme en el Programa de Fidelidad de Cambio de Aceite (5 + 6° GRATIS)",
         lblPago: "Método de pago *",
+        payPosLabel: "Tarjeta / Punto de Venta (POS)",
+        payPaypalLabel: "PayPal",
+        payCashAppLabel: "Cash App",
+        payCashLabel: "Efectivo (Cash)",
         cartTitle: "Carrito de Servicios",
         cartEmpty: "Aún no has agregado servicios. Agrega servicios de taller o elige uno a domicilio.",
         btnDetails: "Ver detalle",
@@ -1276,29 +1861,36 @@
         btnRemoveCart: "Quitar",
         cartTotalLabel: "Total estimado:",
         variedPriceSuffix: "precio variado (indicado luego del trabajo)",
+        variedShort: "Variable",
         cartPostServiceNote: "Se suman los servicios con monto fijo; el precio variado se indica luego de realizar el trabajo.",
-        paymentNoteHtml: "Pagos aceptados por <strong>POS</strong> y <strong>PayPal</strong>.",
+        paymentNoteHtml: "Pagos aceptados por <strong>Tarjeta / Punto de Venta (POS)</strong>, <strong>PayPal</strong>, <strong>Cash App</strong> y <strong>Efectivo</strong>.",
         tagService: "Servicio",
-        tagLoyalty: "Lealtad",
+        tagLoyalty: "5+1 Gratis",
         tagMobile: "Domicilio · Dir. obligatoria",
         tagShop: "En local",
         btnCrearTurno: "Registrar Orden y Ver Cola",
         submittingTurn: "Registrando tu orden...",
         errCreateTurn: "No se pudo registrar la orden.",
         ticketRegistered: "Orden registrada:",
-        ticketHelp: "Guarda este código para consultar tu estatus en la Cola en Vivo.",
+        ticketHelp: "Guarda este código para ver tu orden o consultar tu estatus en la Cola en Vivo.",
+        btnViewMyOrder: "👁️ Ver Mi Orden",
         btnCopyCode: "Copiar código",
         btnViewQueue: "Ver en la Cola",
         servicesTitle: "Servicios de AKAD",
         queueTitle: "Cola de Órdenes",
         btnRefreshQueue: "Actualizar cola",
         lblSearchQueue: "Buscar por código de orden",
+        btnLookupOrderDirect: "Ver Detalle de Orden",
         thOrder: "Orden",
         thApproxTime: "Fecha y Hora",
         thStatus: "Estatus",
+        thOrderAction: "Detalle",
+        btnRowViewOrder: "Ver Orden",
         emptyQueue: "No hay órdenes en la cola por mostrar.",
         updatingQueue: "Cargando cola desde Google Sheets...",
         errQueue: "No se pudo cargar la cola desde Google Sheets.",
+        orderModalTitle: "Detalle de Orden",
+        orderModalClose: "Cerrar",
         statuses: {
           "En fila": "En fila",
           "Aceptada": "Aceptada",
@@ -1317,13 +1909,86 @@
     let colaPublica = [];
     let colaCargadaDesdeSheets = false;
     let ordenesAdmin = [];
+    let clientesAdmin = [];
     let servicesCatalog = INITIAL_SERVICES.slice();
     let akadEmailConfig = DEFAULT_AKAD_EMAIL;
     let akadLogoConfig = "";
     let cartItems = [];
     let ordenActivaId = null;
     let ultimoCodigoGenerado = "";
+    let lastCreatedOrderObj = null;
+    let lastPublicClientCard = null;
     let modalServicioId = null;
+    let confirmResolver = null;
+    let toastTimer = null;
+
+    function mergeServicesWithDefaults(cloudServices) {
+      if (!Array.isArray(cloudServices) || cloudServices.length === 0) {
+        return INITIAL_SERVICES.slice();
+      }
+      const defaultsById = {};
+      INITIAL_SERVICES.forEach(s => { defaultsById[s.id] = s; });
+
+      const merged = cloudServices.map(srv => {
+        const def = defaultsById[srv.id];
+        const img = String(srv.image || "").trim();
+        const isOldSvgPlaceholder = !img || img.indexOf("data:image/svg+xml") === 0;
+        const rawEnDesc = String(srv.enDesc || "").trim();
+        const rawEsDesc = String(srv.esDesc || "").trim();
+        const upgradedEnDesc = def && (!rawEnDesc || LEGACY_SHORT_DESCS.has(rawEnDesc)) ? def.enDesc : rawEnDesc;
+        const upgradedEsDesc = def && (!rawEsDesc || LEGACY_SHORT_DESCS.has(rawEsDesc)) ? def.esDesc : rawEsDesc;
+        return Object.assign({}, srv, {
+          image: isOldSvgPlaceholder && def ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")),
+          enDesc: upgradedEnDesc,
+          esDesc: upgradedEsDesc
+        });
+      });
+
+      INITIAL_SERVICES.forEach(def => {
+        if (!merged.some(s => s.id === def.id)) {
+          merged.push(def);
+        }
+      });
+
+      return merged;
+    }
+
+    function showToast(message, type) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.textContent = message;
+      el.className = "toast-banner show" + (type ? " " + type : "");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 3600);
+    }
+
+    function openConfirmModal(title, message, okLabel) {
+      return new Promise(resolve => {
+        if (confirmResolver) confirmResolver(false);
+        confirmResolver = resolve;
+        document.getElementById("confirmModalTitle").textContent = title || "Confirmar acción";
+        document.getElementById("confirmModalMsg").textContent = message || "";
+        document.getElementById("confirmModalOkBtn").textContent = okLabel || "Confirmar";
+        document.getElementById("confirmModalBackdrop").classList.add("open");
+      });
+    }
+
+    function resolverConfirmModal(accepted) {
+      document.getElementById("confirmModalBackdrop").classList.remove("open");
+      if (confirmResolver) {
+        const fn = confirmResolver;
+        confirmResolver = null;
+        fn(Boolean(accepted));
+      }
+    }
+
+    function cerrarConfirmModalPorFondo(ev) {
+      if (ev.target && ev.target.id === "confirmModalBackdrop") {
+        resolverConfirmModal(false);
+      }
+    }
 
     function limpiarTelefonoValido(raw) {
       const s = String(raw || "").trim();
@@ -1349,7 +2014,14 @@
             canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+
+            let q = quality || 0.76;
+            let out = canvas.toDataURL("image/jpeg", q);
+            while (out.length > 42000 && q > 0.35) {
+              q -= 0.1;
+              out = canvas.toDataURL("image/jpeg", q);
+            }
+            resolve(out);
           };
           img.onerror = () => reject(new Error("Imagen no válida."));
           img.src = String(reader.result || "");
@@ -1380,9 +2052,9 @@
       actualizarVistaPreviaPortada("");
     }
 
-    function onPhoneRegionChange() {
-      const region = document.getElementById("cliPhoneRegion")?.value || "+1";
-      const input = document.getElementById("cliPhoneLocal");
+    function handlePhoneRegionHelper(regionId, inputId) {
+      const region = document.getElementById(regionId)?.value || "+1";
+      const input = document.getElementById(inputId);
       const d = tClient(currentLang);
       if (!input) return;
       if (region === "+1") {
@@ -1395,15 +2067,31 @@
       }
     }
 
-    function onPhoneLocalInput() {
-      const region = document.getElementById("cliPhoneRegion")?.value || "+1";
-      const input = document.getElementById("cliPhoneLocal");
+    function handlePhoneLocalInputHelper(regionId, inputId) {
+      const region = document.getElementById(regionId)?.value || "+1";
+      const input = document.getElementById(inputId);
       if (!input) return;
       if (region === "+1") {
         input.value = input.value.replace(/\D/g, "").slice(0, 10);
       } else {
         input.value = input.value.replace(/[^\d\s-]/g, "");
       }
+    }
+
+    function onPhoneRegionChange() {
+      handlePhoneRegionHelper("cliPhoneRegion", "cliPhoneLocal");
+    }
+
+    function onPhoneLocalInput() {
+      handlePhoneLocalInputHelper("cliPhoneRegion", "cliPhoneLocal");
+    }
+
+    function onRegPhoneRegionChange() {
+      handlePhoneRegionHelper("regPhoneRegion", "regPhoneLocal");
+    }
+
+    function onRegPhoneLocalInput() {
+      handlePhoneLocalInputHelper("regPhoneRegion", "regPhoneLocal");
     }
 
     function setConflictWarning(msg) {
@@ -1414,14 +2102,26 @@
     function updateCartCounters() {
       const count = cartItems.length;
       const badgeEl = document.getElementById("floatingCartCount");
+      const priceEl = document.getElementById("floatingCartPricePill");
       const btnEl = document.getElementById("floatingCartBtn");
+      const summary = getCartSummaryText(cartItems, currentLang);
       if (badgeEl) badgeEl.textContent = String(count);
+      if (priceEl) {
+        if (count > 0 && summary.shortBadge) {
+          priceEl.textContent = summary.shortBadge;
+          priceEl.classList.add("show");
+        } else {
+          priceEl.textContent = "";
+          priceEl.classList.remove("show");
+        }
+      }
       if (btnEl) btnEl.classList.toggle("has-items", count > 0);
     }
 
     function abrirVentanaCarrito() {
       renderCart();
       toggleDireccionDomicilio();
+      updateAvailableTimeSlots();
       document.getElementById("cartWindowBackdrop").classList.add("open");
     }
 
@@ -1487,11 +2187,11 @@
       statusEl.classList.remove("err-msg");
       statusEl.textContent = "Optimizando foto de portada...";
       try {
-        const dataUrl = await comprimirImagenDataUrl(file, 640, 420, 0.78);
+        const dataUrl = await comprimirImagenDataUrl(file, 560, 380, 0.74);
         document.getElementById("srvImageData").value = dataUrl;
         document.getElementById("srvImageUrl").value = "";
         actualizarVistaPreviaPortada(dataUrl);
-        statusEl.textContent = "Foto de portada lista para guardar en Sheets.";
+        statusEl.textContent = "Foto de portada lista. Haz clic en Guardar Cambios para aplicarla.";
       } catch (_) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = "No se pudo procesar la foto.";
@@ -1517,7 +2217,7 @@
       document.getElementById("srvEmoji").value = "🔧";
       document.getElementById("srvMobileDelivery").checked = false;
       actualizarVistaPreviaPortada("");
-      document.getElementById("srvFormHeading").textContent = "Crear Nuevo Servicio en AKAD Services";
+      document.getElementById("srvFormHeading").textContent = "Crear o Editar Servicio / Foto en Inventario";
       document.getElementById("btnGuardarServicio").textContent = "+ Crear Servicio";
       document.getElementById("btnCancelarEdicionSrv").style.display = "none";
     }
@@ -1539,33 +2239,40 @@
       document.getElementById("srvEnDesc").value = srv.enDesc || "";
       document.getElementById("srvEsDesc").value = srv.esDesc || "";
       document.getElementById("srvMobileDelivery").checked = Boolean(srv.mobileDelivery);
-      document.getElementById("srvFormHeading").textContent = "Editando Servicio: " + (srv.esTitle || srv.enTitle || srv.id);
+      document.getElementById("srvFormHeading").textContent = "Editando Servicio / Foto: " + (srv.esTitle || srv.enTitle || srv.id);
       document.getElementById("btnGuardarServicio").textContent = "Guardar Cambios del Servicio";
       document.getElementById("btnCancelarEdicionSrv").style.display = "inline-flex";
-      document.getElementById("srvEsTitle").focus();
+      document.getElementById("adminServiciosBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     async function eliminarServicioAdmin(serviceId) {
       const srv = servicesCatalog.find(s => s.id === serviceId);
       if (!srv) return;
       const nombre = srv.esTitle || srv.enTitle || serviceId;
-      if (!confirm(`¿Eliminar el servicio "${nombre}" de Google Sheets?`)) return;
+      const ok = await openConfirmModal(
+        "Eliminar servicio",
+        `¿Eliminar el servicio "${nombre}" de Google Sheets?`,
+        "Eliminar servicio"
+      );
+      if (!ok) return;
 
       const statusEl = document.getElementById("srvAdminStatusMsg");
       statusEl.classList.remove("err-msg");
       statusEl.textContent = "Eliminando servicio en Sheets...";
 
       try {
-        const res = await callGasPost({ action: "deleteServicio", pin: AKAD_ADMIN_PIN, id: serviceId });
+        const res = await callGasPost({ action: "deleteServicio", pin: AKAD_ADMIN_PIN, id: serviceId }, { allowGetFallback: true });
         if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo eliminar en Sheets.");
         if (document.getElementById("srvEditId").value === serviceId) {
           cancelarEdicionServicio();
         }
         await cargarPanelTaller();
         statusEl.textContent = "Servicio eliminado de Google Sheets.";
+        showToast("Servicio eliminado de Google Sheets.", "success");
       } catch (err) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || "Error al eliminar servicio.";
+        showToast(statusEl.textContent, "error");
       }
     }
 
@@ -1628,7 +2335,7 @@
           esTitle: srvObj.esTitle,
           enDesc: srvObj.enDesc,
           esDesc: srvObj.esDesc
-        });
+        }, { allowGetFallback: false });
 
         if (!res || !res.ok) {
           throw new Error((res && res.error) || "No se pudo guardar en Sheets.");
@@ -1636,10 +2343,12 @@
 
         cancelarEdicionServicio();
         await cargarPanelTaller();
-        statusEl.textContent = editId ? "Servicio actualizado en Sheets." : "Servicio creado en Sheets.";
+        statusEl.textContent = editId ? "Servicio y foto actualizados en Sheets." : "Servicio creado en Sheets.";
+        showToast(statusEl.textContent, "success");
       } catch (err) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || "Error al guardar el servicio.";
+        showToast(statusEl.textContent, "error");
       } finally {
         btn.disabled = false;
       }
@@ -1669,7 +2378,7 @@
               </div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn btn-soft btn-sm" type="button" onclick="prepararEdicionServicio('${esc(srv.id)}')">Editar</button>
+              <button class="btn btn-soft btn-sm" type="button" onclick="prepararEdicionServicio('${esc(srv.id)}')">📷 Foto / Editar</button>
               <button class="btn btn-danger btn-sm" type="button" onclick="eliminarServicioAdmin('${esc(srv.id)}')">Eliminar</button>
             </div>
           </div>
@@ -1723,7 +2432,7 @@
       msgEl.textContent = "Guardando correo en Google Sheets...";
 
       try {
-        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_email", valor: val });
+        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_email", valor: val }, { allowGetFallback: true });
         if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo guardar en Sheets.");
         akadEmailConfig = val;
         renderCorreoAkad();
@@ -1754,6 +2463,16 @@
       const key = String(rawStatus || "En fila").trim();
       const map = tClient(langCode || currentLang).statuses || {};
       return map[key] || key;
+    }
+
+    function formatPaymentLabel(rawPay, langCode) {
+      const d = tClient(langCode || currentLang);
+      const val = String(rawPay || "POS").trim();
+      if (val === "POS") return d.payPosLabel;
+      if (val === "PayPal") return d.payPaypalLabel;
+      if (val === "Cash App") return d.payCashAppLabel;
+      if (val === "Cash" || val === "Efectivo") return d.payCashLabel;
+      return val;
     }
 
     function detectarIdiomaSolicitud(texto) {
@@ -1798,10 +2517,69 @@
       return d;
     }
 
+    function getAvailableSlotsForDate(isoDate) {
+      const now = new Date();
+      const todayIso = formatIsoDate(now);
+      if (!isoDate || isoDate > todayIso) {
+        return BUSINESS_TIME_SLOTS.slice();
+      }
+      if (isoDate < todayIso) {
+        return [];
+      }
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      return BUSINESS_TIME_SLOTS.filter(slot => slot.startMin > nowMin);
+    }
+
+    function updateAvailableTimeSlots() {
+      const fechaEl = document.getElementById("cliFecha");
+      const franjaEl = document.getElementById("cliFranja");
+      const closedAlert = document.getElementById("timeClosedAlert");
+      const submitBtn = document.getElementById("btnCrearTurno");
+      if (!fechaEl || !franjaEl) return;
+
+      const d = tClient(currentLang);
+      const selectedDate = fechaEl.value;
+      const prevVal = franjaEl.value;
+
+      if (esDomingo(selectedDate)) {
+        franjaEl.innerHTML = `<option value="">${esc(d.sundayErr)}</option>`;
+        franjaEl.disabled = true;
+        if (closedAlert) {
+          closedAlert.textContent = d.sundayErr;
+          closedAlert.classList.add("show");
+        }
+        if (submitBtn) submitBtn.disabled = true;
+        return;
+      }
+
+      const slots = getAvailableSlotsForDate(selectedDate);
+      if (!slots.length) {
+        franjaEl.innerHTML = `<option value="">${esc(d.noHoursOption)}</option>`;
+        franjaEl.disabled = true;
+        if (closedAlert) {
+          closedAlert.textContent = d.noHoursTodayErr;
+          closedAlert.classList.add("show");
+        }
+        if (submitBtn) submitBtn.disabled = true;
+        return;
+      }
+
+      franjaEl.disabled = false;
+      if (closedAlert) closedAlert.classList.remove("show");
+      if (submitBtn) submitBtn.disabled = false;
+
+      franjaEl.innerHTML = slots.map(s => `<option value="${esc(s.value)}">${esc(s.value)}</option>`).join("");
+      if (slots.some(s => s.value === prevVal)) {
+        franjaEl.value = prevVal;
+      } else {
+        franjaEl.value = slots[0].value;
+      }
+    }
+
     function configurarRangoFechaAgenda() {
       const input = document.getElementById("cliFecha");
-      const hoy = new Date();
-      hoy.setHours(0, 0, 0, 0);
+      const now = new Date();
+      const hoy = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
       const enDosMeses = new Date(hoy);
       enDosMeses.setMonth(enDosMeses.getMonth() + 2);
@@ -1812,19 +2590,51 @@
       input.min = formatIsoDate(hoy);
       input.max = formatIsoDate(maxFecha);
 
-      const inicial = ajustarSiEsDomingo(hoy, maxFecha);
+      let inicial = ajustarSiEsDomingo(hoy, maxFecha);
+      const slotsHoy = getAvailableSlotsForDate(formatIsoDate(inicial));
+      if (!slotsHoy.length) {
+        const manana = new Date(inicial);
+        manana.setDate(manana.getDate() + 1);
+        inicial = ajustarSiEsDomingo(manana, maxFecha);
+      }
+
       input.value = formatIsoDate(inicial);
+      updateAvailableTimeSlots();
+    }
+
+    function onFechaChange() {
+      updateAvailableTimeSlots();
+      validarFechaLaboral();
     }
 
     function validarFechaLaboral() {
       const input = document.getElementById("cliFecha");
+      const franjaEl = document.getElementById("cliFranja");
       const statusEl = document.getElementById("turnoStatusMsg");
+      const d = tClient(currentLang);
       statusEl.classList.remove("err-msg");
+
       if (esDomingo(input.value)) {
         statusEl.classList.add("err-msg");
-        statusEl.textContent = tClient(currentLang).sundayErr;
+        statusEl.textContent = d.sundayErr;
         return false;
       }
+
+      const slots = getAvailableSlotsForDate(input.value);
+      if (!slots.length) {
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = d.noHoursTodayErr;
+        return false;
+      }
+
+      const chosen = franjaEl ? franjaEl.value : "";
+      if (!slots.some(s => s.value === chosen)) {
+        updateAvailableTimeSlots();
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = d.pastSlotErr;
+        return false;
+      }
+
       statusEl.textContent = "";
       return true;
     }
@@ -1872,8 +2682,15 @@
       toggleDireccionDomicilio();
       renderCart();
 
+      if (srv.id === "oil_loyalty") {
+        const fidChk = document.getElementById("cliInscribirFidelidad");
+        if (fidChk) fidChk.checked = true;
+      }
+
       if (esDomicilio) {
         abrirVentanaCarrito();
+      } else {
+        showToast(currentLang === "es" ? `Agregado al carrito: ${srv.esTitle}` : `Added to cart: ${srv.enTitle}`, "success");
       }
     }
 
@@ -1886,20 +2703,41 @@
 
     function getCartSummaryText(items, langCode) {
       const isEs = langCode === "es";
+      const d = tClient(langCode);
       if (!items || !items.length) {
         return {
           servicesText: isEs ? "Por definir en taller" : "To be determined at shop",
-          fixedTotal: 0
+          fixedTotal: 0,
+          hasVariable: false,
+          shortBadge: "",
+          savedPriceText: ""
         };
       }
       const names = items.map(i => `${i.emoji ? i.emoji + " " : ""}${isEs ? i.esTitle : i.enTitle}`);
       let fixedTotal = 0;
+      let hasVariable = false;
       items.forEach(i => {
         if (typeof i.price === "number") fixedTotal += i.price;
+        else hasVariable = true;
       });
+      let shortBadge = "";
+      let savedPriceText = "";
+      if (hasVariable && fixedTotal > 0) {
+        shortBadge = `$${fixedTotal} + ${d.variedShort}`;
+        savedPriceText = `$${fixedTotal} + Variable`;
+      } else if (hasVariable) {
+        shortBadge = d.variedShort;
+        savedPriceText = "Variable";
+      } else if (fixedTotal > 0) {
+        shortBadge = `$${fixedTotal}`;
+        savedPriceText = `$${fixedTotal}`;
+      }
       return {
         servicesText: names.join(", "),
-        fixedTotal
+        fixedTotal,
+        hasVariable,
+        shortBadge,
+        savedPriceText
       };
     }
 
@@ -1908,10 +2746,12 @@
       const d = tClient(currentLang);
       const listEl = document.getElementById("cartList");
       const totalEl = document.getElementById("cartTotalValue");
+      const submitBtn = document.getElementById("btnCrearTurno");
 
       if (!cartItems.length) {
         listEl.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">${esc(d.cartEmpty)}</div>`;
         totalEl.textContent = "$0";
+        if (submitBtn) submitBtn.textContent = d.btnCrearTurno;
         return;
       }
 
@@ -1939,12 +2779,19 @@
         `;
       }).join("");
 
+      const summary = getCartSummaryText(cartItems, currentLang);
       if (hasVariable && total > 0) {
         totalEl.textContent = `$${total} + ${d.variedPriceSuffix}`;
       } else if (hasVariable) {
         totalEl.textContent = d.variedPriceSuffix;
       } else {
         totalEl.textContent = `$${total}`;
+      }
+
+      if (submitBtn) {
+        submitBtn.textContent = summary.shortBadge
+          ? `${d.btnCrearTurno} (${summary.shortBadge})`
+          : d.btnCrearTurno;
       }
     }
 
@@ -1961,8 +2808,8 @@
         const desc = currentLang === "es" ? srv.esDesc : srv.enDesc;
         const imgSrc = srv.image || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155");
         const badgeHtml = typeof srv.price === "number"
-          ? `<span class="service-price">$${srv.price}</span>`
-          : `<span class="service-tag">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
+          ? `<span class="service-price service-media-badge">$${srv.price}</span>`
+          : `<span class="service-tag service-media-badge">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
         const modePill = srv.mobileDelivery
           ? `<span class="mode-pill">${esc(d.tagMobile)}</span>`
           : `<span class="shop-pill">${esc(d.tagShop)}</span>`;
@@ -1970,14 +2817,16 @@
         return `
           <div class="service-item">
             <div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')">
-              <img class="service-thumb" src="${esc(imgSrc)}" alt="${esc(title)}" />
+              <div class="service-media-wrap">
+                <img class="service-thumb" src="${esc(imgSrc)}" alt="${esc(title)}" loading="lazy" />
+                ${badgeHtml}
+              </div>
               <div class="service-body">
                 <div class="service-top">
                   <div class="service-title">${esc(title)}</div>
-                  ${badgeHtml}
                 </div>
                 <p class="service-desc" style="margin-top:6px;">${esc(desc)}</p>
-                <div style="margin-top:6px;">${modePill}</div>
+                <div style="margin-top:8px;">${modePill}</div>
               </div>
             </div>
             <div class="service-actions">
@@ -2034,6 +2883,26 @@
 
       setText("tabBtnServicios", d.tabServicios);
       setText("tabBtnCola", d.tabCola);
+      setText("tabBtnFidelidad", d.tabFidelidad);
+
+      setText("tLoyaltyBannerTitle", d.loyaltyBannerTitle);
+      setText("tLoyaltyBannerDesc", d.loyaltyBannerDesc);
+      setText("btnBannerLoyalty", d.btnBannerLoyalty);
+
+      setText("tLoyaltyTabTitle", d.loyaltyTabTitle);
+      setText("tRegCardTitle", d.regCardTitle);
+      setText("tRegCardDesc", d.regCardDesc);
+      setText("lblRegNombre", d.lblRegNombre);
+      setText("lblRegTelefono", d.lblRegTelefono);
+      setText("lblRegEmail", d.lblRegEmail);
+      setText("lblRegPlaca", d.lblRegPlaca);
+      setText("lblRegVehiculo", d.lblRegVehiculo);
+      setText("lblRegOilCheck", d.lblRegOilCheck);
+      setText("btnRegCliente", d.btnRegCliente);
+      setText("tLookupCardTitle", d.lookupCardTitle);
+      setText("tLookupCardDesc", d.lookupCardDesc);
+      setText("btnLookupCliente", d.btnLookupCliente);
+
       setText("tOpenCartLabel", d.openCartLabel);
       setText("tAddMoreLabel", d.addMoreLabel);
 
@@ -2047,6 +2916,7 @@
       setText("lblNombre", d.lblNombre);
       setText("lblTelefono", d.lblTelefono);
       onPhoneRegionChange();
+      onRegPhoneRegionChange();
       setText("lblFecha", d.lblFecha);
       setText("lblFranja", d.lblFranja);
       setText("tTimeNotice", d.timeNotice);
@@ -2060,13 +2930,23 @@
       setText("lblDireccionRef", d.lblDireccionRef);
       setPh("cliDireccionRef", d.phDireccionRef);
 
+      const pagoSel = document.getElementById("cliPago");
+      if (pagoSel && pagoSel.options.length >= 4) {
+        pagoSel.options[0].textContent = d.payPosLabel;
+        pagoSel.options[1].textContent = d.payPaypalLabel;
+        pagoSel.options[2].textContent = d.payCashAppLabel;
+        pagoSel.options[3].textContent = d.payCashLabel;
+      }
+
       setText("lblVehiculo", d.lblVehiculo);
+      setText("lblCliFidelidad", d.lblCliFidelidad);
       setText("lblPago", d.lblPago);
       setText("tCartTitle", d.cartTitle);
       setText("tCartTotalLabel", d.cartTotalLabel);
       setText("cartPostServiceNote", d.cartPostServiceNote);
       setHtml("tPaymentNote", d.paymentNoteHtml);
       setText("btnCrearTurno", d.btnCrearTurno);
+      setText("btnViewMyOrder", d.btnViewMyOrder);
       setText("btnCopyCode", d.btnCopyCode);
       setText("btnViewQueue", d.btnViewQueue);
 
@@ -2074,17 +2954,23 @@
       setText("tQueueTitle", d.queueTitle);
       setText("btnRefreshQueue", d.btnRefreshQueue);
       setText("lblSearchQueue", d.lblSearchQueue);
+      setText("btnLookupOrderDirect", d.btnLookupOrderDirect);
       setText("thOrder", d.thOrder);
       setText("thApproxTime", d.thApproxTime);
       setText("thStatus", d.thStatus);
+      setText("thOrderAction", d.thOrderAction);
 
       const waGreeting = encodeURIComponent(d.waClientMessage);
       document.getElementById("floatingWaBtn").href = `https://wa.me/${AKAD_WA_NUMBER}?text=${waGreeting}`;
 
+      updateAvailableTimeSlots();
       renderCorreoAkad();
       renderServicesCatalog();
       renderCart();
       renderColaPublica();
+      if (lastPublicClientCard) {
+        renderPublicVirtualCard(lastPublicClientCard);
+      }
       if (ordenesAdmin.length) {
         renderTablaTaller();
       }
@@ -2098,6 +2984,7 @@
     function abrirAccesoAdminPorTitulo() {
       cerrarVentanaCarrito();
       cerrarModalServicio();
+      cerrarModalOrden();
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tabTaller").classList.add("active");
@@ -2131,7 +3018,7 @@
 
       try {
         const dataUrl = await comprimirImagenDataUrl(file, 260, 260, 0.82);
-        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: dataUrl });
+        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: dataUrl }, { allowGetFallback: false });
         if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo guardar en Sheets.");
         akadLogoConfig = dataUrl;
         applySavedLogo(dataUrl);
@@ -2149,7 +3036,7 @@
       msgEl.classList.remove("err-msg");
       msgEl.textContent = "Restaurando en Sheets...";
       try {
-        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: "" });
+        const res = await callGasPost({ action: "saveConfig", pin: AKAD_ADMIN_PIN, clave: "akad_logo", valor: "" }, { allowGetFallback: true });
         if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo actualizar en Sheets.");
         akadLogoConfig = "";
         applySavedLogo("");
@@ -2196,40 +3083,109 @@
       });
     }
 
+    function parseGasResponseText(text) {
+      const trimmed = String(text || "").trim();
+      if (!trimmed) {
+        throw new Error("Respuesta vacía de Google Apps Script.");
+      }
+      if (trimmed.startsWith("<")) {
+        throw new Error("Google Apps Script devolvió HTML en lugar de JSON. Verifica que la implementación web tenga acceso 'Cualquier usuario' y el código actualizado.");
+      }
+      return JSON.parse(trimmed);
+    }
+
+    function xhrRequest(method, url, bodyText) {
+      return new Promise((resolve, reject) => {
+        try {
+          const xhr = new XMLHttpRequest();
+          xhr.open(method, url, true);
+          if (method === "POST") {
+            xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+          }
+          xhr.timeout = 18000;
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                resolve(parseGasResponseText(xhr.responseText));
+              } catch (err) {
+                reject(err);
+              }
+            } else {
+              reject(new Error(`Error HTTP ${xhr.status} en Google Apps Script.`));
+            }
+          };
+          xhr.onerror = () => reject(new Error("Error de red al conectar con Google Apps Script."));
+          xhr.ontimeout = () => reject(new Error("Tiempo de espera agotado al conectar con Google Apps Script."));
+          xhr.send(bodyText || null);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
     async function callGasApi(params) {
       const qs = new URLSearchParams(Object.assign({}, params, { _ts: String(Date.now()) }));
+      const url = `${GAS_URL}?${qs.toString()}`;
       if (typeof fetch === "function") {
         try {
-          const resp = await fetch(`${GAS_URL}?${qs.toString()}`, {
+          const resp = await fetch(url, {
             method: "GET",
             cache: "no-store",
             redirect: "follow"
           });
           if (resp.ok) {
             const text = await resp.text();
-            return JSON.parse(text);
+            return parseGasResponseText(text);
           }
-        } catch (_) {}
+        } catch (err) {
+          if (err && String(err.message || "").includes("devolvió HTML")) throw err;
+        }
       }
+      try {
+        return await xhrRequest("GET", url, null);
+      } catch (_) {}
       return callGasJsonp(params);
     }
 
-    async function callGasPost(payload) {
+    async function callGasPost(payload, options) {
+      const allowGetFallback = !options || options.allowGetFallback !== false;
+      const bodyStr = JSON.stringify(payload);
       if (typeof fetch === "function") {
         try {
           const resp = await fetch(GAS_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
+            body: bodyStr,
             redirect: "follow"
           });
           if (resp.ok) {
             const text = await resp.text();
-            return JSON.parse(text);
+            return parseGasResponseText(text);
           }
-        } catch (_) {}
+          throw new Error(`Error HTTP ${resp.status} en Google Apps Script.`);
+        } catch (err) {
+          if (err && (String(err.message || "").includes("devolvió HTML") || String(err.message || "").includes("Error HTTP"))) {
+            throw err;
+          }
+        }
       }
-      return callGasApi(payload);
+      try {
+        return await xhrRequest("POST", GAS_URL, bodyStr);
+      } catch (err) {
+        if (err && (String(err.message || "").includes("devolvió HTML") || String(err.message || "").includes("Error HTTP"))) {
+          throw err;
+        }
+        if (!allowGetFallback) {
+          throw err;
+        }
+      }
+      if (allowGetFallback) {
+        const qsLen = new URLSearchParams(payload).toString().length;
+        if (qsLen < 1800) {
+          return callGasApi(payload);
+        }
+      }
+      throw new Error("No se pudo conectar con Google Apps Script.");
     }
 
     async function sincronizarBootstrapNube() {
@@ -2237,11 +3193,9 @@
         const res = await callGasApi({ action: "bootstrap" });
         if (!res || !res.ok) return;
 
-        if (Array.isArray(res.services) && res.services.length > 0) {
-          servicesCatalog = res.services;
-          renderServicesCatalog();
-          renderAdminServicesList();
-        }
+        servicesCatalog = mergeServicesWithDefaults(res.services);
+        renderServicesCatalog();
+        renderAdminServicesList();
 
         if (res.config && typeof res.config === "object") {
           if (res.config.akad_email) {
@@ -2265,6 +3219,7 @@
     function switchTab(id, btn) {
       cerrarVentanaCarrito();
       cerrarModalServicio();
+      cerrarModalOrden();
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       const targetPanel = document.getElementById(id);
@@ -2279,6 +3234,7 @@
 
     async function crearTurno(ev) {
       ev.preventDefault();
+      updateAvailableTimeSlots();
       if (!validarFechaLaboral()) return;
 
       const btn = document.getElementById("btnCrearTurno");
@@ -2313,6 +3269,7 @@
       const direccionRef = document.getElementById("cliDireccionRef").value.trim();
       const vehiculo = document.getElementById("cliVehiculo").value.trim();
       const pago = document.getElementById("cliPago").value;
+      const inscribirFidelidad = Boolean(document.getElementById("cliInscribirFidelidad")?.checked);
 
       const tieneDomicilio = cartItems.some(i => Boolean(i.mobileDelivery));
       const tieneLocal = cartItems.some(i => !Boolean(i.mobileDelivery));
@@ -2350,8 +3307,10 @@
           modalidad,
           direccion_referencia: exigenDomicilio ? direccionRef : "",
           metodo_pago: pago,
-          servicios: summary.servicesText
-        });
+          servicios: summary.servicesText,
+          precio_final: summary.savedPriceText,
+          inscribir_fidelidad: inscribirFidelidad
+        }, { allowGetFallback: false });
 
         if (!res || !res.ok || !res.data) {
           throw new Error((res && res.error) || msgDict.errCreateTurn);
@@ -2359,6 +3318,27 @@
 
         const createdId = res.data.id;
         ultimoCodigoGenerado = createdId;
+        lastCreatedOrderObj = {
+          id: createdId,
+          fecha_registro: res.data.fecha_registro || new Date().toISOString().slice(0, 16).replace("T", " "),
+          cliente_nombre: nombre,
+          cliente_telefono: tel,
+          hora_aproximada: agendaTexto,
+          modelo: vehiculo,
+          placa: res.data.placa || "",
+          estatus: res.data.estatus || "En fila",
+          modalidad,
+          direccion_referencia: exigenDomicilio ? direccionRef : "",
+          metodo_pago: pago,
+          servicios: summary.servicesText,
+          precio_final: res.data.precio_final || summary.savedPriceText || "",
+          observaciones: []
+        };
+
+        if (res.data.client) {
+          lastPublicClientCard = res.data.client;
+        }
+
         cartItems = [];
         setConflictWarning("");
         renderCart();
@@ -2370,6 +3350,7 @@
 
         document.getElementById("tTicketRegistered").textContent = msgDict.ticketRegistered;
         document.getElementById("tTicketHelp").textContent = msgDict.ticketHelp;
+        document.getElementById("btnViewMyOrder").textContent = msgDict.btnViewMyOrder;
         document.getElementById("btnCopyCode").textContent = msgDict.btnCopyCode;
         document.getElementById("btnViewQueue").textContent = msgDict.btnViewQueue;
         document.getElementById("ticketCodigo").textContent = createdId;
@@ -2388,12 +3369,121 @@
     function copiarCodigoTicket() {
       if (!ultimoCodigoGenerado) return;
       navigator.clipboard?.writeText(ultimoCodigoGenerado);
+      showToast(`Código ${ultimoCodigoGenerado} copiado.`, "success");
     }
 
     function irAColaConCodigo() {
       switchTab("tabCola", document.getElementById("tabBtnCola"));
       document.getElementById("buscarCola").value = ultimoCodigoGenerado;
       renderColaPublica();
+    }
+
+    function verMiOrdenGenerada() {
+      if (lastCreatedOrderObj && lastCreatedOrderObj.id) {
+        cerrarVentanaCarrito();
+        mostrarModalOrden(lastCreatedOrderObj);
+      } else if (ultimoCodigoGenerado) {
+        cerrarVentanaCarrito();
+        abrirDetalleOrdenPorCodigo(ultimoCodigoGenerado);
+      }
+    }
+
+    function verOrdenDesdeBuscador() {
+      const code = (document.getElementById("buscarCola").value || "").trim().toUpperCase();
+      if (!code) {
+        showToast(currentLang === "es" ? "Escribe un código de orden (ej. ORD-1001)." : "Enter an order code (e.g. ORD-1001).", "error");
+        return;
+      }
+      abrirDetalleOrdenPorCodigo(code);
+    }
+
+    async function abrirDetalleOrdenPorCodigo(orderId) {
+      const id = String(orderId || "").trim().toUpperCase();
+      if (!id) return;
+
+      if (lastCreatedOrderObj && lastCreatedOrderObj.id.toUpperCase() === id) {
+        mostrarModalOrden(lastCreatedOrderObj);
+      }
+
+      const d = tClient(currentLang);
+      document.getElementById("orderModalTitle").textContent = `${d.orderModalTitle}: ${id}`;
+      document.getElementById("orderModalStatusWrap").innerHTML = "";
+      if (!lastCreatedOrderObj || lastCreatedOrderObj.id.toUpperCase() !== id) {
+        document.getElementById("orderModalBody").innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(d.updatingQueue)}</p>`;
+        document.getElementById("orderDetailModalBackdrop").classList.add("open");
+      }
+
+      try {
+        const res = await callGasApi({ action: "orderDetail", id });
+        if (res && res.ok && res.order) {
+          const merged = (lastCreatedOrderObj && lastCreatedOrderObj.id.toUpperCase() === id)
+            ? Object.assign({}, lastCreatedOrderObj, res.order)
+            : res.order;
+          mostrarModalOrden(merged);
+        } else if (!lastCreatedOrderObj || lastCreatedOrderObj.id.toUpperCase() !== id) {
+          const queueFallback = colaPublica.find(q => String(q.id || "").toUpperCase() === id);
+          if (queueFallback) {
+            mostrarModalOrden(queueFallback);
+          } else {
+            document.getElementById("orderModalBody").innerHTML = `<p class="err-msg" style="font-size:13px;">${esc((res && res.error) || "Order not found.")}</p>`;
+          }
+        }
+      } catch (_) {}
+    }
+
+    function mostrarModalOrden(o) {
+      const d = tClient(currentLang);
+      const isEs = currentLang === "es";
+      ultimoCodigoGenerado = o.id || ultimoCodigoGenerado;
+      document.getElementById("orderModalTitle").textContent = `${d.orderModalTitle}: ${o.id || ""}`;
+      document.getElementById("orderModalStatusWrap").innerHTML = `<span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span>`;
+      document.getElementById("btnOrderModalQueue").textContent = d.btnViewQueue;
+      document.getElementById("btnOrderModalClose").textContent = d.orderModalClose;
+
+      const modalidadTxt = o.modalidad === "A domicilio" ? d.optDomicilio : d.optTaller;
+      const obsList = Array.isArray(o.observaciones) ? o.observaciones : [];
+      const obsHtml = obsList.length
+        ? `<div class="obs-list">${obsList.map(x => `
+            <div class="obs-item">
+              <div class="obs-meta">${esc(x.fecha_hora)} • ${esc(x.mecanico)}</div>
+              <div>${esc(x.texto)}</div>
+            </div>`).join("")}</div>`
+        : `<p style="font-size:12.5px;color:var(--muted);">${isEs ? "Sin notas del taller aún." : "No workshop notes yet."}</p>`;
+
+      document.getElementById("orderModalBody").innerHTML = `
+        <div class="order-detail-grid">
+          ${o.cliente_nombre ? `<div class="order-detail-item"><strong>${isEs ? "Cliente" : "Client"}</strong><span>${esc(o.cliente_nombre)}</span></div>` : ""}
+          <div class="order-detail-item"><strong>${isEs ? "Agenda" : "Scheduled Window"}</strong><span>${esc(o.hora_aproximada || "—")}</span></div>
+          <div class="order-detail-item"><strong>${isEs ? "Modalidad" : "Service Mode"}</strong><span>${esc(modalidadTxt)}</span></div>
+          ${o.metodo_pago ? `<div class="order-detail-item"><strong>${isEs ? "Pago" : "Payment"}</strong><span>${esc(formatPaymentLabel(o.metodo_pago, currentLang))}</span></div>` : ""}
+          ${o.precio_final ? `<div class="order-detail-item"><strong>${isEs ? "Precio / Cotización" : "Price / Quote"}</strong><span>${esc(o.precio_final)}</span></div>` : ""}
+          ${o.modelo ? `<div class="order-detail-item"><strong>${isEs ? "Vehículo" : "Vehicle"}</strong><span>${esc(o.modelo)}</span></div>` : ""}
+          ${o.placa ? `<div class="order-detail-item"><strong>${isEs ? "Placa" : "Plate"}</strong><span>${esc(o.placa)}</span></div>` : ""}
+        </div>
+        ${o.direccion_referencia ? `<div class="order-detail-item" style="margin-bottom:10px;"><strong>${isEs ? "Dirección" : "Service Address"}</strong><span>${esc(o.direccion_referencia)}</span></div>` : ""}
+        <div class="order-detail-item" style="margin-bottom:12px;">
+          <strong>${isEs ? "Servicios" : "Selected Services"}</strong>
+          <span>${esc(o.servicios || (isEs ? "Por definir en taller" : "To be determined at shop"))}</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">${isEs ? "Notas / Avance del taller" : "Workshop Notes / Progress"}</div>
+        ${obsHtml}
+      `;
+      document.getElementById("orderDetailModalBackdrop").classList.add("open");
+    }
+
+    function cerrarModalOrden() {
+      document.getElementById("orderDetailModalBackdrop").classList.remove("open");
+    }
+
+    function cerrarModalOrdenPorFondo(ev) {
+      if (ev.target && ev.target.id === "orderDetailModalBackdrop") {
+        cerrarModalOrden();
+      }
+    }
+
+    function irAColaDesdeDetalle() {
+      cerrarModalOrden();
+      irAColaConCodigo();
     }
 
     function badgeClass(estatus) {
@@ -2405,7 +3495,12 @@
     }
 
     function esc(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     async function cargarColaPublica(showLoading) {
@@ -2417,7 +3512,7 @@
       if (showLoading || !colaCargadaDesdeSheets) {
         statusEl.textContent = d.updatingQueue;
         if (!colaCargadaDesdeSheets && body) {
-          body.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`;
+          body.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`;
         }
       }
 
@@ -2440,29 +3535,658 @@
       const body = document.getElementById("colaBody");
 
       if (!colaCargadaDesdeSheets) {
-        body.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`;
+        body.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`;
         return;
       }
 
       const rows = colaPublica.filter(o => !q || String(o.id || "").toLowerCase().includes(q));
       if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="3" style="color:var(--muted);">${esc(d.emptyQueue)}</td></tr>`;
+        body.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${esc(d.emptyQueue)}</td></tr>`;
         return;
       }
 
-      body.innerHTML = rows.map(o => `
-        <tr>
-          <td><b>${esc(o.id)}</b></td>
-          <td>${esc(o.hora_aproximada)}</td>
-          <td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td>
-        </tr>
-      `).join("");
+      body.innerHTML = rows.map(o => {
+        const priceBadge = o.precio_final
+          ? `<span class="queue-price-pill">${esc(o.precio_final)}</span>`
+          : "";
+        return `
+          <tr>
+            <td><b>${esc(o.id)}</b></td>
+            <td>${esc(o.hora_aproximada)}</td>
+            <td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td>
+            <td><button type="button" class="btn btn-soft btn-sm" onclick="abrirDetalleOrdenPorCodigo('${esc(o.id)}')">${esc(d.btnRowViewOrder)}${priceBadge}</button></td>
+          </tr>
+        `;
+      }).join("");
     }
 
+    // ==================== FIDELIDAD CLIENTES & TARJETA JPG ====================
+    function renderPublicVirtualCard(c) {
+      const box = document.getElementById("publicVirtualCardContainer");
+      if (!box) return;
+      if (!c) {
+        box.innerHTML = "";
+        return;
+      }
+      const d = tClient(currentLang);
+      const isEs = currentLang === "es";
+      const sellos = Math.max(0, Math.min(6, Number(c.sellos_aceite) || 0));
+      const canjes = Math.max(0, Number(c.canjes_gratis) || 0);
+      const cicloNum = canjes + 1;
+      const enrolled = Boolean(c.en_fidelidad_aceite);
+
+      const slotsHtml = [1, 2, 3, 4, 5, 6].map(num => {
+        const filled = num <= sellos;
+        const isFree = num === 6;
+        return `
+          <div class="vc-stamp ${filled ? "filled" : ""} ${isFree ? "free-slot" : ""}">
+            <div class="vc-stamp-icon">${filled ? (isFree ? "🎁" : "🛢️") : (isFree ? "★" : num)}</div>
+            <div>${isFree ? esc(d.vcFreeSlot) : `#${num}`}</div>
+          </div>
+        `;
+      }).join("");
+
+      let bannerHtml = "";
+      if (enrolled && sellos === 5) {
+        bannerHtml = `<div class="notice-box" style="margin-top:8px;margin-bottom:8px;">${esc(d.vcNextFreeBanner)}</div>`;
+      } else if (enrolled && sellos >= 6) {
+        bannerHtml = `<div class="notice-box" style="margin-top:8px;margin-bottom:8px;background:#DCFCE7;border-color:#86EFAC;color:#166534;">${esc(d.vcFullBanner)}</div>`;
+      }
+
+      const cycleText = isEs
+        ? `Ciclo #${cicloNum}${canjes > 0 ? ` · 🎁 ${canjes} gratis canjeado(s)` : ""}`
+        : `Cycle #${cicloNum}${canjes > 0 ? ` · 🎁 ${canjes} free redeemed` : ""}`;
+
+      box.innerHTML = `
+        <div class="virtual-card">
+          <div class="vc-head">
+            <div>
+              <div class="vc-title">${esc(d.vcTitle)}</div>
+              <div class="vc-sub">${esc(d.vcSub)}</div>
+            </div>
+            <span class="vc-pill ${enrolled ? "active" : "inactive"}">${esc(enrolled ? d.vcEnrolled : d.vcNotEnrolled)}</span>
+          </div>
+          <div class="vc-meta">
+            <div><b>${esc(c.nombre)}</b> · <span style="color:#FFB996;">${esc(c.id || "")}</span> · <span style="color:#86EFAC;font-weight:800;">${esc(cycleText)}</span></div>
+            <div style="font-size:12px;color:#E5DDD5;">
+              ${esc(c.telefono || "")}${c.vehiculo ? ` · ${esc(c.vehiculo)}` : ""}${c.placa ? ` (${esc(c.placa)})` : ""}
+            </div>
+          </div>
+          <div class="vc-stamps-grid">${slotsHtml}</div>
+          ${bannerHtml}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <span style="font-size:12px;color:#FFD7C2;font-weight:700;">${sellos} / 6 · ${esc(isEs ? `Ciclo #${cicloNum}` : `Cycle #${cicloNum}`)}</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaFidelidadPublica()">${esc(d.vcDownloadJpg)}</button>
+          </div>
+          <div id="publicJpgPreviewWrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.16);">
+            <img id="publicJpgPreviewImg" alt="AKAD Loyalty Card JPG" style="width:100%;border-radius:10px;border:1px solid rgba(255,255,255,0.24);display:block;" />
+            <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+              <a id="publicJpgManualLink" class="btn btn-soft btn-sm" href="#" download="AKAD-Fidelidad.jpg">${isEs ? "Guardar imagen .JPG" : "Save .JPG Image"}</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function formatGasActionError(err, fallbackMsg) {
+      const raw = String((err && err.message) || err || "");
+      if (raw.indexOf("Acción no válida") !== -1) {
+        return currentLang === "es"
+          ? "Tu Google Apps Script activo todavía tiene el código anterior. Pega el nuevo codigo.gs en Apps Script y crea una Nueva implementación (Deploy -> New deployment) para activar el registro de tarjetas."
+          : "Your live Google Apps Script deployment is still running the old codigo.gs. Paste the updated codigo.gs in Apps Script and publish a New Deployment to enable loyalty cards.";
+      }
+      return raw || fallbackMsg;
+    }
+
+    async function registrarClientePublico(ev) {
+      ev.preventDefault();
+      const d = tClient(currentLang);
+      const btn = document.getElementById("btnRegCliente");
+      const msgEl = document.getElementById("regClienteMsg");
+      msgEl.classList.remove("err-msg");
+
+      const nombre = document.getElementById("regNombre").value.trim();
+      const region = document.getElementById("regPhoneRegion").value;
+      const rawLocal = document.getElementById("regPhoneLocal").value.trim();
+      const digitsLocal = rawLocal.replace(/\D/g, "");
+
+      if (region === "+1" && digitsLocal.length !== 10) {
+        msgEl.classList.add("err-msg");
+        msgEl.textContent = d.errPhoneUsCa;
+        return;
+      }
+      if (digitsLocal.length < 7) {
+        msgEl.classList.add("err-msg");
+        msgEl.textContent = d.errPhoneRequired;
+        return;
+      }
+
+      const telefono = `${region} ${digitsLocal}`.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const placa = document.getElementById("regPlaca").value.trim().toUpperCase();
+      const vehiculo = document.getElementById("regVehiculo").value.trim();
+      const enFidelidad = Boolean(document.getElementById("regOilLoyaltyCheck").checked);
+
+      btn.disabled = true;
+      msgEl.textContent = currentLang === "es" ? "Registrando en Google Sheets..." : "Registering in Google Sheets...";
+
+      try {
+        const res = await callGasPost({
+          action: "registerCliente",
+          nombre,
+          telefono,
+          email,
+          vehiculo,
+          placa,
+          en_fidelidad_aceite: enFidelidad
+        }, { allowGetFallback: true });
+
+        if (!res || !res.ok || !res.client) {
+          throw new Error((res && res.error) || "Error al registrar cliente.");
+        }
+
+        lastPublicClientCard = res.client;
+        renderPublicVirtualCard(res.client);
+        document.getElementById("lookupClienteInput").value = res.client.telefono || res.client.id;
+        msgEl.textContent = d.regSuccessMsg;
+        showToast(d.regSuccessMsg, "success");
+      } catch (err) {
+        msgEl.classList.add("err-msg");
+        msgEl.textContent = formatGasActionError(err, "Error al registrar.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function buscarTarjetaFidelidadPublica() {
+      const d = tClient(currentLang);
+      const q = (document.getElementById("lookupClienteInput").value || "").trim();
+      const msgEl = document.getElementById("lookupClienteMsg");
+      msgEl.classList.remove("err-msg");
+      if (!q) return;
+
+      msgEl.textContent = currentLang === "es" ? "Buscando tarjeta..." : "Searching...";
+      try {
+        const res = await callGasApi({ action: "lookupCliente", query: q });
+        if (!res || !res.ok) throw new Error((res && res.error) || "Error");
+        if (!res.found || !res.client) {
+          lastPublicClientCard = null;
+          renderPublicVirtualCard(null);
+          msgEl.classList.add("err-msg");
+          msgEl.textContent = d.lookupNotFound;
+          return;
+        }
+        lastPublicClientCard = res.client;
+        renderPublicVirtualCard(res.client);
+        msgEl.textContent = "";
+      } catch (err) {
+        msgEl.classList.add("err-msg");
+        msgEl.textContent = formatGasActionError(err, "Error al consultar tarjeta.");
+      }
+    }
+
+    function descargarTarjetaFidelidadPublica() {
+      if (lastPublicClientCard) {
+        generarTarjetaFidelidadJPG(lastPublicClientCard);
+      }
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function generarTarjetaFidelidadJPG(cliente) {
+      if (!cliente) return;
+      const sellos = Math.max(0, Math.min(6, Number(cliente.sellos_aceite) || 0));
+      const enrolled = Boolean(cliente.en_fidelidad_aceite);
+      const canjes = Number(cliente.canjes_gratis) || 0;
+      const isEs = currentLang === "es";
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 640;
+      const ctx = canvas.getContext("2d");
+
+      // Fondo oscuro premium
+      const grad = ctx.createLinearGradient(0, 0, 1080, 640);
+      grad.addColorStop(0, "#0E0E12");
+      grad.addColorStop(0.62, "#241913");
+      grad.addColorStop(1, "#4E220D");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 640);
+
+      // Borde naranja exterior
+      roundRectPath(ctx, 26, 26, 1028, 588, 28);
+      ctx.strokeStyle = "#F26522";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Barra superior marca AKAD
+      ctx.fillStyle = "#F26522";
+      ctx.font = "900 32px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText("AKAD MOBILE MECHANICS", 64, 92);
+
+      ctx.fillStyle = "#E7DFD8";
+      ctx.font = "700 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText(isEs ? "TARJETA VIRTUAL DE FIDELIDAD · CAMBIO DE ACEITE (5 + 6° GRATIS)" : "OIL CHANGE LOYALTY VIRTUAL CARD · 5 PAID + 6TH FREE", 64, 126);
+
+      // Pill de estado
+      const badgeText = enrolled
+        ? (isEs ? "ACTIVO EN FIDELIDAD ACEITE" : "OIL LOYALTY ACTIVE")
+        : (isEs ? "CLIENTE REGISTRADO" : "REGISTERED CLIENT");
+      roundRectPath(ctx, 748, 60, 270, 44, 22);
+      ctx.fillStyle = enrolled ? "#16A34A" : "#3F3F46";
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 15px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(badgeText, 883, 88);
+      ctx.textAlign = "left";
+
+      // Caja con datos del cliente
+      roundRectPath(ctx, 64, 158, 952, 126, 18);
+      ctx.fillStyle = "rgba(255,255,255,0.07)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFB996";
+      ctx.font = "800 14px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText(isEs ? "TITULAR DE LA TARJETA" : "CARDHOLDER NAME", 90, 190);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText(String(cliente.nombre || "AKAD Client").slice(0, 34), 90, 230);
+
+      ctx.fillStyle = "#E5DDD5";
+      ctx.font = "600 18px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      const subDatos = [
+        cliente.id || "",
+        cliente.telefono || "",
+        cliente.vehiculo || "",
+        cliente.placa ? `Placa: ${cliente.placa}` : ""
+      ].filter(Boolean).join("   •   ");
+      ctx.fillText(subDatos.slice(0, 74), 90, 264);
+
+      // 6 Sellos circulares (1-5 pagados + 6 GRATIS)
+      const startX = 128;
+      const gapX = 165;
+      const cy = 400;
+      const radius = 62;
+
+      for (let i = 1; i <= 6; i++) {
+        const cx = startX + (i - 1) * gapX;
+        const filled = i <= sellos;
+        const isSixth = i === 6;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        if (filled) {
+          ctx.fillStyle = isSixth ? "#16A34A" : "#F26522";
+          ctx.fill();
+          ctx.strokeStyle = isSixth ? "#86EFAC" : "#FFD7C2";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "rgba(255,255,255,0.06)";
+          ctx.fill();
+          ctx.setLineDash([7, 6]);
+          ctx.strokeStyle = isSixth ? "#FACC15" : "rgba(255,255,255,0.35)";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        ctx.textAlign = "center";
+        if (filled) {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "900 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+          ctx.fillText(isSixth ? "FREE" : "✓", cx, cy + 6);
+          ctx.font = "800 13px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+          ctx.fillText(isSixth ? (isEs ? "6° GRATIS" : "6TH FREE") : `#${i} OIL`, cx, cy + 32);
+        } else {
+          ctx.fillStyle = isSixth ? "#FDE047" : "rgba(255,255,255,0.65)";
+          ctx.font = "900 28px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+          ctx.fillText(isSixth ? "★" : String(i), cx, cy + 5);
+          ctx.font = "800 12px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+          ctx.fillText(isSixth ? (isEs ? "6° GRATIS" : "6TH FREE") : (isEs ? `VISITA ${i}` : `VISIT ${i}`), cx, cy + 30);
+        }
+      }
+
+      // Pie de tarjeta
+      ctx.textAlign = "left";
+      roundRectPath(ctx, 64, 504, 952, 74, 14);
+      ctx.fillStyle = sellos >= 5 ? "rgba(22, 163, 74, 0.22)" : "rgba(255,255,255,0.06)";
+      ctx.fill();
+
+      const cicloNum = canjes + 1;
+      let footMsg = "";
+      if (sellos >= 6) {
+        footMsg = isEs
+          ? `🏆 ¡CICLO #${cicloNum} COMPLETO (6/6)! Listo para iniciar Ciclo #${cicloNum + 1}.`
+          : `🏆 CYCLE #${cicloNum} COMPLETE (6/6)! Ready to start Cycle #${cicloNum + 1}.`;
+      } else if (sellos === 5) {
+        footMsg = isEs
+          ? `🎉 ¡5/5 COMPLETADOS (Ciclo #${cicloNum})! Tu próximo (6°) Cambio de Aceite es GRATIS.`
+          : `🎉 5/5 COMPLETED (Cycle #${cicloNum})! Your next (6th) Oil Change at AKAD is FREE!`;
+      } else {
+        footMsg = isEs
+          ? `Ciclo #${cicloNum}: ${sellos}/5 pagados (faltan ${5 - sellos} para tu 6° cambio GRATIS)${canjes > 0 ? ` · Canjes: ${canjes}` : ""}.`
+          : `Cycle #${cicloNum}: ${sellos}/5 paid (${5 - sellos} left for FREE 6th)${canjes > 0 ? ` · Redeemed: ${canjes}` : ""}.`;
+      }
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 19px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      ctx.fillText(footMsg, 90, 548);
+
+      const safeName = String(cliente.nombre || "cliente")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/gi, "-")
+        .replace(/^-|-$/g, "") || "cliente";
+      const fileName = `AKAD-Fidelidad-${safeName}-${sellos}de6.jpg`;
+
+      const triggerDownload = (hrefUrl) => {
+        const previewWrap = document.getElementById("publicJpgPreviewWrap");
+        const previewImg = document.getElementById("publicJpgPreviewImg");
+        const manualLink = document.getElementById("publicJpgManualLink");
+        if (previewWrap && previewImg && manualLink) {
+          previewImg.src = hrefUrl;
+          manualLink.href = hrefUrl;
+          manualLink.download = fileName;
+          previewWrap.style.display = "block";
+        }
+        const link = document.createElement("a");
+        link.href = hrefUrl;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(isEs ? `Tarjeta JPG lista (${sellos}/6).` : `JPG Loyalty Card ready (${sellos}/6).`, "success");
+      };
+
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const objUrl = URL.createObjectURL(blob);
+            triggerDownload(objUrl);
+          } else {
+            triggerDownload(canvas.toDataURL("image/jpeg", 0.94));
+          }
+        }, "image/jpeg", 0.94);
+      } else {
+        triggerDownload(canvas.toDataURL("image/jpeg", 0.94));
+      }
+    }
+
+    // ==================== ADMIN PANEL: CLIENTES & FIDELIDAD ====================
+    function renderTablaClientesAdmin() {
+      const body = document.getElementById("adminClientesBody");
+      if (!body) return;
+      const q = (document.getElementById("filtroClientesAdmin")?.value || "").trim().toLowerCase();
+      const rows = clientesAdmin.filter(c => {
+        const blob = `${c.id} ${c.nombre} ${c.telefono} ${c.email || ""} ${c.vehiculo || ""} ${c.placa || ""}`.toLowerCase();
+        return !q || blob.includes(q);
+      });
+
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No hay clientes registrados todavía.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map(c => {
+        const sellos = Math.max(0, Math.min(6, Number(c.sellos_aceite) || 0));
+        const canjes = Math.max(0, Number(c.canjes_gratis) || 0);
+        const cicloNum = canjes + 1;
+        const enrolled = Boolean(c.en_fidelidad_aceite);
+        const stampsButtons = [1, 2, 3, 4, 5, 6].map(num => {
+          const isChecked = num <= sellos;
+          const nextCount = isChecked && sellos === num ? num - 1 : num;
+          return `<button type="button" class="stamp-check-btn ${isChecked ? "checked" : ""} ${num === 6 ? "free-btn" : ""}" title="Marcar hasta ${num}/6" onclick="actualizarSellosClienteAdmin('${esc(c.id)}', ${nextCount})">${num === 6 ? "6°" : num}</button>`;
+        }).join("");
+
+        return `
+          <tr>
+            <td>
+              <b>${esc(c.nombre)}</b> <small style="color:var(--muted);">(${esc(c.id)})</small><br>
+              <small>${esc(c.telefono || "—")}</small>
+              ${c.vehiculo || c.placa ? `<br><small>${esc(c.vehiculo || "")} ${c.placa ? `[${esc(c.placa)}]` : ""}</small>` : ""}
+              <br><span class="shop-pill">Ciclo #${cicloNum}</span>${canjes > 0 ? ` <span class="visits-pill">${canjes} canje(s) gratis</span>` : ""}
+            </td>
+            <td>
+              <label class="check-pill-label">
+                <input type="checkbox" ${enrolled ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}', this.checked)" />
+                <span>${enrolled ? "En Fidelidad ✓" : "Inscribir"}</span>
+              </label>
+            </td>
+            <td>
+              <div><b>${sellos} / 6</b> ${sellos === 5 ? `<span class="visits-pill">¡6° GRATIS LISTO!</span>` : ""} ${sellos >= 6 ? `<span class="mode-pill">¡6/6 COMPLETO!</span>` : ""}</div>
+              <div class="admin-stamp-bar">
+                ${stampsButtons}
+                ${sellos >= 5 ? `<button type="button" class="btn btn-primary btn-sm" onclick="canjearYReiniciarCiclo('${esc(c.id)}', true)">🎁 Canjear 6° y Nuevo Ciclo</button>` : ""}
+                ${sellos > 0 ? `<button type="button" class="btn btn-soft btn-sm" onclick="canjearYReiniciarCiclo('${esc(c.id)}', false)">🔄 Reiniciar 0/6</button>` : ""}
+              </div>
+            </td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaClienteAdmin('${esc(c.id)}')">🖼️ Tarjeta JPG</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="eliminarClienteAdmin('${esc(c.id)}')">Borrar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function limpiarFormClienteAdmin() {
+      document.getElementById("admCliId").value = "";
+      document.getElementById("formAdminCliente").reset();
+      document.getElementById("admCliSellos").value = "0";
+      document.getElementById("admCliFidelidad").checked = true;
+      document.getElementById("btnGuardarCliAdmin").textContent = "+ Registrar / Actualizar Cliente";
+      document.getElementById("btnCancelarCliAdmin").style.display = "none";
+    }
+
+    function editarClienteAdmin(cliId) {
+      const c = clientesAdmin.find(x => x.id === cliId);
+      if (!c) return;
+      document.getElementById("admCliId").value = c.id;
+      document.getElementById("admCliNombre").value = c.nombre || "";
+      document.getElementById("admCliTel").value = c.telefono || "";
+      document.getElementById("admCliVehiculo").value = c.vehiculo || "";
+      document.getElementById("admCliPlaca").value = c.placa || "";
+      document.getElementById("admCliSellos").value = String(c.sellos_aceite || 0);
+      document.getElementById("admCliFidelidad").checked = Boolean(c.en_fidelidad_aceite);
+      document.getElementById("btnGuardarCliAdmin").textContent = "Guardar Cambios Cliente";
+      document.getElementById("btnCancelarCliAdmin").style.display = "inline-flex";
+      document.getElementById("adminLoyaltyBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function prellenarFidelidadDesdeOrden(orderId) {
+      const o = ordenesAdmin.find(x => x.id === orderId);
+      if (!o) return;
+      document.getElementById("admCliId").value = "";
+      document.getElementById("admCliNombre").value = o.cliente_nombre || "";
+      document.getElementById("admCliTel").value = limpiarTelefonoValido(o.cliente_telefono);
+      document.getElementById("admCliVehiculo").value = o.modelo || "";
+      document.getElementById("admCliPlaca").value = o.placa || "";
+      document.getElementById("admCliSellos").value = "1";
+      document.getElementById("admCliFidelidad").checked = true;
+      document.getElementById("btnGuardarCliAdmin").textContent = "+ Guardar en Fidelidad Aceite";
+      document.getElementById("btnCancelarCliAdmin").style.display = "inline-flex";
+      document.getElementById("adminLoyaltyBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function guardarClienteAdmin(ev) {
+      ev.preventDefault();
+      const msgEl = document.getElementById("admCliStatusMsg");
+      const btn = document.getElementById("btnGuardarCliAdmin");
+      msgEl.classList.remove("err-msg");
+
+      const id = document.getElementById("admCliId").value.trim();
+      const nombre = document.getElementById("admCliNombre").value.trim();
+      const telefono = limpiarTelefonoValido(document.getElementById("admCliTel").value);
+      const vehiculo = document.getElementById("admCliVehiculo").value.trim();
+      const placa = document.getElementById("admCliPlaca").value.trim().toUpperCase();
+      const sellos = Math.max(0, Math.min(6, parseInt(document.getElementById("admCliSellos").value || "0", 10) || 0));
+      const enFidelidad = Boolean(document.getElementById("admCliFidelidad").checked);
+
+      btn.disabled = true;
+      msgEl.textContent = "Guardando cliente en Google Sheets...";
+      try {
+        const res = await callGasPost({
+          action: "saveClienteFidelidad",
+          pin: AKAD_ADMIN_PIN,
+          id,
+          nombre,
+          telefono,
+          vehiculo,
+          placa,
+          sellos_aceite: sellos,
+          en_fidelidad_aceite: enFidelidad
+        }, { allowGetFallback: true });
+        if (!res || !res.ok) throw new Error((res && res.error) || "Error al guardar cliente.");
+        limpiarFormClienteAdmin();
+        await cargarPanelTaller();
+        msgEl.textContent = "Cliente guardado en Sheets.";
+        showToast("Cliente de fidelidad guardado.", "success");
+      } catch (err) {
+        msgEl.classList.add("err-msg");
+        msgEl.textContent = formatGasActionError(err, "Error al guardar cliente.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function toggleFidelidadClienteAdmin(cliId, checked) {
+      const c = clientesAdmin.find(x => x.id === cliId);
+      if (!c) return;
+      c.en_fidelidad_aceite = Boolean(checked);
+      renderTablaClientesAdmin();
+      try {
+        const res = await callGasPost({
+          action: "saveClienteFidelidad",
+          pin: AKAD_ADMIN_PIN,
+          id: c.id,
+          nombre: c.nombre,
+          telefono: c.telefono,
+          email: c.email || "",
+          vehiculo: c.vehiculo || "",
+          placa: c.placa || "",
+          en_fidelidad_aceite: Boolean(checked),
+          sellos_aceite: c.sellos_aceite,
+          canjes_gratis: c.canjes_gratis || 0
+        }, { allowGetFallback: true });
+        if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo actualizar.");
+        showToast(checked ? `${c.nombre} inscrito en Fidelidad Aceite.` : `Check de fidelidad desactivado para ${c.nombre}.`, "success");
+      } catch (err) {
+        showToast(err.message || "Error al actualizar check.", "error");
+        await cargarPanelTaller();
+      }
+    }
+
+    async function actualizarSellosClienteAdmin(cliId, newCount) {
+      const c = clientesAdmin.find(x => x.id === cliId);
+      if (!c) return;
+      const sellos = Math.max(0, Math.min(6, Number(newCount) || 0));
+      c.sellos_aceite = sellos;
+      if (sellos > 0) c.en_fidelidad_aceite = true;
+      renderTablaClientesAdmin();
+
+      try {
+        const res = await callGasPost({
+          action: "saveClienteFidelidad",
+          pin: AKAD_ADMIN_PIN,
+          id: c.id,
+          nombre: c.nombre,
+          telefono: c.telefono,
+          email: c.email || "",
+          vehiculo: c.vehiculo || "",
+          placa: c.placa || "",
+          en_fidelidad_aceite: c.en_fidelidad_aceite,
+          sellos_aceite: sellos,
+          canjes_gratis: c.canjes_gratis || 0
+        }, { allowGetFallback: true });
+        if (!res || !res.ok) throw new Error((res && res.error) || "Error al guardar sello.");
+        showToast(`${c.nombre}: ${sellos}/6 sellos guardados.`, "success");
+      } catch (err) {
+        showToast(err.message || "Error al actualizar sellos.", "error");
+        await cargarPanelTaller();
+      }
+    }
+
+    async function canjearYReiniciarCiclo(cliId, sumarCanje) {
+      const c = clientesAdmin.find(x => x.id === cliId);
+      if (!c) return;
+      const isRedeem = sumarCanje !== false;
+      const nextCycle = (Number(c.canjes_gratis) || 0) + (isRedeem ? 2 : 1);
+      const ok = await openConfirmModal(
+        isRedeem ? "Canjear 6° cambio gratis" : "Reiniciar ciclo de fidelidad",
+        isRedeem
+          ? `¿Registrar el canje del 6° cambio de aceite gratis para ${c.nombre} e iniciar su Ciclo #${nextCycle} en 0/6?`
+          : `¿Reiniciar la tarjeta de ${c.nombre} a 0/6 para comenzar de nuevo el club de fidelidad?`,
+        isRedeem ? "Sí, canjear y nuevo ciclo" : "Sí, reiniciar a 0/6"
+      );
+      if (!ok) return;
+
+      try {
+        const res = await callGasPost({
+          action: "resetCicloFidelidad",
+          pin: AKAD_ADMIN_PIN,
+          id: c.id,
+          sumar_canje: isRedeem
+        }, { allowGetFallback: true });
+        if (!res || !res.ok) throw new Error((res && res.error) || "Error al reiniciar ciclo.");
+        await cargarPanelTaller();
+        showToast(
+          isRedeem
+            ? `Canje registrado para ${c.nombre}. Ciclo #${nextCycle} iniciado (0/6).`
+            : `Tarjeta de ${c.nombre} reiniciada a 0/6.`,
+          "success"
+        );
+      } catch (err) {
+        showToast(formatGasActionError(err, "Error al reiniciar ciclo."), "error");
+      }
+    }
+
+    function descargarTarjetaClienteAdmin(cliId) {
+      const c = clientesAdmin.find(x => x.id === cliId);
+      if (c) generarTarjetaFidelidadJPG(c);
+    }
+
+    async function eliminarClienteAdmin(cliId) {
+      const c = clientesAdmin.find(x => x.id === cliId);
+      if (!c) return;
+      const ok = await openConfirmModal(
+        "Eliminar cliente",
+        `¿Eliminar a ${c.nombre} (${c.id}) del registro de fidelidad en Google Sheets?`,
+        "Eliminar cliente"
+      );
+      if (!ok) return;
+
+      try {
+        const res = await callGasPost({ action: "deleteCliente", pin: AKAD_ADMIN_PIN, id: cliId }, { allowGetFallback: true });
+        if (!res || !res.ok) throw new Error((res && res.error) || "No se pudo eliminar.");
+        await cargarPanelTaller();
+        showToast("Cliente eliminado de Google Sheets.", "success");
+      } catch (err) {
+        showToast(err.message || "Error al eliminar cliente.", "error");
+      }
+    }
+
+    // ==================== ADMIN PANEL: ÓRDENES & SERVICIOS ====================
     async function cargarPanelTaller() {
       const statusEl = document.getElementById("tallerStatusMsg");
       statusEl.classList.remove("err-msg");
-      statusEl.textContent = "Cargando órdenes desde Google Sheets...";
+      statusEl.textContent = "Cargando datos desde Google Sheets...";
 
       try {
         const res = await callGasApi({ action: "adminList", pin: AKAD_ADMIN_PIN });
@@ -2474,10 +4198,11 @@
           cliente_telefono: limpiarTelefonoValido(o.cliente_telefono)
         }));
 
-        if (Array.isArray(res.services) && res.services.length > 0) {
-          servicesCatalog = res.services;
-          renderServicesCatalog();
-        }
+        clientesAdmin = Array.isArray(res.clients) ? res.clients : [];
+
+        servicesCatalog = mergeServicesWithDefaults(res.services);
+        renderServicesCatalog();
+
         if (res.config && typeof res.config === "object") {
           if (res.config.akad_email) {
             akadEmailConfig = res.config.akad_email;
@@ -2491,6 +4216,7 @@
 
         statusEl.textContent = "";
         renderAdminServicesList();
+        renderTablaClientesAdmin();
         renderTablaTaller();
 
         if (ordenActivaId) {
@@ -2507,35 +4233,60 @@
     async function borrarOrdenPermanente(id) {
       const targetId = String(id || "").trim();
       if (!targetId) return;
-      if (!confirm(`¿Borrar permanentemente el pedido ${targetId} de Google Sheets? Esta acción no se puede deshacer.`)) {
-        return;
-      }
+
+      const confirmed = await openConfirmModal(
+        "Borrar pedido permanentemente",
+        `¿Borrar permanentemente el pedido ${targetId} de Google Sheets? Esta acción no se puede deshacer.`,
+        "Sí, borrar pedido"
+      );
+      if (!confirmed) return;
 
       const statusEl = document.getElementById("tallerStatusMsg");
+      const editorMsgEl = document.getElementById("editorStatusMsg");
       statusEl.classList.remove("err-msg");
       statusEl.textContent = `Eliminando ${targetId} en Google Sheets...`;
+      if (editorMsgEl) {
+        editorMsgEl.classList.remove("err-msg");
+        editorMsgEl.textContent = `Eliminando ${targetId}...`;
+      }
 
       try {
         const res = await callGasPost({
           action: "deleteTurno",
           pin: AKAD_ADMIN_PIN,
           id: targetId
-        });
+        }, { allowGetFallback: true });
 
         if (!res || !res.ok) {
           throw new Error((res && res.error) || "No se pudo borrar el pedido en Google Sheets.");
         }
 
-        if (ordenActivaId === targetId) {
+        ordenesAdmin = ordenesAdmin.filter(o => String(o.id || "").trim().toUpperCase() !== targetId.toUpperCase());
+        if (Array.isArray(res.queue)) {
+          colaPublica = res.queue.slice();
+          colaCargadaDesdeSheets = true;
+          renderColaPublica();
+        }
+        if (ordenActivaId && ordenActivaId.toUpperCase() === targetId.toUpperCase()) {
           cerrarEditor();
         }
+        renderTablaTaller();
 
         await cargarPanelTaller();
         await cargarColaPublica(false);
-        statusEl.textContent = `Pedido ${targetId} eliminado permanentemente de Google Sheets.`;
+
+        const okMsg = `Pedido ${targetId} eliminado permanentemente de Google Sheets.`;
+        statusEl.textContent = okMsg;
+        showToast(okMsg, "success");
       } catch (err) {
+        const errMsg = err.message || "Error al borrar el pedido.";
         statusEl.classList.add("err-msg");
-        statusEl.textContent = err.message || "Error al borrar el pedido.";
+        statusEl.textContent = errMsg;
+        if (editorMsgEl) {
+          editorMsgEl.classList.add("err-msg");
+          editorMsgEl.textContent = errMsg;
+        }
+        showToast(errMsg, "error");
       }
     }
 
@@ -2595,7 +4346,7 @@
         const dirRef = o.direccion_referencia || "";
         const telMostrar = limpiarTelefonoValido(o.cliente_telefono);
         const matchEst = est === "TODOS" || o.estatus === est;
-        const blob = `${o.id} ${o.cliente_nombre} ${telMostrar} ${o.modelo} ${o.placa} ${o.modalidad || ""} ${dirRef} ${o.servicios || ""}`.toLowerCase();
+        const blob = `${o.id} ${o.cliente_nombre} ${telMostrar} ${o.modelo} ${o.placa} ${o.modalidad || ""} ${dirRef} ${o.servicios || ""} ${o.metodo_pago || ""}`.toLowerCase();
         return matchEst && (!q || blob.includes(q));
       });
 
@@ -2627,7 +4378,8 @@
               ${waNum ? `<br><a class="btn-wa-mini" href="https://wa.me/${waNum}?text=${msgWa}" target="_blank" rel="noopener noreferrer">WhatsApp (+${waNum})</a>` : ""}
             </td>
             <td>
-              <div><b>Pago:</b> <b>${esc(pago)}</b></div>
+              <div><b>Pago:</b> <b>${esc(formatPaymentLabel(pago, "es"))}</b></div>
+              ${o.precio_final ? `<div><b>Precio:</b> <span class="visits-pill">${esc(o.precio_final)}</span></div>` : ""}
               <div><span class="${modalidad === "A domicilio" ? "mode-pill" : "shop-pill"}">${esc(modalidad)}</span></div>
               ${modalidad === "A domicilio" && dirRef ? `<div><small><b>Dirección:</b> ${esc(dirRef)}</small></div>` : ""}
               <small>${esc(serviciosMostrar)}</small>
@@ -2637,11 +4389,14 @@
               <small>Placa: ${esc(o.placa || "—")}</small>
             </td>
             <td><span class="${badgeClass(o.estatus)}">${esc(o.estatus)}</span></td>
-            <td style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" type="button" onclick="abrirEditor('${esc(o.id)}')">Editar</button>
-              <button class="btn btn-soft btn-sm" type="button" onclick="verHistorial('${esc(o.id)}')">Historial</button>
-              <a class="btn btn-sms btn-sm" href="sms:+1${AKAD_SMS_NUMBER}?body=${msgSms}">SMS</a>
-              <button class="btn btn-danger btn-sm" type="button" onclick="borrarOrdenPermanente('${esc(o.id)}')">Borrar</button>
+            <td>
+              <div class="action-btns">
+                <button class="btn btn-primary btn-sm" type="button" onclick="abrirEditor('${esc(o.id)}')">Editar</button>
+                <button class="btn btn-soft btn-sm" type="button" onclick="verHistorial('${esc(o.id)}')">Historial</button>
+                <button class="btn btn-soft btn-sm" type="button" onclick="prellenarFidelidadDesdeOrden('${esc(o.id)}')">🛢️ Fidelidad</button>
+                <a class="btn btn-sms btn-sm" href="sms:+1${AKAD_SMS_NUMBER}?body=${msgSms}">SMS</a>
+                <button class="btn btn-danger btn-sm" type="button" onclick="borrarOrdenPermanente('${esc(o.id)}')">Borrar</button>
+              </div>
             </td>
           </tr>
         `;
@@ -2658,6 +4413,7 @@
       document.getElementById("editPlaca").value = o.placa || "";
       document.getElementById("editEstatus").value = STATUS_KEYS.includes(o.estatus) ? o.estatus : "En fila";
       document.getElementById("editHora").value = o.hora_aproximada || "";
+      document.getElementById("editPrecioFinal").value = o.precio_final || "";
       document.getElementById("editorStatusMsg").textContent = "";
       document.getElementById("editorOrdenBox").style.display = "block";
       renderObservaciones(o);
@@ -2679,6 +4435,7 @@
       const placa = document.getElementById("editPlaca").value.trim().toUpperCase();
       const estatus = document.getElementById("editEstatus").value;
       const hora_aproximada = document.getElementById("editHora").value.trim();
+      const precio_final = document.getElementById("editPrecioFinal").value.trim();
 
       btn.disabled = true;
       statusEl.textContent = "Guardando en Google Sheets...";
@@ -2692,16 +4449,19 @@
           modelo,
           placa,
           estatus,
-          hora_aproximada
-        });
+          hora_aproximada,
+          precio_final
+        }, { allowGetFallback: true });
 
         if (!res || !res.ok) throw new Error((res && res.error) || "Error al guardar.");
         statusEl.textContent = "Guardado en Google Sheets.";
         await cargarPanelTaller();
         await cargarColaPublica(false);
+        showToast("Orden actualizada en Google Sheets.", "success");
       } catch (err) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || "Error al guardar.";
+        showToast(statusEl.textContent, "error");
       } finally {
         btn.disabled = false;
       }
@@ -2727,7 +4487,7 @@
           orden_id: ordenActivaId,
           mecanico,
           texto
-        });
+        }, { allowGetFallback: true });
 
         if (!res || !res.ok) throw new Error((res && res.error) || "Error al agregar observación.");
         document.getElementById("obsTexto").value = "";
@@ -2788,6 +4548,7 @@
 
     configurarRangoFechaAgenda();
     onPhoneRegionChange();
+    onRegPhoneRegionChange();
     applySavedLogo();
     populateAdminStatusSelects();
     applyTranslations();
