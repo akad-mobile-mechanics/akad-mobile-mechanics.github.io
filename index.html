@@ -16,7 +16,7 @@
       --danger: #B91C1C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: #F5F2EE; min-height: 100vh; padding: 18px 14px 88px; }
+    body { background: var(--bg); color: #F5F2EE; min-height: 100vh; padding: 18px 14px 140px; }
     .wrap { max-width: 1140px; margin: 0 auto; }
 
     .topbar {
@@ -292,6 +292,25 @@
     }
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: #FFF; }
 
+    .cover-preview-wrap {
+      display: none;
+      margin-bottom: 12px;
+      background: #FFF;
+      border: 1.5px dashed var(--accent);
+      border-radius: 12px;
+      padding: 10px;
+      align-items: center;
+      gap: 12px;
+    }
+    .cover-preview-wrap.visible { display: flex; }
+    .cover-preview-wrap img {
+      width: 112px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
     .domicilio-box {
       display: none;
       margin-top: 4px;
@@ -488,15 +507,22 @@
     .status-msg { font-size: 12.5px; font-weight: 700; margin-top: 8px; color: var(--muted); }
     .err-msg { color: var(--danger); }
 
-    .floating-wa {
+    /* PILA FLOTANTE: WHATSAPP ARRIBA Y CARRITO DE PROGRAMACIÓN DEBAJO */
+    .floating-stack {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 18px;
+      bottom: 18px;
       z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .floating-wa {
       background: #25D366;
       color: #FFF;
       border-radius: 999px;
-      padding: 12px 16px;
+      padding: 11px 16px;
       font-size: 13.5px;
       font-weight: 800;
       text-decoration: none;
@@ -505,8 +531,51 @@
       gap: 8px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
       border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.16s ease, background 0.16s ease;
     }
     .floating-wa:hover { background: #1FB858; transform: translateY(-2px); }
+
+    .floating-cart-btn {
+      background: linear-gradient(135deg, #FF7A1A 0%, var(--accent) 55%, #D9480F 100%);
+      color: #FFF;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 28px rgba(242, 101, 34, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .floating-cart-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(242, 101, 34, 0.72);
+    }
+    .floating-cart-btn.has-items {
+      animation: cartPulse 2s infinite;
+    }
+    .floating-cart-badge {
+      background: #FFF;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 900;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes cartPulse {
+      0% { box-shadow: 0 0 0 0 rgba(242, 101, 34, 0.72), 0 12px 26px rgba(0, 0, 0, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(242, 101, 34, 0), 0 12px 26px rgba(0, 0, 0, 0.4); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 101, 34, 0), 0 12px 26px rgba(0, 0, 0, 0.4); }
+    }
   </style>
 </head>
 <body>
@@ -554,9 +623,6 @@
       <div class="card-light">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
           <h2 style="margin-bottom:0;" id="tServicesTitle">AKAD Services</h2>
-          <button class="btn btn-primary btn-sm" type="button" id="btnOpenCartWindow" onclick="abrirVentanaCarrito()">
-            🛒 <span id="tOpenCartLabel">Cart &amp; Schedule</span> (<span id="topCartCount">0</span>)
-          </button>
         </div>
 
         <div class="info-strip">
@@ -665,11 +731,11 @@
                   <input type="number" id="srvPrice" min="0" step="1" placeholder="Ej. 75" />
                 </div>
                 <div class="field">
-                  <label for="srvImageFile">Subir foto desde dispositivo</label>
+                  <label for="srvImageFile">Adjuntar foto de portada desde tu dispositivo</label>
                   <input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" />
                 </div>
                 <div class="field">
-                  <label for="srvImageUrl">O pegar URL de foto (opcional)</label>
+                  <label for="srvImageUrl">O pegar URL de foto de portada (opcional)</label>
                   <input type="text" id="srvImageUrl" placeholder="https://..." oninput="onSrvImageUrlChange()" />
                 </div>
                 <div class="field">
@@ -689,6 +755,16 @@
                   <input type="text" id="srvEsDesc" required />
                 </div>
               </div>
+
+              <div class="cover-preview-wrap" id="srvCoverPreviewWrap">
+                <img id="srvCoverPreviewImg" alt="Vista previa de portada" />
+                <div style="flex:1;font-size:12.5px;">
+                  <b>Vista previa de la foto de portada seleccionada</b>
+                  <div style="color:var(--muted);margin-top:2px;">Esta imagen aparecerá en la tarjeta y en el detalle del servicio.</div>
+                  <button type="button" class="btn btn-soft btn-sm" style="margin-top:6px;" onclick="quitarFotoPortadaAdmin()">Quitar foto</button>
+                </div>
+              </div>
+
               <div class="field">
                 <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);">
                   <input type="checkbox" id="srvMobileDelivery" style="width:auto;" />
@@ -730,9 +806,12 @@
           </div>
 
           <div class="editor-box" id="editorOrdenBox">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
               <h3 style="font-size:15px;font-weight:800;">Editando Orden: <span id="editOrdenId"></span></h3>
-              <button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-danger btn-sm" type="button" onclick="borrarOrdenPermanente(ordenActivaId)">Borrar permanentemente</button>
+                <button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button>
+              </div>
             </div>
 
             <div class="grid-2">
@@ -930,10 +1009,19 @@
     </div>
   </div>
 
-  <a id="floatingWaBtn" class="floating-wa" href="https://wa.me/13219146552" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-    <span>💬</span>
-    <span id="floatingWaLabel">WhatsApp</span>
-  </a>
+  <!-- BOTÓN FLOTANTE DE WHATSAPP Y CARRITO DE PROGRAMACIÓN DEBAJO -->
+  <div class="floating-stack">
+    <a id="floatingWaBtn" class="floating-wa" href="https://wa.me/13219146552" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <span>💬</span>
+      <span id="floatingWaLabel">WhatsApp</span>
+    </a>
+
+    <button type="button" id="floatingCartBtn" class="floating-cart-btn" onclick="abrirVentanaCarrito()">
+      <span>🛒</span>
+      <span id="tOpenCartLabel">Cart &amp; Schedule</span>
+      <span class="floating-cart-badge" id="floatingCartCount">0</span>
+    </button>
+  </div>
 
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbyg3wEgSSW5V-MrYnZv7BA0v9JFlrhDbB4E3rwl4Ii5sYSLJk3FMH68zWFVlPKr6H75/exec";
@@ -1253,6 +1341,27 @@
       });
     }
 
+    function actualizarVistaPreviaPortada(src) {
+      const wrap = document.getElementById("srvCoverPreviewWrap");
+      const img = document.getElementById("srvCoverPreviewImg");
+      if (!wrap || !img) return;
+      if (src) {
+        img.src = src;
+        wrap.classList.add("visible");
+      } else {
+        img.removeAttribute("src");
+        wrap.classList.remove("visible");
+      }
+    }
+
+    function quitarFotoPortadaAdmin() {
+      document.getElementById("srvImageData").value = "";
+      document.getElementById("srvImageUrl").value = "";
+      const fileEl = document.getElementById("srvImageFile");
+      if (fileEl) fileEl.value = "";
+      actualizarVistaPreviaPortada("");
+    }
+
     function onPhoneRegionChange() {
       const region = document.getElementById("cliPhoneRegion")?.value || "+1";
       const input = document.getElementById("cliPhoneLocal");
@@ -1285,8 +1394,11 @@
     }
 
     function updateCartCounters() {
-      const topEl = document.getElementById("topCartCount");
-      if (topEl) topEl.textContent = String(cartItems.length);
+      const count = cartItems.length;
+      const badgeEl = document.getElementById("floatingCartCount");
+      const btnEl = document.getElementById("floatingCartBtn");
+      if (badgeEl) badgeEl.textContent = String(count);
+      if (btnEl) btnEl.classList.toggle("has-items", count > 0);
     }
 
     function abrirVentanaCarrito() {
@@ -1372,12 +1484,13 @@
       const statusEl = document.getElementById("srvAdminStatusMsg");
       if (!file) return;
       statusEl.classList.remove("err-msg");
-      statusEl.textContent = "Optimizando foto...";
+      statusEl.textContent = "Optimizando foto de portada...";
       try {
         const dataUrl = await comprimirImagenDataUrl(file, 640, 420, 0.78);
         document.getElementById("srvImageData").value = dataUrl;
         document.getElementById("srvImageUrl").value = "";
-        statusEl.textContent = "Foto lista para guardar.";
+        actualizarVistaPreviaPortada(dataUrl);
+        statusEl.textContent = "Foto de portada lista para guardar.";
       } catch (_) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = "No se pudo procesar la foto.";
@@ -1390,6 +1503,9 @@
         document.getElementById("srvImageData").value = urlVal;
         const fileEl = document.getElementById("srvImageFile");
         if (fileEl) fileEl.value = "";
+        actualizarVistaPreviaPortada(urlVal);
+      } else {
+        actualizarVistaPreviaPortada(document.getElementById("srvImageData").value || "");
       }
     }
 
@@ -1399,6 +1515,7 @@
       document.getElementById("formServicioAdmin").reset();
       document.getElementById("srvEmoji").value = "🔧";
       document.getElementById("srvMobileDelivery").checked = false;
+      actualizarVistaPreviaPortada("");
       document.getElementById("srvFormHeading").textContent = "Crear Nuevo Servicio en AKAD Services";
       document.getElementById("btnGuardarServicio").textContent = "+ Crear Servicio";
       document.getElementById("btnCancelarEdicionSrv").style.display = "none";
@@ -1415,6 +1532,7 @@
       document.getElementById("srvImageUrl").value = srv.image && !isDataUrl ? srv.image : "";
       const fileEl = document.getElementById("srvImageFile");
       if (fileEl) fileEl.value = "";
+      actualizarVistaPreviaPortada(srv.image || "");
       document.getElementById("srvEnTitle").value = srv.enTitle || "";
       document.getElementById("srvEsTitle").value = srv.esTitle || "";
       document.getElementById("srvEnDesc").value = srv.enDesc || "";
@@ -1485,7 +1603,7 @@
         price: hasValidPrice ? parsedPrice : null,
         badgeType: prev && prev.badgeType === "loyalty" && !hasValidPrice ? "loyalty" : (hasValidPrice ? "price" : "service"),
         mobileDelivery: esDomicilio,
-        image: chosenImg || (prev && prev.image) || fallbackImg,
+        image: chosenImg || fallbackImg,
         enTitle,
         esTitle,
         enDesc,
@@ -2206,7 +2324,7 @@
         }
 
         if (Array.isArray(res.queue)) {
-          colaPublica = res.queue.length ? fusionarConOrdenesLocales(res.queue) : [];
+          colaPublica = res.queue.slice();
           guardarCacheCola(colaPublica);
           renderColaPublica();
         }
@@ -2385,26 +2503,6 @@
       return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function fusionarConOrdenesLocales(remoteList) {
-      const baseList = Array.isArray(remoteList) ? remoteList : [];
-      const map = new Map();
-      baseList.forEach(item => {
-        if (item && item.id) map.set(item.id, Object.assign({}, item));
-      });
-      if (baseList.length > 0) {
-        Object.entries(ordersMeta || {}).forEach(([id, meta]) => {
-          if (!map.has(id) && meta && (meta.hora_aproximada || meta.estatus)) {
-            map.set(id, {
-              id,
-              hora_aproximada: meta.hora_aproximada || "",
-              estatus: meta.estatus || "En fila"
-            });
-          }
-        });
-      }
-      return Array.from(map.values());
-    }
-
     async function cargarColaPublica(showLoading) {
       const d = tClient(currentLang);
       const statusEl = document.getElementById("colaStatusMsg");
@@ -2416,7 +2514,7 @@
         const res = await callGasApi({ action: "queue" });
         if (!res || !res.ok) throw new Error((res && res.error) || d.errQueue);
         const remoteQueue = Array.isArray(res.queue) ? res.queue : [];
-        colaPublica = remoteQueue.length ? fusionarConOrdenesLocales(remoteQueue) : [];
+        colaPublica = remoteQueue.slice();
         guardarCacheCola(colaPublica);
         renderColaPublica();
         statusEl.textContent = "";
@@ -2446,36 +2544,6 @@
       `).join("");
     }
 
-    function fusionarOrdenesAdmin(remoteOrders) {
-      const baseOrders = Array.isArray(remoteOrders) ? remoteOrders : [];
-      const byId = new Map();
-      baseOrders.forEach(o => {
-        if (o && o.id) {
-          byId.set(o.id, Object.assign({}, o));
-        }
-      });
-      if (baseOrders.length > 0) {
-        Object.entries(ordersMeta || {}).forEach(([id, meta]) => {
-          if (!byId.has(id) && meta) {
-            byId.set(id, {
-              id,
-              cliente_nombre: meta.cliente_nombre || "Cliente",
-              cliente_telefono: meta.cliente_telefono || "",
-              hora_aproximada: meta.hora_aproximada || "",
-              modelo: meta.modelo || "",
-              placa: meta.placa || "",
-              estatus: meta.estatus || "En fila",
-              modalidad: meta.modalidad || "En taller",
-              direccion_referencia: meta.direccionRef || "",
-              metodo_pago: meta.pago || "POS",
-              observaciones: []
-            });
-          }
-        });
-      }
-      return Array.from(byId.values());
-    }
-
     async function cargarPanelTaller() {
       const statusEl = document.getElementById("tallerStatusMsg");
       statusEl.classList.remove("err-msg");
@@ -2486,7 +2554,7 @@
         if (!res || !res.ok) {
           throw new Error((res && res.error) || "No se pudieron cargar las órdenes.");
         }
-        ordenesAdmin = fusionarOrdenesAdmin(res.orders);
+        ordenesAdmin = Array.isArray(res.orders) ? res.orders.slice() : [];
         if (Array.isArray(res.services) && res.services.length > 0) {
           servicesCatalog = res.services;
           guardarServicesCatalog();
@@ -2499,10 +2567,54 @@
         if (ordenActivaId) {
           const updated = ordenesAdmin.find(x => x.id === ordenActivaId);
           if (updated) renderObservaciones(updated);
+          else cerrarEditor();
         }
       } catch (err) {
         statusEl.classList.add("err-msg");
         statusEl.textContent = err.message || "Error al cargar el panel.";
+      }
+    }
+
+    async function borrarOrdenPermanente(id) {
+      const targetId = String(id || "").trim();
+      if (!targetId) return;
+      if (!confirm(`¿Borrar permanentemente el pedido ${targetId} de la cola y de Google Sheets? Esta acción no se puede deshacer.`)) {
+        return;
+      }
+
+      const statusEl = document.getElementById("tallerStatusMsg");
+      statusEl.classList.remove("err-msg");
+      statusEl.textContent = `Eliminando ${targetId} permanentemente...`;
+
+      try {
+        const res = await callGasPost({
+          action: "deleteTurno",
+          pin: AKAD_ADMIN_PIN,
+          id: targetId
+        });
+
+        if (!res || !res.ok) {
+          throw new Error((res && res.error) || "No se pudo borrar el pedido.");
+        }
+
+        if (ordersMeta[targetId]) {
+          delete ordersMeta[targetId];
+          guardarOrdersMeta();
+        }
+        ordenesAdmin = ordenesAdmin.filter(o => o.id !== targetId);
+        colaPublica = colaPublica.filter(o => o.id !== targetId);
+        guardarCacheCola(colaPublica);
+
+        if (ordenActivaId === targetId) {
+          cerrarEditor();
+        }
+
+        renderTablaTaller();
+        renderColaPublica();
+        statusEl.textContent = `Pedido ${targetId} borrado permanentemente.`;
+      } catch (err) {
+        statusEl.classList.add("err-msg");
+        statusEl.textContent = err.message || "Error al borrar el pedido.";
       }
     }
 
@@ -2617,6 +2729,7 @@
               <button class="btn btn-primary btn-sm" type="button" onclick="abrirEditor('${esc(o.id)}')">Editar</button>
               <button class="btn btn-soft btn-sm" type="button" onclick="verHistorial('${esc(o.id)}')">Historial</button>
               <a class="btn btn-sms btn-sm" href="sms:+1${AKAD_SMS_NUMBER}?body=${msgSms}">SMS</a>
+              <button class="btn btn-danger btn-sm" type="button" onclick="borrarOrdenPermanente('${esc(o.id)}')">Borrar</button>
             </td>
           </tr>
         `;
