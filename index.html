@@ -97,7 +97,6 @@
     .info-chip strong { display: block; font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
     .info-chip span, .info-chip a { font-weight: 700; color: var(--ink); text-decoration: none; }
     .info-chip a:hover { color: var(--accent-dark); text-decoration: underline; }
-    .chip-sublink { display: inline-block; margin-left: 8px; font-size: 11.5px; color: var(--accent-dark) !important; }
 
     .loyalty-promo-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -407,8 +406,7 @@
         </div>
 
         <div class="info-strip">
-          <div class="info-chip"><strong id="tHoursLabel">Business Hours</strong><span id="tHoursValue">Mon – Sat · 8:30 AM – 6:00 PM</span></div>
-          <div class="info-chip"><strong id="tPhoneInfoLabel">Phone / SMS</strong><span>+1 321 9146552</span><a class="chip-sublink" id="tSmsChipLink" href="sms:+13219146552">SMS (3219146552)</a></div>
+          <div class="info-chip"><strong id="tHoursLabel">Business Hours</strong><span id="tHoursValue">Mon – Sat · 8:00 AM – 6:30 PM</span></div>
           <div class="info-chip"><strong id="tEmailInfoLabel">Email</strong><span id="tEmailInfoValue">akadmechanics@gmail.com</span></div>
           <div class="info-chip"><strong id="tLocationInfoLabel">Location</strong><a id="tLocationChipLink" href="https://maps.app.goo.gl/8nC92cRb75KRz2Sa7" target="_blank" rel="noopener noreferrer">Open in Google Maps 📍</a></div>
         </div>
@@ -416,7 +414,7 @@
         <div class="loyalty-promo-banner">
           <div>
             <strong id="tLoyaltyBannerTitle">🛢️ Oil Change Loyalty Club — Buy 5, Get the 6th FREE!</strong>
-            <p id="tLoyaltyBannerDesc">Register as an AKAD client, track your 6-stamp virtual card, and download your JPG loyalty card anytime.</p>
+            <p id="tLoyaltyBannerDesc">Register as an AKAD client, track your 6-stamp virtual card, and download your JPG card anytime. Rule: all oil &amp; supplies must be provided by the shop (no customer-supplied parts).</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btnBannerLoyalty" onclick="switchTab('tabFidelidad', document.getElementById('tabBtnFidelidad'))">Register / View My Card</button>
         </div>
@@ -472,7 +470,7 @@
         <div class="loyalty-grid">
           <div class="loyalty-subcard">
             <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;" id="tRegCardTitle">Register as an AKAD Client</h3>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;" id="tRegCardDesc">Create your client profile and join our Oil Change Loyalty Program: complete 5 oil changes and your 6th is completely FREE. Providing your License Plate or WhatsApp number is required.</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;" id="tRegCardDesc">Create your client profile and join our Oil Change Loyalty Program: complete 5 oil changes and your 6th is completely FREE. Program rule: customers cannot bring their own oil, filter, or supplies—everything must be provided by AKAD. Providing your License Plate or WhatsApp number is required.</p>
             <form id="formRegistroCliente" onsubmit="registrarClientePublico(event)">
               <div class="field"><label for="regNombre" id="lblRegNombre">Full Name *</label><input type="text" id="regNombre" required /></div>
               <div class="field">
@@ -782,7 +780,7 @@
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <div>
                   <h3 style="font-size:15px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;gap:7px;" id="admFidelidadTitle"><span class="oil-engine-slot" data-size="22"></span> Clientes &amp; Check Fidelidad Cambio de Aceite (5 + 6° Gratis)</h3>
-                  <span style="font-size:12px;color:var(--muted);">Obligatorio registrar WhatsApp o Placa. Marca el check, suma sellos 1–6 y genera la tarjeta virtual .JPG.</span>
+                  <span style="font-size:12px;color:var(--muted);">Obligatorio registrar WhatsApp o Placa. Marca el check, suma sellos 1–6 y genera la tarjeta virtual .JPG. Regla: todo lo aporta el taller.</span>
                 </div>
               </div>
 
@@ -992,11 +990,11 @@
 
           <div class="grid-2">
             <div class="field"><label for="cliFecha" id="lblFecha">Preferred date (Mon – Sat) *</label><input type="date" id="cliFecha" required onchange="onFechaChange()" /></div>
-            <div class="field"><label for="cliFranja" id="lblFranja">Service hour window (8:30 AM – 6:00 PM) *</label><select id="cliFranja" required></select></div>
+            <div class="field"><label for="cliFranja" id="lblFranja">Service hour window (8:00 AM – 6:30 PM) *</label><select id="cliFranja" required></select></div>
           </div>
 
           <div class="time-closed-alert" id="timeClosedAlert"></div>
-          <div class="notice-box" id="tTimeNotice">Open Monday to Saturday, 8:30 AM – 6:00 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.</div>
+          <div class="notice-box" id="tTimeNotice">Open Monday to Saturday, 8:00 AM – 6:30 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.</div>
 
           <div class="grid-2" style="margin-top:12px;">
             <div class="field">
@@ -1095,15 +1093,15 @@
     ];
 
     const BUSINESS_TIME_SLOTS = [
-      { value: "8:30 AM - 9:30 AM", startMin: 510, endMin: 570 },
-      { value: "9:30 AM - 10:30 AM", startMin: 570, endMin: 630 },
-      { value: "10:30 AM - 11:30 AM", startMin: 630, endMin: 690 },
-      { value: "11:30 AM - 12:30 PM", startMin: 690, endMin: 750 },
-      { value: "12:30 PM - 1:30 PM", startMin: 750, endMin: 810 },
-      { value: "1:30 PM - 2:30 PM", startMin: 810, endMin: 870 },
-      { value: "2:30 PM - 3:30 PM", startMin: 870, endMin: 930 },
-      { value: "3:30 PM - 4:30 PM", startMin: 930, endMin: 990 },
-      { value: "4:30 PM - 6:00 PM", startMin: 990, endMin: 1080 }
+      { value: "8:00 AM - 10:00 AM", startMin: 480, endMin: 600 },
+      { value: "10:00 AM - 11:00 AM", startMin: 600, endMin: 660 },
+      { value: "11:00 AM - 12:00 PM", startMin: 660, endMin: 720 },
+      { value: "12:00 PM - 1:00 PM", startMin: 720, endMin: 780 },
+      { value: "1:00 PM - 2:00 PM", startMin: 780, endMin: 840 },
+      { value: "2:00 PM - 3:00 PM", startMin: 840, endMin: 900 },
+      { value: "3:00 PM - 4:00 PM", startMin: 900, endMin: 960 },
+      { value: "4:00 PM - 5:00 PM", startMin: 960, endMin: 1020 },
+      { value: "5:00 PM - 6:30 PM", startMin: 1020, endMin: 1110 }
     ];
 
     const LEGACY_SHORT_DESCS = new Set([
@@ -1161,8 +1159,8 @@
         id: "oil_loyalty", emoji: "🛢️", price: null, badgeType: "loyalty", mobileDelivery: false,
         image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07_263b6079.jpeg",
         enTitle: "Oil Change Loyalty Program", esTitle: "Programa de Lealtad de Cambio de Aceite",
-        enDesc: "Full synthetic or conventional engine oil and filter replacement plus multi-point fluid check. Every paid oil change earns a stamp on your AKAD virtual card—complete 5 oil changes and get your 6th FREE.",
-        esDesc: "Cambio completo de aceite de motor y filtro junto con inspección preventiva de fluidos. Con cada servicio acumulas un sello en tu tarjeta virtual AKAD: al completar 5 cambios pagados, tu 6° cambio es totalmente GRATIS."
+        enDesc: "Full synthetic or conventional engine oil and filter replacement plus multi-point fluid check. Every paid oil change earns a stamp on your AKAD virtual card—complete 5 oil changes and get your 6th FREE. Program rule: customers cannot bring their own oil, filter, or supplies; all materials must be provided by AKAD.",
+        esDesc: "Cambio completo de aceite de motor y filtro junto con inspección preventiva de fluidos. Con cada servicio acumulas un sello en tu tarjeta virtual AKAD: al completar 5 cambios pagados, tu 6° cambio es totalmente GRATIS. Regla del programa: el cliente no puede traer implementos (aceite, filtro ni insumos); todo debe ser aportado por el taller."
       }
     ];
 
@@ -1171,16 +1169,15 @@
         htmlLang: "en", docTitle: "AKAD Mobile Mechanics — Services, Loyalty & Queue",
         subtitle: "Reliable Mobile & Shop Mechanics · Quality Service & Fair Prices",
         locationLink: "📍 AKAD Location · Google Maps", locationInfoLabel: "Location", locationChipText: "Open in Google Maps 📍",
-        smsChipText: "SMS (3219146552)",
         smsClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
         waClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
         tabServicios: "1. AKAD Services", tabCola: "2. Live Queue", tabFidelidad: "3. Oil Loyalty (5+1 Free)",
         loyaltyBannerTitle: "Oil Change Loyalty Club — Buy 5, Get the 6th FREE!",
-        loyaltyBannerDesc: "Register as an AKAD client, track your 6-stamp virtual card, and download your JPG loyalty card anytime.",
+        loyaltyBannerDesc: "Register as an AKAD client, track your 6-stamp virtual card, and download your JPG card anytime. Rule: all oil & supplies must be provided by the shop (no customer-supplied parts).",
         btnBannerLoyalty: "Register / View My Card",
         loyaltyTabTitle: "Client Registration & Oil Change Loyalty (5 + 6th FREE)",
         regCardTitle: "Register as an AKAD Client",
-        regCardDesc: "Create your client profile and join our Oil Change Loyalty Program: complete 5 oil changes and your 6th is completely FREE. Providing your License Plate or WhatsApp number is required.",
+        regCardDesc: "Create your client profile and join our Oil Change Loyalty Program: complete 5 oil changes and your 6th is completely FREE. Program rule: customers cannot bring their own oil, filter, or supplies—everything must be provided by AKAD. Providing your License Plate or WhatsApp number is required.",
         lblRegNombre: "Full Name *", lblRegTelefono: "WhatsApp (10 US digits — required if no Plate)",
         lblRegEmail: "Email (Optional)", lblRegPlaca: "License Plate (Required if no WhatsApp)",
         lblRegVehiculo: "Vehicle Model / Year (Optional)",
@@ -1192,8 +1189,8 @@
         lookupNotFound: "No registered client found with that phone, plate, or ID.",
         vcDownloadJpg: "⬇️ Download GIFT Card (.JPG)", openCartLabel: "Cart & Schedule",
         addMoreLabel: "Keep adding services", formTitle: "Cart & Appointment Schedule",
-        hoursLabel: "Business Hours", hoursValue: "Mon – Sat · 8:30 AM – 6:00 PM",
-        phoneInfoLabel: "Phone / SMS", emailInfoLabel: "Email", lblNombre: "Name *",
+        hoursLabel: "Business Hours", hoursValue: "Mon – Sat · 8:00 AM – 6:30 PM",
+        emailInfoLabel: "Email", lblNombre: "Name *",
         lblTelefono: "WhatsApp / Phone Number (10 US digits — no \"1\") *", phPhoneUsCa: "3219146552",
         usPhoneBadge: "🇺🇸 10 digits", errPhoneUsCa: "Please enter a valid 10-digit US phone number (do not include 1).",
         availTitle: "📅 Live Shop Availability",
@@ -1202,11 +1199,11 @@
         availLeftSuffix: "left", availSundayMsg: "Closed on Sundays — showing next open business day.",
         slotBusyTag: "BUSY (Full)", allBusyOrPassedErr: "All remaining time slots for this date are BUSY or already passed. Please pick another date.",
         slotBecameBusyErr: "That hour is currently BUSY. Please choose an available hour.",
-        lblFecha: "Preferred date (Mon – Sat) *", lblFranja: "Service hour window (8:30 AM – 6:00 PM) *",
+        lblFecha: "Preferred date (Mon – Sat) *", lblFranja: "Service hour window (8:00 AM – 6:30 PM) *",
         sundayErr: "We are closed on Sundays. Please select a date from Monday to Saturday.",
         noHoursTodayErr: "No open or available business-hour windows remain for today. Please select another day (Mon – Sat).",
         noHoursOption: "No hours available left today — pick another date",
-        timeNotice: "Open Monday to Saturday, 8:30 AM – 6:00 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.",
+        timeNotice: "Open Monday to Saturday, 8:00 AM – 6:30 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.",
         lblModalidad: "Service mode *", optTaller: "At Shop (AKAD Location)", optDomicilio: "Mobile Service (At your location)",
         lblDireccionRef: "Service address (required for mobile/home service) *",
         phDireccionRef: "Street, apartment/house number, landmark or ZIP code...",
@@ -1245,16 +1242,15 @@
         htmlLang: "es", docTitle: "AKAD Mobile Mechanics — Servicios, Fidelidad y Cola",
         subtitle: "Mecánica Confiable a Domicilio y en Taller · Servicio, Calidad y Buenos Precios",
         locationLink: "📍 Ubicación AKAD · Google Maps", locationInfoLabel: "Ubicación", locationChipText: "Ver en Google Maps 📍",
-        smsChipText: "SMS (3219146552)",
         smsClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
         waClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
         tabServicios: "1. Servicios de AKAD", tabCola: "2. Cola en Vivo", tabFidelidad: "3. Fidelidad (5+1 Gratis)",
         loyaltyBannerTitle: "Club de Fidelidad Cambio de Aceite — ¡5 servicios y el 6° es GRATIS!",
-        loyaltyBannerDesc: "Regístrate como cliente de AKAD, lleva tu tarjeta virtual de 6 sellos y descárgala en JPG cuando quieras.",
+        loyaltyBannerDesc: "Regístrate como cliente de AKAD, lleva tu tarjeta virtual de 6 sellos y descárgala en JPG cuando quieras. Regla: el cliente no puede traer implementos; todo lo aporta el taller.",
         btnBannerLoyalty: "Registrarme / Ver Tarjeta",
         loyaltyTabTitle: "Registro de Cliente y Fidelidad de Cambio de Aceite (5 + 6° Gratis)",
         regCardTitle: "Regístrate como Cliente AKAD",
-        regCardDesc: "Crea tu perfil de cliente y únete al Programa de Fidelidad de Cambio de Aceite: luego de 5 servicios, el 6° cambio es GRATIS. Es obligatorio registrar tu Placa o número de WhatsApp.",
+        regCardDesc: "Crea tu perfil de cliente y únete al Programa de Fidelidad de Cambio de Aceite: luego de 5 servicios, el 6° cambio es GRATIS. Regla del programa: el cliente no puede traer implementos (aceite, filtro ni insumos); todo será aportado por el taller. Es obligatorio registrar tu Placa o número de WhatsApp.",
         lblRegNombre: "Nombre completo *", lblRegTelefono: "WhatsApp (10 dígitos EE. UU. — obligatorio si no pones Placa)",
         lblRegEmail: "Correo (Opcional)", lblRegPlaca: "Placa (Obligatoria si no pones WhatsApp)",
         lblRegVehiculo: "Vehículo / Año (Opcional)",
@@ -1266,8 +1262,8 @@
         lookupNotFound: "No encontramos un cliente registrado con ese teléfono, placa o código.",
         vcDownloadJpg: "⬇️ Descargar Tarjeta GIFT (.JPG)", openCartLabel: "Carrito y Agenda",
         addMoreLabel: "Seguir agregando servicios", formTitle: "Carrito y Agenda de Citas",
-        hoursLabel: "Horario de Atención", hoursValue: "Lun – Sáb · 8:30 AM – 6:00 PM",
-        phoneInfoLabel: "Teléfono / SMS", emailInfoLabel: "Correo", lblNombre: "Nombre *",
+        hoursLabel: "Horario de Atención", hoursValue: "Lun – Sáb · 8:00 AM – 6:30 PM",
+        emailInfoLabel: "Correo", lblNombre: "Nombre *",
         lblTelefono: "WhatsApp / Teléfono (10 dígitos EE. UU., sin el 1) *", phPhoneUsCa: "3219146552",
         usPhoneBadge: "🇺🇸 10 dígitos", errPhoneUsCa: "Ingresa un número válido de 10 dígitos de EE. UU. (sin incluir el 1).",
         availTitle: "📅 Disponibilidad del Taller en Vivo",
@@ -1276,11 +1272,11 @@
         availLeftSuffix: "cupos", availSundayMsg: "Cerrado los domingos — mostrando el próximo día laboral.",
         slotBusyTag: "OCUPADO (Lleno)", allBusyOrPassedErr: "Todos los horarios restantes de esta fecha están OCUPADOS o ya pasaron. Elige otra fecha.",
         slotBecameBusyErr: "Ese horario está OCUPADO en este momento. Elige otro horario disponible.",
-        lblFecha: "Fecha deseada (Lun – Sáb) *", lblFranja: "Franja horaria (8:30 AM – 6:00 PM) *",
+        lblFecha: "Fecha deseada (Lun – Sáb) *", lblFranja: "Franja horaria (8:00 AM – 6:30 PM) *",
         sundayErr: "No trabajamos los domingos. Elige una fecha de lunes a sábado.",
         noHoursTodayErr: "Ya no quedan horarios disponibles para hoy. Por favor elige otro día (Lun – Sáb).",
         noHoursOption: "Sin horarios disponibles hoy — elige otra fecha",
-        timeNotice: "Atención de lunes a sábado de 8:30 AM a 6:00 PM. La fecha y franja horaria seleccionadas son aproximadas y están sujetas a cambios o reprogramación. Te contactaremos al tomar tu orden.",
+        timeNotice: "Atención de lunes a sábado de 8:00 AM a 6:30 PM. La fecha y franja horaria seleccionadas son aproximadas y están sujetas a cambios o reprogramación. Te contactaremos al tomar tu orden.",
         lblModalidad: "Modalidad de atención *", optTaller: "En taller (Ubicación AKAD)", optDomicilio: "A domicilio (Servicio móvil)",
         lblDireccionRef: "Dirección de servicio (obligatoria para domicilio) *",
         phDireccionRef: "Calle, número de casa/apto, punto de referencia o código postal...",
@@ -1823,7 +1819,7 @@
         lblRegEmail: d.lblRegEmail, lblRegPlaca: d.lblRegPlaca, lblRegVehiculo: d.lblRegVehiculo, lblRegOilCheck: d.lblRegOilCheck,
         btnRegCliente: d.btnRegCliente, tLookupCardTitle: d.lookupCardTitle, tLookupCardDesc: d.lookupCardDesc, btnLookupCliente: d.btnLookupCliente,
         tOpenCartLabel: d.openCartLabel, tAddMoreLabel: d.addMoreLabel, tFormTitle: d.formTitle, tHoursLabel: d.hoursLabel, tHoursValue: d.hoursValue,
-        tPhoneInfoLabel: d.phoneInfoLabel, tSmsChipLink: d.smsChipText, tEmailInfoLabel: d.emailInfoLabel, lblNombre: d.lblNombre, lblTelefono: d.lblTelefono,
+        tEmailInfoLabel: d.emailInfoLabel, lblNombre: d.lblNombre, lblTelefono: d.lblTelefono,
         lblFecha: d.lblFecha, lblFranja: d.lblFranja, tTimeNotice: d.timeNotice, lblModalidad: d.lblModalidad, lblDireccionRef: d.lblDireccionRef,
         lblVehiculo: d.lblVehiculo, lblCliPlaca: d.lblCliPlaca, lblCliFidelidad: d.lblCliFidelidad, lblPago: d.lblPago,
         tCartTitle: d.cartTitle, tCartTotalLabel: d.cartTotalLabel, cartPostServiceNote: d.cartPostServiceNote,
@@ -1837,7 +1833,7 @@
       const waHref = `https://wa.me/${AKAD_WA_NUMBER}?text=${encodeURIComponent(d.waClientMessage)}`;
       const smsHref = `sms:+1${AKAD_SMS_NUMBER}?body=${encodeURIComponent(d.smsClientMessage)}`;
       $("tHeaderWaLink").href = $("floatingWaBtn").href = waHref;
-      $("tHeaderSmsLink").href = $("tSmsChipLink").href = smsHref;
+      if ($("tHeaderSmsLink")) $("tHeaderSmsLink").href = smsHref;
 
       $("tLoyaltyBannerTitle").innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;">${getLoyaltyEmblemHtml(26)}<span>${esc(d.loyaltyBannerTitle)}</span></span>`;
       $("tLoyaltyTabTitle").innerHTML = `<span style="display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;">${getLoyaltyEmblemHtml(28)}<span>${esc(d.loyaltyTabTitle)}</span></span>`;
