@@ -136,8 +136,8 @@
     }
     .service-item:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,0.10); border-color: #FDBA74; }
     .service-clickable { cursor: pointer; flex: 1; }
-    .service-media-wrap { position: relative; width: 100%; aspect-ratio: 896 / 1189; overflow: hidden; background: #141418; }
-    .service-thumb { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.25s ease; }
+    .service-media-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #141418; }
+    .service-thumb { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; transition: transform 0.25s ease; }
     .service-item:hover .service-thumb { transform: scale(1.03); }
     .service-media-badge { position: absolute; top: 10px; right: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.28); }
     .service-body { padding: 14px 15px 10px; }
@@ -188,20 +188,25 @@
     }
     .check-pill-label input { width: auto; cursor: pointer; }
 
-    /* MODALES */
+    /* MODALES Y EXPANSIÓN LATERAL */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74); z-index: 1200;
       display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      background: var(--surface); color: var(--ink); border-radius: 18px; max-width: 540px; width: 100%;
+      background: var(--surface); color: var(--ink); border-radius: 18px; max-width: 580px; width: 100%;
       max-height: 92vh; overflow-y: auto; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48); border: 1px solid var(--border); margin: auto;
     }
     .modal-card-wide { max-width: 720px; }
     .modal-card-sm { max-width: 440px; }
-    .modal-img-wrap { position: relative; background: #121216; display: flex; justify-content: center; }
-    .modal-img { width: 100%; height: auto; max-height: 75vh; object-fit: contain; display: block; background: #121216; }
+    .modal-img-wrap { position: relative; background: #121216; display: flex; justify-content: center; overflow: hidden; }
+    .modal-img { width: 100%; height: auto; max-height: 420px; object-fit: contain; display: block; background: #121216; }
+    .modal-backdrop.open .modal-img { animation: expandSides 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes expandSides {
+      from { clip-path: inset(0 22% 0 22%); transform: scale(0.96); opacity: 0.72; }
+      to   { clip-path: inset(0 0 0 0);     transform: scale(1);    opacity: 1; }
+    }
     .oil-engine-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; }
     .oil-engine-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
     .modal-content { padding: 20px; }
@@ -226,9 +231,26 @@
     }
     .field input:focus, .field select:focus, .field textarea:focus, .admin-inline-input:focus { outline: none; border-color: var(--accent); background: #FFF; }
 
-    .cover-preview-wrap { display: none; margin-bottom: 12px; background: #FFF; border: 1.5px dashed var(--accent); border-radius: 12px; padding: 10px; align-items: center; gap: 12px; }
+    /* CUADRÍCULA DE ENCUADRE EN ADMIN */
+    .cover-preview-wrap { display: none; margin-bottom: 12px; background: #FFF; border: 1.5px dashed var(--accent); border-radius: 12px; padding: 12px; align-items: center; gap: 14px; flex-wrap: wrap; }
     .cover-preview-wrap.visible { display: flex; }
-    .cover-preview-wrap img { width: 78px; height: 104px; aspect-ratio: 896 / 1189; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .crop-stage {
+      position: relative; width: 140px; height: 140px; border-radius: 12px; overflow: hidden;
+      border: 2px solid var(--accent); background: #141418; cursor: grab; touch-action: none; flex-shrink: 0; user-select: none;
+    }
+    .crop-stage:active { cursor: grabbing; }
+    .crop-stage img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+    .crop-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.40) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.40) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+    }
+    .crop-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .crop-sliders label { font-size: 11px; font-weight: 800; color: var(--muted); display: block; }
+    .crop-sliders input[type="range"] { width: 100%; accent-color: var(--accent); }
 
     .domicilio-box { display: none; margin: 4px 0 12px; padding: 12px; border-radius: 12px; background: #FFF7ED; border: 1.5px solid #FDBA74; }
     .domicilio-box.open { display: block; }
@@ -318,7 +340,7 @@
 
     .srv-admin-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
     .srv-admin-row { background: #FFF; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
-    .srv-admin-thumb { width: 54px; height: 72px; aspect-ratio: 896 / 1189; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; }
+    .srv-admin-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; }
     .obs-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
     .obs-item { background: #FFF; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
     .obs-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
@@ -859,11 +881,12 @@
                 <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear o Editar Servicio / Foto HD en Inventario</h3>
                 <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
               </div>
-              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del inventario para subir su foto en <b>HD (hasta 1920px)</b>, cambiar precio o descripción.</p>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del inventario para subir su foto en <b>HD (hasta 1920px)</b>, encuadrar la zona visible o cambiar precio.</p>
 
               <form id="formServicioAdmin" onsubmit="guardarServicioAdmin(event)">
                 <input type="hidden" id="srvEditId" value="" />
                 <input type="hidden" id="srvImageData" value="" />
+                <input type="hidden" id="srvImagePos" value="50% 50%" />
                 <div class="grid-2">
                   <div class="field"><label for="srvEmoji">Emoji del servicio *</label><input type="text" id="srvEmoji" value="🔧" maxlength="8" required /></div>
                   <div class="field"><label for="srvPrice">Precio fijo opcional (vacío = precio variado)</label><input type="number" id="srvPrice" min="0" step="1" placeholder="Ej. 75" /></div>
@@ -876,11 +899,18 @@
                 </div>
 
                 <div class="cover-preview-wrap" id="srvCoverPreviewWrap">
-                  <img id="srvCoverPreviewImg" alt="Vista previa HD de portada" />
-                  <div style="flex:1;font-size:12.5px;">
-                    <b id="srvCoverPreviewTitle">Vista previa HD de la foto seleccionada</b>
-                    <div style="color:var(--muted);margin-top:2px;" id="srvCoverPreviewInfo">Esta imagen en alta definición aparecerá en la tarjeta y en la descripción del servicio.</div>
-                    <button type="button" class="btn btn-soft btn-sm" style="margin-top:6px;" onclick="quitarFotoPortadaAdmin()">Quitar foto</button>
+                  <div class="crop-stage" id="srvCropStage" title="Arrastra para encuadrar la zona visible en la tarjeta">
+                    <img id="srvCoverPreviewImg" alt="Vista previa HD de portada" style="object-position: 50% 50%;" />
+                    <div class="crop-grid"></div>
+                  </div>
+                  <div style="flex:1;min-width:210px;font-size:12.5px;">
+                    <b id="srvCoverPreviewTitle">Encuadre de tarjeta (arrastra la cuadrícula)</b>
+                    <div style="color:var(--muted);margin-top:2px;" id="srvCoverPreviewInfo">Elige qué zona se verá en la tarjeta. Al hacer clic, el cliente verá la foto completa expandida a los lados.</div>
+                    <div class="crop-sliders">
+                      <div><label>Horizontal (Izq ↔ Der): <span id="cropXVal">50%</span></label><input type="range" id="srvCropX" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
+                      <div><label>Vertical (Arr ↕ Aba): <span id="cropYVal">50%</span></label><input type="range" id="srvCropY" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
+                    </div>
+                    <button type="button" class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="quitarFotoPortadaAdmin()">Quitar foto</button>
                   </div>
                 </div>
 
@@ -1067,7 +1097,7 @@
     </button>
   </div>
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbwwoYNXhXdGhekfMbBqQjzd1meOSLwfmhWFgmsoBGQ-F6RjMd99UImHuJfBLeHAhEdS/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbycVeM8-dpvGn33UiWNF34WpeIRlBh9nDf1ffWnycvh1Tb-Z_0TVZzFQIXonBpZ0lYM/exec";
     const EXPECTED_GAS_VERSION = "2026.12.03";
     const AKAD_WA_NUMBER = "13219146552";
     const AKAD_SMS_NUMBER = "3219146552";
@@ -1121,42 +1151,42 @@
 
     const INITIAL_SERVICES = [
       {
-        id: "diag_shop", emoji: "🖥️", price: 50, badgeType: "price", mobileDelivery: false,
+        id: "diag_shop", emoji: "🖥️", price: 50, badgeType: "price", mobileDelivery: false, imagePos: "50% 50%",
         image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.36_ce090fc7.jpeg",
         enTitle: "Shop Diagnostics & Scanning", esTitle: "Diagnóstico y Escaneo en Taller",
         enDesc: "Full OBD-II computer scan, live sensor data reading, check-engine light fault tracing, and mechanic inspection at our AKAD workshop so you know the exact root cause before approving any repair.",
         esDesc: "Escaneo computarizado OBD-II completo, lectura de sensores en tiempo real, detección de códigos de falla (Check Engine) e inspección mecánica en nuestro taller AKAD para darte un diagnóstico preciso antes de reparar."
       },
       {
-        id: "diag_mobile", emoji: "🚐", price: 100, badgeType: "price", mobileDelivery: true,
+        id: "diag_mobile", emoji: "🚐", price: 100, badgeType: "price", mobileDelivery: true, imagePos: "50% 50%",
         image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__3__87758c78.jpeg",
         enTitle: "Mobile Diagnostic & Repair", esTitle: "Diagnóstico y Reparación Móvil",
         enDesc: "Our AKAD Mobile Rescue Unit comes directly to your home, workplace, or roadside location equipped with professional diagnostic scanners and tools for on-site inspection and repairs (service address required).",
         esDesc: "Nuestra unidad móvil AKAD va directamente a tu casa, trabajo o ubicación equipada con escáner profesional y herramientas especializadas para diagnosticar y resolver fallas en el sitio (requiere dirección)."
       },
       {
-        id: "brakes", emoji: "🛑", price: null, badgeType: "service", mobileDelivery: false,
+        id: "brakes", emoji: "🛑", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%",
         image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__1__93fb977d.jpeg",
         enTitle: "Brake Repair", esTitle: "Reparación de Frenos",
         enDesc: "Complete brake system inspection and service including front or rear brake pads, rotors, calipers, brake fluid condition, and safety road-check to stop squeaks, vibration, and long stopping distances.",
         esDesc: "Inspección y servicio integral del sistema de frenos: reemplazo de pastillas y discos delanteros o traseros, revisión de mordazas (calipers), líquido de frenos y prueba de seguridad para eliminar ruidos y vibraciones."
       },
       {
-        id: "electrical", emoji: "⚡", price: null, badgeType: "service", mobileDelivery: false,
+        id: "electrical", emoji: "⚡", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%",
         image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.36.49_c0beb250.jpeg",
         enTitle: "Electrical Repair", esTitle: "Reparación Eléctrica",
         enDesc: "Specialized testing and repair for batteries, alternators, starter motors, parasitic battery drains, relays, fuses, and automotive wiring harnesses using precision digital multimeters and circuit testers.",
         esDesc: "Diagnóstico y reparación especializada de batería, alternador, motor de arranque, fugas de corriente, fusibles, relés y cableado automotriz con equipos de medición eléctrica de alta precisión."
       },
       {
-        id: "suspension", emoji: "🛞", price: null, badgeType: "service", mobileDelivery: false,
+        id: "suspension", emoji: "🛞", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%",
         image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__2__fdee0da9.jpeg",
         enTitle: "Suspension Repair", esTitle: "Reparación de Suspensión",
         enDesc: "Thorough inspection and replacement of shocks, struts, control arms, ball joints, tie rods, and sway bar links to eliminate clunking noises, uneven tire wear, and restore smooth steering stability.",
         esDesc: "Revisión y reemplazo de amortiguadores, espirales, brazos de control, rótulas, terminales y bieletas para eliminar ruidos en baches, evitar desgaste irregular de llantas y devolver estabilidad a la dirección."
       },
       {
-        id: "oil_loyalty", emoji: "🛢️", price: null, badgeType: "loyalty", mobileDelivery: false,
+        id: "oil_loyalty", emoji: "🛢️", price: null, badgeType: "loyalty", mobileDelivery: false, imagePos: "50% 50%",
         image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07_263b6079.jpeg",
         enTitle: "Oil Change Loyalty Program", esTitle: "Programa de Lealtad de Cambio de Aceite",
         enDesc: "Full synthetic or conventional engine oil and filter replacement plus multi-point fluid check. Every paid oil change earns a stamp on your AKAD virtual card—complete 5 oil changes and get your 6th FREE. Program rule: customers cannot bring their own oil, filter, or supplies; all materials must be provided by AKAD.",
@@ -1356,6 +1386,7 @@
         const enDesc = String(srv.enDesc || "").trim(), esDesc = String(srv.esDesc || "").trim();
         return Object.assign({}, srv, {
           image: isSvg && def ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")),
+          imagePos: String(srv.imagePos || "50% 50%").trim(),
           enDesc: def && (!enDesc || LEGACY_SHORT_DESCS.has(enDesc)) ? def.enDesc : enDesc,
           esDesc: def && (!esDesc || LEGACY_SHORT_DESCS.has(esDesc)) ? def.esDesc : esDesc
         });
@@ -1491,6 +1522,48 @@
         reader.readAsDataURL(file);
       });
     }
+
+    // ==================== CUADRÍCULA DE ENCUADRE (ADMIN) ====================
+    function aplicarEncuadreAdmin(xPct, yPct) {
+      const x = Math.max(0, Math.min(100, Math.round(xPct)));
+      const y = Math.max(0, Math.min(100, Math.round(yPct)));
+      const pos = `${x}% ${y}%`;
+      if ($("srvImagePos")) $("srvImagePos").value = pos;
+      if ($("srvCropX")) $("srvCropX").value = x;
+      if ($("srvCropY")) $("srvCropY").value = y;
+      if ($("cropXVal")) $("cropXVal").textContent = x + "%";
+      if ($("cropYVal")) $("cropYVal").textContent = y + "%";
+      if ($("srvCoverPreviewImg")) $("srvCoverPreviewImg").style.objectPosition = pos;
+    }
+
+    function actualizarEncuadreDesdeSliders() {
+      aplicarEncuadreAdmin(Number($("srvCropX")?.value || 50), Number($("srvCropY")?.value || 50));
+    }
+
+    (function initCropDrag() {
+      const stage = $("srvCropStage");
+      if (!stage) return;
+      let dragging = false, startX = 0, startY = 0, baseX = 50, baseY = 50;
+      const getXY = ev => ev.touches ? [ev.touches[0].clientX, ev.touches[0].clientY] : [ev.clientX, ev.clientY];
+      const onDown = ev => {
+        dragging = true;
+        [startX, startY] = getXY(ev);
+        baseX = Number($("srvCropX")?.value || 50);
+        baseY = Number($("srvCropY")?.value || 50);
+      };
+      const onMove = ev => {
+        if (!dragging) return;
+        const [cx, cy] = getXY(ev);
+        aplicarEncuadreAdmin(baseX - (cx - startX) * 0.7, baseY - (cy - startY) * 0.7);
+      };
+      const onUp = () => { dragging = false; };
+      stage.addEventListener("mousedown", onDown);
+      stage.addEventListener("touchstart", onDown, { passive: true });
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("touchmove", onMove, { passive: true });
+      window.addEventListener("mouseup", onUp);
+      window.addEventListener("touchend", onUp);
+    })();
 
     // ==================== TELÉFONOS, FECHAS Y DISPONIBILIDAD ====================
     function sanitizeUs10DigitsInput(inputId) {
@@ -1795,11 +1868,12 @@
       grid.innerHTML = servicesCatalog.map(srv => {
         const baseTitle = currentLang === "es" ? srv.esTitle : srv.enTitle;
         const imgSrc = srv.image || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155");
+        const imgPos = esc(srv.imagePos || "50% 50%");
         const badgeHtml = typeof srv.price === "number"
           ? `<span class="service-price service-media-badge">$${srv.price}</span>`
           : `<span class="service-tag service-media-badge">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
         const modePill = srv.mobileDelivery ? `<span class="mode-pill">${esc(d.tagMobile)}</span>` : `<span class="shop-pill">${esc(d.tagShop)}</span>`;
-        return `<div class="service-item"><div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')"><div class="service-media-wrap"><img class="service-thumb" src="${esc(imgSrc)}" alt="${esc(baseTitle)}" loading="lazy" />${badgeHtml}</div><div class="service-body"><div class="service-top"><div class="service-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${getServiceTitleHtml(srv, 20)}</div></div><p class="service-desc" style="margin-top:6px;">${esc(currentLang === "es" ? srv.esDesc : srv.enDesc)}</p><div style="margin-top:8px;">${modePill}</div></div></div><div class="service-actions"><button type="button" class="btn btn-soft btn-sm" onclick="abrirModalServicio('${esc(srv.id)}')">${esc(d.btnDetails)}</button><button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button></div></div>`;
+        return `<div class="service-item"><div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')"><div class="service-media-wrap"><img class="service-thumb" src="${esc(imgSrc)}" alt="${esc(baseTitle)}" style="object-position:${imgPos};" loading="lazy" />${badgeHtml}</div><div class="service-body"><div class="service-top"><div class="service-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${getServiceTitleHtml(srv, 20)}</div></div><p class="service-desc" style="margin-top:6px;">${esc(currentLang === "es" ? srv.esDesc : srv.enDesc)}</p><div style="margin-top:8px;">${modePill}</div></div></div><div class="service-actions"><button type="button" class="btn btn-soft btn-sm" onclick="abrirModalServicio('${esc(srv.id)}')">${esc(d.btnDetails)}</button><button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button></div></div>`;
       }).join("");
     }
 
@@ -2524,16 +2598,17 @@
       if (!wrap || !img) return;
       if (src) {
         img.src = src; wrap.classList.add("visible");
-        if (infoEl) infoEl.textContent = dimText ? `Resolución lista: ${dimText} · Aparecerá en alta definición en la tarjeta y descripción del servicio.` : "Esta imagen en alta definición aparecerá en la tarjeta y en la descripción del servicio.";
+        if (infoEl) infoEl.textContent = dimText ? `Resolución lista: ${dimText} · Arrastra la cuadrícula para elegir qué pedazo se ve en la tarjeta.` : "Elige qué zona se verá en la tarjeta. Al hacer clic, el cliente verá la foto completa expandida a los lados.";
       } else {
         img.removeAttribute("src"); wrap.classList.remove("visible");
-        if (infoEl) infoEl.textContent = "Esta imagen en alta definición aparecerá en la tarjeta y en la descripción del servicio.";
+        if (infoEl) infoEl.textContent = "Elige qué zona se verá en la tarjeta. Al hacer clic, el cliente verá la foto completa expandida a los lados.";
       }
     }
 
     function quitarFotoPortadaAdmin() {
       $("srvImageData").value = $("srvImageUrl").value = "";
       if ($("srvImageFile")) $("srvImageFile").value = "";
+      aplicarEncuadreAdmin(50, 50);
       actualizarVistaPreviaPortada("");
     }
 
@@ -2544,8 +2619,9 @@
       try {
         const resImg = await comprimirImagenDataUrl(file, 1920, 1920, 0.92, 480000);
         $("srvImageData").value = resImg.dataUrl; $("srvImageUrl").value = "";
+        aplicarEncuadreAdmin(50, 50);
         actualizarVistaPreviaPortada(resImg.dataUrl, `${resImg.width}×${resImg.height} px (HD)`);
-        setStatus("srvAdminStatusMsg", `Foto HD (${resImg.width}×${resImg.height} px) lista. Haz clic en Guardar Cambios para aplicarla.`);
+        setStatus("srvAdminStatusMsg", `Foto HD (${resImg.width}×${resImg.height} px) lista. Ajusta el encuadre y haz clic en Guardar Cambios.`);
       } catch (_) { setStatus("srvAdminStatusMsg", "No se pudo procesar la foto HD.", true); }
     }
 
@@ -2558,6 +2634,7 @@
     function cancelarEdicionServicio() {
       $("srvEditId").value = $("srvImageData").value = "";
       $("formServicioAdmin").reset(); $("srvEmoji").value = "🔧"; $("srvMobileDelivery").checked = false;
+      aplicarEncuadreAdmin(50, 50);
       actualizarVistaPreviaPortada("");
       $("srvFormHeading").textContent = "Crear o Editar Servicio / Foto HD en Inventario";
       $("btnGuardarServicio").textContent = "+ Crear Servicio";
@@ -2572,6 +2649,8 @@
       $("srvImageData").value = srv.image || "";
       $("srvImageUrl").value = srv.image && !srv.image.startsWith("data:") ? srv.image : "";
       if ($("srvImageFile")) $("srvImageFile").value = "";
+      const [px, py] = String(srv.imagePos || "50% 50%").replace(/%/g, "").split(/\s+/).map(Number);
+      aplicarEncuadreAdmin(isNaN(px) ? 50 : px, isNaN(py) ? 50 : py);
       actualizarVistaPreviaPortada(srv.image || "");
       $("srvEnTitle").value = srv.enTitle || ""; $("srvEsTitle").value = srv.esTitle || "";
       $("srvEnDesc").value = srv.enDesc || ""; $("srvEsDesc").value = srv.esDesc || "";
@@ -2616,11 +2695,12 @@
           id: editId || ("srv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
           emoji, price: hasValidPrice ? parsedPrice : "",
           badgeType: prev?.badgeType === "loyalty" && !hasValidPrice ? "loyalty" : (hasValidPrice ? "price" : "service"),
-          mobileDelivery: esDom, image: chosenImg, enTitle, esTitle, enDesc, esDesc
+          mobileDelivery: esDom, image: chosenImg, imagePos: $("srvImagePos")?.value || "50% 50%",
+          enTitle, esTitle, enDesc, esDesc
         }, { allowGetFallback: false });
         if (!res?.ok) throw new Error(res?.error || "No se pudo guardar en la base de datos.");
         cancelarEdicionServicio(); await cargarPanelTaller();
-        const msg = editId ? "Servicio y foto actualizados en la base de datos." : "Servicio creado en la base de datos.";
+        const msg = editId ? "Servicio, foto y encuadre actualizados en la base de datos." : "Servicio creado en la base de datos.";
         setStatus("srvAdminStatusMsg", msg); showToast(msg, "success");
       } catch (err) { setStatus("srvAdminStatusMsg", err.message || "Error al guardar el servicio.", true); showToast(err.message || "Error al guardar el servicio.", "error"); }
       finally { btn.disabled = false; }
@@ -2633,7 +2713,7 @@
       box.innerHTML = servicesCatalog.map(srv => {
         const thumb = srv.image || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155");
         const iconHtml = (srv.id === "oil_loyalty" || srv.badgeType === "loyalty" || srv.emoji === "🛢️") ? getLoyaltyEmblemHtml(18) : esc(srv.emoji || "🔧");
-        return `<div class="srv-admin-row"><div style="display:flex;align-items:center;gap:10px;flex:1;"><img class="srv-admin-thumb" src="${esc(thumb)}" alt="${esc(srv.esTitle)}" /><div><b>${iconHtml} ${esc(srv.esTitle)}</b> / <span>${esc(srv.enTitle)}</span><span class="visits-pill">${esc(typeof srv.price === "number" ? `$${srv.price}` : "Precio variado")}</span>${srv.mobileDelivery ? `<span class="mode-pill">A domicilio · Requiere dirección</span>` : `<span class="shop-pill">En local</span>`}<div style="color:var(--muted);margin-top:2px;">${esc(srv.esDesc)}</div></div></div><div style="display:flex;gap:6px;"><button class="btn btn-soft btn-sm" type="button" onclick="prepararEdicionServicio('${esc(srv.id)}')">📷 Foto / Editar</button><button class="btn btn-danger btn-sm" type="button" onclick="eliminarServicioAdmin('${esc(srv.id)}')">Eliminar</button></div></div>`;
+        return `<div class="srv-admin-row"><div style="display:flex;align-items:center;gap:10px;flex:1;"><img class="srv-admin-thumb" src="${esc(thumb)}" alt="${esc(srv.esTitle)}" style="object-position:${esc(srv.imagePos || "50% 50%")};" /><div><b>${iconHtml} ${esc(srv.esTitle)}</b> / <span>${esc(srv.enTitle)}</span><span class="visits-pill">${esc(typeof srv.price === "number" ? `$${srv.price}` : "Precio variado")}</span>${srv.mobileDelivery ? `<span class="mode-pill">A domicilio · Requiere dirección</span>` : `<span class="shop-pill">En local</span>`}<div style="color:var(--muted);margin-top:2px;">${esc(srv.esDesc)}</div></div></div><div style="display:flex;gap:6px;"><button class="btn btn-soft btn-sm" type="button" onclick="prepararEdicionServicio('${esc(srv.id)}')">📷 Foto / Editar</button><button class="btn btn-danger btn-sm" type="button" onclick="eliminarServicioAdmin('${esc(srv.id)}')">Eliminar</button></div></div>`;
       }).join("");
     }
 
