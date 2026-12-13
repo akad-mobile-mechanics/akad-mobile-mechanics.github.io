@@ -879,9 +879,12 @@
             <div class="logo-admin-box" id="adminServiciosBox">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
                 <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear o Editar Servicio / Foto HD en Inventario</h3>
-                <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-dark btn-sm" id="btnOptimizarFotosAvif" type="button" onclick="optimizarTodasLasFotosServicios()">⚡ Convertir fotos a AVIF</button>
+                  <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
+                </div>
               </div>
-              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del inventario para subir su foto en <b>HD (hasta 1920px)</b>, encuadrar la zona visible o cambiar precio.</p>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del inventario para subir su foto en <b>HD (conversión automática a AVIF)</b>, encuadrar la zona visible o cambiar precio.</p>
 
               <form id="formServicioAdmin" onsubmit="guardarServicioAdmin(event)">
                 <input type="hidden" id="srvEditId" value="" />
@@ -890,7 +893,7 @@
                 <div class="grid-2">
                   <div class="field"><label for="srvEmoji">Emoji del servicio *</label><input type="text" id="srvEmoji" value="🔧" maxlength="8" required /></div>
                   <div class="field"><label for="srvPrice">Precio fijo opcional (vacío = precio variado)</label><input type="number" id="srvPrice" min="0" step="1" placeholder="Ej. 75" /></div>
-                  <div class="field"><label for="srvImageFile">Adjuntar foto en HD desde tu dispositivo (hasta 1920px)</label><input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" /></div>
+                  <div class="field"><label for="srvImageFile">Adjuntar foto en HD desde tu dispositivo (se convierte a AVIF)</label><input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" /></div>
                   <div class="field"><label for="srvImageUrl">O pegar URL / ruta de foto HD (opcional)</label><input type="text" id="srvImageUrl" placeholder="https://... o assets/..." oninput="onSrvImageUrlChange()" /></div>
                   <div class="field"><label for="srvEnTitle">Título (EN) *</label><input type="text" id="srvEnTitle" required /></div>
                   <div class="field"><label for="srvEsTitle">Título (ES) *</label><input type="text" id="srvEsTitle" required /></div>
@@ -1097,7 +1100,7 @@
     </button>
   </div>
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbycVeM8-dpvGn33UiWNF34WpeIRlBh9nDf1ffWnycvh1Tb-Z_0TVZzFQIXonBpZ0lYM/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbw6O-NLScS4OLso3pHGyqO_ecA6mjGXm8jzwk0QXnzOG3Fxvr-wOj0XFZX1b7AIwQBd/exec";
     const EXPECTED_GAS_VERSION = "2026.12.03";
     const AKAD_WA_NUMBER = "13219146552";
     const AKAD_SMS_NUMBER = "3219146552";
@@ -1431,7 +1434,7 @@
       return raw || fallbackMsg;
     }
 
-    // ==================== GRÁFICOS ACEITE / IMÁGENES ====================
+    // ==================== GRÁFICOS ACEITE / IMÁGENES AVIF ====================
     function getOilLampEngineSvg(size) {
       const px = Number(size) || 24;
       return `<svg width="${px}" height="${px}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="akadLampGrad" x1="18" y1="6" x2="54" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF944D"/><stop offset="55%" stop-color="#F26522"/><stop offset="100%" stop-color="#C84D12"/></linearGradient><linearGradient id="akadOilDrop" x1="16" y1="22" x2="22" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient><linearGradient id="akadEngGrad" x1="6" y1="36" x2="48" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient></defs><rect x="6" y="42" width="38" height="16" rx="3.5" fill="url(#akadEngGrad)" stroke="#334155" stroke-width="2.2"/><rect x="10" y="36" width="28" height="7" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="2"/><ellipse cx="19" cy="36" rx="5.5" ry="2.4" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/><line x1="13" y1="48" x2="36" y2="48" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/><line x1="13" y1="53" x2="28" y2="53" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/><rect x="44" y="45" width="5" height="10" rx="1.5" fill="#64748B" stroke="#334155" stroke-width="1.6"/><path d="M19 22 C19 22 23.2 28.2 23.2 31.3 C23.2 33.7 21.3 35.5 19 35.5 C16.7 35.5 14.8 33.7 14.8 31.3 C14.8 28.2 19 22 19 22 Z" fill="url(#akadOilDrop)" stroke="#B45309" stroke-width="1.4"/><path d="M47 11 C53.5 11 58 14.8 57.5 19.5 C57.2 22.8 54 24.5 50.5 23.5" stroke="#F26522" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M29 15 L45 12 C49.5 11.2 52.5 15.2 51.2 19.6 L48.5 25.5 C46.8 28.8 41.5 29.8 36 28.5 L26 24.2 L19.2 20.5 L21.4 17.5 L28 19.2 Z" fill="url(#akadLampGrad)" stroke="#7C2D12" stroke-width="2" stroke-linejoin="round"/><rect x="34" y="9" width="9" height="4" rx="1.8" transform="rotate(-10 34 9)" fill="#FFB996" stroke="#7C2D12" stroke-width="1.5"/><path d="M33 17.5 C36.5 16.5 41.5 16.5 44.5 17.5" stroke="#FFD7C2" stroke-width="1.8" stroke-linecap="round"/></svg>`;
@@ -1494,33 +1497,98 @@
       ctx.restore();
     }
 
-    function comprimirImagenDataUrl(file, maxW, maxH, quality = 0.9, maxChars = 450000) {
+    function exportarCanvasOptimizado(canvas, quality = 0.82, maxChars = 420000) {
+      const formatos = ["image/avif", "image/webp", "image/jpeg"];
+      let mimeElegido = "image/jpeg";
+      for (const mime of formatos) {
+        const test = canvas.toDataURL(mime, 0.8);
+        if (test.startsWith(`data:${mime};base64,`)) { mimeElegido = mime; break; }
+      }
+      let q = quality, out = canvas.toDataURL(mimeElegido, q);
+      while (out.length > maxChars && q > 0.55) { q -= 0.06; out = canvas.toDataURL(mimeElegido, q); }
+      return { dataUrl: out, mime: mimeElegido };
+    }
+
+    function convertirSrcAFormatoOptimizado(srcUrl, maxW = 1600, maxH = 1600, quality = 0.82, maxChars = 420000) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const { width: origW, height: origH } = img;
+          const ratio = Math.min(1, maxW / origW, maxH / origH);
+          const w = Math.round(origW * ratio), h = Math.round(origH * ratio);
+          const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
+          const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          const { dataUrl, mime } = exportarCanvasOptimizado(canvas, quality, maxChars);
+          resolve({ dataUrl, mime, width: w, height: h });
+        };
+        img.onerror = () => reject(new Error("No se pudo cargar la imagen para convertirla."));
+        img.src = srcUrl;
+      });
+    }
+
+    function comprimirImagenDataUrl(file, maxW, maxH, quality = 0.82, maxChars = 420000) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
           const rawDataUrl = String(reader.result || "");
-          const img = new Image();
-          img.onload = () => {
-            const { width: origW, height: origH } = img;
-            if (origW <= maxW && origH <= maxH && rawDataUrl.length <= maxChars && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(rawDataUrl)) {
-              return resolve({ dataUrl: rawDataUrl, width: origW, height: origH });
-            }
-            const ratio = Math.min(1, maxW / origW, maxH / origH);
-            const w = Math.round(origW * ratio), h = Math.round(origH * ratio);
-            const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
-            const ctx = canvas.getContext("2d");
-            ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-            ctx.drawImage(img, 0, 0, w, h);
-            let q = quality, out = canvas.toDataURL("image/jpeg", q);
-            while (out.length > maxChars && q > 0.62) { q -= 0.06; out = canvas.toDataURL("image/jpeg", q); }
-            resolve({ dataUrl: out, width: w, height: h });
-          };
-          img.onerror = () => reject(new Error("Imagen no válida."));
-          img.src = rawDataUrl;
+          if (/^data:image\/avif;base64,/i.test(rawDataUrl) && rawDataUrl.length <= maxChars) {
+            const img = new Image();
+            img.onload = () => resolve({ dataUrl: rawDataUrl, mime: "image/avif", width: img.width, height: img.height });
+            img.onerror = () => reject(new Error("Imagen AVIF no válida."));
+            img.src = rawDataUrl;
+            return;
+          }
+          try { resolve(await convertirSrcAFormatoOptimizado(rawDataUrl, maxW, maxH, quality, maxChars)); }
+          catch (err) { reject(err); }
         };
         reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
         reader.readAsDataURL(file);
       });
+    }
+
+    async function optimizarTodasLasFotosServicios() {
+      if (currentAdminRole !== "master") return;
+      const btn = $("btnOptimizarFotosAvif");
+      const pendientes = servicesCatalog.filter(s => s.image && !s.image.startsWith("data:image/svg+xml") && !s.image.startsWith("data:image/avif"));
+      if (!pendientes.length) return showToast("Todas las fotos de servicios ya están optimizadas en AVIF.", "success");
+      const ok = await openConfirmModal(
+        "Convertir fotos a AVIF",
+        `Se optimizarán ${pendientes.length} foto(s) de servicios a formato ligero de alta velocidad (AVIF/WebP) manteniendo su calidad HD. ¿Continuar?`,
+        "Sí, convertir ahora"
+      );
+      if (!ok) return;
+
+      btn.disabled = true;
+      let convertidas = 0, errores = 0, formatoUsado = "AVIF";
+      for (let i = 0; i < pendientes.length; i++) {
+        const srv = pendientes[i];
+        setStatus("srvAdminStatusMsg", `Optimizando foto ${i + 1} de ${pendientes.length}: ${srv.esTitle || srv.id}...`);
+        try {
+          const resImg = await convertirSrcAFormatoOptimizado(srv.image, 1600, 1600, 0.82, 420000);
+          formatoUsado = resImg.mime.split("/")[1].toUpperCase();
+          const saveRes = await callGasPost({
+            action: "saveServicio", pin: getActiveAdminPin(),
+            id: srv.id, emoji: srv.emoji || "🔧",
+            price: typeof srv.price === "number" ? srv.price : "",
+            badgeType: srv.badgeType || "service",
+            mobileDelivery: Boolean(srv.mobileDelivery),
+            image: resImg.dataUrl, imagePos: srv.imagePos || "50% 50%",
+            enTitle: srv.enTitle, esTitle: srv.esTitle, enDesc: srv.enDesc, esDesc: srv.esDesc
+          }, { allowGetFallback: false });
+          if (!saveRes?.ok) throw new Error(saveRes?.error || "Error al guardar");
+          convertidas++;
+        } catch (_) { errores++; }
+      }
+      btn.disabled = false;
+      await cargarPanelTaller();
+      const resumen = errores
+        ? `Listo: ${convertidas} foto(s) convertidas a ${formatoUsado}, ${errores} omitida(s) por restricción de origen.`
+        : `¡Listo! ${convertidas} foto(s) actualizadas a ${formatoUsado} en HD.`;
+      setStatus("srvAdminStatusMsg", resumen, errores > 0 && convertidas === 0);
+      showToast(resumen, convertidas > 0 ? "success" : "error");
     }
 
     // ==================== CUADRÍCULA DE ENCUADRE (ADMIN) ====================
@@ -2554,7 +2622,7 @@
     }
 
     const subirLogoAdmin = ev => subirImagenConfigAdmin(ev, {
-      clave: "akad_logo", maxDim: 512, quality: 0.9, maxChars: 120000, msgId: "logoStatusMsg",
+      clave: "akad_logo", maxDim: 512, quality: 0.85, maxChars: 120000, msgId: "logoStatusMsg",
       onSuccess: url => { akadLogoConfig = url; applySavedLogo(url); setStatus("logoStatusMsg", "Logo actualizado en la base de datos."); }
     });
     const resetearLogoAdmin = () => resetearImagenConfigAdmin({
@@ -2562,7 +2630,7 @@
       onSuccess: () => { akadLogoConfig = ""; applySavedLogo(""); }
     });
     const subirLoyaltyLogoAdmin = ev => subirImagenConfigAdmin(ev, {
-      clave: "akad_loyalty_logo", maxDim: 600, quality: 0.92, maxChars: 180000, msgId: "loyaltyLogoStatusMsg",
+      clave: "akad_loyalty_logo", maxDim: 600, quality: 0.85, maxChars: 180000, msgId: "loyaltyLogoStatusMsg",
       onSuccess: url => {
         akadLoyaltyLogoConfig = url; preloadLoyaltyLogoIfNeeded(); applyTranslations(); renderAdminServicesList(); renderTablaTaller();
         setStatus("loyaltyLogoStatusMsg", "Logo de tickera guardado en la base de datos."); showToast("Logo de tickera actualizado.", "success");
@@ -2615,13 +2683,14 @@
     async function subirFotoServicioAdmin(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
-      setStatus("srvAdminStatusMsg", "Procesando foto en alta definición (HD)...");
+      setStatus("srvAdminStatusMsg", "Convirtiendo foto a formato AVIF HD...");
       try {
-        const resImg = await comprimirImagenDataUrl(file, 1920, 1920, 0.92, 480000);
+        const resImg = await comprimirImagenDataUrl(file, 1600, 1600, 0.82, 420000);
+        const fmt = (resImg.mime || "image/avif").split("/")[1].toUpperCase();
         $("srvImageData").value = resImg.dataUrl; $("srvImageUrl").value = "";
         aplicarEncuadreAdmin(50, 50);
-        actualizarVistaPreviaPortada(resImg.dataUrl, `${resImg.width}×${resImg.height} px (HD)`);
-        setStatus("srvAdminStatusMsg", `Foto HD (${resImg.width}×${resImg.height} px) lista. Ajusta el encuadre y haz clic en Guardar Cambios.`);
+        actualizarVistaPreviaPortada(resImg.dataUrl, `${resImg.width}×${resImg.height} px (${fmt} HD)`);
+        setStatus("srvAdminStatusMsg", `Foto ${fmt} (${resImg.width}×${resImg.height} px) lista. Ajusta el encuadre y haz clic en Guardar Cambios.`);
       } catch (_) { setStatus("srvAdminStatusMsg", "No se pudo procesar la foto HD.", true); }
     }
 
