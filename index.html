@@ -1106,6 +1106,7 @@
     const AKAD_SMS_NUMBER = "3219146552";
     const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7";
     const DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
+    const BOOT_CACHE_KEY = "akad_swr_boot_v2";
 
     const $ = id => document.getElementById(id);
     const setStatus = (elOrId, msg, isErr = false) => {
@@ -1432,6 +1433,15 @@
           : `Database service update pending (${raw}). Please reload the page or contact support.`;
       }
       return raw || fallbackMsg;
+    }
+
+    function syncColaDesdeAdmin() {
+      colaPublica = ordenesAdmin.map(o => ({
+        id: o.id, hora_aproximada: o.hora_aproximada, estatus: o.estatus,
+        modalidad: o.modalidad, servicios: o.servicios, precio_final: o.precio_final
+      }));
+      colaCargadaDesdeSheets = true;
+      renderColaPublica();
     }
 
     // ==================== GRÁFICOS ACEITE / IMÁGENES AVIF ====================
@@ -1941,7 +1951,7 @@
           ? `<span class="service-price service-media-badge">$${srv.price}</span>`
           : `<span class="service-tag service-media-badge">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
         const modePill = srv.mobileDelivery ? `<span class="mode-pill">${esc(d.tagMobile)}</span>` : `<span class="shop-pill">${esc(d.tagShop)}</span>`;
-        return `<div class="service-item"><div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')"><div class="service-media-wrap"><img class="service-thumb" src="${esc(imgSrc)}" alt="${esc(baseTitle)}" style="object-position:${imgPos};" loading="lazy" />${badgeHtml}</div><div class="service-body"><div class="service-top"><div class="service-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${getServiceTitleHtml(srv, 20)}</div></div><p class="service-desc" style="margin-top:6px;">${esc(currentLang === "es" ? srv.esDesc : srv.enDesc)}</p><div style="margin-top:8px;">${modePill}</div></div></div><div class="service-actions"><button type="button" class="btn btn-soft btn-sm" onclick="abrirModalServicio('${esc(srv.id)}')">${esc(d.btnDetails)}</button><button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button></div></div>`;
+        return `<div class="service-item"><div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')"><div class="service-media-wrap"><img class="service-thumb" src="${esc(imgSrc)}" alt="${esc(baseTitle)}" style="object-position:${imgPos};" loading="lazy" decoding="async" />${badgeHtml}</div><div class="service-body"><div class="service-top"><div class="service-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${getServiceTitleHtml(srv, 20)}</div></div><p class="service-desc" style="margin-top:6px;">${esc(currentLang === "es" ? srv.esDesc : srv.enDesc)}</p><div style="margin-top:8px;">${modePill}</div></div></div><div class="service-actions"><button type="button" class="btn btn-soft btn-sm" onclick="abrirModalServicio('${esc(srv.id)}')">${esc(d.btnDetails)}</button><button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button></div></div>`;
       }).join("");
     }
 
@@ -2013,7 +2023,7 @@
 
     const volverAFormulario = () => switchTab("tabServicios", $("tabBtnServicios"));
 
-    // ==================== COMUNICACIÓN GAS ====================
+    // ==================== COMUNICACIÓN GAS + CACHÉ LOCAL (SWR) ====================
     function parseGasResponseText(text) {
       const trimmed = String(text || "").trim();
       if (!trimmed) throw new Error("Respuesta vacía de la base de datos.");
@@ -2099,15 +2109,29 @@
       if ($("cfgPinMaster") && cfg.admin_pin_master) $("cfgPinMaster").value = cfg.admin_pin_master;
     }
 
+    function aplicarBootstrapPayload(res) {
+      if (!res?.ok) return;
+      servicesCatalog = mergeServicesWithDefaults(res.services);
+      renderServicesCatalog(); renderAdminServicesList();
+      applyCloudConfig(res.config);
+      if (Array.isArray(res.queue)) { colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true; renderColaPublica(); }
+      if (res.availability) applyAvailabilityData(res.availability);
+    }
+
+    function cargarBootstrapDesdeCacheLocal() {
+      try {
+        const raw = localStorage.getItem(BOOT_CACHE_KEY);
+        if (raw) aplicarBootstrapPayload(JSON.parse(raw));
+      } catch (_) {}
+    }
+
     async function sincronizarBootstrapNube() {
+      cargarBootstrapDesdeCacheLocal();
       try {
         const res = await callGasApi({ action: "bootstrap" });
         if (!res?.ok) return;
-        servicesCatalog = mergeServicesWithDefaults(res.services);
-        renderServicesCatalog(); renderAdminServicesList();
-        applyCloudConfig(res.config);
-        if (Array.isArray(res.queue)) { colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true; renderColaPublica(); }
-        if (res.availability) applyAvailabilityData(res.availability);
+        aplicarBootstrapPayload(res);
+        try { localStorage.setItem(BOOT_CACHE_KEY, JSON.stringify(res)); } catch (_) {}
       } catch (_) {}
     }
 
@@ -2782,7 +2806,7 @@
       box.innerHTML = servicesCatalog.map(srv => {
         const thumb = srv.image || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155");
         const iconHtml = (srv.id === "oil_loyalty" || srv.badgeType === "loyalty" || srv.emoji === "🛢️") ? getLoyaltyEmblemHtml(18) : esc(srv.emoji || "🔧");
-        return `<div class="srv-admin-row"><div style="display:flex;align-items:center;gap:10px;flex:1;"><img class="srv-admin-thumb" src="${esc(thumb)}" alt="${esc(srv.esTitle)}" style="object-position:${esc(srv.imagePos || "50% 50%")};" /><div><b>${iconHtml} ${esc(srv.esTitle)}</b> / <span>${esc(srv.enTitle)}</span><span class="visits-pill">${esc(typeof srv.price === "number" ? `$${srv.price}` : "Precio variado")}</span>${srv.mobileDelivery ? `<span class="mode-pill">A domicilio · Requiere dirección</span>` : `<span class="shop-pill">En local</span>`}<div style="color:var(--muted);margin-top:2px;">${esc(srv.esDesc)}</div></div></div><div style="display:flex;gap:6px;"><button class="btn btn-soft btn-sm" type="button" onclick="prepararEdicionServicio('${esc(srv.id)}')">📷 Foto / Editar</button><button class="btn btn-danger btn-sm" type="button" onclick="eliminarServicioAdmin('${esc(srv.id)}')">Eliminar</button></div></div>`;
+        return `<div class="srv-admin-row"><div style="display:flex;align-items:center;gap:10px;flex:1;"><img class="srv-admin-thumb" src="${esc(thumb)}" alt="${esc(srv.esTitle)}" style="object-position:${esc(srv.imagePos || "50% 50%")};" decoding="async" /><div><b>${iconHtml} ${esc(srv.esTitle)}</b> / <span>${esc(srv.enTitle)}</span><span class="visits-pill">${esc(typeof srv.price === "number" ? `$${srv.price}` : "Precio variado")}</span>${srv.mobileDelivery ? `<span class="mode-pill">A domicilio · Requiere dirección</span>` : `<span class="shop-pill">En local</span>`}<div style="color:var(--muted);margin-top:2px;">${esc(srv.esDesc)}</div></div></div><div style="display:flex;gap:6px;"><button class="btn btn-soft btn-sm" type="button" onclick="prepararEdicionServicio('${esc(srv.id)}')">📷 Foto / Editar</button><button class="btn btn-danger btn-sm" type="button" onclick="eliminarServicioAdmin('${esc(srv.id)}')">Eliminar</button></div></div>`;
       }).join("");
     }
 
@@ -2934,6 +2958,7 @@
       applyCloudConfig(res.config);
       if (res.availability) applyAvailabilityData(res.availability); else renderAdminAvailabilityTable();
       inicializarFormCitaAdmin(); renderAdminServicesList(); renderTablaClientesAdmin(); renderTablaTaller(); renderAdminAvailabilityTable();
+      syncColaDesdeAdmin();
       if (currentAdminRole === "master") renderFinanzasPanel();
       if (ordenActivaId) {
         const updated = ordenesAdmin.find(x => x.id === ordenActivaId);
@@ -2962,9 +2987,9 @@
         const res = await callGasPost({ action: "deleteTurno", pin: getActiveAdminPin(), id: targetId }, { allowGetFallback: true });
         if (!res?.ok) throw new Error(res?.error || "No se pudo borrar el pedido en la base de datos.");
         ordenesAdmin = ordenesAdmin.filter(o => String(o.id || "").trim().toUpperCase() !== targetId.toUpperCase());
-        if (Array.isArray(res.queue)) { colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true; renderColaPublica(); }
         if (ordenActivaId?.toUpperCase() === targetId.toUpperCase()) cerrarEditor();
-        renderTablaTaller(); await cargarPanelTaller(); await cargarColaPublica(false);
+        renderTablaTaller(); syncColaDesdeAdmin();
+        await cargarPanelTaller();
         const okMsg = `Pedido ${targetId} eliminado permanentemente de la base de datos.`;
         setStatus("tallerStatusMsg", okMsg); showToast(okMsg, "success");
       } catch (err) {
@@ -3073,7 +3098,7 @@
         if (!res?.ok || !res.data) throw new Error(res?.error || "No se pudo crear la cita.");
         if (res.availability) applyAvailabilityData(res.availability);
         $("formAdminCrearCita").reset(); inicializarFormCitaAdmin();
-        await cargarPanelTaller(); await cargarColaPublica(false);
+        await cargarPanelTaller();
         setStatus("admCitaStatusMsg", `Cita ${res.data.id} creada en la base de datos.`); showToast(`Cita ${res.data.id} añadida.`, "success");
       } catch (err) { setStatus("admCitaStatusMsg", formatGasActionError(err, "Error al crear cita."), true); }
       finally { btn.disabled = false; }
@@ -3187,7 +3212,7 @@
         const res = await callGasPost(payload, { allowGetFallback: true });
         if (!res?.ok) throw new Error(res?.error || "Error al guardar.");
         setStatus("editorStatusMsg", "Guardado en la base de datos.");
-        await cargarPanelTaller(); await cargarColaPublica(false);
+        await cargarPanelTaller();
         showToast("Orden actualizada en la base de datos.", "success");
       } catch (err) {
         const msg = formatGasActionError(err, "Error al guardar.");
