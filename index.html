@@ -563,8 +563,8 @@
           <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">🔐 Acceso por Rango de Administrador</h3>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">
             Ingresa tu clave según tu nivel de acceso:<br>
-            • <b>Rango Citas (Operador):</b> añadir citas, walk-ins y actualizar agenda/estatus.<br>
-            • <b>Admin Mayor:</b> acceso total, facturas Florida 6.5%, balance con gráficas y caja.
+- <b>Rango Citas (Operador):</b> añadir citas, walk-ins y actualizar agenda/estatus.<br>
+- <b>Admin Mayor:</b> acceso total, facturas Florida 6.5%, balance con gráficas y caja.
           </p>
           <form onsubmit="iniciarSesionAdmin(event)">
             <div class="field">
@@ -930,6 +930,7 @@
                 <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear o Editar Servicio / Foto HD en Inventario</h3>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button class="btn btn-dark btn-sm" id="btnOptimizarFotosAvif" type="button" onclick="optimizarTodasLasFotosServicios()">⚡ Convertir fotos a AVIF</button>
+                  <button class="btn btn-primary btn-sm" id="btnSubirCatalogoPendiente" type="button" onclick="sincronizarCatalogoLocalANube()">☁️ Subir catálogo pendiente</button>
                   <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
                 </div>
               </div>
@@ -1471,6 +1472,7 @@
     let akadEmailConfig = DEFAULT_AKAD_EMAIL, akadLogoConfig = "", akadLoyaltyLogoConfig = "";
     let cartItems = [], ordenActivaId = null, invoiceOrderId = null, ultimoCodigoGenerado = "", lastCreatedOrderObj = null, lastPublicClientCard = null;
     let modalServicioId = null, confirmResolver = null, toastTimer = null, cachedLoyaltyLogoUrl = "", cachedLoyaltyLogoImg = null;
+    let localCachedServicesSnapshot = [];
     const chartInstances = {};
 
     // ==================== UTILIDADES ====================
@@ -1744,6 +1746,87 @@
         : `¡Listo! ${convertidas} foto(s) actualizadas a ${formatoUsado} en HD.`;
       setStatus("srvAdminStatusMsg", resumen, errores > 0 && convertidas === 0);
       showToast(resumen, convertidas > 0 ? "success" : "error");
+    }
+
+    async function sincronizarCatalogoLocalANube() {
+      if (currentAdminRole !== "master") return;
+      const btn = $("btnSubirCatalogoPendiente");
+      btn.disabled = true;
+      setStatus("srvAdminStatusMsg", "Verificando servicios locales vs. base de datos en la nube...");
+
+      try {
+        const cloudRes = await callGasApi({ action: "bootstrap" });
+        if (!cloudRes?.ok) throw new Error(cloudRes?.error || "No se pudo consultar la base de datos.");
+        const cloudServices = Array.isArray(cloudRes.services) ? cloudRes.services : [];
+        const cloudIds = new Set(cloudServices.map(s => String(s.id || "").trim()));
+
+        const localesMap = new Map();
+        [...localCachedServicesSnapshot, ...servicesCatalog].forEach(s => {
+          const id = String(s?.id || "").trim();
+          if (id) localesMap.set(id, s);
+        });
+
+        const pendientes = Array.from(localesMap.values()).filter(s => !cloudIds.has(String(s.id || "").trim()));
+
+        if (!pendientes.length) {
+          setStatus("srvAdminStatusMsg", "Todo el catálogo de este dispositivo ya está guardado en la nube.");
+          showToast("Catálogo al día: todos los servicios ya están en la nube.", "success");
+          return;
+        }
+
+        const nombres = pendientes.map(s => s.esTitle || s.enTitle || s.id).join(", ");
+        const ok = await openConfirmModal(
+          "Subir catálogo pendiente a la nube",
+          `Se detectaron ${pendientes.length} servicio(s) en este dispositivo que no están guardados en Google Sheets (${nombres}). ¿Subirlos ahora para que todos los usuarios los vean?`,
+          "Sí, subir a la nube"
+        );
+        if (!ok) {
+          setStatus("srvAdminStatusMsg", "");
+          return;
+        }
+
+        let subidos = 0, errores = 0;
+        for (let i = 0; i < pendientes.length; i++) {
+          const srv = pendientes[i];
+          setStatus("srvAdminStatusMsg", `Subiendo ${i + 1} de ${pendientes.length}: ${srv.esTitle || srv.enTitle || srv.id}...`);
+          try {
+            const saveRes = await callGasPost({
+              action: "saveServicio",
+              pin: getActiveAdminPin(),
+              id: srv.id,
+              emoji: srv.emoji || "🔧",
+              price: typeof srv.price === "number" ? srv.price : "",
+              badgeType: srv.badgeType || "service",
+              mobileDelivery: Boolean(srv.mobileDelivery),
+              image: srv.image || "",
+              imagePos: srv.imagePos || "50% 50%",
+              enTitle: srv.enTitle || srv.esTitle || "Service",
+              esTitle: srv.esTitle || srv.enTitle || "Servicio",
+              enDesc: srv.enDesc || srv.esDesc || "",
+              esDesc: srv.esDesc || srv.enDesc || ""
+            }, { allowGetFallback: false });
+            if (!saveRes?.ok) throw new Error(saveRes?.error || "Error al guardar");
+            subidos++;
+          } catch (_) {
+            errores++;
+          }
+        }
+
+        await cargarPanelTaller();
+        await sincronizarBootstrapNube();
+
+        const resumen = errores
+          ? `Sincronización parcial: ${subidos} subido(s), ${errores} con error.`
+          : `¡Listo! ${subidos} servicio(s) subidos a la nube. Ya son visibles en todos los dispositivos.`;
+        setStatus("srvAdminStatusMsg", resumen, errores > 0 && subidos === 0);
+        showToast(resumen, subidos > 0 ? "success" : "error");
+      } catch (err) {
+        const msg = formatGasActionError(err, "Error al sincronizar el catálogo.");
+        setStatus("srvAdminStatusMsg", msg, true);
+        showToast(msg, "error");
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     // ==================== CUADRÍCULA DE ENCUADRE (ADMIN) ====================
@@ -2268,7 +2351,12 @@
     function cargarBootstrapDesdeCacheLocal() {
       try {
         const raw = localStorage.getItem(BOOT_CACHE_KEY);
-        if (raw) aplicarBootstrapPayload(JSON.parse(raw));
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed?.services) && parsed.services.length) {
+          localCachedServicesSnapshot = parsed.services.slice();
+        }
+        aplicarBootstrapPayload(parsed);
       } catch (_) {}
     }
 
