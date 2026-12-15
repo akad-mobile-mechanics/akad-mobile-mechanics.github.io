@@ -563,8 +563,8 @@
           <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">🔐 Acceso por Rango de Administrador</h3>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">
             Ingresa tu clave según tu nivel de acceso:<br>
-- <b>Rango Citas (Operador):</b> añadir citas, walk-ins y actualizar agenda/estatus.<br>
-- <b>Admin Mayor:</b> acceso total, facturas Florida 6.5%, balance con gráficas y caja.
+            - <b>Rango Citas (Operador):</b> añadir citas, walk-ins y actualizar agenda/estatus.<br>
+            - <b>Admin Mayor:</b> acceso total, facturas en Drive, inventario de lotes, balance y caja.
           </p>
           <form onsubmit="iniciarSesionAdmin(event)">
             <div class="field">
@@ -589,14 +589,16 @@
           </div>
 
           <div class="gas-outdated-banner" id="gasOutdatedBanner">
-            ⚠️ <b>Actualización pendiente en la base de datos:</b> publica una nueva versión de tu <code>codigo.gs</code> para habilitar todas las columnas nuevas (impuestos, costos, minutos y facturas).
+            ⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas en Drive, Lotes/Piezas y desglose de Pago Mixto.
           </div>
 
           <div class="admin-subtabs" id="adminSubTabs">
-            <button type="button" class="admin-subtab-btn active" id="admTabBtnCitas" onclick="switchAdminSection('admSecCitas', this)">📋 Citas y Disponibilidad</button>
-            <button type="button" class="admin-subtab-btn" id="admTabBtnFinanzas" data-master-only="true" onclick="switchAdminSection('admSecFinanzas', this)">📊 Balance, Impuestos y Gráficas</button>
+            <button type="button" class="admin-subtab-btn active" id="admTabBtnCitas" onclick="switchAdminSection('admSecCitas', this)">📋 Citas y Órdenes</button>
+            <button type="button" class="admin-subtab-btn" id="admTabBtnFacturas" data-master-only="true" onclick="switchAdminSection('admSecFacturas', this)">🧾 Facturas (Drive)</button>
+            <button type="button" class="admin-subtab-btn" id="admTabBtnLotes" data-master-only="true" onclick="switchAdminSection('admSecLotes', this)">📦 Lotes / Piezas</button>
+            <button type="button" class="admin-subtab-btn" id="admTabBtnFinanzas" data-master-only="true" onclick="switchAdminSection('admSecFinanzas', this)">📊 Balance y Gráficas</button>
             <button type="button" class="admin-subtab-btn" id="admTabBtnFidelidad" data-master-only="true" onclick="switchAdminSection('admSecFidelidad', this)">Club Fidelidad Aceite</button>
-            <button type="button" class="admin-subtab-btn" id="admTabBtnInventario" data-master-only="true" onclick="switchAdminSection('admSecInventario', this)">🛠️ Inventario y Config</button>
+            <button type="button" class="admin-subtab-btn" id="admTabBtnInventario" data-master-only="true" onclick="switchAdminSection('admSecInventario', this)">🛠️ Servicios y Config</button>
           </div>
 
           <div class="status-msg" id="tallerStatusMsg" style="margin-bottom:10px;"></div>
@@ -690,7 +692,7 @@
               </div>
 
               <div id="masterPricingFields" data-master-only="true" style="background:#FFF;border:1.5px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px;">
-                <h4 style="font-size:13.5px;font-weight:900;color:var(--accent-dark);margin-bottom:8px;">💵 Cobro Final, Costo de Repuestos e Impuestos (Solo Admin Mayor)</h4>
+                <h4 style="font-size:13.5px;font-weight:900;color:var(--accent-dark);margin-bottom:8px;">💵 Cobro Final, Método(s) de Pago Reales e Impuestos (Solo Admin Mayor)</h4>
                 <div class="grid-2">
                   <div class="field" style="margin-bottom:8px;"><label for="editPrecioFinal">Monto base / orden ($)</label><input type="text" id="editPrecioFinal" placeholder="Ej. 100" oninput="actualizarTotalEditorPreview()" /></div>
                   <div class="field" style="margin-bottom:8px;"><label for="editMontoExtra">Servicio extra cobrado ($)</label><input type="number" id="editMontoExtra" min="0" step="0.01" placeholder="Ej. 45" oninput="actualizarTotalEditorPreview()" /></div>
@@ -707,11 +709,30 @@
                   </div>
                   <div class="field" style="margin-bottom:8px;"><label for="editDetalleExtra">Detalle del servicio extra</label><input type="text" id="editDetalleExtra" placeholder="Ej. Cambio de sensor O2 adicional" /></div>
                   <div class="field" style="margin-bottom:8px;">
-                    <label for="editMetodoPago">Método de pago</label>
-                    <select id="editMetodoPago"><option value="POS">POS / Tarjeta</option><option value="PayPal">PayPal</option><option value="Cash App">Cash App</option><option value="Cash">Cash (Efectivo)</option><option value="Mixto">Mixto (2+ métodos)</option></select>
+                    <label for="editMetodoPago">Método de pago final utilizado</label>
+                    <select id="editMetodoPago" onchange="toggleEditPagoMixtoBox()">
+                      <option value="POS">POS / Tarjeta</option>
+                      <option value="PayPal">PayPal</option>
+                      <option value="Cash App">Cash App</option>
+                      <option value="Cash">Cash (Efectivo)</option>
+                      <option value="Mixto">Mixto (Desglose por método)</option>
+                    </select>
                   </div>
                   <div class="field" style="margin-bottom:8px;"><label for="editFechaCobro">Fecha de cobro (para balance)</label><input type="date" id="editFechaCobro" /></div>
                 </div>
+
+                <!-- DESGLOSE DE PAGO MIXTO -->
+                <div id="editPagoMixtoBox" style="display:none;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:10px;padding:10px;margin:6px 0 10px;">
+                  <div style="font-size:12px;font-weight:800;color:#7C2D12;margin-bottom:6px;">💳 Desglose de Pago Mixto (indica cuánto entró a cada cuenta para el Balance):</div>
+                  <div class="grid-2" style="gap:8px;">
+                    <div class="field" style="margin-bottom:0;"><label for="mixtoPOS">POS / Tarjeta ($)</label><input type="number" id="mixtoPOS" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
+                    <div class="field" style="margin-bottom:0;"><label for="mixtoPayPal">PayPal ($)</label><input type="number" id="mixtoPayPal" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
+                    <div class="field" style="margin-bottom:0;"><label for="mixtoCashApp">Cash App ($)</label><input type="number" id="mixtoCashApp" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
+                    <div class="field" style="margin-bottom:0;"><label for="mixtoCash">Cash / Efectivo ($)</label><input type="number" id="mixtoCash" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
+                  </div>
+                  <div id="mixtoSumaInfo" style="font-size:11.5px;font-weight:800;color:#9A3412;margin-top:6px;"></div>
+                </div>
+
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
                   <label class="check-pill-label"><input type="checkbox" id="editPagado" onchange="onEditPagadoToggle()" /><span>Orden Cobrada / Pagada (incluir en Balance)</span></label>
                   <span id="editTotalCobroPreview" style="font-size:13px;font-weight:900;color:#065F46;"></span>
@@ -739,13 +760,70 @@
             </div>
           </div>
 
+          <!-- SECCIÓN NUEVA: FACTURAS GUARDADAS EN GOOGLE DRIVE -->
+          <div id="admSecFacturas" class="admin-section" data-master-only="true">
+            <div class="logo-admin-box" style="margin-top:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">🧾 Archivo de Facturas en Google Drive</h3>
+                  <span style="font-size:12px;color:var(--muted);">Todas las facturas guardadas se archivan automáticamente como PDF en tu carpeta <b>AKAD_Facturas</b> de Google Drive.</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalFacturaLibre()">+ Nueva Factura Manual</button>
+              </div>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div class="field" style="margin-bottom:0;"><label for="filtroFacturasTexto">Buscar por Cliente, N° Factura, Orden o Placa</label><input type="text" id="filtroFacturasTexto" placeholder="Ej. INV-ORD-1001, Carlos, ABC123..." oninput="renderTablaFacturasAdmin()" /></div>
+                <div class="field" style="margin-bottom:0;"><label for="filtroFacturasFecha">Filtrar por fecha exacta (opcional)</label><input type="date" id="filtroFacturasFecha" onchange="renderTablaFacturasAdmin()" /></div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Factura / Fecha</th><th>Cliente / Vehículo</th><th>Subtotal / Tax</th><th>Total</th><th>Acciones / Drive</th></tr></thead>
+                  <tbody id="adminFacturasBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN NUEVA: INVENTARIO DE LOTES Y PIEZAS (GASTOS OPERATIVOS) -->
+          <div id="admSecLotes" class="admin-section" data-master-only="true">
+            <div class="logo-admin-box" style="margin-top:0;">
+              <h3 style="font-size:16px;font-weight:900;margin-bottom:4px;">📦 Registro de Lotes, Piezas e Insumos (Gastos Operativos)</h3>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Registra compras de lotes de aceite, filtros, pastillas o repuestos. Se guardan en tu inventario y se descuentan automáticamente como <b>Gasto Operativo</b> en el Balance.</p>
+              <form id="formAdminLote" onsubmit="guardarLoteInventarioAdmin(event)" style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;">
+                <div class="grid-2">
+                  <div class="field" style="margin-bottom:8px;"><label for="loteFecha">Fecha de compra *</label><input type="date" id="loteFecha" required /></div>
+                  <div class="field" style="margin-bottom:8px;"><label for="loteProducto">Producto / Pieza / Aceite *</label><input type="text" id="loteProducto" required placeholder="Ej. Caja 12qt Aceite 5W-30 Full Synthetic" /></div>
+                  <div class="field" style="margin-bottom:8px;"><label for="loteRef">N° de Lote / Referencia / Parte</label><input type="text" id="loteRef" placeholder="Ej. LOTE-2026-A / SKU" /></div>
+                  <div class="field" style="margin-bottom:8px;"><label for="loteCantidad">Cantidad (unidades) *</label><input type="number" id="loteCantidad" min="1" step="1" value="1" required /></div>
+                  <div class="field" style="margin-bottom:8px;"><label for="loteCostoTotal">Costo Total Pagado ($) *</label><input type="number" id="loteCostoTotal" min="0.01" step="0.01" required placeholder="Ej. 145.00" /></div>
+                  <div class="field" style="margin-bottom:8px;"><label for="loteProveedor">Proveedor / Tienda</label><input type="text" id="loteProveedor" placeholder="Ej. AutoZone / Advance Auto / Costco" /></div>
+                  <div class="field" style="margin-bottom:8px;">
+                    <label for="loteMetodoPago">Pagado con *</label>
+                    <select id="loteMetodoPago"><option value="Cash">Cash (Efectivo)</option><option value="POS">POS / Tarjeta</option><option value="Cash App">Cash App</option><option value="PayPal">PayPal</option></select>
+                  </div>
+                  <div class="field" style="margin-bottom:8px;"><label for="loteNotas">Notas</label><input type="text" id="loteNotas" placeholder="Ej. Para cambios de aceite del mes" /></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm" id="btnGuardarLote">+ Registrar Lote y Cargar Gasto Operativo</button>
+                  <span class="status-msg" id="loteStatusMsg" style="margin-top:0;"></span>
+                </div>
+              </form>
+              <div class="field" style="margin-bottom:10px;"><label for="filtroLotesAdmin">Buscar en inventario de lotes</label><input type="text" id="filtroLotesAdmin" placeholder="Producto, lote, proveedor o fecha..." oninput="renderTablaLotesAdmin()" /></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Fecha / Lote</th><th>Producto / Proveedor</th><th>Cant. / Costo Unit.</th><th>Costo Total / Cuenta</th><th></th></tr></thead>
+                  <tbody id="adminLotesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
           <!-- SECCIÓN 2: BALANCE AMPLIO, IMPUESTOS Y GRÁFICAS -->
           <div id="admSecFinanzas" class="admin-section" data-master-only="true">
             <div class="logo-admin-box" style="margin-top:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                 <div>
                   <h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">📊 Balance General, Rentabilidad, Impuestos FL y Gráficas (Admin Mayor)</h3>
-                  <span style="font-size:12px;color:var(--muted);">Analiza ventas, citas, costos de repuestos, FL Sales Tax (6.5%), tiempo promedio en minutos y rentabilidad por servicio.</span>
+                  <span style="font-size:12px;color:var(--muted);">Analiza ventas, citas, desglose real de pagos (sencillo y mixto), lotes/gastos operativos, FL Sales Tax (6.5%) y rentabilidad.</span>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                   <select id="finPeriodoFiltro" class="admin-inline-input" style="width:auto;" onchange="renderFinanzasPanel()">
@@ -851,7 +929,7 @@
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <div>
                   <h3 style="font-size:15px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;gap:7px;" id="admFidelidadTitle"><span class="oil-engine-slot" data-size="22"></span> Clientes &amp; Check Fidelidad Cambio de Aceite (5 + 6° Gratis)</h3>
-                  <span style="font-size:12px;color:var(--muted);">Tiquera a nombre del cliente (multi-vehículo) con código único de 12 letras AKAD. Regla: el cliente no trae suministros; todo lo aporta el taller.</span>
+                  <span style="font-size:12px;color:var(--muted);">Tiquera a nombre del cliente (multi-vehículo) con código único de 12 caracteres (siempre incluye A, A, K, D). Regla: el cliente no trae suministros; todo lo aporta el taller.</span>
                 </div>
               </div>
 
@@ -877,14 +955,14 @@
               <div class="field" style="margin-bottom:10px;"><label for="filtroClientesAdmin">Buscar cliente por nombre, teléfono, placa o código</label><input type="text" id="filtroClientesAdmin" placeholder="Buscar cliente..." oninput="renderTablaClientesAdmin()" /></div>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>Tarjeta .JPG / Acciones</th></tr></thead>
+                  <thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>Tarjeta .JPG / WhatsApp</th></tr></thead>
                   <tbody id="adminClientesBody"></tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          <!-- SECCIÓN 4: INVENTARIO Y CONFIG -->
+          <!-- SECCIÓN 4: SERVICIOS Y CONFIG -->
           <div id="admSecInventario" class="admin-section" data-master-only="true">
             <div class="logo-admin-box" style="margin-top:0;">
               <h3 style="font-size:14.5px;font-weight:800;margin-bottom:6px;">🔑 Claves de Acceso de Administradores</h3>
@@ -927,14 +1005,14 @@
 
             <div class="logo-admin-box" id="adminServiciosBox">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear o Editar Servicio / Foto HD en Inventario</h3>
+                <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear o Editar Servicio / Foto HD en Catálogo</h3>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button class="btn btn-dark btn-sm" id="btnOptimizarFotosAvif" type="button" onclick="optimizarTodasLasFotosServicios()">⚡ Convertir fotos a AVIF</button>
                   <button class="btn btn-primary btn-sm" id="btnSubirCatalogoPendiente" type="button" onclick="sincronizarCatalogoLocalANube()">☁️ Subir catálogo pendiente</button>
                   <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
                 </div>
               </div>
-              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del inventario para subir su foto en <b>HD (conversión automática a AVIF)</b>, encuadrar la zona visible o cambiar precio.</p>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del catálogo para subir su foto en <b>HD (conversión automática a AVIF)</b>, encuadrar la zona visible o cambiar precio.</p>
 
               <form id="formServicioAdmin" onsubmit="guardarServicioAdmin(event)">
                 <input type="hidden" id="srvEditId" value="" />
@@ -1020,7 +1098,7 @@
     </div>
   </div>
 
-  <!-- MODAL FACTURA FLORIDA (1 CLIC) -->
+  <!-- MODAL FACTURA FLORIDA (1 CLIC + GUARDAR PDF EN DRIVE) -->
   <div class="modal-backdrop" id="invoiceModalBackdrop" onclick="if(event.target===this)cerrarModalFactura()">
     <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
       <div class="modal-content">
@@ -1073,7 +1151,7 @@
 
         <div class="modal-footer" style="margin-top:14px;">
           <button type="button" class="btn btn-soft btn-sm" onclick="cerrarModalFactura()">Cerrar</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnGuardarFacturaOrden" onclick="guardarFacturaEnOrden()">💾 Guardar en Orden y Balance</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnGuardarFacturaOrden" onclick="guardarFacturaEnOrden()">☁️ Guardar PDF en Drive y Balance</button>
           <button type="button" class="btn btn-dark btn-sm" onclick="imprimirFacturaPDF()">🖨️ Imprimir / Guardar PDF</button>
         </div>
       </div>
@@ -1132,12 +1210,12 @@
           </div>
 
           <div class="grid-2">
-            <div class="field"><label for="cliFecha" id="lblFecha">Preferred date (Mon – Sat) *</label><input type="date" id="cliFecha" required onchange="onFechaChange()" /></div>
+            <div class="field"><label for="cliFecha" id="lblFecha">Preferred date (Mon – Sat · up to 15 days) *</label><input type="date" id="cliFecha" required onchange="onFechaChange()" /></div>
             <div class="field"><label for="cliFranja" id="lblFranja">Service hour window (8:00 AM – 6:30 PM) *</label><select id="cliFranja" required></select></div>
           </div>
 
           <div class="time-closed-alert" id="timeClosedAlert"></div>
-          <div class="notice-box" id="tTimeNotice">Open Monday to Saturday, 8:00 AM – 6:30 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.</div>
+          <div class="notice-box" id="tTimeNotice">Open Monday to Saturday, 8:00 AM – 6:30 PM. You can book today or up to 15 days in advance. Selected date and hour window are approximate and subject to change or rescheduling.</div>
 
           <div class="grid-2" style="margin-top:12px;">
             <div class="field">
@@ -1221,7 +1299,7 @@
   </div>
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbxzE77JZNlhRdnqvCnwyp-xut5IYrD4Em4_Yjb-5sUDb49jDymRxJoH5iG8eD7jaAKC/exec";
-    const EXPECTED_GAS_VERSION = "2026.12.04";
+    const EXPECTED_GAS_VERSION = "2026.12.05";
     const AKAD_WA_NUMBER = "13219146552";
     const AKAD_SMS_NUMBER = "3219146552";
     const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7";
@@ -1354,11 +1432,11 @@
         availLeftSuffix: "left", availSundayMsg: "Closed on Sundays — showing next open business day.",
         slotBusyTag: "BUSY (Full)", allBusyOrPassedErr: "All remaining time slots for this date are BUSY or already passed. Please pick another date.",
         slotBecameBusyErr: "That hour is currently BUSY. Please choose an available hour.",
-        lblFecha: "Preferred date (Mon – Sat) *", lblFranja: "Service hour window (8:00 AM – 6:30 PM) *",
+        lblFecha: "Preferred date (Mon – Sat · up to 15 days) *", lblFranja: "Service hour window (8:00 AM – 6:30 PM) *",
         sundayErr: "We are closed on Sundays. Please select a date from Monday to Saturday.",
         noHoursTodayErr: "No open or available business-hour windows remain for today. Please select another day (Mon – Sat).",
         noHoursOption: "No hours available left today — pick another date",
-        timeNotice: "Open Monday to Saturday, 8:00 AM – 6:30 PM. Selected date and hour window are approximate and subject to change or rescheduling. We will reach out when we take your order.",
+        timeNotice: "Open Monday to Saturday, 8:00 AM – 6:30 PM. You can book today or up to 15 days in advance. Selected date and hour window are approximate and subject to change or rescheduling.",
         lblModalidad: "Service mode *", optTaller: "At Shop (AKAD Location)", optDomicilio: "Mobile Service (At your location)",
         lblDireccionRef: "Service address (required for mobile/home service) *",
         phDireccionRef: "Street, apartment/house number, landmark or ZIP code...",
@@ -1428,11 +1506,11 @@
         availLeftSuffix: "cupos", availSundayMsg: "Cerrado los domingos — mostrando el próximo día laboral.",
         slotBusyTag: "OCUPADO (Lleno)", allBusyOrPassedErr: "Todos los horarios restantes de esta fecha están OCUPADOS o ya pasaron. Elige otra fecha.",
         slotBecameBusyErr: "Ese horario está OCUPADO en este momento. Elige otro horario disponible.",
-        lblFecha: "Fecha deseada (Lun – Sáb) *", lblFranja: "Franja horaria (8:00 AM – 6:30 PM) *",
+        lblFecha: "Fecha deseada (Lun – Sáb · hasta 15 días) *", lblFranja: "Franja horaria (8:00 AM – 6:30 PM) *",
         sundayErr: "No trabajamos los domingos. Elige una fecha de lunes a sábado.",
         noHoursTodayErr: "Ya no quedan horarios disponibles para hoy. Por favor elige otro día (Lun – Sáb).",
         noHoursOption: "Sin horarios disponibles hoy — elige otra fecha",
-        timeNotice: "Atención de lunes a sábado de 8:00 AM a 6:30 PM. La fecha y franja horaria seleccionadas son aproximadas y están sujetas a cambios o reprogramación. Te contactaremos al tomar tu orden.",
+        timeNotice: "Atención de lunes a sábado de 8:00 AM a 6:30 PM. Puedes agendar para hoy o hasta con 15 días de anticipación. La fecha y franja horaria seleccionadas son aproximadas y están sujetas a reprogramación.",
         lblModalidad: "Modalidad de atención *", optTaller: "En taller (Ubicación AKAD)", optDomicilio: "A domicilio (Servicio móvil)",
         lblDireccionRef: "Dirección de servicio (obligatoria para domicilio) *",
         phDireccionRef: "Calle, número de casa/apto, punto de referencia o código postal...",
@@ -1468,6 +1546,7 @@
     // ==================== ESTADO GLOBAL ====================
     let currentLang = "en", currentAdminPin = "", currentAdminRole = "", activeAdminSection = "admSecCitas";
     let colaPublica = [], colaCargadaDesdeSheets = false, ordenesAdmin = [], clientesAdmin = [], gastosAdmin = [], crucesAdmin = [];
+    let facturasAdmin = [], inventarioAdmin = [];
     let availabilityState = { maxPerSlot: 3, slots: {} }, servicesCatalog = INITIAL_SERVICES.slice();
     let akadEmailConfig = DEFAULT_AKAD_EMAIL, akadLogoConfig = "", akadLoyaltyLogoConfig = "";
     let cartItems = [], ordenActivaId = null, invoiceOrderId = null, ultimoCodigoGenerado = "", lastCreatedOrderObj = null, lastPublicClientCard = null;
@@ -1576,7 +1655,7 @@
       if (raw.includes("Acción no válida")) {
         const es = $("tabTaller")?.classList.contains("active") || currentLang === "es";
         return es
-          ? `Función pendiente de actualización en la base de datos (${raw}). Recarga la página o contacta al administrador.`
+          ? `Función pendiente de actualización en la base de datos (${raw}). Publica la nueva versión de Codigo.gs.`
           : `Database service update pending (${raw}). Please reload the page or contact support.`;
       }
       return raw || fallbackMsg;
@@ -1780,10 +1859,7 @@
           `Se detectaron ${pendientes.length} servicio(s) en este dispositivo que no están guardados en Google Sheets (${nombres}). ¿Subirlos ahora para que todos los usuarios los vean?`,
           "Sí, subir a la nube"
         );
-        if (!ok) {
-          setStatus("srvAdminStatusMsg", "");
-          return;
-        }
+        if (!ok) { setStatus("srvAdminStatusMsg", ""); return; }
 
         let subidos = 0, errores = 0;
         for (let i = 0; i < pendientes.length; i++) {
@@ -1791,15 +1867,12 @@
           setStatus("srvAdminStatusMsg", `Subiendo ${i + 1} de ${pendientes.length}: ${srv.esTitle || srv.enTitle || srv.id}...`);
           try {
             const saveRes = await callGasPost({
-              action: "saveServicio",
-              pin: getActiveAdminPin(),
-              id: srv.id,
-              emoji: srv.emoji || "🔧",
+              action: "saveServicio", pin: getActiveAdminPin(),
+              id: srv.id, emoji: srv.emoji || "🔧",
               price: typeof srv.price === "number" ? srv.price : "",
               badgeType: srv.badgeType || "service",
               mobileDelivery: Boolean(srv.mobileDelivery),
-              image: srv.image || "",
-              imagePos: srv.imagePos || "50% 50%",
+              image: srv.image || "", imagePos: srv.imagePos || "50% 50%",
               enTitle: srv.enTitle || srv.esTitle || "Service",
               esTitle: srv.esTitle || srv.enTitle || "Servicio",
               enDesc: srv.enDesc || srv.esDesc || "",
@@ -1807,9 +1880,7 @@
             }, { allowGetFallback: false });
             if (!saveRes?.ok) throw new Error(saveRes?.error || "Error al guardar");
             subidos++;
-          } catch (_) {
-            errores++;
-          }
+          } catch (_) { errores++; }
         }
 
         await cargarPanelTaller();
@@ -1824,9 +1895,7 @@
         const msg = formatGasActionError(err, "Error al sincronizar el catálogo.");
         setStatus("srvAdminStatusMsg", msg, true);
         showToast(msg, "error");
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     }
 
     // ==================== CUADRÍCULA DE ENCUADRE (ADMIN) ====================
@@ -1871,7 +1940,7 @@
       window.addEventListener("touchend", onUp);
     })();
 
-    // ==================== TELÉFONOS, FECHAS Y DISPONIBILIDAD ====================
+    // ==================== TELÉFONOS, FECHAS (15 DÍAS) Y DISPONIBILIDAD ====================
     function sanitizeUs10DigitsInput(inputId) {
       const input = $(inputId);
       if (!input) return;
@@ -2010,8 +2079,8 @@
     function configurarRangoFechaAgenda() {
       const input = $("cliFecha"), now = new Date();
       const hoy = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const enDosMeses = new Date(hoy); enDosMeses.setMonth(enDosMeses.getMonth() + 2);
-      const maxFecha = enDosMeses < new Date(hoy.getFullYear(), 11, 31) ? enDosMeses : new Date(hoy.getFullYear(), 11, 31);
+      const maxFecha = new Date(hoy);
+      maxFecha.setDate(maxFecha.getDate() + 15);
 
       input.min = formatIsoDate(hoy);
       input.max = formatIsoDate(maxFecha);
@@ -2022,6 +2091,7 @@
       }
       input.value = formatIsoDate(inicial);
       if ($("admDispFecha") && !$("admDispFecha").value) $("admDispFecha").value = formatIsoDate(hoy);
+      if ($("loteFecha") && !$("loteFecha").value) $("loteFecha").value = formatIsoDate(hoy);
       updateAvailableTimeSlots();
     }
 
@@ -2266,7 +2336,7 @@
         const xhr = new XMLHttpRequest();
         xhr.open(method, url, true);
         if (method === "POST") xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
-        xhr.timeout = 18000;
+        xhr.timeout = 22000;
         xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve(parseGasResponseText(xhr.responseText)) : reject(new Error(`Error HTTP ${xhr.status} en la base de datos.`));
         xhr.onerror = () => reject(new Error("Error de red al conectar con la base de datos."));
         xhr.ontimeout = () => reject(new Error("Tiempo de espera agotado al conectar con la base de datos."));
@@ -2284,7 +2354,7 @@
           try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
           script.remove();
         };
-        const timer = setTimeout(() => { cleanup(); reject(new Error(tClient(currentLang).errQueue)); }, 15000);
+        const timer = setTimeout(() => { cleanup(); reject(new Error(tClient(currentLang).errQueue)); }, 18000);
         window[cbName] = payload => { clearTimeout(timer); cleanup(); resolve(payload); };
         script.src = `${GAS_URL}?${new URLSearchParams(Object.assign({}, params, { callback: cbName, _ts: String(Date.now()) }))}`;
         script.onerror = () => { clearTimeout(timer); cleanup(); reject(new Error(tClient(currentLang).errQueue)); };
@@ -2504,6 +2574,7 @@
           ${o.modelo ? `<div class="order-detail-item"><strong>${isEs ? "Vehículo" : "Vehicle"}</strong><span>${esc(o.modelo)}</span></div>` : ""}
           ${o.placa ? `<div class="order-detail-item"><strong>${isEs ? "Placa" : "Plate"}</strong><span>${esc(o.placa)}</span></div>` : ""}
         </div>
+        ${o.factura_drive_url ? `<div style="margin-bottom:10px;"><a class="btn btn-dark btn-sm" href="${esc(o.factura_drive_url)}" target="_blank" rel="noopener noreferrer">📄 ${isEs ? "Ver Factura PDF" : "View Invoice PDF"}</a></div>` : ""}
         ${o.direccion_referencia ? `<div class="order-detail-item" style="margin-bottom:10px;"><strong>${isEs ? "Dirección" : "Service Address"}</strong><span>${esc(o.direccion_referencia)}</span></div>` : ""}
         <div class="order-detail-item" style="margin-bottom:12px;"><strong>${isEs ? "Servicios" : "Selected Services"}</strong><span>${esc(o.servicios || (isEs ? "Por definir en taller" : "To be determined at shop"))}</span></div>
         <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">${isEs ? "Notas / Avance del taller" : "Workshop Notes / Progress"}</div>${obsHtml}`;
@@ -2539,7 +2610,7 @@
       body.innerHTML = rows.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.hora_aproximada)}</td><td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td><td><button type="button" class="btn btn-soft btn-sm" onclick="abrirDetalleOrdenPorCodigo('${esc(o.id)}')">${esc(d.btnRowViewOrder)}${o.precio_final ? `<span class="queue-price-pill">${esc(o.precio_final)}</span>` : ""}</button></td></tr>`).join("");
     }
 
-    // ==================== FIDELIDAD (NOMBRE, MULTI-VEHÍCULO, 12 LETRAS AKAD) ====================
+    // ==================== FIDELIDAD (12 DÍGITOS AAKD + WHATSAPP DIRECTO + ENLACE 1 CLIC) ====================
     function preloadLoyaltyLogoIfNeeded() {
       if (!akadLoyaltyLogoConfig) { cachedLoyaltyLogoUrl = ""; cachedLoyaltyLogoImg = null; return; }
       if (cachedLoyaltyLogoUrl === akadLoyaltyLogoConfig && cachedLoyaltyLogoImg) return;
@@ -2548,28 +2619,43 @@
       img.src = akadLoyaltyLogoConfig;
     }
 
+    function getLoyaltyShareUrl(cardId) {
+      return `${window.location.origin}${window.location.pathname}?tab=fidelidad&code=${encodeURIComponent(String(cardId || "").trim())}`;
+    }
+
     function buildGiftCardWhatsappInfo(cliente) {
       const sellos = Math.max(0, Math.min(6, Number(cliente?.sellos_aceite) || 0));
-      const clientName = String(cliente?.nombre || "").trim().toUpperCase() || "AKAD CLIENT";
+      const rawName = String(cliente?.nombre || "").trim() || "Cliente AKAD";
+      const clientName = rawName.toUpperCase();
       const cardId = String(cliente?.id || "").trim().toUpperCase() || "AKAD-CARD";
       const plateText = String(cliente?.placa || "").trim().toUpperCase() || "—";
       const changesDisplay = sellos >= 6 ? "5 / 5 + GIFT ✓" : `${Math.min(5, sellos)} / 5 PAID`;
       const safeName = clientName.toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "client";
       const fileName = `AKAD-GIFT-${safeName}-${sellos}of6.jpg`;
-      const statusLine = sellos >= 6 ? "🏆 6/6 COMPLETE — 6TH OIL CHANGE GIFT UNLOCKED!"
-        : sellos === 5 ? "🎁 5/5 PAID — YOUR NEXT (6TH) OIL CHANGE IS A GIFT!"
-        : `🛢️ ${5 - sellos} MORE TO EARN YOUR 6TH OIL CHANGE GIFT!`;
+      const shareUrl = getLoyaltyShareUrl(cardId);
+      const saldoTexto = sellos >= 6
+        ? "Tu tiquera tiene 6 de 6 sellos completos (¡6° cambio de aceite GRATIS desbloqueado!)."
+        : sellos === 5
+          ? "Tu tiquera cuenta con 5 de 5 cambios pagados. ¡Tu próximo (6°) cambio de aceite es GRATIS!"
+          : `Tu tiquera cuenta actualmente con ${sellos} de 5 cambios pagados (faltan ${5 - sellos} para tu 6° cambio GRATIS).`;
+
       const text = [
-        "🎁 *AKAD MOBILE MECHANICS — OIL CHANGE GIFT CARD*",
-        `👤 Client: *${clientName}*`,
-        `🔑 Card ID: *${cardId}*`,
-        `🚗 Multi-vehicle card · Oil Changes: *${changesDisplay}*`,
-        statusLine,
-        "⚠️ *Condition:* Valid only when all oil & supplies are provided by AKAD (no customer-supplied parts)."
+        `¡Hola ${rawName}! 👋 Te compartimos el estado actual de tu tiquera de Cambio de Aceite de *AKAD Mobile Mechanics*.`,
+        "",
+        `• Código único: ${cardId}`,
+        `• Saldo actual: ${saldoTexto}`,
+        "",
+        "Consulta tu tiquera y sellos con un clic aquí:",
+        shareUrl,
+        "",
+        "⚠️ Condición: Válida para varios vehículos bajo tu nombre. Aplica solo cuando todo el aceite y filtro son aportados por AKAD.",
+        "",
+        "¡Escríbenos o agenda tu próximo cambio de aceite cuando desees! 🛢️🔧"
       ].join("\n");
+
       const tel10 = normalizarTel(cliente?.telefono || "");
       const waHref = `https://wa.me/${tel10.length === 10 ? "1" + tel10 : ""}?text=${encodeURIComponent(text)}`;
-      return { clientName, cardId, plateText, sellos, changesDisplay, fileName, text, waHref };
+      return { clientName, cardId, plateText, sellos, changesDisplay, fileName, text, waHref, shareUrl };
     }
 
     function renderPublicVirtualCard(c) {
@@ -2616,7 +2702,7 @@
             <span style="font-size:12px;color:#FFD7C2;font-weight:700;">${sellos} / 6 · 6th GIFT</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaFidelidadPublica()">${esc(d.vcDownloadJpg)}</button>
-              <a class="btn btn-wa-mini" style="padding:7px 12px;font-size:12px;margin-top:0;" href="${esc(waInfo.waHref)}" target="_blank" rel="noopener noreferrer" onclick="return compartirTarjetaPublicaWhatsApp(event)">💬 ${currentLang === "es" ? "Compartir por WhatsApp" : "Share via WhatsApp"}</a>
+              <a class="btn btn-wa-mini" style="padding:7px 12px;font-size:12px;margin-top:0;" href="${esc(waInfo.waHref)}" target="_blank" rel="noopener noreferrer">💬 ${currentLang === "es" ? "Compartir enlace WhatsApp" : "Share Link via WhatsApp"}</a>
             </div>
           </div>
           <div id="publicJpgPreviewWrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.16);">
@@ -2732,14 +2818,6 @@
       return canvas;
     }
 
-    function dataUrlToBlobSync(dataUrl) {
-      const [meta, b64 = ""] = String(dataUrl || "").split(",");
-      const mime = (meta.match(/:(.*?);/) || [])[1] || "image/jpeg";
-      const bin = atob(b64), bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new Blob([bytes], { type: mime });
-    }
-
     function renderGiftCardCanvasWithLogo(cliente, onReady) {
       if (!akadLoyaltyLogoConfig) return onReady(buildGiftCardCanvasSync(cliente, null));
       if (cachedLoyaltyLogoUrl === akadLoyaltyLogoConfig && cachedLoyaltyLogoImg) return onReady(buildGiftCardCanvasSync(cliente, cachedLoyaltyLogoImg));
@@ -2773,38 +2851,7 @@
       });
     }
 
-    function compartirTarjetaWhatsAppEvent(ev, cliente) {
-      if (!cliente) return true;
-      const info = buildGiftCardWhatsappInfo(cliente);
-      const logoImg = akadLoyaltyLogoConfig && cachedLoyaltyLogoUrl === akadLoyaltyLogoConfig ? cachedLoyaltyLogoImg : null;
-      const canvas = buildGiftCardCanvasSync(cliente, logoImg);
-      const jpgBlob = dataUrlToBlobSync(canvas.toDataURL("image/jpeg", 0.94));
-
-      try {
-        if (typeof File === "function" && navigator.canShare && typeof navigator.share === "function") {
-          const jpgFile = new File([jpgBlob], info.fileName, { type: "image/jpeg" });
-          if (navigator.canShare({ files: [jpgFile] })) {
-            ev.preventDefault();
-            navigator.share({ files: [jpgFile], title: "AKAD OIL CHANGE GIFT CARD", text: info.text }).catch(() => {});
-            return false;
-          }
-        }
-      } catch (_) {}
-
-      downloadAndPreviewGiftUrl(URL.createObjectURL(jpgBlob), info.fileName);
-      try {
-        if (navigator.clipboard && window.ClipboardItem && canvas.toBlob) {
-          canvas.toBlob(png => png && navigator.clipboard.write([new ClipboardItem({ "image/png": png })]).catch(() => {}), "image/png");
-        }
-      } catch (_) {}
-      showToast(currentLang === "es" ? "Tarjeta GIFT .JPG descargada y copiada: pégala o adjúntala en WhatsApp." : "GIFT Card .JPG downloaded & copied: paste or attach it in WhatsApp.", "success");
-      return true;
-    }
-
-    const compartirTarjetaPublicaWhatsApp = ev => lastPublicClientCard ? compartirTarjetaWhatsAppEvent(ev, lastPublicClientCard) : true;
-    const compartirTarjetaClienteAdminWhatsApp = (ev, id) => { const c = clientesAdmin.find(x => x.id === id); return c ? compartirTarjetaWhatsAppEvent(ev, c) : true; };
-
-    // ==================== FACTURA FLORIDA 6.5% (1 CLIC) ====================
+    // ==================== FACTURA FLORIDA 6.5% + GOOGLE DRIVE ====================
     function agregarLineaFactura(desc = "", tipo = "labor", qty = 1, price = 0) {
       const wrap = $("invLinesContainer");
       if (!wrap) return;
@@ -2874,16 +2921,13 @@
       $("invClienteTel").value = limpiarTelefonoValido(o.cliente_telefono);
       $("invVehiculo").value = o.modelo || "";
       $("invPlaca").value = o.placa || "";
-      $("invMillaje").value = "";
-      $("invVin").value = "";
+      $("invMillaje").value = ""; $("invVin").value = "";
       $("invShopFee").value = "0";
       $("invCostoInterno").value = o.costo_repuestos || "0";
       $("invLinesContainer").innerHTML = "";
 
       let saved = null;
-      if (o.factura_json) {
-        try { saved = JSON.parse(o.factura_json); } catch (_) {}
-      }
+      if (o.factura_json) { try { saved = JSON.parse(o.factura_json); } catch (_) {} }
 
       if (saved && Array.isArray(saved.items) && saved.items.length) {
         $("invMillaje").value = saved.millaje || "";
@@ -2902,42 +2946,48 @@
       $("invoiceModalBackdrop").classList.add("open");
     }
 
-    const cerrarModalFactura = () => { invoiceOrderId = null; $("invoiceModalBackdrop").classList.remove("open"); };
-
-    async function guardarFacturaEnOrden() {
-      if (!invoiceOrderId || currentAdminRole !== "master") return;
-      const btn = $("btnGuardarFacturaOrden");
-      const s = calcularResumenFactura();
-      const costoInt = Math.max(0, Number($("invCostoInterno")?.value) || 0);
-      const facturaObj = {
-        invNum: `INV-${invoiceOrderId}`,
-        millaje: $("invMillaje").value.trim(),
-        vin: $("invVin").value.trim().toUpperCase(),
-        shopFee: s.shopFee,
-        applyTax: s.applyTax,
-        items: s.items
-      };
-
-      btn.disabled = true;
-      try {
-        const res = await callGasPost({
-          action: "updateTurno", pin: getActiveAdminPin(), id: invoiceOrderId,
-          precio_final: s.subtotal.toFixed(2),
-          tax_cobrado: s.tax.toFixed(2),
-          costo_repuestos: costoInt.toFixed(2),
-          pagado: true,
-          fecha_cobro: formatIsoDate(new Date()),
-          factura_json: JSON.stringify(facturaObj)
-        }, { allowGetFallback: false });
-        if (!res?.ok) throw new Error(res?.error || "Error al guardar factura.");
-        await cargarPanelTaller();
-        showToast(`Factura INV-${invoiceOrderId} guardada y sincronizada en el Balance.`, "success");
-      } catch (err) {
-        showToast(formatGasActionError(err, "Error al guardar factura."), "error");
-      } finally { btn.disabled = false; }
+    function abrirModalFacturaLibre() {
+      invoiceOrderId = "";
+      $("invNumberLabel").textContent = `INV-${Date.now().toString().slice(-6)}`;
+      $("invClienteNombre").value = ""; $("invClienteTel").value = "";
+      $("invVehiculo").value = ""; $("invPlaca").value = "";
+      $("invMillaje").value = ""; $("invVin").value = "";
+      $("invShopFee").value = "0"; $("invCostoInterno").value = "0";
+      $("invLinesContainer").innerHTML = "";
+      $("invApplyTax").checked = true;
+      agregarLineaFactura("", "labor", 1, 0);
+      $("invoiceModalBackdrop").classList.add("open");
     }
 
-    function imprimirFacturaPDF() {
+    function abrirModalFacturaDesdeRegistro(facturaId) {
+      const f = facturasAdmin.find(x => x.factura_id === facturaId);
+      if (!f) return;
+      invoiceOrderId = f.orden_id || "";
+      $("invNumberLabel").textContent = f.factura_id;
+      $("invClienteNombre").value = f.cliente_nombre || "";
+      $("invClienteTel").value = f.cliente_telefono || "";
+      $("invVehiculo").value = f.vehiculo || "";
+      $("invPlaca").value = f.placa || "";
+      $("invMillaje").value = ""; $("invVin").value = "";
+      $("invShopFee").value = "0"; $("invCostoInterno").value = "0";
+      $("invLinesContainer").innerHTML = "";
+      let saved = null;
+      if (f.factura_json) { try { saved = JSON.parse(f.factura_json); } catch (_) {} }
+      if (saved && Array.isArray(saved.items) && saved.items.length) {
+        $("invMillaje").value = saved.millaje || "";
+        $("invVin").value = saved.vin || "";
+        $("invShopFee").value = String(saved.shopFee || 0);
+        $("invApplyTax").checked = Boolean(saved.applyTax);
+        saved.items.forEach(it => agregarLineaFactura(it.desc, it.type, it.qty, it.price));
+      } else {
+        agregarLineaFactura("Servicio mecánico", "labor", 1, f.subtotal || 0);
+      }
+      $("invoiceModalBackdrop").classList.add("open");
+    }
+
+    const cerrarModalFactura = () => { invoiceOrderId = null; $("invoiceModalBackdrop").classList.remove("open"); };
+
+    function construirHtmlFacturaParaPdf(forPrint) {
       const s = calcularResumenFactura();
       const invNum = $("invNumberLabel").textContent;
       const fechaHoy = formatIsoDate(new Date());
@@ -2950,7 +3000,7 @@
           <td style="text-align:right;"><b>${formatUsd(i.qty * i.price)}</b></td>
         </tr>`).join("");
 
-      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(invNum)} — AKAD Mobile Mechanics</title>
+      return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(invNum)} — AKAD Mobile Mechanics</title>
         <style>
           body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#141417;padding:28px;max-width:820px;margin:0 auto;}
           .head{display:flex;justify-content:space-between;border-bottom:3px solid #F26522;padding-bottom:14px;margin-bottom:18px;}
@@ -2996,10 +3046,131 @@
           <b>Terms &amp; Florida Notice:</b> Thank you for trusting AKAD Mobile Mechanics Car LLC. Parts and labor warranties apply only to parts supplied by AKAD. Customer-supplied parts carry no warranty. Florida Sales Tax (6.5% Orange County) applies to repair orders including parts/fluids pursuant to Florida Dept. of Revenue regulations.
         </div>
         <div class="sign"><div>Customer Signature / Authorization</div><div>AKAD Authorized Representative</div></div>
-        <script>window.onload=function(){window.print();};<\/script></body></html>`;
+        ${forPrint ? "<script>window.onload=function(){window.print();};<\/script>" : ""}</body></html>`;
+    }
+
+    async function guardarFacturaEnOrden() {
+      if (currentAdminRole !== "master") return;
+      const btn = $("btnGuardarFacturaOrden");
+      const s = calcularResumenFactura();
+      const invNum = $("invNumberLabel").textContent.trim();
+      const costoInt = Math.max(0, Number($("invCostoInterno")?.value) || 0);
+      const facturaObj = {
+        invNum, millaje: $("invMillaje").value.trim(),
+        vin: $("invVin").value.trim().toUpperCase(),
+        shopFee: s.shopFee, applyTax: s.applyTax, items: s.items
+      };
+
+      btn.disabled = true;
+      showToast("Generando PDF y guardando en Google Drive...", "");
+      try {
+        const res = await callGasPost({
+          action: "saveFacturaDrive", pin: getActiveAdminPin(),
+          factura_id: invNum, orden_id: invoiceOrderId || "",
+          fecha: formatIsoDate(new Date()),
+          cliente_nombre: $("invClienteNombre").value.trim() || "Cliente",
+          cliente_telefono: $("invClienteTel").value.trim(),
+          vehiculo: $("invVehiculo").value.trim(),
+          placa: $("invPlaca").value.trim().toUpperCase(),
+          subtotal: s.subtotal.toFixed(2), tax: s.tax.toFixed(2), total: s.grandTotal.toFixed(2),
+          costo_repuestos: costoInt.toFixed(2),
+          factura_json: JSON.stringify(facturaObj),
+          html_factura: construirHtmlFacturaParaPdf(false)
+        }, { allowGetFallback: false });
+        if (!res?.ok) throw new Error(res?.error || "Error al guardar factura en Drive.");
+        await cargarPanelTaller();
+        showToast(`Factura ${invNum} guardada en Google Drive (AKAD_Facturas).`, "success");
+      } catch (err) {
+        showToast(formatGasActionError(err, "Error al guardar factura."), "error");
+      } finally { btn.disabled = false; }
+    }
+
+    function imprimirFacturaPDF() {
       const win = window.open("", "_blank", "width=880,height=720");
-      if (win) { win.document.open(); win.document.write(html); win.document.close(); }
+      if (win) { win.document.open(); win.document.write(construirHtmlFacturaParaPdf(true)); win.document.close(); }
       else showToast("Permite las ventanas emergentes para imprimir o guardar el PDF.", "error");
+    }
+
+    function renderTablaFacturasAdmin() {
+      const body = $("adminFacturasBody");
+      if (!body) return;
+      const q = ($("filtroFacturasTexto")?.value || "").trim().toLowerCase();
+      const fDate = ($("filtroFacturasFecha")?.value || "").trim();
+      const rows = facturasAdmin.filter(f =>
+        (!fDate || f.fecha === fDate) &&
+        (!q || `${f.factura_id} ${f.orden_id} ${f.cliente_nombre} ${f.cliente_telefono} ${f.vehiculo} ${f.placa}`.toLowerCase().includes(q))
+      );
+      if (!rows.length) return (body.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No hay facturas archivadas para este filtro.</td></tr>`);
+      body.innerHTML = rows.map(f => `<tr>
+        <td><b>${esc(f.factura_id)}</b><br><small>${esc(f.fecha)}</small>${f.orden_id ? `<br><span class="shop-pill">${esc(f.orden_id)}</span>` : ""}</td>
+        <td><b>${esc(f.cliente_nombre)}</b><br><small>${esc(f.cliente_telefono || "—")}</small><br><small>${esc(f.vehiculo || "—")} ${f.placa ? `[${esc(f.placa)}]` : ""}</small></td>
+        <td>Sub: ${esc(formatUsd(f.subtotal))}<br><small>Tax: ${esc(formatUsd(f.tax))}</small></td>
+        <td><b>${esc(formatUsd(f.total))}</b></td>
+        <td><div class="action-btns">
+          ${f.drive_url ? `<a class="btn btn-primary btn-sm" href="${esc(f.drive_url)}" target="_blank" rel="noopener noreferrer">📄 Ver PDF Drive</a>` : ""}
+          <button type="button" class="btn btn-soft btn-sm" onclick="abrirModalFacturaDesdeRegistro('${esc(f.factura_id)}')">Editar / Imprimir</button>
+        </div></td>
+      </tr>`).join("");
+    }
+
+    // ==================== INVENTARIO DE LOTES / PIEZAS (GASTOS OPERATIVOS) ====================
+    function renderTablaLotesAdmin() {
+      const body = $("adminLotesBody");
+      if (!body) return;
+      const q = ($("filtroLotesAdmin")?.value || "").trim().toLowerCase();
+      const rows = inventarioAdmin.filter(i => !q || `${i.id} ${i.fecha} ${i.producto} ${i.lote_ref} ${i.proveedor} ${i.notas}`.toLowerCase().includes(q));
+      if (!rows.length) return (body.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Sin lotes o piezas registradas aún.</td></tr>`);
+      body.innerHTML = rows.map(i => `<tr>
+        <td><b>${esc(i.fecha)}</b><br><code style="font-size:11px;">${esc(i.lote_ref || i.id)}</code></td>
+        <td><b>${esc(i.producto)}</b>${i.proveedor ? `<br><small>Prov: ${esc(i.proveedor)}</small>` : ""}${i.notas ? `<br><small style="color:var(--muted);">${esc(i.notas)}</small>` : ""}</td>
+        <td><b>x${i.cantidad}</b><br><small>${esc(formatUsd(i.costo_unitario))} c/u</small></td>
+        <td><b style="color:#B91C1C;">-${esc(formatUsd(i.costo_total))}</b><br><small>${esc(formatPaymentLabel(i.metodo_pago, "es"))}</small></td>
+        <td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarLoteInventarioAdmin('${esc(i.id)}')">✕</button></td>
+      </tr>`).join("");
+    }
+
+    async function guardarLoteInventarioAdmin(ev) {
+      ev.preventDefault();
+      if (currentAdminRole !== "master") return;
+      const btn = $("btnGuardarLote");
+      btn.disabled = true; setStatus("loteStatusMsg", "Guardando lote y cargando gasto operativo...");
+      try {
+        const res = await callGasPost({
+          action: "saveInventarioLote", pin: getActiveAdminPin(),
+          fecha: $("loteFecha").value || formatIsoDate(new Date()),
+          producto: $("loteProducto").value.trim(),
+          lote_ref: $("loteRef").value.trim(),
+          cantidad: $("loteCantidad").value,
+          costo_total: $("loteCostoTotal").value,
+          proveedor: $("loteProveedor").value.trim(),
+          metodo_pago: $("loteMetodoPago").value,
+          notas: $("loteNotas").value.trim(),
+          registrar_gasto: true
+        }, { allowGetFallback: true });
+        if (!res?.ok) throw new Error(res?.error || "Error al registrar lote.");
+        inventarioAdmin = Array.isArray(res.inventario) ? res.inventario : inventarioAdmin;
+        gastosAdmin = Array.isArray(res.gastos) ? res.gastos : gastosAdmin;
+        $("formAdminLote").reset();
+        $("loteFecha").value = formatIsoDate(new Date());
+        $("loteCantidad").value = "1";
+        renderTablaLotesAdmin(); renderFinanzasPanel();
+        setStatus("loteStatusMsg", "Lote guardado y descontado en Gastos Operativos.");
+        showToast("Lote registrado y cargado al Balance.", "success");
+      } catch (err) { setStatus("loteStatusMsg", formatGasActionError(err, "Error al guardar lote."), true); }
+      finally { btn.disabled = false; }
+    }
+
+    async function eliminarLoteInventarioAdmin(id) {
+      if (currentAdminRole !== "master") return;
+      if (!(await openConfirmModal("Eliminar lote", "¿Eliminar este registro de inventario y su gasto operativo asociado?", "Eliminar"))) return;
+      try {
+        const res = await callGasPost({ action: "deleteInventarioLote", pin: getActiveAdminPin(), id }, { allowGetFallback: true });
+        if (!res?.ok) throw new Error(res?.error || "Error al eliminar lote.");
+        inventarioAdmin = Array.isArray(res.inventario) ? res.inventario : inventarioAdmin.filter(x => x.id !== id);
+        gastosAdmin = Array.isArray(res.gastos) ? res.gastos : gastosAdmin;
+        renderTablaLotesAdmin(); renderFinanzasPanel();
+        showToast("Lote y gasto asociado eliminados.", "success");
+      } catch (err) { showToast(formatGasActionError(err, "Error al eliminar lote."), "error"); }
     }
 
     // ==================== ADMIN: LOGIN, ROLES Y CONFIG ====================
@@ -3034,7 +3205,7 @@
 
     function cerrarSesionAdmin() {
       currentAdminPin = currentAdminRole = "";
-      ordenesAdmin = []; clientesAdmin = []; gastosAdmin = []; crucesAdmin = [];
+      ordenesAdmin = []; clientesAdmin = []; gastosAdmin = []; crucesAdmin = []; facturasAdmin = []; inventarioAdmin = [];
       cerrarEditor(); cerrarModalFactura();
       $("tallerWorkspace").style.display = "none"; $("adminLoginBox").style.display = "block";
       setStatus("adminLoginMsg", ""); $("gasOutdatedBanner")?.classList.remove("show");
@@ -3057,6 +3228,8 @@
       $(secId)?.classList.add("active");
       (btn || document.querySelector(`.admin-subtab-btn[onclick*="${secId}"]`))?.classList.add("active");
       if (secId === "admSecFinanzas" && currentAdminRole === "master") renderFinanzasPanel();
+      if (secId === "admSecFacturas" && currentAdminRole === "master") renderTablaFacturasAdmin();
+      if (secId === "admSecLotes" && currentAdminRole === "master") renderTablaLotesAdmin();
     }
 
     function applySavedLogo(overrideSrc) {
@@ -3142,7 +3315,7 @@
       } catch (err) { setStatus("pinConfigStatusMsg", formatGasActionError(err, "Error al guardar PINs."), true); }
     }
 
-    // ==================== ADMIN: INVENTARIO DE SERVICIOS ====================
+    // ==================== ADMIN: CATÁLOGO DE SERVICIOS ====================
     function actualizarVistaPreviaPortada(src, dimText) {
       const wrap = $("srvCoverPreviewWrap"), img = $("srvCoverPreviewImg"), infoEl = $("srvCoverPreviewInfo");
       if (!wrap || !img) return;
@@ -3187,7 +3360,7 @@
       $("formServicioAdmin").reset(); $("srvEmoji").value = "🔧"; $("srvMobileDelivery").checked = false;
       aplicarEncuadreAdmin(50, 50);
       actualizarVistaPreviaPortada("");
-      $("srvFormHeading").textContent = "Crear o Editar Servicio / Foto HD en Inventario";
+      $("srvFormHeading").textContent = "Crear o Editar Servicio / Foto HD en Catálogo";
       $("btnGuardarServicio").textContent = "+ Crear Servicio";
       $("btnCancelarEdicionSrv").style.display = "none";
     }
@@ -3284,7 +3457,7 @@
           <td><b>${esc(c.nombre)}</b> <br><code style="font-size:11px;background:#F1F5F9;padding:2px 5px;border-radius:4px;">${esc(c.id)}</code><br><small>${esc(c.telefono || "—")}</small>${c.vehiculo || c.placa ? `<br><small>${esc(c.vehiculo || "")} ${c.placa ? `[${esc(c.placa)}]` : ""}</small>` : ""}<br><span class="shop-pill">Ciclo #${canjes + 1}</span>${canjes > 0 ? ` <span class="visits-pill">${canjes} canje(s) gratis</span>` : ""}</td>
           <td><label class="check-pill-label"><input type="checkbox" ${enrolled ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}', this.checked)" /><span>${enrolled ? "En Fidelidad ✓" : "Inscribir"}</span></label></td>
           <td><div><b>${sellos} / 6</b> ${sellos === 5 ? `<span class="visits-pill">¡6° GRATIS LISTO!</span>` : ""} ${sellos >= 6 ? `<span class="mode-pill">¡6/6 COMPLETO!</span>` : ""}</div><div class="admin-stamp-bar">${stampsButtons}${sellos >= 5 ? `<button type="button" class="btn btn-primary btn-sm" onclick="canjearYReiniciarCiclo('${esc(c.id)}', true)">🎁 Canjear 6° y Nuevo Ciclo</button>` : ""}${sellos > 0 ? `<button type="button" class="btn btn-soft btn-sm" onclick="canjearYReiniciarCiclo('${esc(c.id)}', false)">🔄 Reiniciar 0/6</button>` : ""}</div></td>
-          <td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaClienteAdmin('${esc(c.id)}')">🖼️ Tarjeta JPG</button><a class="btn btn-wa-mini" style="padding:6px 10px;font-size:12px;margin-top:0;" href="${esc(waInfo.waHref)}" target="_blank" rel="noopener noreferrer" onclick="return compartirTarjetaClienteAdminWhatsApp(event, '${esc(c.id)}')">💬 WhatsApp</a><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">Editar</button><button type="button" class="btn btn-danger btn-sm" onclick="eliminarClienteAdmin('${esc(c.id)}')">Borrar</button></div></td>
+          <td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaClienteAdmin('${esc(c.id)}')">🖼️ Tarjeta JPG</button><a class="btn btn-wa-mini" style="padding:6px 10px;font-size:12px;margin-top:0;" href="${esc(waInfo.waHref)}" target="_blank" rel="noopener noreferrer">💬 Enlace WA</a><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">Editar</button><button type="button" class="btn btn-danger btn-sm" onclick="eliminarClienteAdmin('${esc(c.id)}')">Borrar</button></div></td>
         </tr>`;
       }).join("");
     }
@@ -3395,7 +3568,7 @@
       } catch (err) { showToast(err.message || "Error al eliminar cliente.", "error"); }
     }
 
-    // ==================== ADMIN: ÓRDENES, VISTA PREVIA, WA Y CITAS ====================
+    // ==================== ADMIN: ÓRDENES, PAGO MIXTO Y CITAS ====================
     function populateAdminStatusSelects() {
       const fSel = $("filtroEstatusTaller"), eSel = $("editEstatus");
       const prevF = fSel.value || "TODOS", prevE = eSel.value || "En fila";
@@ -3432,13 +3605,19 @@
       clientesAdmin = Array.isArray(res.clients) ? res.clients : [];
       gastosAdmin = Array.isArray(res.gastos) ? res.gastos : [];
       crucesAdmin = Array.isArray(res.cruces) ? res.cruces : [];
+      facturasAdmin = Array.isArray(res.facturas) ? res.facturas : [];
+      inventarioAdmin = Array.isArray(res.inventario) ? res.inventario : [];
       servicesCatalog = mergeServicesWithDefaults(res.services);
       renderServicesCatalog();
       applyCloudConfig(res.config);
       if (res.availability) applyAvailabilityData(res.availability); else renderAdminAvailabilityTable();
       inicializarFormCitaAdmin(); renderAdminServicesList(); renderTablaClientesAdmin(); renderTablaTaller(); renderAdminAvailabilityTable();
       syncColaDesdeAdmin();
-      if (currentAdminRole === "master") renderFinanzasPanel();
+      if (currentAdminRole === "master") {
+        renderFinanzasPanel();
+        renderTablaFacturasAdmin();
+        renderTablaLotesAdmin();
+      }
       if (ordenActivaId) {
         const updated = ordenesAdmin.find(x => x.id === ordenActivaId);
         if (updated) renderObservaciones(updated); else cerrarEditor();
@@ -3637,13 +3816,36 @@
       }).join("");
     }
 
+    function toggleEditPagoMixtoBox() {
+      const isMixto = $("editMetodoPago")?.value === "Mixto";
+      if ($("editPagoMixtoBox")) $("editPagoMixtoBox").style.display = isMixto ? "block" : "none";
+      actualizarTotalEditorPreview();
+    }
+
+    function leerDesgloseMixtoEditor() {
+      const obj = {};
+      [["POS", "mixtoPOS"], ["PayPal", "mixtoPayPal"], ["Cash App", "mixtoCashApp"], ["Cash", "mixtoCash"]].forEach(([k, id]) => {
+        const v = Number($(id)?.value) || 0;
+        if (v > 0) obj[k] = Number(v.toFixed(2));
+      });
+      return obj;
+    }
+
     function actualizarTotalEditorPreview() {
       const el = $("editTotalCobroPreview");
-      if (!el) return;
       const baseVal = parseMoneyAmount($("editPrecioFinal")?.value), extraVal = parseMoneyAmount($("editMontoExtra")?.value);
       const taxVal = parseMoneyAmount($("editTaxCobrado")?.value), costoVal = parseMoneyAmount($("editCostoRepuestos")?.value);
+      const cobroTotal = baseVal + extraVal + taxVal;
       const neto = (baseVal + extraVal) - costoVal;
-      el.textContent = `Cobro total: ${formatUsd(baseVal + extraVal + taxVal)} · Ganancia bruta: ${formatUsd(neto)}`;
+      if (el) el.textContent = `Cobro total: ${formatUsd(cobroTotal)} · Ganancia bruta: ${formatUsd(neto)}`;
+
+      const mixInfo = $("mixtoSumaInfo");
+      if (mixInfo && $("editMetodoPago")?.value === "Mixto") {
+        const desglose = leerDesgloseMixtoEditor();
+        const suma = Object.values(desglose).reduce((a, b) => a + b, 0);
+        const diff = Number((cobroTotal - suma).toFixed(2));
+        mixInfo.textContent = `Suma desglose: ${formatUsd(suma)} de ${formatUsd(cobroTotal)}${Math.abs(diff) > 0.01 ? ` (Diferencia: ${formatUsd(diff)})` : " ✓ Cuadrado"}`;
+      }
     }
 
     function onEditEstatusChange() {
@@ -3673,7 +3875,14 @@
         $("editMetodoPago").value = payVal;
         $("editPagado").checked = Boolean(o.pagado);
         $("editFechaCobro").value = o.fecha_cobro || formatIsoDate(new Date());
-        actualizarTotalEditorPreview();
+
+        let desglose = {};
+        if (o.pago_desglose_json) { try { desglose = JSON.parse(o.pago_desglose_json) || {}; } catch (_) {} }
+        $("mixtoPOS").value = desglose.POS || "";
+        $("mixtoPayPal").value = desglose.PayPal || "";
+        $("mixtoCashApp").value = desglose["Cash App"] || "";
+        $("mixtoCash").value = desglose.Cash || "";
+        toggleEditPagoMixtoBox();
       }
       setStatus("editorStatusMsg", ""); $("editorOrdenBox").style.display = "block";
       renderObservaciones(o); $("editorOrdenBox")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -3692,11 +3901,18 @@
         minutos_trabajo: $("editMinutosTrabajo")?.value.trim() || ""
       };
       if (currentAdminRole === "master") {
+        const metodoSel = $("editMetodoPago").value;
+        const desgloseObj = metodoSel === "Mixto" ? leerDesgloseMixtoEditor() : {};
+        const metodosUsados = Object.keys(desgloseObj);
+        const metodoFinalTxt = metodoSel === "Mixto" && metodosUsados.length ? `Mixto (${metodosUsados.join(" + ")})` : metodoSel;
+
         Object.assign(payload, {
           precio_final: $("editPrecioFinal").value.trim(), monto_extra: $("editMontoExtra").value.trim(),
           costo_repuestos: $("editCostoRepuestos").value.trim(), tax_cobrado: $("editTaxCobrado").value.trim(),
           categoria_extra: $("editCategoriaExtra").value, detalle_extra: $("editDetalleExtra").value.trim(),
-          metodo_pago: $("editMetodoPago").value, pagado: Boolean($("editPagado").checked),
+          metodo_pago: metodoFinalTxt,
+          pago_desglose_json: metodoSel === "Mixto" && metodosUsados.length ? JSON.stringify(desgloseObj) : "",
+          pagado: Boolean($("editPagado").checked),
           fecha_cobro: $("editFechaCobro").value || formatIsoDate(new Date())
         });
       }
@@ -3799,7 +4015,7 @@
       };
 
       const ordenesPeriodo = ordenesAdmin.filter(o => (Boolean(o.pagado) || o.estatus === "Completada") && fechaEnPeriodo(obtenerFechaOrdenParaCaja(o), fecha, periodo));
-      let totalBase = 0, totalExtras = 0, totalTax = 0, totalCostos = 0, totalGastos = 0, totalCrucesCashToCashApp = 0;
+      let totalBase = 0, totalExtras = 0, totalTax = 0, totalCostos = 0, totalGastos = 0;
       let sumaMinutos = 0, ordenesConMinutos = 0;
       const extrasPorCat = {}, srvStats = {};
 
@@ -3808,9 +4024,24 @@
         const tax = parseMoneyAmount(o.tax_cobrado), costo = parseMoneyAmount(o.costo_repuestos);
         const mins = parseInt(o.minutos_trabajo || "0", 10) || 0;
         const ingresoSinTax = base + extra;
+        const totalCobrado = ingresoSinTax + tax;
         totalBase += base; totalExtras += extra; totalTax += tax; totalCostos += costo;
         if (mins > 0) { sumaMinutos += mins; ordenesConMinutos += 1; }
-        cuentas[normCta(o.metodo_pago)].ingresos += ingresoSinTax + tax;
+
+        let aplicadoDesglose = false;
+        if (o.pago_desglose_json) {
+          try {
+            const desg = JSON.parse(o.pago_desglose_json);
+            const entries = Object.entries(desg || {}).filter(([, val]) => Number(val) > 0);
+            if (entries.length) {
+              entries.forEach(([cta, val]) => { cuentas[normCta(cta)].ingresos += Number(val) || 0; });
+              aplicadoDesglose = true;
+            }
+          } catch (_) {}
+        }
+        if (!aplicadoDesglose) {
+          cuentas[normCta(o.metodo_pago)].ingresos += totalCobrado;
+        }
 
         if (extra > 0) {
           const cat = String(o.categoria_extra || "Sin categoría").trim() || "Sin categoría";
@@ -3831,7 +4062,6 @@
       crucesPeriodo.forEach(c => {
         const m = Number(c.monto) || 0, orig = normCta(c.origen), dest = normCta(c.destino);
         cuentas[orig].cruceOut += m; cuentas[dest].cruceIn += m;
-        if (orig === "Cash" && dest === "Cash App") totalCrucesCashToCashApp += m;
       });
 
       const ventasNetas = totalBase + totalExtras;
@@ -3843,19 +4073,15 @@
       if ($("finKpiGrid")) $("finKpiGrid").innerHTML = `
         <div class="finance-kpi-card highlight"><div class="finance-kpi-label">💵 Ventas Netas (sin Tax)</div><div class="finance-kpi-val">${esc(formatUsd(ventasNetas))}</div><div class="finance-kpi-sub">${ordenesPeriodo.length} orden(es) · Ticket prom: ${esc(formatUsd(ticketProm))}</div></div>
         <div class="finance-kpi-card"><div class="finance-kpi-label">🏛️ FL Sales Tax (6.5%)</div><div class="finance-kpi-val" style="color:#1E40AF;">${esc(formatUsd(totalTax))}</div><div class="finance-kpi-sub">Fondo reservado para Dept. of Revenue</div></div>
-        <div class="finance-kpi-card"><div class="finance-kpi-label">🔩 Costos Repuestos + Gastos</div><div class="finance-kpi-val" style="color:#B91C1C;">-${esc(formatUsd(totalCostos + totalGastos))}</div><div class="finance-kpi-sub">Repuestos: ${esc(formatUsd(totalCostos))} · Gastos: ${esc(formatUsd(totalGastos))}</div></div>
+        <div class="finance-kpi-card"><div class="finance-kpi-label">🔩 Costos Repuestos + Gastos</div><div class="finance-kpi-val" style="color:#B91C1C;">-${esc(formatUsd(totalCostos + totalGastos))}</div><div class="finance-kpi-sub">Repuestos: ${esc(formatUsd(totalCostos))} · Gastos/Lotes: ${esc(formatUsd(totalGastos))}</div></div>
         <div class="finance-kpi-card"><div class="finance-kpi-label">📈 Utilidad Neta Real</div><div class="finance-kpi-val" style="color:${utilidadNeta >= 0 ? "#166534" : "#B91C1C"};">${esc(formatUsd(utilidadNeta))}</div><div class="finance-kpi-sub">Margen: <b>${margenPct}%</b> · Prom: <b>${promMin} min</b></div></div>`;
 
-      // Gráficas Chart.js
       const topSrv = Object.entries(srvStats).sort((a, b) => b[1].sales - a[1].sales).slice(0, 6);
       const srvLabels = topSrv.length ? topSrv.map(x => x[0]) : ["Sin datos"];
 
       drawOrUpdateChart("chartServiciosTop", {
         type: "bar",
-        data: {
-          labels: srvLabels,
-          datasets: [{ label: "Ventas ($)", data: topSrv.length ? topSrv.map(x => x[1].sales) : [0], backgroundColor: "#F26522", borderRadius: 6 }]
-        },
+        data: { labels: srvLabels, datasets: [{ label: "Ventas ($)", data: topSrv.length ? topSrv.map(x => x[1].sales) : [0], backgroundColor: "#F26522", borderRadius: 6 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
@@ -3873,10 +4099,7 @@
 
       drawOrUpdateChart("chartTiemposSrv", {
         type: "bar",
-        data: {
-          labels: srvLabels,
-          datasets: [{ label: "Minutos promedio", data: topSrv.length ? topSrv.map(x => x[1].minsCount ? Math.round(x[1].mins / x[1].minsCount) : 0) : [0], backgroundColor: "#2563EB", borderRadius: 6 }]
-        },
+        data: { labels: srvLabels, datasets: [{ label: "Minutos promedio", data: topSrv.length ? topSrv.map(x => x[1].minsCount ? Math.round(x[1].mins / x[1].minsCount) : 0) : [0], backgroundColor: "#2563EB", borderRadius: 6 }] },
         options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
@@ -3964,7 +4187,7 @@
       } catch (err) { showToast(formatGasActionError(err, "Error al eliminar cruce."), "error"); }
     }
 
-    // ==================== INICIALIZACIÓN Y ENLACE DIRECTO ====================
+    // ==================== INICIALIZACIÓN Y ENLACES DIRECTOS ====================
     configurarRangoFechaAgenda();
     initPhoneInputs();
     applySavedLogo();
@@ -3973,13 +4196,26 @@
     toggleDireccionDomicilio();
     sincronizarBootstrapNube();
 
-    (function procesarEnlaceDirectoTicket() {
+    (function procesarEnlacesDirectos() {
       const params = new URLSearchParams(window.location.search);
+      const tabParam = (params.get("tab") || "").trim().toLowerCase();
+      const codeParam = (params.get("code") || "").trim();
       const ticketId = (params.get("ticket") || params.get("order") || "").trim().toUpperCase();
-      if (!ticketId) return;
-      switchTab("tabCola", $("tabBtnCola"));
-      if ($("buscarCola")) $("buscarCola").value = ticketId;
-      abrirDetalleOrdenPorCodigo(ticketId);
+
+      if (tabParam === "fidelidad" || codeParam) {
+        switchTab("tabFidelidad", $("tabBtnFidelidad"));
+        if (codeParam && $("lookupClienteInput")) {
+          $("lookupClienteInput").value = codeParam;
+          buscarTarjetaFidelidadPublica();
+        }
+        return;
+      }
+
+      if (ticketId) {
+        switchTab("tabCola", $("tabBtnCola"));
+        if ($("buscarCola")) $("buscarCola").value = ticketId;
+        abrirDetalleOrdenPorCodigo(ticketId);
+      }
     })();
   </script>
 </body>
