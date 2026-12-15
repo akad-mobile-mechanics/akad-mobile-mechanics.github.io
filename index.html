@@ -929,7 +929,7 @@
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <div>
                   <h3 style="font-size:15px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;gap:7px;" id="admFidelidadTitle"><span class="oil-engine-slot" data-size="22"></span> Clientes &amp; Check Fidelidad Cambio de Aceite (5 + 6° Gratis)</h3>
-                  <span style="font-size:12px;color:var(--muted);">Tiquera a nombre del cliente (multi-vehículo) con código único de 12 caracteres (siempre incluye A, A, K, D). Regla: el cliente no trae suministros; todo lo aporta el taller.</span>
+                  <span style="font-size:12px;color:var(--muted);">Tiquera a nombre del cliente (multi-vehículo) con código único de 12 caracteres (siempre incluye A, K, A, D). Regla: el cliente no trae suministros; todo lo aporta el taller.</span>
                 </div>
               </div>
 
@@ -1298,7 +1298,8 @@
     </button>
   </div>
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbxzE77JZNlhRdnqvCnwyp-xut5IYrD4Em4_Yjb-5sUDb49jDymRxJoH5iG8eD7jaAKC/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzFTtYNgXRWTgpb1gTWelxW2gZ1VLFeDutmlJ9N6mgL86kAGVsLvTUZttu7dxbV107t/exec";
+    const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/";
     const EXPECTED_GAS_VERSION = "2026.12.05";
     const AKAD_WA_NUMBER = "13219146552";
     const AKAD_SMS_NUMBER = "3219146552";
@@ -2610,7 +2611,7 @@
       body.innerHTML = rows.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.hora_aproximada)}</td><td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td><td><button type="button" class="btn btn-soft btn-sm" onclick="abrirDetalleOrdenPorCodigo('${esc(o.id)}')">${esc(d.btnRowViewOrder)}${o.precio_final ? `<span class="queue-price-pill">${esc(o.precio_final)}</span>` : ""}</button></td></tr>`).join("");
     }
 
-    // ==================== FIDELIDAD (12 DÍGITOS AAKD + WHATSAPP DIRECTO + ENLACE 1 CLIC) ====================
+    // ==================== FIDELIDAD (12 CARACTERES SEGUROS + WHATSAPP DIRECTO + ENLACE 1 CLIC) ====================
     function preloadLoyaltyLogoIfNeeded() {
       if (!akadLoyaltyLogoConfig) { cachedLoyaltyLogoUrl = ""; cachedLoyaltyLogoImg = null; return; }
       if (cachedLoyaltyLogoUrl === akadLoyaltyLogoConfig && cachedLoyaltyLogoImg) return;
@@ -2620,7 +2621,10 @@
     }
 
     function getLoyaltyShareUrl(cardId) {
-      return `${window.location.origin}${window.location.pathname}?tab=fidelidad&code=${encodeURIComponent(String(cardId || "").trim())}`;
+      const base = (window.location.origin && window.location.origin.startsWith("http"))
+        ? `${window.location.origin}${window.location.pathname}`
+        : PUBLIC_PORTAL_URL;
+      return `${base}?tab=fidelidad&code=${encodeURIComponent(String(cardId || "").trim())}`;
     }
 
     function buildGiftCardWhatsappInfo(cliente) {
@@ -3579,7 +3583,10 @@
     }
 
     function getTicketShareUrl(orderId) {
-      return `${window.location.origin}${window.location.pathname}?ticket=${encodeURIComponent(String(orderId || "").trim())}`;
+      const base = (window.location.origin && window.location.origin.startsWith("http"))
+        ? `${window.location.origin}${window.location.pathname}`
+        : PUBLIC_PORTAL_URL;
+      return `${base}?ticket=${encodeURIComponent(String(orderId || "").trim())}`;
     }
 
     function construirMensajeEstatusWhatsApp(o) {
@@ -4206,7 +4213,9 @@
         switchTab("tabFidelidad", $("tabBtnFidelidad"));
         if (codeParam && $("lookupClienteInput")) {
           $("lookupClienteInput").value = codeParam;
-          buscarTarjetaFidelidadPublica();
+          buscarTarjetaFidelidadPublica().then(() => {
+            $("lookupClienteInput")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
         }
         return;
       }
