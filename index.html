@@ -58,7 +58,7 @@
     .avail-badge{display:inline-flex;align-items:center;justify-content:space-between;gap:4px;font-weight:800;font-size:11px}
     .avail-open .avail-badge{color:#166534}.avail-busy .avail-badge{color:#B91C1C}.avail-past .avail-badge{color:#64748B}
     .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;min-height:360px}
-    .service-item{border:1px solid var(--border);background:var(--surface-soft);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s,box-shadow .16s,border-color .16s}
+    .service-item{border:1px solid var(--border);background:var(--surface-soft);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s,box-shadow .16s,border-color .16s;content-visibility:auto;contain-intrinsic-size:360px 460px}
     .service-item:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.1);border-color:#FDBA74}
     .service-clickable{cursor:pointer;flex:1}
     .service-media-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#141418}
@@ -241,27 +241,19 @@
     <main>
       <section id="tabServicios" class="panel active">
         <div class="card-light">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-            <h2 style="margin-bottom:0;" id="tServicesTitle">AKAD Services</h2>
-          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;"><h2 style="margin-bottom:0;" id="tServicesTitle">AKAD Services</h2></div>
           <div class="info-strip">
             <div class="info-chip"><strong id="tHoursLabel">Business Hours</strong><span id="tHoursValue">Mon – Sat · 8:00 AM – 6:30 PM</span></div>
             <div class="info-chip"><strong id="tEmailInfoLabel">Email</strong><span id="tEmailInfoValue">akadmechanics@gmail.com</span></div>
             <div class="info-chip"><strong id="tLocationInfoLabel">Location</strong><a id="tLocationChipLink" href="https://maps.app.goo.gl/8nC92cRb75KRz2Sa7" target="_blank" rel="noopener noreferrer">Open in Google Maps 📍</a></div>
           </div>
           <div class="loyalty-promo-banner">
-            <div>
-              <strong id="tLoyaltyBannerTitle">🛢️ Oil Change Loyalty Club — Buy 5, Get the 6th FREE!</strong>
-              <p id="tLoyaltyBannerDesc">Register with your name for multi-vehicle accumulation (5 paid + 6th FREE). Rule: valid only when the client brings NO supplies—all oil &amp; filter provided by AKAD.</p>
-            </div>
+            <div><strong id="tLoyaltyBannerTitle">🛢️ Oil Change Loyalty Club — Buy 5, Get the 6th FREE!</strong><p id="tLoyaltyBannerDesc">Register with your name for multi-vehicle accumulation (5 paid + 6th FREE). Rule: valid only when the client brings NO supplies—all oil &amp; filter provided by AKAD.</p></div>
             <button type="button" class="btn btn-primary btn-sm" id="btnBannerLoyalty" onclick="switchTab('tabFidelidad', document.getElementById('tabBtnFidelidad'))">Register / View My Card</button>
           </div>
           <div class="avail-board" id="publicAvailabilityBox">
             <div class="avail-board-head">
-              <div>
-                <div class="avail-board-title" id="tAvailTitle">📅 Today's Shop Availability</div>
-                <div class="avail-board-sub" id="tAvailSubtitle">Live slots combining online bookings &amp; walk-ins. Click an open slot to schedule.</div>
-              </div>
+              <div><div class="avail-board-title" id="tAvailTitle">📅 Today's Shop Availability</div><div class="avail-board-sub" id="tAvailSubtitle">Live slots combining online bookings &amp; walk-ins. Click an open slot to schedule.</div></div>
               <button type="button" class="btn btn-soft btn-sm" id="btnRefreshAvail" onclick="cargarColaPublica(true)">🔄 Refresh</button>
             </div>
             <div class="avail-grid" id="publicAvailabilityGrid"></div>
@@ -273,20 +265,12 @@
 
       <section id="tabCola" class="panel">
         <div class="card-light">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <h2 style="margin-bottom:0;" id="tQueueTitle">Orders Queue</h2>
-            <button class="btn btn-soft btn-sm" id="btnRefreshQueue" type="button" onclick="cargarColaPublica(true)">Refresh queue</button>
-          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin-bottom:0;" id="tQueueTitle">Orders Queue</h2><button class="btn btn-soft btn-sm" id="btnRefreshQueue" type="button" onclick="cargarColaPublica(true)">Refresh queue</button></div>
           <div class="grid-2" style="margin-bottom:10px;align-items:end;">
             <div class="field" style="margin-bottom:0;"><label for="buscarCola" id="lblSearchQueue">Search by order code</label><input type="text" id="buscarCola" placeholder="ORD-1001" oninput="renderColaPublica()" /></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" id="btnLookupOrderDirect" type="button" onclick="verOrdenDesdeBuscador()">View Order Details</button></div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th id="thOrder">Order</th><th id="thApproxTime">Date &amp; Hour</th><th id="thStatus">Status</th><th id="thOrderAction">Details</th></tr></thead>
-              <tbody id="colaBody"></tbody>
-            </table>
-          </div>
+          <div class="table-wrap"><table><thead><tr><th id="thOrder">Order</th><th id="thApproxTime">Date &amp; Hour</th><th id="thStatus">Status</th><th id="thOrderAction">Details</th></tr></thead><tbody id="colaBody"></tbody></table></div>
           <div class="status-msg" id="colaStatusMsg"></div>
         </div>
       </section>
@@ -300,18 +284,13 @@
               <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;" id="tRegCardDesc">Register with your full name to get your AKAD Oil Change Card (5 paid + 6th FREE). Valid for multiple vehicles under your name. Condition: valid only when the client brings NO supplies—all oil, filter &amp; materials are provided by the shop.</p>
               <form id="formRegistroCliente" onsubmit="registrarClientePublico(event)">
                 <div class="field"><label for="regNombre" id="lblRegNombre">Full Name *</label><input type="text" id="regNombre" required /></div>
-                <div class="field">
-                  <label for="regPhoneLocal" id="lblRegTelefono">WhatsApp (10 US digits — required if no Plate)</label>
-                  <div class="us-phone-wrap"><span class="us-phone-badge" aria-hidden="true">🇺🇸 10 digits</span><input type="tel" id="regPhoneLocal" maxlength="10" placeholder="3219146552" inputmode="numeric" autocomplete="tel-national" oninput="sanitizeUs10DigitsInput('regPhoneLocal')" /></div>
-                </div>
+                <div class="field"><label for="regPhoneLocal" id="lblRegTelefono">WhatsApp (10 US digits — required if no Plate)</label><div class="us-phone-wrap"><span class="us-phone-badge" aria-hidden="true">🇺🇸 10 digits</span><input type="tel" id="regPhoneLocal" maxlength="10" placeholder="3219146552" inputmode="numeric" autocomplete="tel-national" oninput="sanitizeUs10DigitsInput('regPhoneLocal')" /></div></div>
                 <div class="grid-2">
                   <div class="field"><label for="regEmail" id="lblRegEmail">Email (Optional)</label><input type="email" id="regEmail" placeholder="name@email.com" /></div>
                   <div class="field"><label for="regPlaca" id="lblRegPlaca">License Plate (Optional if WhatsApp given)</label><input type="text" id="regPlaca" placeholder="ABC1234" /></div>
                 </div>
                 <div class="field"><label for="regVehiculo" id="lblRegVehiculo">Vehicle Model / Year (Optional)</label><input type="text" id="regVehiculo" placeholder="e.g. 2019 Honda Civic" /></div>
-                <div class="field">
-                  <label for="regOilLoyaltyCheck" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="regOilLoyaltyCheck" checked style="width:auto;margin-top:3px;" /><span id="lblRegOilCheck">Enroll me in the Oil Change Loyalty Program (5 paid + 6th FREE)</span></label>
-                </div>
+                <div class="field"><label for="regOilLoyaltyCheck" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="regOilLoyaltyCheck" checked style="width:auto;margin-top:3px;" /><span id="lblRegOilCheck">Enroll me in the Oil Change Loyalty Program (5 paid + 6th FREE)</span></label></div>
                 <button type="submit" class="btn btn-primary" id="btnRegCliente">Register &amp; Get Virtual Card</button>
                 <div class="status-msg" id="regClienteMsg"></div>
               </form>
@@ -332,10 +311,7 @@
 
       <section id="tabTaller" class="panel">
         <div class="card-light">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <h2 style="margin-bottom:0;">Panel de Administración AKAD</h2>
-            <button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a servicios</button>
-          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><h2 style="margin-bottom:0;">Panel de Administración AKAD</h2><button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a servicios</button></div>
 
           <div id="adminLoginBox" class="admin-login-box">
             <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">🔐 Acceso por Rango de Administrador</h3>
@@ -349,14 +325,8 @@
 
           <div id="tallerWorkspace" style="display:none;">
             <div class="admin-role-bar">
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="admin-role-pill staff" id="adminRoleBadge">📋 Rango Citas</span>
-                <span style="font-size:12px;color:#E5DDD5;">Conectado a la base de datos</span>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">🔄 Refrescar</button>
-                <button class="btn btn-danger btn-sm" type="button" onclick="cerrarSesionAdmin()">🔒 Cerrar sesión</button>
-              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="admin-role-pill staff" id="adminRoleBadge">📋 Rango Citas</span><span style="font-size:12px;color:#E5DDD5;">Conectado a la base de datos</span></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">🔄 Refrescar</button><button class="btn btn-danger btn-sm" type="button" onclick="cerrarSesionAdmin()">🔒 Cerrar sesión</button></div>
             </div>
             <div class="gas-outdated-banner" id="gasOutdatedBanner">⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas en Drive, Lotes/Piezas y desglose de Pago Mixto.</div>
             <div class="admin-subtabs" id="adminSubTabs">
@@ -371,10 +341,7 @@
 
             <div id="admSecCitas" class="admin-section active">
               <div class="logo-admin-box" id="adminAddCitaBox" style="margin-top:0;margin-bottom:14px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                  <h3 style="font-size:15px;font-weight:800;margin-bottom:0;">➕ Añadir Nueva Cita / Turno Manual</h3>
-                  <span style="font-size:12px;color:var(--muted);">Registra citas telefónicas o de clientes en el taller</span>
-                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><h3 style="font-size:15px;font-weight:800;margin-bottom:0;">➕ Añadir Nueva Cita / Turno Manual</h3><span style="font-size:12px;color:var(--muted);">Registra citas telefónicas o de clientes en el taller</span></div>
                 <form id="formAdminCrearCita" onsubmit="crearCitaDesdeAdmin(event)">
                   <div class="grid-2">
                     <div class="field" style="margin-bottom:8px;"><label for="admCitaNombre">Nombre del cliente *</label><input type="text" id="admCitaNombre" required placeholder="Ej. Luis Martínez" /></div>
@@ -388,10 +355,7 @@
                   </div>
                   <div class="field" id="admCitaDirWrap" style="display:none;margin-bottom:8px;"><label for="admCitaDir">Dirección del servicio a domicilio *</label><input type="text" id="admCitaDir" placeholder="Calle, número, referencia o ZIP..." /></div>
                   <div class="field" style="margin-bottom:8px;"><label for="admCitaServicios">Servicios solicitados *</label><input type="text" id="admCitaServicios" required placeholder="Ej. Diagnóstico y Escaneo en Taller, Cambio de Aceite" /></div>
-                  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-                    <button type="submit" class="btn btn-primary btn-sm" id="btnAdmCrearCita">+ Registrar Cita en la Base de Datos</button>
-                    <span class="status-msg" id="admCitaStatusMsg" style="margin-top:0;"></span>
-                  </div>
+                  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><button type="submit" class="btn btn-primary btn-sm" id="btnAdmCrearCita">+ Registrar Cita en la Base de Datos</button><span class="status-msg" id="admCitaStatusMsg" style="margin-top:0;"></span></div>
                 </form>
               </div>
 
@@ -474,10 +438,7 @@
               </div>
 
               <div class="history-box" id="historialBox">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <h3 style="font-size:14.5px;font-weight:800;color:#0F172A;">Historial de Visitas: <span id="historialTitulo"></span></h3>
-                  <button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('historialBox').style.display='none'">Cerrar</button>
-                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:14.5px;font-weight:800;color:#0F172A;">Historial de Visitas: <span id="historialTitulo"></span></h3><button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('historialBox').style.display='none'">Cerrar</button></div>
                 <div id="historialContenido" style="font-size:12.5px;color:#1E293B;"></div>
               </div>
             </div>
@@ -663,6 +624,7 @@
       </section>
     </main>
   </div>
+
   <div class="modal-backdrop" id="confirmModalBackdrop" onclick="if(event.target===this)resolverConfirmModal(false)">
     <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
       <div class="modal-content">
@@ -676,10 +638,7 @@
   <div class="modal-backdrop" id="orderDetailModalBackdrop" onclick="if(event.target===this)cerrarModalOrden()">
     <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
       <div class="modal-content">
-        <div class="modal-header">
-          <div><div class="modal-title" id="orderModalTitle">Order Details</div><div id="orderModalStatusWrap" style="margin-top:6px;"></div></div>
-          <button type="button" class="modal-close" onclick="cerrarModalOrden()" aria-label="Close">✕</button>
-        </div>
+        <div class="modal-header"><div><div class="modal-title" id="orderModalTitle">Order Details</div><div id="orderModalStatusWrap" style="margin-top:6px;"></div></div><button type="button" class="modal-close" onclick="cerrarModalOrden()" aria-label="Close">✕</button></div>
         <div id="orderModalBody"></div>
         <div class="modal-footer" style="margin-top:14px;"><button type="button" class="btn btn-soft btn-sm" id="btnOrderModalQueue" onclick="irAColaDesdeDetalle()">View in Queue</button><button type="button" class="btn btn-primary btn-sm" id="btnOrderModalClose" onclick="cerrarModalOrden()">Close</button></div>
       </div>
@@ -723,10 +682,7 @@
         <div class="carousel-dots" id="modalSrvDots"></div>
       </div>
       <div class="modal-content">
-        <div class="modal-header">
-          <div><div class="modal-title" id="modalSrvTitle"></div><div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;" id="modalSrvBadges"></div></div>
-          <button type="button" class="modal-close" onclick="cerrarModalServicio()" aria-label="Close">✕</button>
-        </div>
+        <div class="modal-header"><div><div class="modal-title" id="modalSrvTitle"></div><div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;" id="modalSrvBadges"></div></div><button type="button" class="modal-close" onclick="cerrarModalServicio()" aria-label="Close">✕</button></div>
         <p class="modal-desc" id="modalSrvDesc"></p>
         <div class="modal-footer"><button type="button" class="btn btn-soft btn-sm" id="btnModalClose" onclick="cerrarModalServicio()">Keep browsing</button><button type="button" class="btn btn-primary btn-sm" id="btnModalAddCart"></button></div>
       </div>
@@ -838,12 +794,12 @@
     ]);
 
     const INITIAL_SERVICES = [
-      { id: "diag_shop", emoji: "🖥️", price: 50, badgeType: "price", mobileDelivery: false, imagePos: "50% 50%", image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.36_ce090fc7.jpeg", enTitle: "Shop Diagnostics & Scanning", esTitle: "Diagnóstico y Escaneo en Taller", enDesc: "Full OBD-II computer scan, live sensor data reading, check-engine light fault tracing, and mechanic inspection at our AKAD workshop so you know the exact root cause before approving any repair.", esDesc: "Escaneo computarizado OBD-II completo, lectura de sensores en tiempo real, detección de códigos de falla (Check Engine) e inspección mecánica en nuestro taller AKAD para darte un diagnóstico preciso antes de reparar." },
-      { id: "diag_mobile", emoji: "🚐", price: 100, badgeType: "price", mobileDelivery: true, imagePos: "50% 50%", image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__3__87758c78.jpeg", enTitle: "Mobile Diagnostic & Repair", esTitle: "Diagnóstico y Reparación Móvil", enDesc: "Our AKAD Mobile Rescue Unit comes directly to your home, workplace, or roadside location equipped with professional diagnostic scanners and tools for on-site inspection and repairs (service address required).", esDesc: "Nuestra unidad móvil AKAD va directamente a tu casa, trabajo o ubicación equipada con escáner profesional y herramientas especializadas para diagnosticar y resolver fallas en el sitio (requiere dirección)." },
-      { id: "brakes", emoji: "🛑", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%", image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__1__93fb977d.jpeg", enTitle: "Brake Repair", esTitle: "Reparación de Frenos", enDesc: "Complete brake system inspection and service including front or rear brake pads, rotors, calipers, brake fluid condition, and safety road-check to stop squeaks, vibration, and long stopping distances.", esDesc: "Inspección y servicio integral del sistema de frenos: reemplazo de pastillas y discos delanteros o traseros, revisión de mordazas (calipers), líquido de frenos y prueba de seguridad para eliminar ruidos y vibraciones." },
-      { id: "electrical", emoji: "⚡", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%", image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.36.49_c0beb250.jpeg", enTitle: "Electrical Repair", esTitle: "Reparación Eléctrica", enDesc: "Specialized testing and repair for batteries, alternators, starter motors, parasitic battery drains, relays, fuses, and automotive wiring harnesses using precision digital multimeters and circuit testers.", esDesc: "Diagnóstico y reparación especializada de batería, alternador, motor de arranque, fugas de corriente, fusibles, relés y cableado automotriz con equipos de medición eléctrica de alta precisión." },
-      { id: "suspension", emoji: "🛞", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%", image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07__2__fdee0da9.jpeg", enTitle: "Suspension Repair", esTitle: "Reparación de Suspensión", enDesc: "Thorough inspection and replacement of shocks, struts, control arms, ball joints, tie rods, and sway bar links to eliminate clunking noises, uneven tire wear, and restore smooth steering stability.", esDesc: "Revisión y reemplazo de amortiguadores, espirales, brazos de control, rótulas, terminales y bieletas para eliminar ruidos en baches, evitar desgaste irregular de llantas y devolver estabilidad a la dirección." },
-      { id: "oil_loyalty", emoji: "🛢️", price: null, badgeType: "loyalty", mobileDelivery: false, imagePos: "50% 50%", image: "assets/aistudio/WhatsApp_Image_2026-12-02_at_23.35.07_263b6079.jpeg", enTitle: "Oil Change Loyalty Program", esTitle: "Programa de Lealtad de Cambio de Aceite", enDesc: "Full synthetic or conventional engine oil and filter replacement plus multi-point fluid check. Every paid oil change earns a stamp on your AKAD virtual card—complete 5 oil changes and get your 6th FREE. Valid for multiple vehicles under your name. Rule: valid only when the client brings NO supplies; all materials are provided by AKAD.", esDesc: "Cambio completo de aceite de motor y filtro junto con inspección preventiva de fluidos. Con cada servicio acumulas un sello en tu tiquera virtual AKAD (válida para varios vehículos bajo tu nombre): al completar 5 cambios pagados, tu 6° cambio es totalmente GRATIS. Regla: aplica únicamente cuando el cliente NO trae ningún suministro; todo lo aporta el taller." }
+      { id: "diag_shop", emoji: "🖥️", price: 50, badgeType: "price", mobileDelivery: false, imagePos: "50% 50%", image: "", enTitle: "Shop Diagnostics & Scanning", esTitle: "Diagnóstico y Escaneo en Taller", enDesc: "Full OBD-II computer scan, live sensor data reading, check-engine light fault tracing, and mechanic inspection at our AKAD workshop so you know the exact root cause before approving any repair.", esDesc: "Escaneo computarizado OBD-II completo, lectura de sensores en tiempo real, detección de códigos de falla (Check Engine) e inspección mecánica en nuestro taller AKAD para darte un diagnóstico preciso antes de reparar." },
+      { id: "diag_mobile", emoji: "🚐", price: 100, badgeType: "price", mobileDelivery: true, imagePos: "50% 50%", image: "", enTitle: "Mobile Diagnostic & Repair", esTitle: "Diagnóstico y Reparación Móvil", enDesc: "Our AKAD Mobile Rescue Unit comes directly to your home, workplace, or roadside location equipped with professional diagnostic scanners and tools for on-site inspection and repairs (service address required).", esDesc: "Nuestra unidad móvil AKAD va directamente a tu casa, trabajo o ubicación equipada con escáner profesional y herramientas especializadas para diagnosticar y resolver fallas en el sitio (requiere dirección)." },
+      { id: "brakes", emoji: "🛑", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%", image: "", enTitle: "Brake Repair", esTitle: "Reparación de Frenos", enDesc: "Complete brake system inspection and service including front or rear brake pads, rotors, calipers, brake fluid condition, and safety road-check to stop squeaks, vibration, and long stopping distances.", esDesc: "Inspección y servicio integral del sistema de frenos: reemplazo de pastillas y discos delanteros o traseros, revisión de mordazas (calipers), líquido de frenos y prueba de seguridad para eliminar ruidos y vibraciones." },
+      { id: "electrical", emoji: "⚡", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%", image: "", enTitle: "Electrical Repair", esTitle: "Reparación Eléctrica", enDesc: "Specialized testing and repair for batteries, alternators, starter motors, parasitic battery drains, relays, fuses, and automotive wiring harnesses using precision digital multimeters and circuit testers.", esDesc: "Diagnóstico y reparación especializada de batería, alternador, motor de arranque, fugas de corriente, fusibles, relés y cableado automotriz con equipos de medición eléctrica de alta precisión." },
+      { id: "suspension", emoji: "🛞", price: null, badgeType: "service", mobileDelivery: false, imagePos: "50% 50%", image: "", enTitle: "Suspension Repair", esTitle: "Reparación de Suspensión", enDesc: "Thorough inspection and replacement of shocks, struts, control arms, ball joints, tie rods, and sway bar links to eliminate clunking noises, uneven tire wear, and restore smooth steering stability.", esDesc: "Revisión y reemplazo de amortiguadores, espirales, brazos de control, rótulas, terminales y bieletas para eliminar ruidos en baches, evitar desgaste irregular de llantas y devolver estabilidad a la dirección." },
+      { id: "oil_loyalty", emoji: "🛢️", price: null, badgeType: "loyalty", mobileDelivery: false, imagePos: "50% 50%", image: "", enTitle: "Oil Change Loyalty Program", esTitle: "Programa de Lealtad de Cambio de Aceite", enDesc: "Full synthetic or conventional engine oil and filter replacement plus multi-point fluid check. Every paid oil change earns a stamp on your AKAD virtual card—complete 5 oil changes and get your 6th FREE. Valid for multiple vehicles under your name. Rule: valid only when the client brings NO supplies; all materials are provided by AKAD.", esDesc: "Cambio completo de aceite de motor y filtro junto con inspección preventiva de fluidos. Con cada servicio acumulas un sello en tu tiquera virtual AKAD (válida para varios vehículos bajo tu nombre): al completar 5 cambios pagados, tu 6° cambio es totalmente GRATIS. Regla: aplica únicamente cuando el cliente NO trae ningún suministro; todo lo aporta el taller." }
     ];
 
     const I18N = {
@@ -974,8 +930,7 @@
       chartJsPromise = new Promise(resolve => {
         const s = document.createElement("script");
         s.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js";
-        s.onload = () => resolve();
-        s.onerror = () => resolve();
+        s.onload = () => resolve(); s.onerror = () => resolve();
         document.head.appendChild(s);
       });
       return chartJsPromise;
@@ -1014,7 +969,7 @@
         const def = defs[srv.id], img = String(srv.image || "").trim(), isSvg = !img || img.startsWith("data:image/svg+xml");
         const enDesc = String(srv.enDesc || "").trim(), esDesc = String(srv.esDesc || "").trim();
         return Object.assign({}, srv, {
-          image: isSvg && def ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")),
+          image: isSvg && def && def.image ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")),
           imagePos: String(srv.imagePos || "50% 50%").trim(),
           enDesc: def && (!enDesc || LEGACY_SHORT_DESCS.has(enDesc)) ? def.enDesc : enDesc,
           esDesc: def && (!esDesc || LEGACY_SHORT_DESCS.has(esDesc)) ? def.esDesc : esDesc
@@ -1244,7 +1199,7 @@
       const maxInput = $("admDispMaxClientes");
       if (maxInput && document.activeElement !== maxInput) maxInput.value = String(availabilityState.maxPerSlot);
       renderPublicAvailabilityBoard(); updateAvailableTimeSlots();
-      if ($("adminDisponibilidadBody")) renderAdminAvailabilityTable();
+      if ($("adminDisponibilidadBody") && $("tabTaller")?.classList.contains("active")) renderAdminAvailabilityTable();
     }
 
     function getSlotAvailability(isoDate, franja) {
@@ -1399,24 +1354,18 @@
       if (dotsWrap) Array.from(dotsWrap.children).forEach((dot, i) => dot.classList.toggle("active", i === idx));
     }
 
-    function irASlideModal(idx) {
-      const car = $("modalSrvCarousel");
-      if (car) car.scrollTo({ left: idx * car.clientWidth, behavior: "smooth" });
-    }
+    function irASlideModal(idx) { const car = $("modalSrvCarousel"); if (car) car.scrollTo({ left: idx * car.clientWidth, behavior: "smooth" }); }
 
     function abrirModalServicio(serviceId) {
       const srv = servicesCatalog.find(s => s.id === serviceId); if (!srv) return;
-      const d = tClient(currentLang), titleTxt = currentLang === "es" ? srv.esTitle : srv.enTitle;
-      const photos = getServicePhotosList(srv);
+      const d = tClient(currentLang), titleTxt = currentLang === "es" ? srv.esTitle : srv.enTitle, photos = getServicePhotosList(srv);
       modalServicioId = serviceId;
       $("modalSrvCarousel").innerHTML = photos.map((p, i) => `<div class="modal-slide"><img class="modal-img" src="${esc(imgUrl(p, 1400))}" alt="${esc(titleTxt)} ${i + 1}" decoding="async" /></div>`).join("");
       $("modalSrvCarousel").scrollLeft = 0;
       const multi = photos.length > 1;
-      $("modalSrvCounter").style.display = multi ? "block" : "none";
-      $("modalSrvCounter").textContent = `1/${photos.length}`;
+      $("modalSrvCounter").style.display = multi ? "block" : "none"; $("modalSrvCounter").textContent = `1/${photos.length}`;
       $("modalSrvDots").style.display = multi ? "flex" : "none";
       $("modalSrvDots").innerHTML = multi ? photos.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? "active" : ""}" aria-label="Foto ${i + 1}" onclick="irASlideModal(${i})"></button>`).join("") : "";
-
       $("modalSrvTitle").innerHTML = getServiceTitleHtml(srv, 24);
       $("modalSrvDesc").textContent = currentLang === "es" ? srv.esDesc : srv.enDesc;
       $("btnModalClose").textContent = d.btnModalClose; $("btnModalAddCart").textContent = d.btnAddCart;
@@ -1493,7 +1442,8 @@
       if ($("cliDireccionRef")) $("cliDireccionRef").placeholder = d.phDireccionRef;
       const modSel = $("cliModalidad"); if (modSel?.options.length >= 2) { modSel.options[0].textContent = d.optTaller; modSel.options[1].textContent = d.optDomicilio; }
       const pagoSel = $("cliPago"); if (pagoSel?.options.length >= 5) [d.payPosLabel, d.payPaypalLabel, d.payCashAppLabel, d.payCashLabel, d.payMixtoLabel].forEach((lbl, i) => { pagoSel.options[i].textContent = lbl; });
-      renderStaticOilEngineSlots(); initPhoneInputs(); renderPublicAvailabilityBoard(); updateAvailableTimeSlots(); renderCorreoAkad(); renderServicesCatalog(); renderCart(); renderColaPublica();
+      renderStaticOilEngineSlots(); initPhoneInputs(); renderPublicAvailabilityBoard(); updateAvailableTimeSlots(); renderCorreoAkad(); renderServicesCatalog(); renderCart();
+      if ($("tabCola")?.classList.contains("active")) renderColaPublica();
       if (lastPublicClientCard) renderPublicVirtualCard(lastPublicClientCard);
       if (ordenesAdmin.length) renderTablaTaller();
     }
@@ -1568,16 +1518,23 @@
 
     function applyCloudConfig(cfg) {
       if (!cfg || typeof cfg !== "object") return;
-      if (cfg.akad_email) { akadEmailConfig = cfg.akad_email; renderCorreoAkad(); }
-      if (cfg.akad_logo !== undefined) { akadLogoConfig = cfg.akad_logo || ""; applySavedLogo(akadLogoConfig); }
-      if (cfg.akad_loyalty_logo !== undefined) { akadLoyaltyLogoConfig = cfg.akad_loyalty_logo || ""; preloadLoyaltyLogoIfNeeded(); applyTranslations(); }
+      if (cfg.akad_email && cfg.akad_email !== akadEmailConfig) { akadEmailConfig = cfg.akad_email; renderCorreoAkad(); }
+      if (cfg.akad_logo !== undefined && cfg.akad_logo !== akadLogoConfig) { akadLogoConfig = cfg.akad_logo || ""; applySavedLogo(akadLogoConfig); }
+      if (cfg.akad_loyalty_logo !== undefined && cfg.akad_loyalty_logo !== akadLoyaltyLogoConfig) {
+        akadLoyaltyLogoConfig = cfg.akad_loyalty_logo || ""; preloadLoyaltyLogoIfNeeded(); applyTranslations();
+      }
     }
 
     function aplicarBootstrapPayload(res) {
       if (!res?.ok) return;
       servicesCatalog = mergeServicesWithDefaults(res.services);
-      renderServicesCatalog(); renderAdminServicesList(); applyCloudConfig(res.config);
-      if (Array.isArray(res.queue)) { colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true; renderColaPublica(); }
+      renderServicesCatalog();
+      if ($("tabTaller")?.classList.contains("active")) renderAdminServicesList();
+      applyCloudConfig(res.config);
+      if (Array.isArray(res.queue)) {
+        colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true;
+        if ($("tabCola")?.classList.contains("active")) renderColaPublica();
+      }
       if (res.availability) applyAvailabilityData(res.availability);
     }
 
@@ -1593,7 +1550,10 @@
       try {
         const res = await apiGet({ action: "bootstrap" });
         if (!res?.ok) return;
-        aplicarBootstrapPayload(res); lsSet(BOOT_CACHE_KEY, res);
+        aplicarBootstrapPayload(res);
+        const saveCache = () => lsSet(BOOT_CACHE_KEY, res);
+        if (typeof requestIdleCallback === "function") requestIdleCallback(saveCache, { timeout: 2000 });
+        else setTimeout(saveCache, 300);
       } catch (_) {}
     }
     async function crearTurno(ev) {
@@ -1945,6 +1905,7 @@
     }
 
     function abrirAccesoAdminPorTitulo() {
+      populateAdminStatusSelects();
       cerrarVentanaCarrito(); cerrarModalServicio(); cerrarModalOrden(); cerrarModalFactura();
       document.querySelectorAll(".panel, .tab-btn").forEach(el => el.classList.remove("active"));
       $("tabTaller").classList.add("active");
@@ -2555,7 +2516,11 @@
       catch (err) { showToast(formatGasActionError(err, "Error al eliminar cruce."), "error"); }
     }
 
-    configurarRangoFechaAgenda(); initPhoneInputs(); applySavedLogo(); populateAdminStatusSelects(); applyTranslations(); toggleDireccionDomicilio(); sincronizarBootstrapNube();
+    configurarRangoFechaAgenda();
+    applySavedLogo();
+    applyTranslations();
+    toggleDireccionDomicilio();
+    setTimeout(() => { sincronizarBootstrapNube(); }, 0);
 
     (function procesarEnlacesDirectos() {
       const params = new URLSearchParams(window.location.search), tabParam = (params.get("tab") || "").trim().toLowerCase(), codeParam = (params.get("code") || "").trim(), ticketId = (params.get("ticket") || params.get("order") || "").trim().toUpperCase();
