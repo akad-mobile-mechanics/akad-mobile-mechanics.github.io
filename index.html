@@ -2516,11 +2516,17 @@
       catch (err) { showToast(formatGasActionError(err, "Error al eliminar cruce."), "error"); }
     }
 
-    configurarRangoFechaAgenda();
     applySavedLogo();
-    applyTranslations();
-    toggleDireccionDomicilio();
-    setTimeout(() => { sincronizarBootstrapNube(); }, 0);
+    renderServicesCatalog();
+    renderPublicAvailabilityBoard();
+    setTimeout(() => {
+      configurarRangoFechaAgenda();
+      initPhoneInputs();
+      renderStaticOilEngineSlots();
+      toggleDireccionDomicilio();
+      renderCart();
+      setTimeout(() => { sincronizarBootstrapNube(); }, 50);
+    }, 0);
 
     (function procesarEnlacesDirectos() {
       const params = new URLSearchParams(window.location.search), tabParam = (params.get("tab") || "").trim().toLowerCase(), codeParam = (params.get("code") || "").trim(), ticketId = (params.get("ticket") || params.get("order") || "").trim().toUpperCase();
