@@ -1421,17 +1421,21 @@
       }
     }
 
-    function aplicarBootstrapPayload(res) {
+ function aplicarBootstrapPayload(res) {
       if (!res?.ok) return;
       servicesCatalog = mergeServicesWithDefaults(res.services);
-      renderServicesCatalog();
-      if (typeof renderAdminServicesList === "function" && $("tabTaller")?.classList.contains("active")) renderAdminServicesList();
-      applyCloudConfig(res.config);
-      if (Array.isArray(res.queue)) {
-        colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true;
-        if ($("tabCola")?.classList.contains("active")) renderColaPublica();
-      }
-      if (res.availability) applyAvailabilityData(res.availability);
+      requestAnimationFrame(() => {
+        renderServicesCatalog();
+        setTimeout(() => {
+          if (typeof renderAdminServicesList === "function" && $("tabTaller")?.classList.contains("active")) renderAdminServicesList();
+          applyCloudConfig(res.config);
+          if (Array.isArray(res.queue)) {
+            colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true;
+            if ($("tabCola")?.classList.contains("active")) renderColaPublica();
+          }
+          if (res.availability) applyAvailabilityData(res.availability);
+        }, 0);
+      });
     }
 
     function cargarBootstrapDesdeCacheLocal() {
@@ -1447,9 +1451,16 @@
         const res = await apiGet({ action: "bootstrap" });
         if (!res?.ok) return;
         aplicarBootstrapPayload(res);
-        const saveCache = () => lsSet(BOOT_CACHE_KEY, res);
-        if (typeof requestIdleCallback === "function") requestIdleCallback(saveCache, { timeout: 2000 });
-        else setTimeout(saveCache, 300);
+        const saveCache = () => {
+          const slim = Object.assign({}, res, {
+            services: (res.services || []).map(s => Object.assign({}, s, {
+              image: String(s.image || "").length > 60000 ? "" : s.image
+            }))
+          });
+          lsSet(BOOT_CACHE_KEY, slim);
+        };
+        if (typeof requestIdleCallback === "function") requestIdleCallback(saveCache, { timeout: 3000 });
+        else setTimeout(saveCache, 800);
       } catch (_) {}
     }
 
