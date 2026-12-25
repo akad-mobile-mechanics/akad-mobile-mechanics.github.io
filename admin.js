@@ -17,8 +17,8 @@ function syncColaDesdeAdmin() {
 
 function exportarCanvasOptimizado(canvas, quality = 0.82, maxChars = 420000) {
   let mimeElegido = "image/jpeg";
-  for (const mime of ["image/avif", "image/webp", "image/jpeg"]) {
-    if (canvas.toDataURL(mime, 0.8).startsWith(`data:${mime};base64,`)) { mimeElegido = mime; break; }
+for (const mime of ["image/webp", "image/jpeg"]) {
+      if (canvas.toDataURL(mime, 0.8).startsWith(`data:${mime};base64,`)) { mimeElegido = mime; break; }
   }
   let q = quality, out = canvas.toDataURL(mimeElegido, q);
   while (out.length > maxChars && q > 0.55) { q -= 0.06; out = canvas.toDataURL(mimeElegido, q); }
@@ -108,6 +108,29 @@ async function sincronizarCatalogoLocalANube() {
     setStatus("srvAdminStatusMsg", resumen, errores > 0 && subidos === 0); showToast(resumen, subidos > 0 ? "success" : "error");
   } catch (err) { const msg = formatGasActionError(err, "Error al sincronizar el catálogo."); setStatus("srvAdminStatusMsg", msg, true); showToast(msg, "error"); }
   finally { btn.disabled = false; }
+}
+
+async function sincronizarFotosADrive() {
+  if (currentAdminRole !== "master") return;
+  const btn = $("btnSyncFotosDrive");
+  if (!(await openConfirmModal("Sincronizar fotos a Google Drive", "Se creará (o revisará) la carpeta AKAD_Imagenes en Google Drive. Cada producto se guardará con su posición + ID (ej. 01_diag_shop.webp) para que ninguna foto quede cruzada. ¿Continuar?", "Sí, sincronizar a Drive"))) return;
+  if (btn) btn.disabled = true;
+  setStatus("srvAdminStatusMsg", "Sincronizando imágenes con la carpeta AKAD_Imagenes en Google Drive...");
+  try {
+    const res = await postApi({ action: "syncFotosDrive", pin: getActiveAdminPin() }, { allowGetFallback: true });
+    if (!res?.ok) throw new Error(res?.error || "No se pudo sincronizar con Drive.");
+    await cargarPanelTaller();
+    await sincronizarBootstrapNube(true);
+    const msg = `¡Listo! Carpeta ${res.folder}: ${res.subidas} subida(s), ${res.reconectadas} reconectada(s), ${res.yaEnDrive} ya enlazada(s).`;
+    setStatus("srvAdminStatusMsg", msg);
+    showToast(msg, "success");
+  } catch (err) {
+    const msg = formatGasActionError(err, "Error al sincronizar fotos con Drive.");
+    setStatus("srvAdminStatusMsg", msg, true);
+    showToast(msg, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function aplicarEncuadreAdmin(xPct, yPct) {
