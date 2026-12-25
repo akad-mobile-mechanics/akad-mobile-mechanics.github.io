@@ -9,6 +9,8 @@
   <meta property="og:title" content="AKAD Mobile Mechanics — Services, Loyalty & Queue" />
   <meta property="og:description" content="Book shop or mobile mechanic services, track your order, and join our 5+1 FREE oil change loyalty program." />
   <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111114'/%3E%3Cpath d='M39 17a2.5 2.5 0 0 0 0 3.5l4 4a2.5 2.5 0 0 0 3.5 0l8.2-8.2a14 14 0 0 1-18.5 18.5L20 51a5 5 0 1 1-7-7l16.2-16.2A14 14 0 0 1 47.7 9.3L39 17z' fill='none' stroke='%23F26522' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>window.addEventListener("error",e=>{if(e&&typeof e.filename==="string"&&e.filename.startsWith("chrome-extension://")){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
   <style>
@@ -752,7 +754,7 @@
       <span class="floating-cart-badge" id="floatingCartCount">0</span>
     </button>
   </div>
-<script>
+  <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbzFTtYNgXRWTgpb1gTWelxW2gZ1VLFeDutmlJ9N6mgL86kAGVsLvTUZttu7dxbV107t/exec";
     const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/";
     const EXPECTED_GAS_VERSION = "2026.12.05";
@@ -907,7 +909,7 @@
     let akadEmailConfig = DEFAULT_AKAD_EMAIL, akadLogoConfig = "", akadLoyaltyLogoConfig = "";
     let cartItems = [], ordenActivaId = null, invoiceOrderId = null, ultimoCodigoGenerado = "", lastCreatedOrderObj = null, lastPublicClientCard = null;
     let modalServicioId = null, confirmResolver = null, toastTimer = null, cachedLoyaltyLogoUrl = "", cachedLoyaltyLogoImg = null;
-    let localCachedServicesSnapshot = [], chartJsPromise = null, adminScriptPromise = null;
+    let localCachedServicesSnapshot = [], chartJsPromise = null, adminScriptPromise = null, lastServicesSig = "";
     const chartInstances = {};
 
     const getActiveAdminPin = () => currentAdminPin;
@@ -1421,11 +1423,16 @@
       }
     }
 
- function aplicarBootstrapPayload(res) {
+    function aplicarBootstrapPayload(res) {
       if (!res?.ok) return;
-      servicesCatalog = mergeServicesWithDefaults(res.services);
+      const nextServices = mergeServicesWithDefaults(res.services);
+      const sig = JSON.stringify(nextServices.map(s => [s.id, s.price, s.enTitle, s.esTitle, s.imagePos, String(s.image || "").length]));
+      servicesCatalog = nextServices;
       requestAnimationFrame(() => {
-        renderServicesCatalog();
+        if (sig !== lastServicesSig) {
+          lastServicesSig = sig;
+          renderServicesCatalog();
+        }
         setTimeout(() => {
           if (typeof renderAdminServicesList === "function" && $("tabTaller")?.classList.contains("active")) renderAdminServicesList();
           applyCloudConfig(res.config);
@@ -1697,8 +1704,10 @@
       renderStaticOilEngineSlots();
       toggleDireccionDomicilio();
       renderCart();
-      setTimeout(() => { sincronizarBootstrapNube(true); }, 50);
     }, 0);
+    window.addEventListener("load", () => {
+      setTimeout(() => { sincronizarBootstrapNube(true); }, 150);
+    });
 
     (function procesarEnlacesDirectos() {
       const params = new URLSearchParams(window.location.search), tabParam = (params.get("tab") || "").trim().toLowerCase(), codeParam = (params.get("code") || "").trim(), ticketId = (params.get("ticket") || params.get("order") || "").trim().toUpperCase();
