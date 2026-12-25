@@ -1438,29 +1438,36 @@
       });
     }
 
-    function cargarBootstrapDesdeCacheLocal() {
-      const parsed = lsGet(BOOT_CACHE_KEY);
-      if (!parsed) return;
+    const idbReq = (mode, fn) => new Promise(resolve => {
+      try {
+        const open = indexedDB.open("akad_cache_db", 1);
+        open.onupgradeneeded = () => open.result.createObjectStore("kv");
+        open.onsuccess = () => {
+          const req = fn(open.result.transaction("kv", mode).objectStore("kv"));
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        };
+        open.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+    const idbGet = k => idbReq("readonly", s => s.get(k));
+    const idbSet = (k, v) => idbReq("readwrite", s => s.put(v, k));
+
+    async function cargarBootstrapDesdeCacheLocal() {
+      const parsed = (await idbGet(BOOT_CACHE_KEY)) || lsGet(BOOT_CACHE_KEY);
+      if (!parsed) return false;
       if (Array.isArray(parsed?.services) && parsed.services.length) localCachedServicesSnapshot = parsed.services.slice();
       aplicarBootstrapPayload(parsed);
+      return true;
     }
 
-    async function sincronizarBootstrapNube() {
-      cargarBootstrapDesdeCacheLocal();
+    async function sincronizarBootstrapNube(skipCache) {
+      if (!skipCache) await cargarBootstrapDesdeCacheLocal();
       try {
         const res = await apiGet({ action: "bootstrap" });
         if (!res?.ok) return;
         aplicarBootstrapPayload(res);
-        const saveCache = () => {
-          const slim = Object.assign({}, res, {
-            services: (res.services || []).map(s => Object.assign({}, s, {
-              image: String(s.image || "").length > 60000 ? "" : s.image
-            }))
-          });
-          lsSet(BOOT_CACHE_KEY, slim);
-        };
-        if (typeof requestIdleCallback === "function") requestIdleCallback(saveCache, { timeout: 3000 });
-        else setTimeout(saveCache, 800);
+        idbSet(BOOT_CACHE_KEY, res);
       } catch (_) {}
     }
 
@@ -1680,15 +1687,17 @@
     }
 
     applySavedLogo();
-    renderServicesCatalog();
     renderPublicAvailabilityBoard();
+    cargarBootstrapDesdeCacheLocal().then(hadCache => {
+      if (!hadCache) renderServicesCatalog();
+    });
     setTimeout(() => {
       configurarRangoFechaAgenda();
       initPhoneInputs();
       renderStaticOilEngineSlots();
       toggleDireccionDomicilio();
       renderCart();
-      setTimeout(() => { sincronizarBootstrapNube(); }, 50);
+      setTimeout(() => { sincronizarBootstrapNube(true); }, 50);
     }, 0);
 
     (function procesarEnlacesDirectos() {
