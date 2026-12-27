@@ -55,22 +55,34 @@ const ADMIN_EXTRA_CSS = `
 @media(max-width:640px){.akad-inv-line-row{grid-template-columns:1fr 1fr}.akad-inv-info-grid,.dvi-summary-grid{grid-template-columns:1fr}.akad-inv-totals-tbl{width:100%}}
 `;
 
-const DVI_PRESETS = [
-  { sys: "Frenos / Brakes", es: "Pastillas de freno delanteras", en: "Front Brake Pads" },
-  { sys: "Frenos / Brakes", es: "Pastillas de freno traseras", en: "Rear Brake Pads" },
-  { sys: "Frenos / Brakes", es: "Discos / Rotores y Calipers", en: "Brake Rotors & Calipers" },
-  { sys: "Suspensión / Suspension", es: "Brazos de control (Control Arms)", en: "Control Arms & Bushings" },
-  { sys: "Suspensión / Suspension", es: "Amortiguadores / Struts", en: "Shocks & Struts" },
-  { sys: "Suspensión / Suspension", es: "Rótulas y terminales de dirección", en: "Ball Joints & Tie Rods" },
-  { sys: "Motor / Engine", es: "Aceite de motor y fugas", en: "Engine Oil & Leaks" },
-  { sys: "Motor / Engine", es: "Refrigerante, radiador y mangueras", en: "Coolant, Radiator & Hoses" },
-  { sys: "Motor / Engine", es: "Correas, filtros y soportes", en: "Belts, Filters & Mounts" },
-  { sys: "Eléctrico / Electrical", es: "Batería y sistema de carga (Alternador)", en: "Battery & Charging System" },
-  { sys: "Eléctrico / Electrical", es: "Escaneo OBD-II / Luces de tablero", en: "OBD-II Scan / Dashboard Lights" },
-  { sys: "Llantas / Tires", es: "Neumáticos, desgaste y presión PSI", en: "Tires, Tread Depth & PSI" },
-  { sys: "Transmisión / Drivetrain", es: "Transmisión, flechas (CV Axles) y fluidos", en: "Transmission, CV Axles & Fluids" },
-  { sys: "A/C y Cabina / A/C", es: "Aire acondicionado y filtro de cabina", en: "A/C System & Cabin Filter" }
+let akadDocLang = "es";
+const DVI_PRESETS_BASE = [
+  { sysEs: "FRENOS", sysEn: "BRAKES", es: "PASTILLAS DE FRENO DELANTERAS", en: "FRONT BRAKE PADS" },
+  { sysEs: "FRENOS", sysEn: "BRAKES", es: "PASTILLAS DE FRENO TRASERAS", en: "REAR BRAKE PADS" },
+  { sysEs: "FRENOS", sysEn: "BRAKES", es: "DISCOS / ROTORES Y CALIPERS", en: "BRAKE ROTORS & CALIPERS" },
+  { sysEs: "SUSPENSIÓN", sysEn: "SUSPENSION", es: "BRAZOS DE CONTROL (CONTROL ARMS)", en: "CONTROL ARMS & BUSHINGS" },
+  { sysEs: "SUSPENSIÓN", sysEn: "SUSPENSION", es: "AMORTIGUADORES / STRUTS", en: "SHOCKS & STRUTS" },
+  { sysEs: "SUSPENSIÓN", sysEn: "SUSPENSION", es: "RÓTULAS Y TERMINALES DE DIRECCIÓN", en: "BALL JOINTS & TIE RODS" },
+  { sysEs: "MOTOR", sysEn: "ENGINE", es: "ACEITE DE MOTOR Y FUGAS", en: "ENGINE OIL & LEAKS" },
+  { sysEs: "MOTOR", sysEn: "ENGINE", es: "REFRIGERANTE, RADIADOR Y MANGUERAS", en: "COOLANT, RADIATOR & HOSES" },
+  { sysEs: "MOTOR", sysEn: "ENGINE", es: "CORREAS, FILTROS Y SOPORTES", en: "BELTS, FILTERS & MOUNTS" },
+  { sysEs: "ELÉCTRICO", sysEn: "ELECTRICAL", es: "BATERÍA Y SISTEMA DE CARGA", en: "BATTERY & CHARGING SYSTEM" },
+  { sysEs: "ELÉCTRICO", sysEn: "ELECTRICAL", es: "ESCANEO OBD-II / LUCES DE TABLERO", en: "OBD-II SCAN / DASHBOARD LIGHTS" },
+  { sysEs: "LLANTAS", sysEn: "TIRES", es: "NEUMÁTICOS, DESGASTE Y PRESIÓN PSI", en: "TIRES, TREAD DEPTH & PSI" },
+  { sysEs: "TRANSMISIÓN", sysEn: "DRIVETRAIN", es: "TRANSMISIÓN, FLECHAS (CV AXLES) Y FLUIDOS", en: "TRANSMISSION, CV AXLES & FLUIDS" },
+  { sysEs: "A/C Y CABINA", sysEn: "A/C & CABIN", es: "AIRE ACONDICIONADO Y FILTRO DE CABINA", en: "A/C SYSTEM & CABIN FILTER" }
 ];
+function getDviPresetsAll() {
+  let custom = [];
+  try { custom = JSON.parse(localStorage.getItem("akad_custom_dvi_presets") || "[]"); } catch (_) {}
+  return [...DVI_PRESETS_BASE, ...(Array.isArray(custom) ? custom : [])];
+}
+function setAdminDocLang(lang) {
+  akadDocLang = lang === "en" ? "en" : "es";
+  ["adminGlobalLang", "invLangSelect", "dviIdioma"].forEach(id => { if ($(id)) $(id).value = akadDocLang; });
+  if ($("invoiceModalBackdrop")?.classList.contains("open")) recalcularTotalesFactura();
+  if ($("dviModalBackdrop")?.classList.contains("open")) renderDviPreview();
+}
 
 const ADMIN_PANEL_HTML = `
 <section id="tabTaller" class="panel">
@@ -93,7 +105,7 @@ const ADMIN_PANEL_HTML = `
     <div id="tallerWorkspace" style="display:none;">
       <div class="admin-role-bar">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="admin-role-pill staff" id="adminRoleBadge">📋 Rango Citas</span><span style="font-size:12px;color:#E5DDD5;">Conectado a la base de datos</span></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">🔄 Refrescar</button><button class="btn btn-danger btn-sm" type="button" onclick="cerrarSesionAdmin()">🔒 Cerrar sesión</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="adminGlobalLang" aria-label="Idioma de envío" style="padding:5px 8px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#FFF;font-size:12px;font-weight:800;cursor:pointer;" onchange="setAdminDocLang(this.value)"><option value="es" selected>🇪🇸 ES (Envío)</option><option value="en">🇺🇸 EN (Send)</option></select><button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">🔄 Refrescar</button><button class="btn btn-danger btn-sm" type="button" onclick="cerrarSesionAdmin()">🔒 Cerrar sesión</button></div>
       </div>
       <div class="gas-outdated-banner" id="gasOutdatedBanner">⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas, Anulación e Inspección DVI.</div>
       <div class="admin-subtabs" id="adminSubTabs">
@@ -409,6 +421,7 @@ const INVOICE_MODAL_HTML = `
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Invoice #: <b id="invNumberLabel">INV-0000</b> · Hoja Carta con marca de agua y respaldo PDF en Drive</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <select id="invLangSelect" aria-label="Idioma de factura" style="padding:5px 8px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;font-weight:800;cursor:pointer;" onchange="setAdminDocLang(this.value)"><option value="es" selected>🇪🇸 ES</option><option value="en">🇺🇸 EN</option></select>
           <button type="button" class="btn btn-wa-mini" style="margin-top:0;padding:7px 11px;font-size:12px;" onclick="enviarFacturaWhatsApp()">💬 WhatsApp</button>
           <button type="button" class="btn btn-dark btn-sm" onclick="imprimirFacturaPDF()">🖨️ Imprimir / PDF</button>
           <button type="button" class="btn btn-primary btn-sm" id="btnGuardarFacturaOrden" onclick="guardarFacturaEnOrden()">☁️ Guardar en Drive</button>
@@ -540,6 +553,19 @@ function montarDomAdmin() {
   if (!$("dviModalBackdrop")) document.body.insertAdjacentHTML("beforeend", DVI_MODAL_HTML);
   renderStaticOilEngineSlots();
   if ($("admTabBtnFidelidad")) $("admTabBtnFidelidad").innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${getLoyaltyEmblemHtml(17)}<span>Club Fidelidad Aceite</span></span>`;
+
+  if (!window.__AKAD_UPPERCASE_BOUND__) {
+    window.__AKAD_UPPERCASE_BOUND__ = true;
+    document.addEventListener("input", e => {
+      const el = e.target;
+      if (!el || !el.closest("#tabTaller, #invoiceModalBackdrop, #dviModalBackdrop")) return;
+      if (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && ["text", "search"].includes(el.type))) {
+        const start = el.selectionStart, end = el.selectionEnd;
+        const up = el.value.toUpperCase();
+        if (el.value !== up) { el.value = up; try { el.setSelectionRange(start, end); } catch (_) {} }
+      }
+    });
+  }
 }
 
 const emptyRow = (cols, txt) => `<tr><td colspan="${cols}" style="color:var(--muted);">${esc(txt)}</td></tr>`;
@@ -963,11 +989,15 @@ function calcularDatosFacturaActual() {
 }
 
 function buildInvoiceInnerHtml(d) {
+  const isVoid = d.estatus === "ANULADA";
+  const isEn = akadDocLang === "en";
+  const T = isEn
+    ? { title: "REPAIR INVOICE", inv: "INVOICE #", ord: "ORDER #", paid: "✓ PAID", void: "✕ VOID", client: "BILL TO", tel: "PHONE", pay: "PAYMENT METHOD", dir: "ADDRESS", date: "DATE", veh: "VEHICLE", plate: "LICENSE PLATE", odo: "ODOMETER", qty: "QTY", desc: "DESCRIPTION / TYPE / CONDITION", unit: "UNIT PRICE", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "VOID INVOICE:" : "TOTAL PAID (USD):", words: "AMOUNT IN WORDS:", war: "WARRANTY:", obs: "NOTES:", authSig: "Authorized Signature", custSig: "Customer Signature / Received" }
+    : { title: "FACTURA DE SERVICIO", inv: "FACTURA #", ord: "ORDEN #", paid: "✓ PAGADO", void: "✕ ANULADA", client: "CLIENTE", tel: "TELÉFONO", pay: "MÉTODO DE PAGO", dir: "DIRECCIÓN", date: "FECHA", veh: "VEHÍCULO", plate: "PLACA", odo: "ODÓMETRO", qty: "CANT", desc: "DESCRIPCIÓN / TIPO / CONDICIÓN", unit: "PRECIO UNIT.", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "FACTURA ANULADA:" : "TOTAL PAGADO (USD):", words: "SON:", war: "GARANTÍA:", obs: "OBSERVACIONES:", authSig: "Firma Autorizada", custSig: "Recibe Cliente / Firma" };
   const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
   const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : `<div class="akad-inv-wm-txt">AKAD MOBILE MECHANICS</div>`;
   const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`;
-  const isVoid = d.estatus === "ANULADA";
-  const statusPill = isVoid ? `<span class="akad-inv-status-void">✕ VOID / ANULADA</span>` : `<span class="akad-inv-status-paid">✓ PAID / PAGADO</span>`;
+  const statusPill = isVoid ? `<span class="akad-inv-status-void">${T.void}</span>` : `<span class="akad-inv-status-paid">${T.paid}</span>`;
   const rowsHtml = d.lines.length ? d.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Service").toUpperCase()}</b> <span style="color:#64748B;font-size:10px;">(${l.type === "part" ? `Parts · ${esc(l.cond)}` : "Labor"})</span></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#64748B;">Agrega ítems para ver el desglose</td></tr>`;
   const payText = d.metodo_pago === "Mixto" && d.pago_desglose ? "MIXTO (" + (Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" · ") || "Por detallar") + ")" : d.metodo_pago.toUpperCase();
   const taxNote = !d.applyTax ? "0% — Labor Only Exempt (FL):" : `6.5% FL Sales Tax${d.taxMode === "inclusive" ? " (Included)" : ""}:`;
@@ -978,17 +1008,17 @@ function buildInvoiceInnerHtml(d) {
       <div style="text-align:right;font-size:11px;"><div><b>FL Sales Tax #:</b> 58-8020199366-3</div>${d.mvReg ? `<div><b>FL MV Reg #:</b> ${esc(d.mvReg)}</div>` : ""}${statusPill}</div>
     </div>
     <div class="akad-inv-body">
-      <div class="akad-inv-banner"><span>REPAIR INVOICE / FACTURA DE SERVICIO</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span>FACTURA / INVOICE #: <span class="akad-inv-pill">${esc(d.factura_id)}</span></span>${d.orden_id ? `<span>ORDEN / ORDER #: <span class="akad-inv-pill">${esc(d.orden_id)}</span></span>` : ""}</div></div>
+      <div class="akad-inv-banner"><span>${T.title}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span>${T.inv} <span class="akad-inv-pill">${esc(d.factura_id)}</span></span>${d.orden_id ? `<span>${T.ord} <span class="akad-inv-pill">${esc(d.orden_id)}</span></span>` : ""}</div></div>
       <div class="akad-inv-info-grid">
-        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>CLIENTE / BILL TO:</b> ${esc(d.cliente_nombre || "—")}</div><div class="akad-inv-info-row"><b>TEL:</b> ${esc(d.cliente_telefono || "—")}</div><div class="akad-inv-info-row"><b>MÉTODO DE PAGO:</b> ${esc(payText)}</div>${d.cliente_dir ? `<div class="akad-inv-info-row"><b>DIRECCIÓN:</b> ${esc(d.cliente_dir)}</div>` : ""}</div>
-        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>FECHA / DATE:</b> ${esc(d.fecha)}</div><div class="akad-inv-info-row"><b>VEHÍCULO / VEHICLE:</b> ${esc(d.vehiculo || "—")}</div><div class="akad-inv-info-row"><b>PLACA / LICENSE PLATE:</b> ${esc(d.placa || "—")}</div><div class="akad-inv-info-row"><b>ODÓMETRO / ODOMETER:</b> ${esc(d.millaje || "—")}</div><div class="akad-inv-info-row"><b>VIN:</b> ${esc(d.vin || "—")}</div></div>
+        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${T.client}:</b> ${esc(d.cliente_nombre || "—")}</div><div class="akad-inv-info-row"><b>${T.tel}:</b> ${esc(d.cliente_telefono || "—")}</div><div class="akad-inv-info-row"><b>${T.pay}:</b> ${esc(payText)}</div>${d.cliente_dir ? `<div class="akad-inv-info-row"><b>${T.dir}:</b> ${esc(d.cliente_dir)}</div>` : ""}</div>
+        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${T.date}:</b> ${esc(d.fecha)}</div><div class="akad-inv-info-row"><b>${T.veh}:</b> ${esc(d.vehiculo || "—")}</div><div class="akad-inv-info-row"><b>${T.plate}:</b> ${esc(d.placa || "—")}</div><div class="akad-inv-info-row"><b>${T.odo}:</b> ${esc(d.millaje || "—")}</div><div class="akad-inv-info-row"><b>VIN:</b> ${esc(d.vin || "—")}</div></div>
       </div>
-      <div class="akad-inv-table-wrap"><table class="akad-inv-table"><thead><tr><th style="width:62px;text-align:center;">CANT / QTY</th><th>DESCRIPCIÓN / TIPO / CONDICIÓN (SERVICIOS Y REPUESTOS)</th><th style="width:98px;text-align:right;">PRECIO UNIT. / UNIT</th><th style="width:92px;text-align:right;">TOTAL</th></tr></thead><tbody>${rowsHtml}${d.shopFee > 0 ? `<tr><td style="text-align:center;">1</td><td><b>SHOP SUPPLIES / WASTE DISPOSAL FEE</b></td><td style="text-align:right;">${formatUsd(d.shopFee)}</td><td style="text-align:right;"><b>${formatUsd(d.shopFee)}</b></td></tr>` : ""}</tbody></table></div>
-      <div class="akad-inv-totals-wrap"><table class="akad-inv-totals-tbl"><tr><td style="text-align:right;font-weight:700;">SUBTOTAL:</td><td style="text-align:right;font-weight:800;width:94px;">${formatUsd(d.subtotal)}</td></tr><tr><td style="text-align:right;font-weight:700;">${esc(taxNote)}</td><td style="text-align:right;font-weight:800;">${formatUsd(d.tax)}</td></tr><tr class="akad-inv-totals-grand"><td style="text-align:right;">${isVoid ? "FACTURA ANULADA / VOID:" : "TOTAL PAGADO / TOTAL PAID (USD):"}</td><td style="text-align:right;">${formatUsd(d.total)}</td></tr></table></div>
-      <div class="akad-inv-box"><b>SON / AMOUNT IN WORDS:</b> ${esc(numeroALetrasUsd(d.total))}</div>
-      ${d.garantia ? `<div class="akad-inv-box akad-inv-warranty"><span class="akad-inv-w-icon">🔧</span><div><b>GARANTÍA / WARRANTY:</b><br>${esc(d.garantia)}</div></div>` : ""}
-      ${d.notas ? `<div class="akad-inv-box"><b>OBSERVACIONES:</b> ${esc(d.notas)}</div>` : ""}
-      <div class="akad-inv-sigs"><div class="akad-inv-sig-line"><b>AKAD Mobile Mechanics</b><br><span style="color:#64748B;">Firma Autorizada / Authorized Signature</span></div><div class="akad-inv-sig-line"><b>${esc(d.cliente_nombre || "Cliente / Customer")}</b><br><span style="color:#64748B;">Recibe Cliente / Customer Signature / Received</span></div></div>
+      <div class="akad-inv-table-wrap"><table class="akad-inv-table"><thead><tr><th style="width:62px;text-align:center;">${T.qty}</th><th>${T.desc}</th><th style="width:98px;text-align:right;">${T.unit}</th><th style="width:92px;text-align:right;">${T.total}</th></tr></thead><tbody>${rowsHtml}${d.shopFee > 0 ? `<tr><td style="text-align:center;">1</td><td><b>SHOP SUPPLIES / WASTE DISPOSAL FEE</b></td><td style="text-align:right;">${formatUsd(d.shopFee)}</td><td style="text-align:right;"><b>${formatUsd(d.shopFee)}</b></td></tr>` : ""}</tbody></table></div>
+      <div class="akad-inv-totals-wrap"><table class="akad-inv-totals-tbl"><tr><td style="text-align:right;font-weight:700;">${T.sub}</td><td style="text-align:right;font-weight:800;width:94px;">${formatUsd(d.subtotal)}</td></tr><tr><td style="text-align:right;font-weight:700;">${esc(taxNote)}</td><td style="text-align:right;font-weight:800;">${formatUsd(d.tax)}</td></tr><tr class="akad-inv-totals-grand"><td style="text-align:right;">${T.grand}</td><td style="text-align:right;">${formatUsd(d.total)}</td></tr></table></div>
+      <div class="akad-inv-box"><b>${T.words}</b> ${esc(numeroALetrasUsd(d.total))}</div>
+      ${d.garantia ? `<div class="akad-inv-box akad-inv-warranty"><span class="akad-inv-w-icon">🔧</span><div><b>${T.war}</b><br>${esc(d.garantia)}</div></div>` : ""}
+      ${d.notas ? `<div class="akad-inv-box"><b>${T.obs}</b> ${esc(d.notas)}</div>` : ""}
+      <div class="akad-inv-sigs"><div class="akad-inv-sig-line"><b>AKAD Mobile Mechanics</b><br><span style="color:#64748B;">${T.authSig}</span></div><div class="akad-inv-sig-line"><b>${esc(d.cliente_nombre || (isEn ? "Customer" : "Cliente"))}</b><br><span style="color:#64748B;">${T.custSig}</span></div></div>
       <div style="text-align:center;font-size:9.5px;color:#64748B;margin-top:14px;">Keep this slip for reference · Florida Motor Vehicle Repair Act (F.S. § 559.911)</div>
     </div>
   </div>`;
@@ -1053,7 +1083,8 @@ async function anularFacturaAdmin(facturaId) {
 // ==================== INSPECCIÓN DIGITAL (DVI) ====================
 function poblarPresetsDvi() {
   const sel = $("dviPresetSelect"); if (!sel) return;
-  sel.innerHTML = `<option value="">— Seleccionar punto universal —</option>` + DVI_PRESETS.map((p, i) => `<option value="${i}">[${esc(p.sys)}] ${esc(p.es)}</option>`).join("");
+  sel.innerHTML = `<option value="">— SELECCIONAR PUNTO —</option>` +
+    getDviPresetsAll().map((p, i) => `<option value="${i}">[${esc(p.sysEs)}] ${esc(p.es)}</option>`).join("");
 }
 
 function abrirModalDvi(dviObj, orderObj) {
@@ -1096,15 +1127,32 @@ const cerrarModalDvi = () => $("dviModalBackdrop")?.classList.remove("open");
 
 function agregarPuntoDviDesdePreset() {
   const idx = $("dviPresetSelect")?.value; if (idx === "") return;
-  const p = DVI_PRESETS[Number(idx)]; if (!p) return;
-  const isEn = $("dviIdioma")?.value === "en";
-  agregarPuntoDvi(p.sys, isEn ? p.en : p.es, "ok", "", []);
+  const p = getDviPresetsAll()[Number(idx)]; if (!p) return;
+  agregarPuntoDvi(p.sysEs, p.es, "ok", "", [], p.sysEn, p.en);
   $("dviPresetSelect").value = "";
 }
 
-function agregarPuntoDvi(sys, title, status, note, photos) {
-  dviItemsState.push({ sys: sys || "General", title: title || "", status: status || "ok", note: note || "", photos: photos || [] });
+function agregarPuntoDvi(sys, title, status, note, photos, sysEn, titleEn) {
+  dviItemsState.push({
+    sys: (sys || "").toUpperCase(), sysEn: (sysEn || "").toUpperCase(),
+    title: (title || "").toUpperCase(), titleEn: (titleEn || "").toUpperCase(),
+    status: status || "ok", note: (note || "").toUpperCase(), photos: photos || []
+  });
   renderDviItemsEditor(); renderDviPreview();
+}
+
+function guardarPuntoDviParaFuturo(idx) {
+  const it = dviItemsState[idx];
+  if (!it || !it.title.trim()) return showToast("Escribe el nombre del punto antes de guardarlo.", "error");
+  let custom = [];
+  try { custom = JSON.parse(localStorage.getItem("akad_custom_dvi_presets") || "[]"); } catch (_) {}
+  custom.push({
+    sysEs: (it.sys || "GENERAL").toUpperCase(), sysEn: (it.sysEn || it.sys || "GENERAL").toUpperCase(),
+    es: it.title.toUpperCase(), en: (it.titleEn || it.title).toUpperCase()
+  });
+  localStorage.setItem("akad_custom_dvi_presets", JSON.stringify(custom));
+  poblarPresetsDvi();
+  showToast(`Guardado "${it.title}" para futuros diagnósticos.`, "success");
 }
 
 function eliminarPuntoDvi(idx) { dviItemsState.splice(idx, 1); renderDviItemsEditor(); renderDviPreview(); }
@@ -1123,17 +1171,18 @@ function renderDviItemsEditor() {
   const box = $("dviItemsEditor"); if (!box) return;
   box.innerHTML = dviItemsState.map((it, idx) => `
     <div class="dvi-ed-item">
-      <div style="display:grid;grid-template-columns:1.2fr 1.5fr 1fr auto;gap:5px;margin-bottom:6px;">
-        <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;" placeholder="Sistema" value="${esc(it.sys)}" oninput="dviItemsState[${idx}].sys=this.value;renderDviPreview()" />
-        <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;" placeholder="Punto revisado" value="${esc(it.title)}" oninput="dviItemsState[${idx}].title=this.value;renderDviPreview()" />
+      <div style="display:grid;grid-template-columns:1.1fr 1.5fr 1fr auto auto;gap:5px;margin-bottom:6px;">
+        <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;" placeholder="SISTEMA (EJ. FRENOS)" value="${esc(it.sys)}" oninput="dviItemsState[${idx}].sys=this.value.toUpperCase();renderDviPreview()" />
+        <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;" placeholder="ESCRIBE EL PUNTO REVISADO..." value="${esc(it.title)}" oninput="dviItemsState[${idx}].title=this.value.toUpperCase();renderDviPreview()" />
         <select class="admin-inline-input" style="padding:5px 7px;font-size:12px;" onchange="dviItemsState[${idx}].status=this.value;renderDviPreview()">
-          <option value="ok" ${it.status === "ok" ? "selected" : ""}>🟢 Buen estado</option>
-          <option value="warn" ${it.status === "warn" ? "selected" : ""}>🟡 Atención futura</option>
-          <option value="urgent" ${it.status === "urgent" ? "selected" : ""}>🔴 Urgente</option>
+          <option value="ok" ${it.status === "ok" ? "selected" : ""}>🟢 BUEN ESTADO</option>
+          <option value="warn" ${it.status === "warn" ? "selected" : ""}>🟡 ATENCIÓN FUTURA</option>
+          <option value="urgent" ${it.status === "urgent" ? "selected" : ""}>🔴 URGENTE</option>
         </select>
+        <button type="button" class="btn btn-soft btn-sm" title="Guardar punto para futuros diagnósticos" onclick="guardarPuntoDviParaFuturo(${idx})">💾</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="eliminarPuntoDvi(${idx})">✕</button>
       </div>
-      <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;margin-bottom:6px;" placeholder="Observación / hallazgo..." value="${esc(it.note)}" oninput="dviItemsState[${idx}].note=this.value;renderDviPreview()" />
+      <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;margin-bottom:6px;" placeholder="OBSERVACIÓN / HALLAZGO..." value="${esc(it.note)}" oninput="dviItemsState[${idx}].note=this.value.toUpperCase();renderDviPreview()" />
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <input type="file" accept="image/*" multiple style="font-size:11px;max-width:220px;" onchange="subirFotosPuntoDvi(${idx}, this)" />
         <div class="dvi-photos-row">${(it.photos || []).map((ph, pIdx) => `<div style="position:relative;"><img class="dvi-photo-thumb" src="${esc(imgUrl(ph, 240))}" /><button type="button" style="position:absolute;top:2px;right:2px;background:#DC2626;color:#FFF;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;cursor:pointer;" onclick="quitarFotoPuntoDvi(${idx},${pIdx})">✕</button></div>`).join("")}</div>
@@ -1165,14 +1214,21 @@ function buildDviInnerHtml(d) {
   const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`;
   const stLabel = s => s === "urgent" ? `🔴 ${L.urgent.toUpperCase()}` : (s === "warn" ? `🟡 ${L.warn.toUpperCase()}` : `🟢 ${L.ok.toUpperCase()}`);
 
-  const itemsHtml = d.items.map(it => `<div class="dvi-item-card ${esc(it.status)}">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
-      <div><b style="font-size:12px;">${esc(it.title || "Item")}</b> <span style="font-size:10.5px;color:#64748B;">· ${esc(it.sys)}</span></div>
-      <span style="font-size:10px;font-weight:900;">${stLabel(it.status)}</span>
-    </div>
-    ${it.note ? `<div style="font-size:11px;color:#334155;">${esc(it.note)}</div>` : ""}
-    ${(it.photos || []).length ? `<div class="dvi-photos-row">${it.photos.map(ph => `<img class="dvi-photo-thumb" src="${esc(imgUrl(ph, 480))}" />`).join("")}</div>` : ""}
-  </div>`).join("");
+  const presetsAll = getDviPresetsAll();
+  const visibleItems = d.items.filter(it => it.title || it.sys || it.note || (it.photos && it.photos.length));
+  const itemsHtml = visibleItems.map(it => {
+    const match = presetsAll.find(p => p.es === it.title);
+    const titleOut = isEn ? (it.titleEn || match?.en || it.title) : it.title;
+    const sysOut = isEn ? (it.sysEn || match?.sysEn || it.sys) : it.sys;
+    return `<div class="dvi-item-card ${esc(it.status)}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+        <div><b style="font-size:12px;">${esc(titleOut)}</b>${sysOut ? ` <span style="font-size:10.5px;color:#64748B;">· ${esc(sysOut)}</span>` : ""}</div>
+        <span style="font-size:10px;font-weight:900;">${stLabel(it.status)}</span>
+      </div>
+      ${it.note ? `<div style="font-size:11px;color:#334155;">${esc(it.note)}</div>` : ""}
+      ${(it.photos || []).length ? `<div class="dvi-photos-row">${it.photos.map(ph => `<img class="dvi-photo-thumb" src="${esc(imgUrl(ph, 480))}" />`).join("")}</div>` : ""}
+    </div>`;
+  }).join("");
 
   return `${wmHtml}<div class="akad-inv-content">
     <div class="akad-inv-head">
