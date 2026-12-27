@@ -312,322 +312,6 @@
           </div>
         </div>
       </section>
-
-      <template id="tplAdminPanel">
-        <section id="tabTaller" class="panel">
-          <div class="card-light">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><h2 style="margin-bottom:0;">Panel de Administración AKAD</h2><button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a servicios</button></div>
-
-            <div id="adminLoginBox" class="admin-login-box">
-              <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">🔐 Acceso por Rango de Administrador</h3>
-              <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">Ingresa tu clave según tu nivel de acceso:<br>- <b>Rango Citas (Operador):</b> añadir citas, walk-ins y actualizar agenda/estatus.<br>- <b>Admin Mayor:</b> acceso total, facturas en Drive, inventario de lotes, balance y caja.</p>
-              <form onsubmit="iniciarSesionAdmin(event)">
-                <div class="field"><label for="adminPinInput">Clave / PIN de Acceso *</label><input type="password" id="adminPinInput" required placeholder="Ingresa tu PIN..." autocomplete="current-password" /></div>
-                <button type="submit" class="btn btn-primary" id="btnLoginAdmin" style="width:100%;">🔓 Entrar al Panel</button>
-                <div class="status-msg" id="adminLoginMsg"></div>
-              </form>
-            </div>
-
-            <div id="tallerWorkspace" style="display:none;">
-              <div class="admin-role-bar">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="admin-role-pill staff" id="adminRoleBadge">📋 Rango Citas</span><span style="font-size:12px;color:#E5DDD5;">Conectado a la base de datos</span></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">🔄 Refrescar</button><button class="btn btn-danger btn-sm" type="button" onclick="cerrarSesionAdmin()">🔒 Cerrar sesión</button></div>
-              </div>
-              <div class="gas-outdated-banner" id="gasOutdatedBanner">⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas en Drive, Lotes/Piezas y desglose de Pago Mixto.</div>
-              <div class="admin-subtabs" id="adminSubTabs">
-                <button type="button" class="admin-subtab-btn active" id="admTabBtnCitas" onclick="switchAdminSection('admSecCitas', this)">📋 Citas y Órdenes</button>
-                <button type="button" class="admin-subtab-btn" id="admTabBtnFacturas" data-master-only="true" onclick="switchAdminSection('admSecFacturas', this)">🧾 Facturas (Drive)</button>
-                <button type="button" class="admin-subtab-btn" id="admTabBtnLotes" data-master-only="true" onclick="switchAdminSection('admSecLotes', this)">📦 Lotes / Piezas</button>
-                <button type="button" class="admin-subtab-btn" id="admTabBtnFinanzas" data-master-only="true" onclick="switchAdminSection('admSecFinanzas', this)">📊 Balance y Gráficas</button>
-                <button type="button" class="admin-subtab-btn" id="admTabBtnFidelidad" data-master-only="true" onclick="switchAdminSection('admSecFidelidad', this)">Club Fidelidad Aceite</button>
-                <button type="button" class="admin-subtab-btn" id="admTabBtnInventario" data-master-only="true" onclick="switchAdminSection('admSecInventario', this)">🛠️ Servicios y Config</button>
-              </div>
-              <div class="status-msg" id="tallerStatusMsg" style="margin-bottom:10px;"></div>
-
-              <div id="admSecCitas" class="admin-section active">
-                <div class="logo-admin-box" id="adminAddCitaBox" style="margin-top:0;margin-bottom:14px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><h3 style="font-size:15px;font-weight:800;margin-bottom:0;">➕ Añadir Nueva Cita / Turno Manual</h3><span style="font-size:12px;color:var(--muted);">Registra citas telefónicas o de clientes en el taller</span></div>
-                  <form id="formAdminCrearCita" onsubmit="crearCitaDesdeAdmin(event)">
-                    <div class="grid-2">
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaNombre">Nombre del cliente *</label><input type="text" id="admCitaNombre" required placeholder="Ej. Luis Martínez" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaTel">WhatsApp (10 dígitos EE. UU., sin 1) *</label><input type="tel" id="admCitaTel" required maxlength="10" placeholder="3219146552" inputmode="numeric" oninput="this.value=sanitizeUs10DigitsValue(this.value)" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaFecha">Fecha (Lun – Sáb) *</label><input type="date" id="admCitaFecha" required onchange="actualizarSelectFranjaAdmin()" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaFranja">Franja horaria *</label><select id="admCitaFranja" required></select></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaModalidad">Modalidad *</label><select id="admCitaModalidad" onchange="toggleAdmCitaDireccion()"><option value="En taller">En taller</option><option value="A domicilio">A domicilio</option></select></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaPago">Método de pago *</label><select id="admCitaPago"><option value="POS">POS / Tarjeta</option><option value="PayPal">PayPal</option><option value="Cash App">Cash App</option><option value="Cash">Cash (Efectivo)</option><option value="Mixto">Mixto (2+ métodos)</option></select></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaVehiculo">Vehículo</label><input type="text" id="admCitaVehiculo" placeholder="Ej. 2018 Ford F-150" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCitaPlaca">Placa</label><input type="text" id="admCitaPlaca" placeholder="ABC1234" /></div>
-                    </div>
-                    <div class="field" id="admCitaDirWrap" style="display:none;margin-bottom:8px;"><label for="admCitaDir">Dirección del servicio a domicilio *</label><input type="text" id="admCitaDir" placeholder="Calle, número, referencia o ZIP..." /></div>
-                    <div class="field" style="margin-bottom:8px;"><label for="admCitaServicios">Servicios solicitados *</label><input type="text" id="admCitaServicios" required placeholder="Ej. Diagnóstico y Escaneo en Taller, Cambio de Aceite" /></div>
-                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><button type="submit" class="btn btn-primary btn-sm" id="btnAdmCrearCita">+ Registrar Cita en la Base de Datos</button><span class="status-msg" id="admCitaStatusMsg" style="margin-top:0;"></span></div>
-                  </form>
-                </div>
-
-                <div class="logo-admin-box" id="adminDisponibilidadBox" style="margin-top:0;margin-bottom:14px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                    <div><h3 style="font-size:15px;font-weight:800;margin-bottom:2px;">📅 Disponibilidad del Taller &amp; Clientes sin Cita (Ocupado / Libre)</h3><span style="font-size:12px;color:var(--muted);">Suma clientes que llegan sin cita al local o marca una hora como <b>OCUPADO</b>.</span></div>
-                    <button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">🔄 Actualizar</button>
-                  </div>
-                  <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px;">
-                    <div class="field" style="margin-bottom:0;min-width:170px;"><label for="admDispFecha">Fecha a gestionar</label><input type="date" id="admDispFecha" onchange="renderAdminAvailabilityTable()" /></div>
-                    <div id="admCapMasterWrap" data-master-only="true" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
-                      <div class="field" style="margin-bottom:0;width:155px;"><label for="admDispMaxClientes">Máx. clientes / hora</label><input type="number" id="admDispMaxClientes" min="1" max="50" value="3" /></div>
-                      <button class="btn btn-primary btn-sm" type="button" id="btnGuardarMaxCap" onclick="guardarMaxClientesHoraAdmin()">Guardar límite</button>
-                    </div>
-                    <span class="status-msg" id="admDispStatusMsg" style="margin-top:0;"></span>
-                  </div>
-                  <div class="table-wrap"><table><thead><tr><th>Franja Horaria</th><th>Citas Web</th><th>Sin Cita (Walk-in)</th><th>Total / Cupo</th><th>Estado en Web</th><th>Control Rápido</th></tr></thead><tbody id="adminDisponibilidadBody"></tbody></table></div>
-                </div>
-
-                <div class="grid-2" style="margin-top:16px;margin-bottom:12px;">
-                  <div class="field" style="margin-bottom:0;"><label for="filtroTaller">Filtrar órdenes por Código, Cliente, Teléfono, Modelo, Placa o Dirección</label><input type="text" id="filtroTaller" placeholder="Placa, teléfono, nombre, dirección o código..." oninput="renderTablaTaller()" /></div>
-                  <div class="field" style="margin-bottom:0;"><label for="filtroEstatusTaller">Filtrar por estatus</label><select id="filtroEstatusTaller" onchange="renderTablaTaller()"></select></div>
-                </div>
-                <div class="table-wrap"><table><thead><tr><th>Orden / Agenda</th><th>Cliente / WhatsApp</th><th>Servicios / Pago / Modalidad</th><th>Modelo / Placa</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody id="tallerBody"></tbody></table></div>
-
-                <div class="editor-box" id="editorOrdenBox">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-                    <h3 style="font-size:15px;font-weight:800;">Editando Orden: <span id="editOrdenId"></span></h3>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                      <button class="btn btn-dark btn-sm" data-master-only="true" type="button" onclick="abrirModalFactura(ordenActivaId)">🧾 Abrir Factura</button>
-                      <button class="btn btn-danger btn-sm" id="btnBorrarOrdenEditor" data-master-only="true" type="button" onclick="borrarOrdenPermanente(ordenActivaId)">Borrar permanentemente</button>
-                      <button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button>
-                    </div>
-                  </div>
-                  <div class="grid-2">
-                    <div class="field"><label for="editTelefono">Teléfono / WhatsApp del cliente</label><input type="text" id="editTelefono" placeholder="+1 3219146552" /></div>
-                    <div class="field"><label for="editModelo">Modelo del vehículo</label><input type="text" id="editModelo" /></div>
-                    <div class="field"><label for="editPlaca">Placa</label><input type="text" id="editPlaca" /></div>
-                    <div class="field"><label for="editEstatus">Estatus</label><select id="editEstatus" onchange="onEditEstatusChange()"></select></div>
-                    <div class="field"><label for="editHora">Fecha y franja (ajustable si se reprograma)</label><input type="text" id="editHora" /></div>
-                    <div class="field"><label for="editMinutosTrabajo">⏱️ Duración del trabajo (minutos)</label><input type="number" id="editMinutosTrabajo" min="0" step="1" placeholder="Ej. 45" /></div>
-                  </div>
-                  <div id="masterPricingFields" data-master-only="true" style="background:#FFF;border:1.5px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px;">
-                    <h4 style="font-size:13.5px;font-weight:900;color:var(--accent-dark);margin-bottom:8px;">💵 Cobro Final, Método(s) de Pago Reales e Impuestos (Solo Admin Mayor)</h4>
-                    <div class="grid-2">
-                      <div class="field" style="margin-bottom:8px;"><label for="editPrecioFinal">Monto base / orden ($)</label><input type="text" id="editPrecioFinal" placeholder="Ej. 100" oninput="actualizarTotalEditorPreview()" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="editMontoExtra">Servicio extra cobrado ($)</label><input type="number" id="editMontoExtra" min="0" step="0.01" placeholder="Ej. 45" oninput="actualizarTotalEditorPreview()" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="editCostoRepuestos">Costo de repuestos / aceite comprados ($)</label><input type="number" id="editCostoRepuestos" min="0" step="0.01" placeholder="Ej. 28.50" oninput="actualizarTotalEditorPreview()" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="editTaxCobrado">FL Sales Tax cobrado ($ — 6.5%)</label><input type="number" id="editTaxCobrado" min="0" step="0.01" placeholder="Ej. 6.50" oninput="actualizarTotalEditorPreview()" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="editCategoriaExtra">Categoría del servicio extra</label><select id="editCategoriaExtra"><option value="">— Sin extra / Seleccionar —</option><option value="Repuestos / Piezas">Repuestos / Piezas</option><option value="Mano de Obra Extra">Mano de Obra Extra</option><option value="Diagnóstico Especial">Diagnóstico Especial</option><option value="Servicio Móvil / Urgencia">Servicio Móvil / Urgencia</option><option value="Fluidos / Aditivos">Fluidos / Aditivos</option><option value="Otro Extra">Otro Extra</option></select></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="editDetalleExtra">Detalle del servicio extra</label><input type="text" id="editDetalleExtra" placeholder="Ej. Cambio de sensor O2 adicional" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="editMetodoPago">Método de pago final utilizado</label><select id="editMetodoPago" onchange="toggleEditPagoMixtoBox()"><option value="POS">POS / Tarjeta</option><option value="PayPal">PayPal</option><option value="Cash App">Cash App</option><option value="Cash">Cash (Efectivo)</option><option value="Mixto">Mixto (Desglose por método)</option></select></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="editFechaCobro">Fecha de cobro (para balance)</label><input type="date" id="editFechaCobro" /></div>
-                    </div>
-                    <div id="editPagoMixtoBox" style="display:none;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:10px;padding:10px;margin:6px 0 10px;">
-                      <div style="font-size:12px;font-weight:800;color:#7C2D12;margin-bottom:6px;">💳 Desglose de Pago Mixto (indica cuánto entró a cada cuenta para el Balance):</div>
-                      <div class="grid-2" style="gap:8px;">
-                        <div class="field" style="margin-bottom:0;"><label for="mixtoPOS">POS / Tarjeta ($)</label><input type="number" id="mixtoPOS" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
-                        <div class="field" style="margin-bottom:0;"><label for="mixtoPayPal">PayPal ($)</label><input type="number" id="mixtoPayPal" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
-                        <div class="field" style="margin-bottom:0;"><label for="mixtoCashApp">Cash App ($)</label><input type="number" id="mixtoCashApp" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
-                        <div class="field" style="margin-bottom:0;"><label for="mixtoCash">Cash / Efectivo ($)</label><input type="number" id="mixtoCash" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
-                      </div>
-                      <div id="mixtoSumaInfo" style="font-size:11.5px;font-weight:800;color:#9A3412;margin-top:6px;"></div>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
-                      <label class="check-pill-label" for="editPagado"><input type="checkbox" id="editPagado" onchange="onEditPagadoToggle()" /><span>Orden Cobrada / Pagada (incluir en Balance)</span></label>
-                      <span id="editTotalCobroPreview" style="font-size:13px;font-weight:900;color:#065F46;"></span>
-                    </div>
-                  </div>
-                  <button class="btn btn-primary btn-sm" id="btnGuardarOrden" type="button" onclick="guardarCambiosOrden()">Guardar Cambios de la Orden</button>
-                  <span class="status-msg" id="editorStatusMsg" style="margin-left:8px;"></span>
-                  <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
-                  <h4 style="font-size:13.5px;font-weight:800;margin-bottom:8px;">Observaciones del taller (registro interno)</h4>
-                  <div class="grid-2">
-                    <div class="field" style="margin-bottom:6px;"><label for="obsMecanico">Mecánico (opcional)</label><input type="text" id="obsMecanico" /></div>
-                    <div class="field" style="margin-bottom:6px;"><label for="obsTexto">Nueva observación</label><input type="text" id="obsTexto" /></div>
-                  </div>
-                  <button class="btn btn-soft btn-sm" id="btnAgregarObs" type="button" onclick="agregarObservacion()">+ Agregar Observación</button>
-                  <div class="obs-list" id="obsLista"></div>
-                </div>
-
-                <div class="history-box" id="historialBox">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:14.5px;font-weight:800;color:#0F172A;">Historial de Visitas: <span id="historialTitulo"></span></h3><button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('historialBox').style.display='none'">Cerrar</button></div>
-                  <div id="historialContenido" style="font-size:12.5px;color:#1E293B;"></div>
-                </div>
-              </div>
-
-              <div id="admSecFacturas" class="admin-section" data-master-only="true">
-                <div class="logo-admin-box" style="margin-top:0;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-                    <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">🧾 Archivo de Facturas en Google Drive</h3><span style="font-size:12px;color:var(--muted);">Todas las facturas guardadas se archivan automáticamente como PDF en tu carpeta <b>AKAD_Facturas</b> de Google Drive.</span></div>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalFacturaLibre()">+ Nueva Factura Manual</button>
-                  </div>
-                  <div class="grid-2" style="margin-bottom:10px;">
-                    <div class="field" style="margin-bottom:0;"><label for="filtroFacturasTexto">Buscar por Cliente, N° Factura, Orden o Placa</label><input type="text" id="filtroFacturasTexto" placeholder="Ej. INV-ORD-1001, Carlos, ABC123..." oninput="renderTablaFacturasAdmin()" /></div>
-                    <div class="field" style="margin-bottom:0;"><label for="filtroFacturasFecha">Filtrar por fecha exacta (opcional)</label><input type="date" id="filtroFacturasFecha" onchange="renderTablaFacturasAdmin()" /></div>
-                  </div>
-                  <div class="table-wrap"><table><thead><tr><th>Factura / Fecha</th><th>Cliente / Vehículo</th><th>Subtotal / Tax</th><th>Total</th><th>Acciones / Drive</th></tr></thead><tbody id="adminFacturasBody"></tbody></table></div>
-                </div>
-              </div>
-
-              <div id="admSecLotes" class="admin-section" data-master-only="true">
-                <div class="logo-admin-box" style="margin-top:0;">
-                  <h3 style="font-size:16px;font-weight:900;margin-bottom:4px;">📦 Registro de Lotes, Piezas e Insumos (Gastos Operativos)</h3>
-                  <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Registra compras de lotes de aceite, filtros, pastillas o repuestos. Se guardan en tu inventario y se descuentan automáticamente como <b>Gasto Operativo</b> en el Balance.</p>
-                  <form id="formAdminLote" onsubmit="guardarLoteInventarioAdmin(event)" style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;">
-                    <div class="grid-2">
-                      <div class="field" style="margin-bottom:8px;"><label for="loteFecha">Fecha de compra *</label><input type="date" id="loteFecha" required /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="loteProducto">Producto / Pieza / Aceite *</label><input type="text" id="loteProducto" required placeholder="Ej. Caja 12qt Aceite 5W-30 Full Synthetic" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="loteRef">N° de Lote / Referencia / Parte</label><input type="text" id="loteRef" placeholder="Ej. LOTE-2026-A / SKU" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="loteCantidad">Cantidad (unidades) *</label><input type="number" id="loteCantidad" min="1" step="1" value="1" required /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="loteCostoTotal">Costo Total Pagado ($) *</label><input type="number" id="loteCostoTotal" min="0.01" step="0.01" required placeholder="Ej. 145.00" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="loteProveedor">Proveedor / Tienda</label><input type="text" id="loteProveedor" placeholder="Ej. AutoZone / Advance Auto / Costco" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="loteMetodoPago">Pagado con *</label><select id="loteMetodoPago"><option value="Cash">Cash (Efectivo)</option><option value="POS">POS / Tarjeta</option><option value="Cash App">Cash App</option><option value="PayPal">PayPal</option></select></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="loteNotas">Notas</label><input type="text" id="loteNotas" placeholder="Ej. Para cambios de aceite del mes" /></div>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><button type="submit" class="btn btn-primary btn-sm" id="btnGuardarLote">+ Registrar Lote y Cargar Gasto Operativo</button><span class="status-msg" id="loteStatusMsg" style="margin-top:0;"></span></div>
-                  </form>
-                  <div class="field" style="margin-bottom:10px;"><label for="filtroLotesAdmin">Buscar en inventario de lotes</label><input type="text" id="filtroLotesAdmin" placeholder="Producto, lote, proveedor o fecha..." oninput="renderTablaLotesAdmin()" /></div>
-                  <div class="table-wrap"><table><thead><tr><th>Fecha / Lote</th><th>Producto / Proveedor</th><th>Cant. / Costo Unit.</th><th>Costo Total / Cuenta</th><th></th></tr></thead><tbody id="adminLotesBody"></tbody></table></div>
-                </div>
-              </div>
-
-              <div id="admSecFinanzas" class="admin-section" data-master-only="true">
-                <div class="logo-admin-box" style="margin-top:0;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-                    <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">📊 Balance General, Rentabilidad, Impuestos FL y Gráficas (Admin Mayor)</h3><span style="font-size:12px;color:var(--muted);">Analiza ventas, citas, desglose real de pagos (sencillo y mixto), lotes/gastos operativos, FL Sales Tax (6.5%) y rentabilidad.</span></div>
-                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                      <select id="finPeriodoFiltro" aria-label="Periodo financiero" class="admin-inline-input" style="width:auto;" onchange="renderFinanzasPanel()"><option value="day">Día seleccionado</option><option value="week">Últimos 7 días</option><option value="month" selected>Mes del filtro</option><option value="all">Histórico completo</option></select>
-                      <input type="date" id="finFechaFiltro" aria-label="Fecha filtro financiero" class="admin-inline-input" style="width:auto;" onchange="renderFinanzasPanel()" />
-                      <button type="button" class="btn btn-soft btn-sm" onclick="seleccionarHoyFinanzas()">Hoy</button>
-                      <button type="button" class="btn btn-primary btn-sm" onclick="cargarPanelTaller()">🔄 Actualizar</button>
-                    </div>
-                  </div>
-                  <div class="finance-kpi-grid" id="finKpiGrid"></div>
-                  <div class="charts-grid">
-                    <div class="chart-card"><h4>🏆 Servicios Más Vendidos (Cantidad y Ventas $)</h4><div class="chart-wrap"><canvas id="chartServiciosTop"></canvas></div></div>
-                    <div class="chart-card"><h4>📈 Rentabilidad Neta vs. Costo por Servicio ($)</h4><div class="chart-wrap"><canvas id="chartRentabilidadSrv"></canvas></div></div>
-                    <div class="chart-card"><h4>⏱️ Tiempo Promedio por Servicio (Minutos)</h4><div class="chart-wrap"><canvas id="chartTiemposSrv"></canvas></div></div>
-                    <div class="chart-card"><h4>💳 Distribución por Método de Pago ($)</h4><div class="chart-wrap"><canvas id="chartMetodosPago"></canvas></div></div>
-                  </div>
-                  <div class="grid-2" style="margin-bottom:14px;">
-                    <div style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;"><h4 style="font-size:13.5px;font-weight:800;margin-bottom:8px;">⚡ Servicios Extras Cobrados por Categoría</h4><div class="table-wrap"><table><thead><tr><th>Categoría</th><th>Cant.</th><th>Total ($)</th></tr></thead><tbody id="finExtrasCatBody"></tbody></table></div></div>
-                    <div style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;"><h4 style="font-size:13.5px;font-weight:800;margin-bottom:8px;">🏦 Desglose de Cuentas por Método de Pago</h4><div class="table-wrap"><table><thead><tr><th>Cuenta</th><th>Ingresos</th><th>Gastos</th><th>Cruces</th><th>Saldo Neto</th></tr></thead><tbody id="finCuentasBody"></tbody></table></div></div>
-                  </div>
-                  <div class="grid-2">
-                    <div style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;">
-                      <h4 style="font-size:14px;font-weight:800;margin-bottom:8px;">🧾 Registrar Gasto Operativo / Compra</h4>
-                      <form id="formAdminGasto" onsubmit="guardarGastoAdmin(event)">
-                        <div class="grid-2">
-                          <div class="field" style="margin-bottom:8px;"><label for="gastoFecha">Fecha *</label><input type="date" id="gastoFecha" required /></div>
-                          <div class="field" style="margin-bottom:8px;"><label for="gastoMonto">Monto ($) *</label><input type="number" id="gastoMonto" min="0.01" step="0.01" required placeholder="Ej. 35.00" /></div>
-                          <div class="field" style="margin-bottom:8px;"><label for="gastoCategoria">Categoría *</label><select id="gastoCategoria"><option value="Repuestos / Piezas">Repuestos / Piezas</option><option value="Insumos de Taller">Insumos de Taller</option><option value="Combustible / Traslado">Combustible / Traslado</option><option value="Herramientas">Herramientas</option><option value="Pago Técnico / Ayudante">Pago Técnico / Ayudante</option><option value="Impuestos / Licencias">Impuestos / Licencias</option><option value="Otros Gastos">Otros Gastos</option></select></div>
-                          <div class="field" style="margin-bottom:8px;"><label for="gastoMetodo">Pagado con *</label><select id="gastoMetodo"><option value="Cash">Cash (Efectivo)</option><option value="Cash App">Cash App</option><option value="POS">POS / Tarjeta</option><option value="PayPal">PayPal</option></select></div>
-                        </div>
-                        <div class="field" style="margin-bottom:8px;"><label for="gastoConcepto">Concepto / Detalle *</label><input type="text" id="gastoConcepto" required placeholder="Ej. Filtro de aceite + limpiador de frenos" /></div>
-                        <button type="submit" class="btn btn-primary btn-sm" id="btnGuardarGasto">+ Registrar Gasto</button><span class="status-msg" id="gastoStatusMsg" style="margin-left:8px;"></span>
-                      </form>
-                      <div class="table-wrap" style="margin-top:10px;"><table><thead><tr><th>Detalle</th><th>Cuenta</th><th>Monto</th><th></th></tr></thead><tbody id="finGastosBody"></tbody></table></div>
-                    </div>
-                    <div style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;">
-                      <h4 style="font-size:14px;font-weight:800;margin-bottom:8px;">🔁 Cruce de Dinero (Efectivo → Depósito Cash App)</h4>
-                      <form id="formAdminCruce" onsubmit="guardarCruceAdmin(event)">
-                        <div class="grid-2">
-                          <div class="field" style="margin-bottom:8px;"><label for="cruceFecha">Fecha *</label><input type="date" id="cruceFecha" required /></div>
-                          <div class="field" style="margin-bottom:8px;"><label for="cruceMonto">Monto ($) *</label><input type="number" id="cruceMonto" min="0.01" step="0.01" required placeholder="Ej. 150.00" /></div>
-                          <div class="field" style="margin-bottom:8px;"><label for="cruceOrigen">Sale de *</label><select id="cruceOrigen"><option value="Cash" selected>Cash (Efectivo)</option><option value="Cash App">Cash App</option><option value="PayPal">PayPal</option><option value="POS">POS / Tarjeta</option></select></div>
-                          <div class="field" style="margin-bottom:8px;"><label for="cruceDestino">Entra a *</label><select id="cruceDestino"><option value="Cash App" selected>Cash App</option><option value="Cash">Cash (Efectivo)</option><option value="PayPal">PayPal</option><option value="POS">POS / Tarjeta</option></select></div>
-                        </div>
-                        <div class="field" style="margin-bottom:8px;"><label for="cruceNota">Nota / Referencia</label><input type="text" id="cruceNota" placeholder="Ej. Depósito de efectivo del día a Cash App" /></div>
-                        <button type="submit" class="btn btn-dark btn-sm" id="btnGuardarCruce">+ Registrar Cruce</button><span class="status-msg" id="cruceStatusMsg" style="margin-left:8px;"></span>
-                      </form>
-                      <div class="table-wrap" style="margin-top:10px;"><table><thead><tr><th>Movimiento</th><th>Monto</th><th></th></tr></thead><tbody id="finCrucesBody"></tbody></table></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div id="admSecFidelidad" class="admin-section" data-master-only="true">
-                <div class="logo-admin-box" id="adminLoyaltyBox" style="margin-top:0;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                    <div><h3 style="font-size:15px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;gap:7px;" id="admFidelidadTitle"><span class="oil-engine-slot" data-size="22"></span> Clientes &amp; Check Fidelidad Cambio de Aceite (5 + 6° Gratis)</h3><span style="font-size:12px;color:var(--muted);">Tiquera a nombre del cliente (multi-vehículo) con código único de 12 caracteres (siempre incluye A, K, A, D). Regla: el cliente no trae suministros; todo lo aporta el taller.</span></div>
-                  </div>
-                  <form id="formAdminCliente" onsubmit="guardarClienteAdmin(event)" style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
-                    <input type="hidden" id="admCliId" value="" />
-                    <div class="grid-2">
-                      <div class="field" style="margin-bottom:8px;"><label for="admCliNombre">Nombre del cliente *</label><input type="text" id="admCliNombre" required placeholder="Ej. Carlos Pérez" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCliTel">WhatsApp (obligatorio si no hay Placa)</label><input type="text" id="admCliTel" placeholder="+1 3219146552" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCliVehiculo">Vehículo (opcional)</label><input type="text" id="admCliVehiculo" placeholder="Ej. 2020 Toyota Corolla" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCliPlaca">Placa de referencia (opcional si hay WhatsApp)</label><input type="text" id="admCliPlaca" placeholder="ABC1234" /></div>
-                      <div class="field" style="margin-bottom:8px;"><label for="admCliSellos">Sellos iniciales (0 a 6)</label><input type="number" id="admCliSellos" min="0" max="6" value="0" /></div>
-                      <div class="field" style="margin-bottom:8px;display:flex;align-items:flex-end;"><label class="check-pill-label" for="admCliFidelidad" style="width:100%;padding:9px 12px;"><input type="checkbox" id="admCliFidelidad" checked /><span>Activo en Fidelidad Cambio de Aceite</span></label></div>
-                    </div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button type="submit" class="btn btn-primary btn-sm" id="btnGuardarCliAdmin">+ Registrar / Actualizar Cliente</button><button type="button" class="btn btn-soft btn-sm" id="btnCancelarCliAdmin" style="display:none;" onclick="limpiarFormClienteAdmin()">Cancelar</button><span class="status-msg" id="admCliStatusMsg" style="margin-top:0;"></span></div>
-                  </form>
-                  <div class="field" style="margin-bottom:10px;"><label for="filtroClientesAdmin">Buscar cliente por nombre, teléfono, placa o código</label><input type="text" id="filtroClientesAdmin" placeholder="Buscar cliente..." oninput="renderTablaClientesAdmin()" /></div>
-                  <div class="table-wrap"><table><thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>Tarjeta .JPG / WhatsApp</th></tr></thead><tbody id="adminClientesBody"></tbody></table></div>
-                </div>
-              </div>
-
-              <div id="admSecInventario" class="admin-section" data-master-only="true">
-                <div class="logo-admin-box" style="margin-top:0;">
-                  <h3 style="font-size:14.5px;font-weight:800;margin-bottom:6px;">🔑 Claves de Acceso de Administradores (Bóveda Segura)</h3>
-                  <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Las claves se guardan exclusivamente en la bóveda privada de Apps Script (nunca en la hoja de cálculo):</p>
-                  <div class="grid-2">
-                    <div class="field" style="margin-bottom:8px;"><label for="cfgPinStaff">Nuevo PIN Rango Citas (Operador)</label><input type="password" id="cfgPinStaff" placeholder="Nuevo PIN Operador..." autocomplete="new-password" /></div>
-                    <div class="field" style="margin-bottom:8px;"><label for="cfgPinMaster">Nuevo PIN Admin Mayor (Acceso Total)</label><input type="password" id="cfgPinMaster" placeholder="Nuevo PIN Admin Mayor..." autocomplete="new-password" /></div>
-                  </div>
-                  <button class="btn btn-dark btn-sm" type="button" onclick="guardarPinesAdmin()">Guardar PINs en Bóveda</button><span class="status-msg" id="pinConfigStatusMsg" style="margin-left:8px;"></span>
-                </div>
-                <div class="logo-admin-box">
-                  <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Correo Oficial de AKAD</h3>
-                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><input class="admin-inline-input" type="email" id="akadEmailInput" aria-label="Correo oficial de AKAD" placeholder="akadmechanics@gmail.com" style="max-width:320px;" /><button class="btn btn-primary btn-sm" type="button" onclick="guardarCorreoAkad()">Guardar correo</button><span class="status-msg" id="emailStatusMsg" style="margin-top:0;"></span></div>
-                </div>
-                <div class="logo-admin-box">
-                  <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Adjuntar Logo de Marca (Admin)</h3>
-                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><input type="file" id="adminLogoFile" aria-label="Adjuntar logo de marca" accept="image/*" style="max-width:280px;" onchange="subirLogoAdmin(event)" /><button class="btn btn-soft btn-sm" type="button" onclick="resetearLogoAdmin()">Restaurar logo por defecto</button><span class="status-msg" id="logoStatusMsg" style="margin-top:0;"></span></div>
-                </div>
-                <div class="logo-admin-box">
-                  <h3 style="font-size:14.5px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:7px;"><span class="oil-engine-slot" data-size="20"></span> Logo de Tickera Cambio de Aceite (Fidelidad)</h3>
-                  <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Por defecto usa la lámpara naranja con aceite cayendo al motor. Cuando tengas tu logo definitivo en imagen, puedes subirlo aquí en HD:</p>
-                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><input type="file" id="adminLoyaltyLogoFile" aria-label="Adjuntar logo de tickera" accept="image/*" style="max-width:280px;" onchange="subirLoyaltyLogoAdmin(event)" /><button class="btn btn-soft btn-sm" type="button" onclick="resetearLoyaltyLogoAdmin()">Usar lámpara naranja + motor</button><span class="status-msg" id="loyaltyLogoStatusMsg" style="margin-top:0;"></span></div>
-                </div>
-                <div class="logo-admin-box" id="adminServiciosBox">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                    <h3 style="font-size:14.5px;font-weight:800;margin-bottom:0;" id="srvFormHeading">Crear o Editar Servicio / Foto HD en Catálogo</h3>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                      <button class="btn btn-primary btn-sm" id="btnSyncFotosDrive" type="button" onclick="sincronizarFotosADrive()">📁 Sincronizar Fotos a Drive</button>
-                      <button class="btn btn-dark btn-sm" id="btnSubirCatalogoPendiente" type="button" onclick="sincronizarCatalogoLocalANube()">☁️ Subir catálogo pendiente</button>
-                      <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
-                    </div>
-                  </div>
-                  <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del catálogo para subir su foto en <b>HD (conversión automática a WebP en Drive)</b>, encuadrar la zona visible o cambiar precio.</p>
-                  <form id="formServicioAdmin" onsubmit="guardarServicioAdmin(event)">
-                    <input type="hidden" id="srvEditId" value="" /><input type="hidden" id="srvImageData" value="" /><input type="hidden" id="srvImagePos" value="50% 50%" />
-                    <div class="grid-2">
-                      <div class="field"><label for="srvEmoji">Emoji del servicio *</label><input type="text" id="srvEmoji" value="🔧" maxlength="8" required /></div>
-                      <div class="field"><label for="srvPrice">Precio fijo opcional (vacío = precio variado)</label><input type="number" id="srvPrice" min="0" step="1" placeholder="Ej. 75" /></div>
-                      <div class="field"><label for="srvImageFile">Adjuntar foto en HD desde tu dispositivo (WebP en Drive)</label><input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" /></div>
-                      <div class="field"><label for="srvImageUrl">O pegar URL / ruta de foto HD (opcional)</label><input type="text" id="srvImageUrl" placeholder="https://... o assets/..." oninput="onSrvImageUrlChange()" /></div>
-                      <div class="field"><label for="srvEnTitle">Título (EN) *</label><input type="text" id="srvEnTitle" required /></div>
-                      <div class="field"><label for="srvEsTitle">Título (ES) *</label><input type="text" id="srvEsTitle" required /></div>
-                      <div class="field"><label for="srvEnDesc">Descripción (EN) *</label><textarea id="srvEnDesc" rows="3" required></textarea></div>
-                      <div class="field"><label for="srvEsDesc">Descripción (ES) *</label><textarea id="srvEsDesc" rows="3" required></textarea></div>
-                    </div>
-                    <div class="cover-preview-wrap" id="srvCoverPreviewWrap">
-                      <div class="crop-stage" id="srvCropStage" title="Arrastra para encuadrar la zona visible en la tarjeta"><img id="srvCoverPreviewImg" alt="Vista previa HD de portada" style="object-position:50% 50%;" /><div class="crop-grid"></div></div>
-                      <div style="flex:1;min-width:210px;font-size:12.5px;">
-                        <b id="srvCoverPreviewTitle">Encuadre de tarjeta (arrastra la cuadrícula)</b>
-                        <div style="color:var(--muted);margin-top:2px;" id="srvCoverPreviewInfo">Elige qué zona se verá en la tarjeta. Al hacer clic, el cliente verá la foto completa expandida a los lados.</div>
-                        <div class="crop-sliders">
-                          <div><label for="srvCropX">Horizontal (Izq ↔ Der): <span id="cropXVal">50%</span></label><input type="range" id="srvCropX" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
-                          <div><label for="srvCropY">Vertical (Arr ↕ Aba): <span id="cropYVal">50%</span></label><input type="range" id="srvCropY" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
-                        </div>
-                        <button type="button" class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="quitarFotoPortadaAdmin()">Quitar foto</button>
-                      </div>
-                    </div>
-                    <div class="field"><label for="srvMobileDelivery" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="srvMobileDelivery" style="width:auto;" /><span>Servicio a domicilio / móvil (abre la ventana de agenda al agregar y exige dirección)</span></label></div>
-                    <button class="btn btn-primary btn-sm" id="btnGuardarServicio" type="submit">+ Crear Servicio</button><span class="status-msg" id="srvAdminStatusMsg" style="margin-left:8px;"></span>
-                  </form>
-                  <div class="srv-admin-list" id="adminServicesList"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </template>
     </main>
   </div>
 
@@ -650,37 +334,6 @@
       </div>
     </div>
   </div>
-
-  <template id="tplInvoiceModal">
-    <div class="modal-backdrop" id="invoiceModalBackdrop" onclick="if(event.target===this)cerrarModalFactura()">
-      <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
-        <div class="modal-content">
-          <div class="modal-header"><div class="modal-title" id="invModalTitle">🧾 Factura / Invoice — Florida</div><button type="button" class="modal-close" onclick="cerrarModalFactura()" aria-label="Close">✕</button></div>
-          <div class="inv-legal-head">
-            <div><h3>AKAD Mobile Mechanics Car LLC</h3><small>AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</small><small>549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219 · +1 321-914-6552</small></div>
-            <div style="text-align:right;"><small><b>FL Sales &amp; Use Tax Cert #:</b> 58-8020199366-3</small><small><b>FL Solid Waste Cert #:</b> 58-8020199366-3</small><small><b>Invoice #:</b> <span id="invNumberLabel">INV-0000</span></small></div>
-          </div>
-          <div class="grid-2">
-            <div class="field" style="margin-bottom:8px;"><label for="invClienteNombre">Cliente</label><input type="text" id="invClienteNombre" /></div>
-            <div class="field" style="margin-bottom:8px;"><label for="invClienteTel">Teléfono</label><input type="text" id="invClienteTel" /></div>
-            <div class="field" style="margin-bottom:8px;"><label for="invVehiculo">Vehículo</label><input type="text" id="invVehiculo" /></div>
-            <div class="field" style="margin-bottom:8px;"><label for="invPlaca">Placa</label><input type="text" id="invPlaca" /></div>
-            <div class="field" style="margin-bottom:8px;"><label for="invMillaje">Millaje / Odometer (opcional)</label><input type="text" id="invMillaje" placeholder="Ej. 84,210 mi" /></div>
-            <div class="field" style="margin-bottom:8px;"><label for="invVin">VIN (opcional)</label><input type="text" id="invVin" placeholder="17 dígitos" /></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;flex-wrap:wrap;gap:6px;"><b style="font-size:13px;">Desglose de Servicios, Mano de Obra y Repuestos</b><button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaFactura('', 'labor', 1, 0)">+ Añadir línea</button></div>
-          <div id="invLinesContainer"></div>
-          <div class="grid-2" style="margin-top:10px;">
-            <div class="field" style="margin-bottom:8px;"><label for="invShopFee">Shop Supplies / Waste Disposal Fee ($)</label><input type="number" id="invShopFee" min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()" /></div>
-            <div class="field" style="margin-bottom:8px;"><label for="invCostoInterno">Costo interno de repuestos comprados ($ — para tu rentabilidad)</label><input type="number" id="invCostoInterno" min="0" step="0.01" value="0" /></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;"><label class="check-pill-label" for="invApplyTax"><input type="checkbox" id="invApplyTax" checked onchange="recalcularTotalesFactura()" /><span>Aplicar FL Sales Tax (6.5% Orlando) — Desmarcar solo si es Mano de Obra pura sin repuestos</span></label></div>
-          <div class="inv-totals-box" id="invTotalsBox"></div>
-          <div class="modal-footer" style="margin-top:14px;"><button type="button" class="btn btn-soft btn-sm" onclick="cerrarModalFactura()">Cerrar</button><button type="button" class="btn btn-primary btn-sm" id="btnGuardarFacturaOrden" onclick="guardarFacturaEnOrden()">☁️ Guardar PDF en Drive y Balance</button><button type="button" class="btn btn-dark btn-sm" onclick="imprimirFacturaPDF()">🖨️ Imprimir / Guardar PDF</button></div>
-        </div>
-      </div>
-    </div>
-  </template>
 
   <div class="modal-backdrop" id="serviceModalBackdrop" onclick="if(event.target===this)cerrarModalServicio()">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalSrvTitle">
@@ -761,7 +414,7 @@
     </button>
   </div>
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycby2xRNHv4swwVrdG0tZpr2wehTTlktmeafyRkrkz8fwIZamuL40di77U6PJzNRIc0u-/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzFmazGcBmF0lFQTGu8s3uD5GfXbXebN1NSvV3t4yOyWRTqSGQXe6gNf82ha-evxS48/exec";
     const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/";
     const EXPECTED_GAS_VERSION = "2026.12.05";
     const AKAD_WA_NUMBER = "13219146552", AKAD_SMS_NUMBER = "3219146552";
@@ -770,17 +423,8 @@
 
     const $ = id => document.getElementById(id);
     const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
-    const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
-    const imgUrl = (u, w = 360) => {
-      const s = String(u || "").trim();
-      if (!s) return "";
-      if (s.includes("lh3.googleusercontent.com/d/")) return `${s.split("=")[0]}=w${w}-rw`;
-      return s;
-    };
-    const setStatus = (elOrId, msg, isErr = false) => {
-      const el = typeof elOrId === "string" ? $(elOrId) : elOrId;
-      if (el) { el.classList.toggle("err-msg", Boolean(isErr)); el.textContent = msg || ""; }
-    };
+    const imgUrl = (u, w = 360) => { const s = String(u || "").trim(); return s.includes("lh3.googleusercontent.com/d/") ? `${s.split("=")[0]}=w${w}-rw` : s; };
+    const setStatus = (elOrId, msg, isErr = false) => { const el = typeof elOrId === "string" ? $(elOrId) : elOrId; if (el) { el.classList.toggle("err-msg", Boolean(isErr)); el.textContent = msg || ""; } };
 
     const STATUS_KEYS = ["En fila", "Aceptada", "Reprogramada", "En revisión", "Esperando aprobación", "En reparación", "Listo para retirar", "Completada", "Rechazada"];
     const BUSINESS_TIME_SLOTS = [
@@ -923,55 +567,37 @@
     const statusLabelClient = (raw, lang) => (tClient(lang || currentLang).statuses || {})[String(raw || "En fila").trim()] || String(raw || "En fila").trim();
     const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     const limpiarTelefonoValido = raw => { const s = String(raw || "").trim(); return (!s || s === "#ERROR!") ? "" : s.replace(/^'+/, ""); };
-    const sanitizeUs10DigitsValue = raw => { let d = String(raw || "").replace(/\D/g, ""); if (d.length >= 11 && d[0] === "1") d = d.slice(1); return d.slice(0, 10); };
+    const sanitizeUs10DigitsValue = raw => { let d = String(raw || "").replace(/\D/g, ""); return (d.length >= 11 && d[0] === "1" ? d.slice(1) : d).slice(0, 10); };
     const normalizarTel = t => sanitizeUs10DigitsValue(limpiarTelefonoValido(t));
     const normalizarPlaca = p => String(p || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const formatIsoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const badgeClass = est => `badge st-${String(est || "En fila").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}`;
     const formatUsd = num => "$" + (Number(num) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    function montarHtmlAdminSiFalta() {
-      if (!$("tabTaller")) {
-        const tpl = $("tplAdminPanel");
-        if (tpl) document.querySelector("main")?.appendChild(tpl.content.cloneNode(true));
-      }
-      if (!$("invoiceModalBackdrop")) {
-        const tplInv = $("tplInvoiceModal");
-        if (tplInv) document.body.appendChild(tplInv.content.cloneNode(true));
-      }
-    }
-
     function loadAdminModule() {
       if (window.__AKAD_ADMIN_READY__) return Promise.resolve();
-      if (adminScriptPromise) return adminScriptPromise;
-      adminScriptPromise = new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = "./admin.js?v=" + EXPECTED_GAS_VERSION;
+      return adminScriptPromise || (adminScriptPromise = new Promise((resolve, reject) => {
+        const s = Object.assign(document.createElement("script"), { src: "./admin.js?v=" + EXPECTED_GAS_VERSION });
         s.onload = () => resolve();
         s.onerror = () => { adminScriptPromise = null; reject(new Error("No se pudo cargar admin.js")); };
         document.body.appendChild(s);
-      });
-      return adminScriptPromise;
+      }));
     }
 
     async function abrirAccesoAdminPorTitulo() {
-      try {
-        montarHtmlAdminSiFalta();
-        await loadAdminModule();
-        if (typeof window._abrirAccesoAdminReal === "function") window._abrirAccesoAdminReal();
-      } catch (err) { showToast(err.message || "Error cargando panel admin.", "error"); }
+      try { await loadAdminModule(); window._abrirAccesoAdminReal?.(); }
+      catch (err) { showToast(err.message || "Error cargando panel admin.", "error"); }
     }
 
     function parseMoneyAmount(raw) {
       if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
-      const matches = String(raw || "").trim().match(/-?\d+(?:[.,]\d+)?/g);
-      return matches ? matches.reduce((s, tok) => s + (parseFloat(tok.replace(",", ".")) || 0), 0) : 0;
+      const m = String(raw || "").trim().match(/-?\d+(?:[.,]\d+)?/g);
+      return m ? m.reduce((s, tok) => s + (parseFloat(tok.replace(",", ".")) || 0), 0) : 0;
     }
 
     function formatPaymentLabel(rawPay, langCode) {
       const d = tClient(langCode || currentLang), s = String(rawPay || "POS").trim();
-      if (s.startsWith("Mixto")) return s;
-      return ({ POS: d.payPosLabel, PayPal: d.payPaypalLabel, "Cash App": d.payCashAppLabel, Cash: d.payCashLabel, Efectivo: d.payCashLabel })[s] || s;
+      return s.startsWith("Mixto") ? s : ({ POS: d.payPosLabel, PayPal: d.payPaypalLabel, "Cash App": d.payCashAppLabel, Cash: d.payCashLabel, Efectivo: d.payCashLabel }[s] || s);
     }
 
     function togglePagoMixto(selectId, boxId) { const box = $(boxId); if (box) box.style.display = $(selectId)?.value === "Mixto" ? "block" : "none"; }
@@ -980,13 +606,12 @@
       const base = $("cliPago")?.value || "POS";
       if (base !== "Mixto") return { ok: true, value: base };
       const elegidos = Array.from(document.querySelectorAll(".cli-mixto-chk:checked")).map(el => el.value);
-      if (elegidos.length < 2) return { ok: false, error: currentLang === "es" ? "En Pago Mixto debes seleccionar al menos 2 métodos de pago." : "For Mixed Payment, please select at least 2 payment methods." };
-      return { ok: true, value: `Mixto (${elegidos.join(" + ")})` };
+      return elegidos.length < 2
+        ? { ok: false, error: currentLang === "es" ? "En Pago Mixto debes seleccionar al menos 2 métodos de pago." : "For Mixed Payment, please select at least 2 payment methods." }
+        : { ok: true, value: `Mixto (${elegidos.join(" + ")})` };
     }
 
-    function makeServiceSvg(emoji, bgStart, bgEnd) {
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="600" height="320" fill="url(#g)"/><circle cx="300" cy="160" r="82" fill="rgba(255,255,255,0.14)"/><text x="300" y="186" font-size="88" text-anchor="middle">${emoji}</text></svg>`);
-    }
+    const makeServiceSvg = (emoji, bgStart, bgEnd) => "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="600" height="320" fill="url(#g)"/><circle cx="300" cy="160" r="82" fill="rgba(255,255,255,0.14)"/><text x="300" y="186" font-size="88" text-anchor="middle">${emoji}</text></svg>`);
 
     function mergeServicesWithDefaults(cloudServices) {
       if (!Array.isArray(cloudServices) || !cloudServices.length) return INITIAL_SERVICES.slice();
@@ -995,7 +620,7 @@
         const def = defs[srv.id], img = String(srv.image || "").trim(), isSvg = !img || img.startsWith("data:image/svg+xml");
         const enDesc = String(srv.enDesc || "").trim(), esDesc = String(srv.esDesc || "").trim();
         return Object.assign({}, srv, {
-          image: isSvg && def && def.image ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")),
+          image: isSvg && def?.image ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")),
           imagePos: String(srv.imagePos || "50% 50%").trim(),
           enDesc: def && (!enDesc || LEGACY_SHORT_DESCS.has(enDesc)) ? def.enDesc : enDesc,
           esDesc: def && (!esDesc || LEGACY_SHORT_DESCS.has(esDesc)) ? def.esDesc : esDesc
@@ -1030,8 +655,9 @@
     function formatGasActionError(err, fallbackMsg) {
       const raw = String((err && err.message) || err || "");
       if (raw.includes("Acción no válida")) {
-        const es = $("tabTaller")?.classList.contains("active") || currentLang === "es";
-        return es ? `Función pendiente de actualización en la base de datos (${raw}). Publica la nueva versión de Codigo.gs.` : `Database service update pending (${raw}). Please reload the page or contact support.`;
+        return ($("tabTaller")?.classList.contains("active") || currentLang === "es")
+          ? `Función pendiente de actualización en la base de datos (${raw}). Publica la nueva versión de Codigo.gs.`
+          : `Database service update pending (${raw}). Please reload the page or contact support.`;
       }
       return raw || fallbackMsg;
     }
@@ -1047,9 +673,7 @@
       return `<span class="oil-engine-icon" style="width:${px}px;height:${px}px;">${inner}</span>`;
     }
 
-    function renderStaticOilEngineSlots() {
-      document.querySelectorAll(".oil-engine-slot").forEach(slot => { slot.innerHTML = getLoyaltyEmblemHtml(parseInt(slot.dataset.size || "22", 10) || 22); });
-    }
+    const renderStaticOilEngineSlots = () => document.querySelectorAll(".oil-engine-slot").forEach(s => { s.innerHTML = getLoyaltyEmblemHtml(parseInt(s.dataset.size || "22", 10) || 22); });
 
     function roundRectPath(ctx, x, y, w, h, r) {
       const rad = Math.min(r, w / 2, h / 2);
@@ -1088,7 +712,7 @@
       return (clean.match(/[a-zA-Z]{2,}/g) || []).length >= 2 ? "en" : currentLang;
     }
 
-    function esDomingo(isoStr) { const p = String(isoStr || "").split("-").map(Number); return p.length === 3 && new Date(p[0], p[1] - 1, p[2]).getDay() === 0; }
+    const esDomingo = iso => { const p = String(iso || "").split("-").map(Number); return p.length === 3 && new Date(p[0], p[1] - 1, p[2]).getDay() === 0; };
     function ajustarSiEsDomingo(dateObj, maxDateObj) {
       const d = new Date(dateObj);
       if (d.getDay() === 0) d.setDate(d.getDate() + 1);
@@ -1114,8 +738,7 @@
 
     function isSlotPastForDate(isoDate, slotObj) {
       const now = new Date(), todayIso = formatIsoDate(now);
-      if (!isoDate || isoDate > todayIso) return false;
-      return isoDate < todayIso || slotObj.startMin <= now.getHours() * 60 + now.getMinutes();
+      return Boolean(isoDate && isoDate <= todayIso) && (isoDate < todayIso || slotObj.startMin <= now.getHours() * 60 + now.getMinutes());
     }
 
     function getAvailableSlotsForDate(isoDate) {
@@ -1178,12 +801,10 @@
       let inicial = ajustarSiEsDomingo(hoy, maxFecha);
       if (!getAvailableSlotsForDate(formatIsoDate(inicial)).some(s => !s.busy)) { const manana = new Date(inicial); manana.setDate(manana.getDate() + 1); inicial = ajustarSiEsDomingo(manana, maxFecha); }
       input.value = formatIsoDate(inicial);
-      if ($("admDispFecha") && !$("admDispFecha").value) $("admDispFecha").value = formatIsoDate(hoy);
-      if ($("loteFecha") && !$("loteFecha").value) $("loteFecha").value = formatIsoDate(hoy);
       updateAvailableTimeSlots();
     }
 
-    function onFechaChange() { updateAvailableTimeSlots(); validarFechaLaboral(); }
+    const onFechaChange = () => { updateAvailableTimeSlots(); validarFechaLaboral(); };
 
     function validarFechaLaboral() {
       const input = $("cliFecha"), franjaEl = $("cliFranja"), d = tClient(currentLang);
@@ -1224,20 +845,20 @@
     }
 
     function updateCartCounters() {
-      const count = cartItems.length, summary = getCartSummaryText(cartItems, currentLang);
+      const count = cartItems.length, summary = getCartSummaryText(cartItems, currentLang), priceEl = $("floatingCartPricePill");
       if ($("floatingCartCount")) $("floatingCartCount").textContent = String(count);
-      const priceEl = $("floatingCartPricePill");
       if (priceEl) { priceEl.textContent = count > 0 ? summary.shortBadge : ""; priceEl.classList.toggle("show", Boolean(count > 0 && summary.shortBadge)); }
       $("floatingCartBtn")?.classList.toggle("has-items", count > 0);
     }
 
-    function abrirVentanaCarrito() { renderCart(); toggleDireccionDomicilio(); updateAvailableTimeSlots(); $("cartWindowBackdrop").classList.add("open"); }
-    function cerrarVentanaCarrito() { $("cartWindowBackdrop").classList.remove("open"); }
+    const abrirVentanaCarrito = () => { renderCart(); toggleDireccionDomicilio(); updateAvailableTimeSlots(); $("cartWindowBackdrop").classList.add("open"); };
+    const cerrarVentanaCarrito = () => $("cartWindowBackdrop").classList.remove("open");
 
     function getServiceTitleHtml(srv, iconSize = 22) {
       const baseTitle = currentLang === "es" ? srv.esTitle : srv.enTitle;
-      if (srv.id === "oil_loyalty" || srv.badgeType === "loyalty" || srv.emoji === "🛢️") return `${esc(baseTitle)} ${getLoyaltyEmblemHtml(iconSize)}`.trim();
-      return esc(`${baseTitle} ${srv.emoji || ""}`.trim());
+      return (srv.id === "oil_loyalty" || srv.badgeType === "loyalty" || srv.emoji === "🛢️")
+        ? `${esc(baseTitle)} ${getLoyaltyEmblemHtml(iconSize)}`.trim()
+        : esc(`${baseTitle} ${srv.emoji || ""}`.trim());
     }
 
     function getServicePhotosList(srv) {
@@ -1250,22 +871,20 @@
 
     function syncModalCarouselIndicator() {
       const car = $("modalSrvCarousel"), counter = $("modalSrvCounter"), dotsWrap = $("modalSrvDots");
-      if (!car) return;
-      const total = car.children.length; if (total <= 1) return;
-      const idx = Math.max(0, Math.min(total - 1, Math.round(car.scrollLeft / Math.max(1, car.clientWidth))));
+      if (!car || car.children.length <= 1) return;
+      const total = car.children.length, idx = Math.max(0, Math.min(total - 1, Math.round(car.scrollLeft / Math.max(1, car.clientWidth))));
       if (counter) counter.textContent = `${idx + 1}/${total}`;
       if (dotsWrap) Array.from(dotsWrap.children).forEach((dot, i) => dot.classList.toggle("active", i === idx));
     }
 
-    function irASlideModal(idx) { const car = $("modalSrvCarousel"); if (car) car.scrollTo({ left: idx * car.clientWidth, behavior: "smooth" }); }
+    const irASlideModal = idx => { const car = $("modalSrvCarousel"); if (car) car.scrollTo({ left: idx * car.clientWidth, behavior: "smooth" }); };
 
     function abrirModalServicio(serviceId) {
       const srv = servicesCatalog.find(s => s.id === serviceId); if (!srv) return;
-      const d = tClient(currentLang), titleTxt = currentLang === "es" ? srv.esTitle : srv.enTitle, photos = getServicePhotosList(srv);
+      const d = tClient(currentLang), titleTxt = currentLang === "es" ? srv.esTitle : srv.enTitle, photos = getServicePhotosList(srv), multi = photos.length > 1;
       modalServicioId = serviceId;
       $("modalSrvCarousel").innerHTML = photos.map((p, i) => `<div class="modal-slide"><img class="modal-img" src="${esc(imgUrl(p, 1400))}" alt="${esc(titleTxt)} ${i + 1}" decoding="async" /></div>`).join("");
       $("modalSrvCarousel").scrollLeft = 0;
-      const multi = photos.length > 1;
       $("modalSrvCounter").style.display = multi ? "block" : "none"; $("modalSrvCounter").textContent = `1/${photos.length}`;
       $("modalSrvDots").style.display = multi ? "flex" : "none";
       $("modalSrvDots").innerHTML = multi ? photos.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? "active" : ""}" aria-label="Foto ${i + 1}" onclick="irASlideModal(${i})"></button>`).join("") : "";
@@ -1278,7 +897,7 @@
       $("serviceModalBackdrop").classList.add("open");
     }
 
-    function cerrarModalServicio() { modalServicioId = null; $("serviceModalBackdrop").classList.remove("open"); }
+    const cerrarModalServicio = () => { modalServicioId = null; $("serviceModalBackdrop").classList.remove("open"); };
 
     function addServiceToCart(serviceId) {
       const srv = servicesCatalog.find(s => s.id === serviceId); if (!srv) return;
@@ -1310,11 +929,9 @@
       const d = tClient(currentLang), grid = $("servicesGrid");
       if (!servicesCatalog.length) return (grid.innerHTML = `<p style="color:var(--muted);font-size:13px;">${currentLang === "es" ? "No hay servicios disponibles por el momento." : "No services available at the moment."}</p>`);
       grid.innerHTML = servicesCatalog.map((srv, idx) => {
-        const baseTitle = currentLang === "es" ? srv.esTitle : srv.enTitle, firstPhoto = getServicePhotosList(srv)[0];
-        const imgSrc = imgUrl(firstPhoto, 360), imgPos = esc(srv.imagePos || "50% 50%");
+        const baseTitle = currentLang === "es" ? srv.esTitle : srv.enTitle, imgSrc = imgUrl(getServicePhotosList(srv)[0], 360);
         const badgeHtml = typeof srv.price === "number" ? `<span class="service-price service-media-badge">$${srv.price}</span>` : `<span class="service-tag service-media-badge">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
-        const prioAttr = idx === 0 ? `fetchpriority="high"` : `loading="lazy"`;
-        return `<div class="service-item"><div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')"><div class="service-media-wrap"><img class="service-thumb" width="360" height="360" src="${esc(imgSrc)}" alt="${esc(baseTitle)}" style="object-position:${imgPos};" ${prioAttr} decoding="async" />${badgeHtml}</div><div class="service-body"><div class="service-top"><div class="service-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${getServiceTitleHtml(srv, 20)}</div></div><p class="service-desc" style="margin-top:6px;">${esc(currentLang === "es" ? srv.esDesc : srv.enDesc)}</p><div style="margin-top:8px;">${srv.mobileDelivery ? `<span class="mode-pill">${esc(d.tagMobile)}</span>` : `<span class="shop-pill">${esc(d.tagShop)}</span>`}</div></div></div><div class="service-actions"><button type="button" class="btn btn-soft btn-sm" onclick="abrirModalServicio('${esc(srv.id)}')">${esc(d.btnDetails)}</button><button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button></div></div>`;
+        return `<div class="service-item"><div class="service-clickable" onclick="abrirModalServicio('${esc(srv.id)}')"><div class="service-media-wrap"><img class="service-thumb" width="360" height="360" src="${esc(imgSrc)}" alt="${esc(baseTitle)}" style="object-position:${esc(srv.imagePos || "50% 50%")};" ${idx === 0 ? `fetchpriority="high"` : `loading="lazy"`} decoding="async" />${badgeHtml}</div><div class="service-body"><div class="service-top"><div class="service-title" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${getServiceTitleHtml(srv, 20)}</div></div><p class="service-desc" style="margin-top:6px;">${esc(currentLang === "es" ? srv.esDesc : srv.enDesc)}</p><div style="margin-top:8px;">${srv.mobileDelivery ? `<span class="mode-pill">${esc(d.tagMobile)}</span>` : `<span class="shop-pill">${esc(d.tagShop)}</span>`}</div></div></div><div class="service-actions"><button type="button" class="btn btn-soft btn-sm" onclick="abrirModalServicio('${esc(srv.id)}')">${esc(d.btnDetails)}</button><button type="button" class="btn btn-primary btn-sm" onclick="addServiceToCart('${esc(srv.id)}')">${esc(d.btnAddCart)}</button></div></div>`;
       }).join("");
     }
 
@@ -1334,7 +951,7 @@
       const d = tClient(currentLang);
       document.documentElement.lang = d.htmlLang; document.title = d.docTitle;
       $("btnLangEn").classList.toggle("active", currentLang === "en"); $("btnLangEs").classList.toggle("active", currentLang === "es");
-      const textMap = {
+      Object.entries({
         tSubtitle: d.subtitle, tLocationLink: d.locationLink, tLocationInfoLabel: d.locationInfoLabel, tLocationChipLink: d.locationChipText,
         tabBtnServicios: d.tabServicios, tabBtnCola: d.tabCola, tabBtnFidelidad: d.tabFidelidad, tLoyaltyBannerDesc: d.loyaltyBannerDesc, btnBannerLoyalty: d.btnBannerLoyalty,
         tRegCardTitle: d.regCardTitle, tRegCardDesc: d.regCardDesc, lblRegNombre: d.lblRegNombre, lblRegTelefono: d.lblRegTelefono, lblRegEmail: d.lblRegEmail, lblRegPlaca: d.lblRegPlaca,
@@ -1345,8 +962,7 @@
         cartPostServiceNote: d.cartPostServiceNote, btnCrearTurno: d.btnCrearTurno, btnViewMyOrder: d.btnViewMyOrder, btnCopyCode: d.btnCopyCode, btnViewQueue: d.btnViewQueue,
         tServicesTitle: d.servicesTitle, tQueueTitle: d.queueTitle, btnRefreshQueue: d.btnRefreshQueue, lblSearchQueue: d.lblSearchQueue, btnLookupOrderDirect: d.btnLookupOrderDirect,
         thOrder: d.thOrder, thApproxTime: d.thApproxTime, thStatus: d.thStatus, thOrderAction: d.thOrderAction
-      };
-      Object.entries(textMap).forEach(([id, val]) => { if ($(id)) $(id).textContent = val; });
+      }).forEach(([id, val]) => { if ($(id)) $(id).textContent = val; });
       $("tLocationLink").href = $("tLocationChipLink").href = AKAD_MAPS_URL;
       $("tHeaderWaLink").href = $("floatingWaBtn").href = `https://wa.me/${AKAD_WA_NUMBER}?text=${encodeURIComponent(d.waClientMessage)}`;
       if ($("tHeaderSmsLink")) $("tHeaderSmsLink").href = `sms:+1${AKAD_SMS_NUMBER}?body=${encodeURIComponent(d.smsClientMessage)}`;
@@ -1363,7 +979,7 @@
       if (ordenesAdmin.length && typeof renderTablaTaller === "function") renderTablaTaller();
     }
 
-    function setLang(lang) { currentLang = lang === "es" ? "es" : "en"; applyTranslations(); }
+    const setLang = lang => { currentLang = lang === "es" ? "es" : "en"; applyTranslations(); };
 
     function switchTab(id, btn) {
       cerrarVentanaCarrito(); cerrarModalServicio(); cerrarModalOrden();
@@ -1443,21 +1059,14 @@
 
     function aplicarBootstrapPayload(res) {
       if (!res?.ok) return;
-      const nextServices = mergeServicesWithDefaults(res.services);
-      const sig = JSON.stringify(nextServices.map(s => [s.id, s.price, s.enTitle, s.esTitle, s.imagePos, String(s.image || "")]));
+      const nextServices = mergeServicesWithDefaults(res.services), sig = JSON.stringify(nextServices.map(s => [s.id, s.price, s.enTitle, s.esTitle, s.imagePos, String(s.image || "")]));
       servicesCatalog = nextServices;
       requestAnimationFrame(() => {
-        if (sig !== lastServicesSig) {
-          lastServicesSig = sig;
-          renderServicesCatalog();
-        }
+        if (sig !== lastServicesSig) { lastServicesSig = sig; renderServicesCatalog(); }
         setTimeout(() => {
           if (typeof renderAdminServicesList === "function" && $("tabTaller")?.classList.contains("active")) renderAdminServicesList();
           applyCloudConfig(res.config);
-          if (Array.isArray(res.queue)) {
-            colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true;
-            if ($("tabCola")?.classList.contains("active")) renderColaPublica();
-          }
+          if (Array.isArray(res.queue)) { colaPublica = res.queue.slice(); colaCargadaDesdeSheets = true; if ($("tabCola")?.classList.contains("active")) renderColaPublica(); }
           if (res.availability) applyAvailabilityData(res.availability);
         }, 0);
       });
@@ -1467,16 +1076,11 @@
       try {
         const open = indexedDB.open("akad_cache_db", 1);
         open.onupgradeneeded = () => open.result.createObjectStore("kv");
-        open.onsuccess = () => {
-          const req = fn(open.result.transaction("kv", mode).objectStore("kv"));
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        };
+        open.onsuccess = () => { const req = fn(open.result.transaction("kv", mode).objectStore("kv")); req.onsuccess = () => resolve(req.result); req.onerror = () => resolve(null); };
         open.onerror = () => resolve(null);
       } catch (_) { resolve(null); }
     });
-    const idbGet = k => idbReq("readonly", s => s.get(k));
-    const idbSet = (k, v) => idbReq("readwrite", s => s.put(v, k));
+    const idbGet = k => idbReq("readonly", s => s.get(k)), idbSet = (k, v) => idbReq("readwrite", s => s.put(v, k));
 
     async function cargarBootstrapDesdeCacheLocal() {
       const parsed = (await idbGet(BOOT_CACHE_KEY)) || lsGet(BOOT_CACHE_KEY);
@@ -1488,12 +1092,7 @@
 
     async function sincronizarBootstrapNube(skipCache) {
       if (!skipCache) await cargarBootstrapDesdeCacheLocal();
-      try {
-        const res = await apiGet({ action: "bootstrap" });
-        if (!res?.ok) return;
-        aplicarBootstrapPayload(res);
-        idbSet(BOOT_CACHE_KEY, res);
-      } catch (_) {}
+      try { const res = await apiGet({ action: "bootstrap" }); if (res?.ok) { aplicarBootstrapPayload(res); idbSet(BOOT_CACHE_KEY, res); } } catch (_) {}
     }
 
     async function crearTurno(ev) {
@@ -1528,9 +1127,9 @@
       finally { btn.disabled = false; }
     }
 
-    function copiarCodigoTicket() { if (!ultimoCodigoGenerado) return; navigator.clipboard?.writeText(ultimoCodigoGenerado); showToast(`Código ${ultimoCodigoGenerado} copiado.`, "success"); }
-    function irAColaConCodigo() { switchTab("tabCola", $("tabBtnCola")); $("buscarCola").value = ultimoCodigoGenerado; renderColaPublica(); }
-    function verMiOrdenGenerada() { cerrarVentanaCarrito(); if (lastCreatedOrderObj?.id) mostrarModalOrden(lastCreatedOrderObj); else if (ultimoCodigoGenerado) abrirDetalleOrdenPorCodigo(ultimoCodigoGenerado); }
+    const copiarCodigoTicket = () => { if (!ultimoCodigoGenerado) return; navigator.clipboard?.writeText(ultimoCodigoGenerado); showToast(`Código ${ultimoCodigoGenerado} copiado.`, "success"); };
+    const irAColaConCodigo = () => { switchTab("tabCola", $("tabBtnCola")); $("buscarCola").value = ultimoCodigoGenerado; renderColaPublica(); };
+    const verMiOrdenGenerada = () => { cerrarVentanaCarrito(); if (lastCreatedOrderObj?.id) mostrarModalOrden(lastCreatedOrderObj); else if (ultimoCodigoGenerado) abrirDetalleOrdenPorCodigo(ultimoCodigoGenerado); };
 
     function verOrdenDesdeBuscador() {
       const code = ($("buscarCola").value || "").trim().toUpperCase();
@@ -1582,8 +1181,7 @@
       const d = tClient(currentLang), body = $("colaBody"), q = ($("buscarCola").value || "").trim().toLowerCase();
       if (!colaCargadaDesdeSheets) return (body.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`);
       const rows = colaPublica.filter(o => !q || String(o.id || "").toLowerCase().includes(q));
-      if (!rows.length) return (body.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${esc(d.emptyQueue)}</td></tr>`);
-      body.innerHTML = rows.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.hora_aproximada)}</td><td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td><td><button type="button" class="btn btn-soft btn-sm" onclick="abrirDetalleOrdenPorCodigo('${esc(o.id)}')">${esc(d.btnRowViewOrder)}${o.precio_final ? `<span class="queue-price-pill">${esc(o.precio_final)}</span>` : ""}</button></td></tr>`).join("");
+      body.innerHTML = rows.length ? rows.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.hora_aproximada)}</td><td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td><td><button type="button" class="btn btn-soft btn-sm" onclick="abrirDetalleOrdenPorCodigo('${esc(o.id)}')">${esc(d.btnRowViewOrder)}${o.precio_final ? `<span class="queue-price-pill">${esc(o.precio_final)}</span>` : ""}</button></td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">${esc(d.emptyQueue)}</td></tr>`;
     }
 
     function preloadLoyaltyLogoIfNeeded() {
@@ -1595,7 +1193,7 @@
     }
 
     function getLoyaltyShareUrl(cardId) {
-      const base = (window.location.origin && window.location.origin.startsWith("http")) ? `${window.location.origin}${window.location.pathname}` : PUBLIC_PORTAL_URL;
+      const base = window.location.origin?.startsWith("http") ? `${window.location.origin}${window.location.pathname}` : PUBLIC_PORTAL_URL;
       return `${base}?tab=fidelidad&code=${encodeURIComponent(String(cardId || "").trim())}`;
     }
 
@@ -1603,8 +1201,7 @@
       const sellos = Math.max(0, Math.min(6, Number(cliente?.sellos_aceite) || 0)), rawName = String(cliente?.nombre || "").trim() || "Cliente AKAD";
       const clientName = rawName.toUpperCase(), cardId = String(cliente?.id || "").trim().toUpperCase() || "AKAD-CARD";
       const plateText = String(cliente?.placa || "").trim().toUpperCase() || "—", changesDisplay = sellos >= 6 ? "5 / 5 + GIFT ✓" : `${Math.min(5, sellos)} / 5 PAID`;
-      const fileName = `AKAD-GIFT-${clientName.toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "client"}-${sellos}of6.jpg`;
-      const shareUrl = getLoyaltyShareUrl(cardId);
+      const fileName = `AKAD-GIFT-${clientName.toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "client"}-${sellos}of6.jpg`, shareUrl = getLoyaltyShareUrl(cardId);
       const saldoTexto = sellos >= 6 ? "Tu tiquera tiene 6 de 6 sellos completos (¡6° cambio de aceite GRATIS desbloqueado!)." : sellos === 5 ? "Tu tiquera cuenta con 5 de 5 cambios pagados. ¡Tu próximo (6°) cambio de aceite es GRATIS!" : `Tu tiquera cuenta actualmente con ${sellos} de 5 cambios pagados (faltan ${5 - sellos} para tu 6° cambio GRATIS).`;
       const text = [`¡Hola ${rawName}! 👋 Te compartimos el estado actual de tu tiquera de Cambio de Aceite de *AKAD Mobile Mechanics*.`, "", `• Código único: ${cardId}`, `• Saldo actual: ${saldoTexto}`, "", "Consulta tu tiquera y sellos con un clic aquí:", shareUrl, "", "⚠️ Condición: Válida para varios vehículos bajo tu nombre. Aplica solo cuando todo el aceite y filtro son aportados por AKAD.", "", "¡Escríbenos o agenda tu próximo cambio de aceite cuando desees! 🛢️🔧"].join("\n");
       const tel10 = normalizarTel(cliente?.telefono || "");
@@ -1623,8 +1220,8 @@
     async function registrarClientePublico(ev) {
       ev.preventDefault();
       const d = tClient(currentLang), btn = $("btnRegCliente"); setStatus("regClienteMsg", "");
-      const digitsLocal = sanitizeUs10DigitsValue($("regPhoneLocal").value); $("regPhoneLocal").value = digitsLocal;
-      const placa = $("regPlaca").value.trim().toUpperCase();
+      const digitsLocal = sanitizeUs10DigitsValue($("regPhoneLocal").value), placa = $("regPlaca").value.trim().toUpperCase();
+      $("regPhoneLocal").value = digitsLocal;
       if (digitsLocal.length > 0 && digitsLocal.length !== 10) { setStatus("regClienteMsg", d.errPhoneUsCa, true); return $("regPhoneLocal").focus(); }
       if (digitsLocal.length !== 10 && normalizarPlaca(placa).length < 3) { setStatus("regClienteMsg", d.errLoyaltyPhoneOrPlate, true); return $("regPlaca").focus(); }
       btn.disabled = true; setStatus("regClienteMsg", currentLang === "es" ? "Registrando en la base de datos..." : "Registering in the database...");
@@ -1650,38 +1247,39 @@
     const descargarTarjetaFidelidadPublica = () => lastPublicClientCard && generarTarjetaFidelidadJPG(lastPublicClientCard);
 
     function buildGiftCardCanvasSync(cliente, customLogoImg) {
-      const info = buildGiftCardWhatsappInfo(cliente), sellos = info.sellos;
-      const canvas = Object.assign(document.createElement("canvas"), { width: 1080, height: 640 }), ctx = canvas.getContext("2d"), font = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      const info = buildGiftCardWhatsappInfo(cliente), sellos = info.sellos, font = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
+      const canvas = Object.assign(document.createElement("canvas"), { width: 1080, height: 640 }), ctx = canvas.getContext("2d");
+      const txt = (str, x, y, f, c, align = "left") => { ctx.textAlign = align; ctx.fillStyle = c; ctx.font = `${f} ${font}`; ctx.fillText(str, x, y); };
       const grad = ctx.createLinearGradient(0, 0, 1080, 640); grad.addColorStop(0, "#0E0E12"); grad.addColorStop(0.62, "#241913"); grad.addColorStop(1, "#4E220D");
       ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 640);
       roundRectPath(ctx, 26, 26, 1028, 588, 28); ctx.strokeStyle = "#F26522"; ctx.lineWidth = 4; ctx.stroke();
       roundRectPath(ctx, 64, 52, 76, 76, 18); ctx.fillStyle = "rgba(255,255,255,0.09)"; ctx.fill(); ctx.strokeStyle = "rgba(242,101,34,0.75)"; ctx.lineWidth = 2; ctx.stroke();
       if (customLogoImg) ctx.drawImage(customLogoImg, 72, 60, 60, 60); else drawOilLampEngineCanvas(ctx, 102, 90, 56);
-      ctx.fillStyle = "#F26522"; ctx.font = `900 32px ${font}`; ctx.fillText("AKAD MOBILE MECHANICS", 156, 86);
-      ctx.fillStyle = "#E7DFD8"; ctx.font = `700 18px ${font}`; ctx.fillText(`OIL CHANGE GIFT CARD · ID: ${info.cardId}`, 156, 118);
+      txt("AKAD MOBILE MECHANICS", 156, 86, "900 32px", "#F26522");
+      txt(`OIL CHANGE GIFT CARD · ID: ${info.cardId}`, 156, 118, "700 18px", "#E7DFD8");
       roundRectPath(ctx, 816, 58, 200, 44, 22); ctx.fillStyle = "#16A34A"; ctx.fill();
-      ctx.fillStyle = "#FFFFFF"; ctx.font = `900 17px ${font}`; ctx.textAlign = "center"; ctx.fillText("🎁 GIFT CARD", 916, 86); ctx.textAlign = "left";
+      txt("🎁 GIFT CARD", 916, 86, "900 17px", "#FFFFFF", "center");
       roundRectPath(ctx, 64, 154, 952, 122, 18); ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = "#FFB996"; ctx.font = `800 14.5px ${font}`; ctx.fillText("CLIENT NAME · VALID FOR MULTIPLE VEHICLES", 96, 190);
-      ctx.fillStyle = "#FFFFFF"; ctx.font = `900 38px ${font}`; ctx.fillText(info.clientName.slice(0, 22), 96, 244);
-      ctx.textAlign = "right"; ctx.fillStyle = "#FFB996"; ctx.font = `800 14.5px ${font}`; ctx.fillText("OIL CHANGES", 984, 190);
-      ctx.fillStyle = "#86EFAC"; ctx.font = `900 40px ${font}`; ctx.fillText(info.changesDisplay, 984, 244);
+      txt("CLIENT NAME · VALID FOR MULTIPLE VEHICLES", 96, 190, "800 14.5px", "#FFB996");
+      txt(info.clientName.slice(0, 22), 96, 244, "900 38px", "#FFFFFF");
+      txt("OIL CHANGES", 984, 190, "800 14.5px", "#FFB996", "right");
+      txt(info.changesDisplay, 984, 244, "900 40px", "#86EFAC", "right");
       for (let i = 1; i <= 6; i++) {
         const cx = 128 + (i - 1) * 165, cy = 392, filled = i <= sellos, isSixth = i === 6;
         ctx.beginPath(); ctx.arc(cx, cy, 62, 0, Math.PI * 2);
         if (filled) { ctx.fillStyle = isSixth ? "#16A34A" : "#221611"; ctx.fill(); ctx.strokeStyle = isSixth ? "#86EFAC" : "#F26522"; ctx.lineWidth = 4.5; ctx.stroke(); }
         else { ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill(); ctx.setLineDash([7, 6]); ctx.strokeStyle = isSixth ? "#FACC15" : "rgba(255,255,255,0.35)"; ctx.lineWidth = 3; ctx.stroke(); ctx.setLineDash([]); }
-        ctx.textAlign = "center";
         if (filled) {
-          if (isSixth) { ctx.fillStyle = "#FFFFFF"; ctx.font = `900 32px ${font}`; ctx.fillText("GIFT", cx, cy + 7); ctx.font = `800 13px ${font}`; ctx.fillText("6TH GIFT ✓", cx, cy + 33); }
-          else { if (customLogoImg) ctx.drawImage(customLogoImg, cx - 22, cy - 34, 44, 44); else drawOilLampEngineCanvas(ctx, cx, cy - 12, 46); ctx.fillStyle = "#FFD7C2"; ctx.font = `900 13px ${font}`; ctx.fillText(`#${i} OIL ✓`, cx, cy + 36); }
-        } else { ctx.fillStyle = isSixth ? "#FDE047" : "rgba(255,255,255,0.65)"; ctx.font = `900 26px ${font}`; ctx.fillText(isSixth ? "GIFT" : String(i), cx, cy + 6); ctx.font = `800 12px ${font}`; ctx.fillText(isSixth ? "6TH GIFT" : `CHANGE ${i}`, cx, cy + 31); }
+          if (isSixth) { txt("GIFT", cx, cy + 7, "900 32px", "#FFFFFF", "center"); txt("6TH GIFT ✓", cx, cy + 33, "800 13px", "#FFFFFF", "center"); }
+          else { if (customLogoImg) ctx.drawImage(customLogoImg, cx - 22, cy - 34, 44, 44); else drawOilLampEngineCanvas(ctx, cx, cy - 12, 46); txt(`#${i} OIL ✓`, cx, cy + 36, "900 13px", "#FFD7C2", "center"); }
+        } else {
+          txt(isSixth ? "GIFT" : String(i), cx, cy + 6, "900 26px", isSixth ? "#FDE047" : "rgba(255,255,255,0.65)", "center");
+          txt(isSixth ? "6TH GIFT" : `CHANGE ${i}`, cx, cy + 31, "800 12px", isSixth ? "#FDE047" : "rgba(255,255,255,0.65)", "center");
+        }
       }
-      ctx.textAlign = "left"; roundRectPath(ctx, 64, 496, 952, 86, 14);
-      ctx.fillStyle = sellos >= 5 ? "rgba(22, 163, 74, 0.22)" : "rgba(255,255,255,0.06)"; ctx.fill();
-      const footMsg = sellos >= 6 ? "🏆 6/6 COMPLETE — 6TH OIL CHANGE GIFT UNLOCKED!" : sellos === 5 ? "🎁 5/5 OIL CHANGES COMPLETE — YOUR NEXT (6TH) OIL CHANGE IS A GIFT!" : `${sellos} / 5 OIL CHANGES RECORDED · ${5 - sellos} MORE TO EARN YOUR 6TH GIFT`;
-      ctx.fillStyle = "#FFFFFF"; ctx.font = `800 18.5px ${font}`; ctx.fillText(footMsg, 90, 532);
-      ctx.fillStyle = "#FDE68A"; ctx.font = `700 13.5px ${font}`; ctx.fillText("CONDITION: Valid only when all oil & supplies are provided by AKAD (no customer-supplied parts).", 90, 562);
+      roundRectPath(ctx, 64, 496, 952, 86, 14); ctx.fillStyle = sellos >= 5 ? "rgba(22, 163, 74, 0.22)" : "rgba(255,255,255,0.06)"; ctx.fill();
+      txt(sellos >= 6 ? "🏆 6/6 COMPLETE — 6TH OIL CHANGE GIFT UNLOCKED!" : sellos === 5 ? "🎁 5/5 OIL CHANGES COMPLETE — YOUR NEXT (6TH) OIL CHANGE IS A GIFT!" : `${sellos} / 5 OIL CHANGES RECORDED · ${5 - sellos} MORE TO EARN YOUR 6TH GIFT`, 90, 532, "800 18.5px", "#FFFFFF");
+      txt("CONDITION: Valid only when all oil & supplies are provided by AKAD (no customer-supplied parts).", 90, 562, "700 13.5px", "#FDE68A");
       return canvas;
     }
 
@@ -1711,33 +1309,19 @@
       });
     }
 
-    applySavedLogo();
-    renderPublicAvailabilityBoard();
-    cargarBootstrapDesdeCacheLocal().then(hadCache => {
-      if (!hadCache) renderServicesCatalog();
-    });
-    const initDeferredForms = () => {
-      configurarRangoFechaAgenda();
-      initPhoneInputs();
-      renderStaticOilEngineSlots();
-      toggleDireccionDomicilio();
-      renderCart();
-    };
+    applySavedLogo(); renderPublicAvailabilityBoard();
+    cargarBootstrapDesdeCacheLocal().then(hadCache => { if (!hadCache) renderServicesCatalog(); });
+    const initDeferredForms = () => { configurarRangoFechaAgenda(); initPhoneInputs(); renderStaticOilEngineSlots(); toggleDireccionDomicilio(); renderCart(); };
     if (typeof requestIdleCallback === "function") requestIdleCallback(initDeferredForms, { timeout: 1500 });
     else setTimeout(initDeferredForms, 300);
-
-    window.addEventListener("load", () => {
-      setTimeout(() => { sincronizarBootstrapNube(true); }, 150);
-    });
+    window.addEventListener("load", () => setTimeout(() => sincronizarBootstrapNube(true), 150));
 
     (function procesarEnlacesDirectos() {
       const params = new URLSearchParams(window.location.search), tabParam = (params.get("tab") || "").trim().toLowerCase(), codeParam = (params.get("code") || "").trim(), ticketId = (params.get("ticket") || params.get("order") || "").trim().toUpperCase();
       if (tabParam === "fidelidad" || codeParam) {
         switchTab("tabFidelidad", $("tabBtnFidelidad"));
         if (codeParam && $("lookupClienteInput")) { $("lookupClienteInput").value = codeParam; buscarTarjetaFidelidadPublica().then(() => $("lookupClienteInput")?.scrollIntoView({ behavior: "smooth", block: "center" })); }
-        return;
-      }
-      if (ticketId) { switchTab("tabCola", $("tabBtnCola")); if ($("buscarCola")) $("buscarCola").value = ticketId; abrirDetalleOrdenPorCodigo(ticketId); }
+      } else if (ticketId) { switchTab("tabCola", $("tabBtnCola")); if ($("buscarCola")) $("buscarCola").value = ticketId; abrirDetalleOrdenPorCodigo(ticketId); }
     })();
   </script>
 </body>
