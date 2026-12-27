@@ -1,29 +1,76 @@
 window.__AKAD_ADMIN_READY__ = true;
 
-const ADMIN_INVOICE_CSS = `
-.modal-card-invoice{max-width:1160px;width:100%}
+const ADMIN_EXTRA_CSS = `
+.modal-card-invoice{max-width:1180px;width:100%}
 .akad-inv-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}
 .akad-inv-tax-box{background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:12px;padding:11px 13px;margin-bottom:12px}
-.akad-inv-tax-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.akad-inv-tax-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
 .akad-inv-radio{display:inline-flex;align-items:center;gap:6px;background:#FFF;border:1.5px solid #E4DDD4;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}
 .akad-inv-radio input{width:auto;cursor:pointer}
 .akad-inv-line-row{display:grid;grid-template-columns:1.7fr .95fr .95fr .55fr .75fr auto;gap:5px;align-items:center;margin-bottom:6px}
 .akad-inv-line-row input,.akad-inv-line-row select{padding:6px 8px;border-radius:8px;border:1px solid var(--border);font-size:12px;background:#FFF;width:100%}
 .akad-inv-profit-box{background:#ECFDF5;border:1.5px solid #6EE7B7;color:#065F46;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
-.akad-inv-sheet{position:relative;background:#FFF;color:#141417;width:100%;max-width:215.9mm;min-height:252mm;margin:0 auto;padding:9mm 11mm;border:1px solid #D6CFC7;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.akad-inv-wm{position:absolute;top:52%;left:50%;width:64%;max-width:420px;transform:translate(-50%,-48%);opacity:.09;pointer-events:none;z-index:0;object-fit:contain}
-.akad-inv-content{position:relative;z-index:1;font-family:Arial,sans-serif}
-.akad-inv-head{background:#141417;color:#FFF;border-top:4px solid #F26522;padding:12px 14px;border-radius:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
-.akad-inv-logo{height:54px;width:auto;max-width:150px;object-fit:contain;display:block;border-radius:6px}
-.akad-inv-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;background:transparent}
-.akad-inv-table th,.akad-inv-table td{border:1px solid #2A2624;padding:5px 7px;background:rgba(255,255,255,.86);vertical-align:middle}
-.akad-inv-table th{background:rgba(244,240,234,.95);font-weight:800;text-align:center;color:#141417}
-.akad-inv-num{color:#C84D12;font-family:"Courier New",monospace;font-weight:900;font-size:13.5px;text-align:center}
-.akad-inv-box{border:1px solid #2A2624;padding:7px 9px;font-size:10.5px;line-height:1.4;margin-bottom:7px;background:rgba(255,255,255,.88)}
-.akad-inv-paid-stamp{display:inline-block;border:2px solid #16A34A;color:#15803D;font-weight:900;font-size:11px;padding:2px 8px;border-radius:6px;letter-spacing:.6px}
-@media(max-width:960px){.akad-inv-layout{grid-template-columns:1fr}.akad-inv-sheet{min-height:auto;padding:14px}}
-@media(max-width:640px){.akad-inv-line-row{grid-template-columns:1fr 1fr}}
+.akad-inv-sheet{position:relative;background:#FFF;color:#1E293B;width:100%;max-width:215.9mm;min-height:252mm;margin:0 auto;padding:0 0 10mm 0;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.akad-inv-wm{position:absolute;top:54%;left:50%;width:62%;max-width:400px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0;object-fit:contain}
+.akad-inv-wm-txt{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:52px;font-weight:900;color:#1E293B;opacity:.05;letter-spacing:4px;white-space:nowrap;pointer-events:none;z-index:0}
+.akad-inv-content{position:relative;z-index:1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.akad-inv-head{background:linear-gradient(135deg,#0F172A 0%,#1E293B 65%,#293548 100%);color:#FFF;border-bottom:4px solid #F26522;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.akad-inv-logo{height:52px;width:52px;object-fit:contain;display:block;border-radius:10px;background:rgba(255,255,255,.06);padding:3px}
+.akad-inv-body{padding:14px 22px 0}
+.akad-inv-banner{background:#1E293B;color:#FFF;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;font-weight:800}
+.akad-inv-pill{background:#F26522;color:#FFF;padding:3px 9px;border-radius:6px;font-family:"Courier New",monospace;font-weight:900;font-size:11.5px}
+.akad-inv-status-paid{background:#22C55E;color:#FFF;border:1.5px solid #86EFAC;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}
+.akad-inv-status-void{background:#DC2626;color:#FFF;border:1.5px solid #FCA5A5;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}
+.akad-inv-info-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:12px;background:rgba(255,255,255,.88)}
+.akad-inv-info-col{padding:8px 12px;display:flex;flex-direction:column;gap:6px;font-size:11px}
+.akad-inv-info-col:first-child{border-right:1px solid #CBD5E1}
+.akad-inv-info-row{border-left:3px solid #F26522;padding-left:7px;border-bottom:1px solid #F1F5F9;padding-bottom:4px}
+.akad-inv-info-row:last-child{border-bottom:none;padding-bottom:0}
+.akad-inv-table-wrap{border:1px solid #CBD5E1;border-radius:8px 8px 0 8px;overflow:hidden;background:rgba(255,255,255,.88)}
+.akad-inv-table{width:100%;border-collapse:collapse;font-size:11px}
+.akad-inv-table th{background:#1E293B;color:#FFF;padding:7px 8px;font-weight:800;font-size:10.5px;text-align:left;border-right:1px solid #334155}
+.akad-inv-table th:last-child{border-right:none}
+.akad-inv-table td{padding:7px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #E2E8F0;vertical-align:middle}
+.akad-inv-table td:last-child{border-right:none}
+.akad-inv-totals-wrap{display:flex;justify-content:flex-end;margin-bottom:10px}
+.akad-inv-totals-tbl{width:54%;border-collapse:collapse;font-size:11.5px;border:1px solid #CBD5E1;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;background:rgba(255,255,255,.92)}
+.akad-inv-totals-tbl td{padding:6px 10px;border-bottom:1px solid #E2E8F0}
+.akad-inv-totals-grand{background:#FFF7ED;color:#C84D12;font-weight:900;font-size:12.5px;border-top:2px solid #F26522}
+.akad-inv-box{border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;font-size:11px;line-height:1.45;margin-bottom:8px;background:rgba(255,255,255,.9)}
+.akad-inv-warranty{display:flex;align-items:center;gap:10px}
+.akad-inv-w-icon{width:28px;height:28px;border-radius:50%;background:#F26522;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.akad-inv-sigs{display:flex;justify-content:space-between;gap:36px;margin-top:28px;padding:0 18px;font-size:10.5px;text-align:center}
+.akad-inv-sig-line{flex:1;border-top:1.5px dashed #94A3B8;padding-top:6px}
+.dvi-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.dvi-sum-card{border-radius:10px;padding:9px 11px;border:1.5px solid #E2E8F0;background:#FFF;font-size:11.5px}
+.dvi-sum-card.ok{border-top:3px solid #16A34A;background:#F0FDF4;color:#166534}
+.dvi-sum-card.warn{border-top:3px solid #F59E0B;background:#FFFBEB;color:#92400E}
+.dvi-sum-card.urgent{border-top:3px solid #DC2626;background:#FEF2F2;color:#991B1B}
+.dvi-item-card{border:1px solid #E2E8F0;border-left:4px solid #94A3B8;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#FFF;break-inside:avoid}
+.dvi-item-card.ok{border-left-color:#16A34A}.dvi-item-card.warn{border-left-color:#F59E0B}.dvi-item-card.urgent{border-left-color:#DC2626}
+.dvi-photos-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dvi-photo-thumb{width:84px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #CBD5E1}
+.dvi-ed-item{background:#FFF;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}
+@media(max-width:960px){.akad-inv-layout{grid-template-columns:1fr}.akad-inv-sheet{min-height:auto}}
+@media(max-width:640px){.akad-inv-line-row{grid-template-columns:1fr 1fr}.akad-inv-info-grid,.dvi-summary-grid{grid-template-columns:1fr}.akad-inv-totals-tbl{width:100%}}
 `;
+
+const DVI_PRESETS = [
+  { sys: "Frenos / Brakes", es: "Pastillas de freno delanteras", en: "Front Brake Pads" },
+  { sys: "Frenos / Brakes", es: "Pastillas de freno traseras", en: "Rear Brake Pads" },
+  { sys: "Frenos / Brakes", es: "Discos / Rotores y Calipers", en: "Brake Rotors & Calipers" },
+  { sys: "Suspensión / Suspension", es: "Brazos de control (Control Arms)", en: "Control Arms & Bushings" },
+  { sys: "Suspensión / Suspension", es: "Amortiguadores / Struts", en: "Shocks & Struts" },
+  { sys: "Suspensión / Suspension", es: "Rótulas y terminales de dirección", en: "Ball Joints & Tie Rods" },
+  { sys: "Motor / Engine", es: "Aceite de motor y fugas", en: "Engine Oil & Leaks" },
+  { sys: "Motor / Engine", es: "Refrigerante, radiador y mangueras", en: "Coolant, Radiator & Hoses" },
+  { sys: "Motor / Engine", es: "Correas, filtros y soportes", en: "Belts, Filters & Mounts" },
+  { sys: "Eléctrico / Electrical", es: "Batería y sistema de carga (Alternador)", en: "Battery & Charging System" },
+  { sys: "Eléctrico / Electrical", es: "Escaneo OBD-II / Luces de tablero", en: "OBD-II Scan / Dashboard Lights" },
+  { sys: "Llantas / Tires", es: "Neumáticos, desgaste y presión PSI", en: "Tires, Tread Depth & PSI" },
+  { sys: "Transmisión / Drivetrain", es: "Transmisión, flechas (CV Axles) y fluidos", en: "Transmission, CV Axles & Fluids" },
+  { sys: "A/C y Cabina / A/C", es: "Aire acondicionado y filtro de cabina", en: "A/C System & Cabin Filter" }
+];
 
 const ADMIN_PANEL_HTML = `
 <section id="tabTaller" class="panel">
@@ -35,7 +82,7 @@ const ADMIN_PANEL_HTML = `
 
     <div id="adminLoginBox" class="admin-login-box">
       <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">🔐 Acceso por Rango de Administrador</h3>
-      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">Ingresa tu clave según tu nivel de acceso:<br>- <b>Rango Citas (Operador):</b> añadir citas, walk-ins y actualizar agenda/estatus.<br>- <b>Admin Mayor:</b> acceso total, facturas en Drive, inventario de lotes, balance y caja.</p>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">Ingresa tu clave según tu nivel de acceso:<br>- <b>Rango Citas (Operador):</b> citas, walk-ins, estatus e inspecciones DVI.<br>- <b>Admin Mayor:</b> acceso total, facturas en Drive, inventario, balance y caja.</p>
       <form onsubmit="iniciarSesionAdmin(event)">
         <div class="field"><label for="adminPinInput">Clave / PIN de Acceso *</label><input type="password" id="adminPinInput" required placeholder="Ingresa tu PIN..." autocomplete="current-password" /></div>
         <button type="submit" class="btn btn-primary" id="btnLoginAdmin" style="width:100%;">🔓 Entrar al Panel</button>
@@ -48,9 +95,10 @@ const ADMIN_PANEL_HTML = `
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="admin-role-pill staff" id="adminRoleBadge">📋 Rango Citas</span><span style="font-size:12px;color:#E5DDD5;">Conectado a la base de datos</span></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="cargarPanelTaller()">🔄 Refrescar</button><button class="btn btn-danger btn-sm" type="button" onclick="cerrarSesionAdmin()">🔒 Cerrar sesión</button></div>
       </div>
-      <div class="gas-outdated-banner" id="gasOutdatedBanner">⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas en Drive, Lotes/Piezas y desglose de Pago Mixto.</div>
+      <div class="gas-outdated-banner" id="gasOutdatedBanner">⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas, Anulación e Inspección DVI.</div>
       <div class="admin-subtabs" id="adminSubTabs">
         <button type="button" class="admin-subtab-btn active" id="admTabBtnCitas" onclick="switchAdminSection('admSecCitas', this)">📋 Citas y Órdenes</button>
+        <button type="button" class="admin-subtab-btn" id="admTabBtnDvi" onclick="switchAdminSection('admSecDvi', this)">🩺 Inspección DVI</button>
         <button type="button" class="admin-subtab-btn" id="admTabBtnFacturas" data-master-only="true" onclick="switchAdminSection('admSecFacturas', this)">🧾 Facturas (Drive)</button>
         <button type="button" class="admin-subtab-btn" id="admTabBtnLotes" data-master-only="true" onclick="switchAdminSection('admSecLotes', this)">📦 Lotes / Piezas</button>
         <button type="button" class="admin-subtab-btn" id="admTabBtnFinanzas" data-master-only="true" onclick="switchAdminSection('admSecFinanzas', this)">📊 Balance y Gráficas</button>
@@ -105,6 +153,7 @@ const ADMIN_PANEL_HTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <h3 style="font-size:15px;font-weight:800;">Editando Orden: <span id="editOrdenId"></span></h3>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" type="button" onclick="abrirModalDviDesdeOrden(ordenActivaId)">🩺 Inspección DVI</button>
               <button class="btn btn-dark btn-sm" data-master-only="true" type="button" onclick="abrirModalFactura(ordenActivaId)">🧾 Abrir Factura</button>
               <button class="btn btn-danger btn-sm" id="btnBorrarOrdenEditor" data-master-only="true" type="button" onclick="borrarOrdenPermanente(ordenActivaId)">Borrar permanentemente</button>
               <button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button>
@@ -115,7 +164,7 @@ const ADMIN_PANEL_HTML = `
             <div class="field"><label for="editModelo">Modelo del vehículo</label><input type="text" id="editModelo" /></div>
             <div class="field"><label for="editPlaca">Placa</label><input type="text" id="editPlaca" /></div>
             <div class="field"><label for="editEstatus">Estatus</label><select id="editEstatus" onchange="onEditEstatusChange()"></select></div>
-            <div class="field"><label for="editHora">Fecha y franja (ajustable si se reprograma)</label><input type="text" id="editHora" /></div>
+            <div class="field"><label for="editHora">Fecha y franja</label><input type="text" id="editHora" /></div>
             <div class="field"><label for="editMinutosTrabajo">⏱️ Duración del trabajo (minutos)</label><input type="number" id="editMinutosTrabajo" min="0" step="1" placeholder="Ej. 45" /></div>
           </div>
           <div id="masterPricingFields" data-master-only="true" style="background:#FFF;border:1.5px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px;">
@@ -131,7 +180,7 @@ const ADMIN_PANEL_HTML = `
               <div class="field" style="margin-bottom:8px;"><label for="editFechaCobro">Fecha de cobro (para balance)</label><input type="date" id="editFechaCobro" /></div>
             </div>
             <div id="editPagoMixtoBox" style="display:none;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:10px;padding:10px;margin:6px 0 10px;">
-              <div style="font-size:12px;font-weight:800;color:#7C2D12;margin-bottom:6px;">💳 Desglose de Pago Mixto (indica cuánto entró a cada cuenta para el Balance):</div>
+              <div style="font-size:12px;font-weight:800;color:#7C2D12;margin-bottom:6px;">💳 Desglose de Pago Mixto:</div>
               <div class="grid-2" style="gap:8px;">
                 <div class="field" style="margin-bottom:0;"><label for="mixtoPOS">POS / Tarjeta ($)</label><input type="number" id="mixtoPOS" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
                 <div class="field" style="margin-bottom:0;"><label for="mixtoPayPal">PayPal ($)</label><input type="number" id="mixtoPayPal" min="0" step="0.01" placeholder="0.00" oninput="actualizarTotalEditorPreview()" /></div>
@@ -163,10 +212,21 @@ const ADMIN_PANEL_HTML = `
         </div>
       </div>
 
+      <div id="admSecDvi" class="admin-section">
+        <div class="logo-admin-box" style="margin-top:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">🩺 Reportes de Inspección Digital (DVI)</h3><span style="font-size:12px;color:var(--muted);">Inspección tipo semáforo (Verde / Amarillo / Rojo) con fotos, códigos OBD-II y envío por WhatsApp en Español o Inglés.</span></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalDvi()">+ Nueva Inspección DVI</button>
+          </div>
+          <div class="field" style="margin-bottom:10px;"><label for="filtroDviTexto">Buscar inspección por Cliente, Vehículo, Placa o ID</label><input type="text" id="filtroDviTexto" placeholder="Ej. DVI-ORD-1002, Mazda, Carlos..." oninput="renderTablaDviAdmin()" /></div>
+          <div class="table-wrap"><table><thead><tr><th>Reporte / Fecha</th><th>Cliente / Vehículo</th><th>Semáforo</th><th>Técnico / Idioma</th><th>Acciones</th></tr></thead><tbody id="adminDviBody"></tbody></table></div>
+        </div>
+      </div>
+
       <div id="admSecFacturas" class="admin-section" data-master-only="true">
         <div class="logo-admin-box" style="margin-top:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">🧾 Archivo de Facturas en Google Drive</h3><span style="font-size:12px;color:var(--muted);">Todas las facturas guardadas se archivan automáticamente como PDF en tu carpeta <b>AKAD_Facturas</b> de Google Drive.</span></div>
+            <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">🧾 Archivo de Facturas en Google Drive</h3><span style="font-size:12px;color:var(--muted);">Crea, edita o anula facturas. Cada PDF se guarda en tu carpeta <b>AKAD_Facturas</b> de Google Drive.</span></div>
             <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalFacturaLibre()">+ Nueva Factura Manual</button>
           </div>
           <div class="grid-2" style="margin-bottom:10px;">
@@ -180,21 +240,21 @@ const ADMIN_PANEL_HTML = `
       <div id="admSecLotes" class="admin-section" data-master-only="true">
         <div class="logo-admin-box" style="margin-top:0;">
           <h3 style="font-size:16px;font-weight:900;margin-bottom:4px;">📦 Registro de Lotes, Piezas e Insumos (Gastos Operativos)</h3>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Registra compras de lotes de aceite, filtros, pastillas o repuestos. Se guardan en tu inventario y se descuentan automáticamente como <b>Gasto Operativo</b> en el Balance.</p>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Registra compras a cualquier proveedor (AutoZone, O'Reilly, etc.), inventario propio o implemento cruzado. Se descuenta automáticamente como <b>Gasto Operativo</b> en el Balance.</p>
           <form id="formAdminLote" onsubmit="guardarLoteInventarioAdmin(event)" style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;">
             <div class="grid-2">
               <div class="field" style="margin-bottom:8px;"><label for="loteFecha">Fecha de compra *</label><input type="date" id="loteFecha" required /></div>
-              <div class="field" style="margin-bottom:8px;"><label for="loteProducto">Producto / Pieza / Aceite *</label><input type="text" id="loteProducto" required placeholder="Ej. Caja 12qt Aceite 5W-30 Full Synthetic" /></div>
-              <div class="field" style="margin-bottom:8px;"><label for="loteRef">N° de Lote / Referencia / Parte</label><input type="text" id="loteRef" placeholder="Ej. LOTE-2026-A / SKU" /></div>
+              <div class="field" style="margin-bottom:8px;"><label for="loteProducto">Producto / Pieza / Aceite *</label><input type="text" id="loteProducto" required placeholder="Ej. Control Arms Nissan Rogue 2014" /></div>
+              <div class="field" style="margin-bottom:8px;"><label for="loteRef">N° Factura Proveedor / Lote / SKU</label><input type="text" id="loteRef" placeholder="Ej. INV-4427-376977" /></div>
               <div class="field" style="margin-bottom:8px;"><label for="loteCantidad">Cantidad (unidades) *</label><input type="number" id="loteCantidad" min="1" step="1" value="1" required /></div>
-              <div class="field" style="margin-bottom:8px;"><label for="loteCostoTotal">Costo Total Pagado ($) *</label><input type="number" id="loteCostoTotal" min="0.01" step="0.01" required placeholder="Ej. 145.00" /></div>
-              <div class="field" style="margin-bottom:8px;"><label for="loteProveedor">Proveedor / Tienda</label><input type="text" id="loteProveedor" placeholder="Ej. AutoZone / Advance Auto / Costco" /></div>
+              <div class="field" style="margin-bottom:8px;"><label for="loteCostoTotal">Costo Total Pagado ($) *</label><input type="number" id="loteCostoTotal" min="0.01" step="0.01" required placeholder="Ej. 135.05" /></div>
+              <div class="field" style="margin-bottom:8px;"><label for="loteProveedor">Proveedor / Tienda (cualquiera)</label><input type="text" id="loteProveedor" placeholder="Ej. AutoZone / O'Reilly / Amazon / Stock" /></div>
               <div class="field" style="margin-bottom:8px;"><label for="loteMetodoPago">Pagado con *</label><select id="loteMetodoPago"><option value="Cash">Cash (Efectivo)</option><option value="POS">POS / Tarjeta</option><option value="Cash App">Cash App</option><option value="PayPal">PayPal</option></select></div>
-              <div class="field" style="margin-bottom:8px;"><label for="loteNotas">Notas</label><input type="text" id="loteNotas" placeholder="Ej. Para cambios de aceite del mes" /></div>
+              <div class="field" style="margin-bottom:8px;"><label for="loteNotas">Destino / Observaciones (Orden o Inventario)</label><input type="text" id="loteNotas" placeholder="Ej. ORD-1002 / Stock Inventario / Implemento cruzado" /></div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><button type="submit" class="btn btn-primary btn-sm" id="btnGuardarLote">+ Registrar Lote y Cargar Gasto Operativo</button><span class="status-msg" id="loteStatusMsg" style="margin-top:0;"></span></div>
           </form>
-          <div class="field" style="margin-bottom:10px;"><label for="filtroLotesAdmin">Buscar en inventario de lotes</label><input type="text" id="filtroLotesAdmin" placeholder="Producto, lote, proveedor o fecha..." oninput="renderTablaLotesAdmin()" /></div>
+          <div class="field" style="margin-bottom:10px;"><label for="filtroLotesAdmin">Buscar en inventario de lotes</label><input type="text" id="filtroLotesAdmin" placeholder="Producto, lote, proveedor, orden o fecha..." oninput="renderTablaLotesAdmin()" /></div>
           <div class="table-wrap"><table><thead><tr><th>Fecha / Lote</th><th>Producto / Proveedor</th><th>Cant. / Costo Unit.</th><th>Costo Total / Cuenta</th><th></th></tr></thead><tbody id="adminLotesBody"></tbody></table></div>
         </div>
       </div>
@@ -202,7 +262,7 @@ const ADMIN_PANEL_HTML = `
       <div id="admSecFinanzas" class="admin-section" data-master-only="true">
         <div class="logo-admin-box" style="margin-top:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-            <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">📊 Balance General, Rentabilidad, Impuestos FL y Gráficas (Admin Mayor)</h3><span style="font-size:12px;color:var(--muted);">Analiza ventas, citas, desglose real de pagos (sencillo y mixto), lotes/gastos operativos, FL Sales Tax (6.5%) y rentabilidad.</span></div>
+            <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">📊 Balance General, Rentabilidad, Impuestos FL y Gráficas</h3><span style="font-size:12px;color:var(--muted);">Ventas, desglose real de pagos (sencillo y mixto), lotes/gastos operativos, FL Sales Tax (6.5%) y rentabilidad.</span></div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <select id="finPeriodoFiltro" aria-label="Periodo financiero" class="admin-inline-input" style="width:auto;" onchange="renderFinanzasPanel()"><option value="day">Día seleccionado</option><option value="week">Últimos 7 días</option><option value="month" selected>Mes del filtro</option><option value="all">Histórico completo</option></select>
               <input type="date" id="finFechaFiltro" aria-label="Fecha filtro financiero" class="admin-inline-input" style="width:auto;" onchange="renderFinanzasPanel()" />
@@ -257,7 +317,7 @@ const ADMIN_PANEL_HTML = `
       <div id="admSecFidelidad" class="admin-section" data-master-only="true">
         <div class="logo-admin-box" id="adminLoyaltyBox" style="margin-top:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <div><h3 style="font-size:15px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;gap:7px;" id="admFidelidadTitle"><span class="oil-engine-slot" data-size="22"></span> Clientes &amp; Check Fidelidad Cambio de Aceite (5 + 6° Gratis)</h3><span style="font-size:12px;color:var(--muted);">Tiquera a nombre del cliente (multi-vehículo) con código único de 12 caracteres (siempre incluye A, K, A, D). Regla: el cliente no trae suministros; todo lo aporta el taller.</span></div>
+            <div><h3 style="font-size:15px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;gap:7px;" id="admFidelidadTitle"><span class="oil-engine-slot" data-size="22"></span> Clientes &amp; Check Fidelidad Cambio de Aceite (5 + 6° Gratis)</h3><span style="font-size:12px;color:var(--muted);">Tiquera a nombre del cliente (multi-vehículo) con código único de 12 caracteres.</span></div>
           </div>
           <form id="formAdminCliente" onsubmit="guardarClienteAdmin(event)" style="background:#FFF;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
             <input type="hidden" id="admCliId" value="" />
@@ -265,7 +325,7 @@ const ADMIN_PANEL_HTML = `
               <div class="field" style="margin-bottom:8px;"><label for="admCliNombre">Nombre del cliente *</label><input type="text" id="admCliNombre" required placeholder="Ej. Carlos Pérez" /></div>
               <div class="field" style="margin-bottom:8px;"><label for="admCliTel">WhatsApp (obligatorio si no hay Placa)</label><input type="text" id="admCliTel" placeholder="+1 3219146552" /></div>
               <div class="field" style="margin-bottom:8px;"><label for="admCliVehiculo">Vehículo (opcional)</label><input type="text" id="admCliVehiculo" placeholder="Ej. 2020 Toyota Corolla" /></div>
-              <div class="field" style="margin-bottom:8px;"><label for="admCliPlaca">Placa de referencia (opcional si hay WhatsApp)</label><input type="text" id="admCliPlaca" placeholder="ABC1234" /></div>
+              <div class="field" style="margin-bottom:8px;"><label for="admCliPlaca">Placa de referencia</label><input type="text" id="admCliPlaca" placeholder="ABC1234" /></div>
               <div class="field" style="margin-bottom:8px;"><label for="admCliSellos">Sellos iniciales (0 a 6)</label><input type="number" id="admCliSellos" min="0" max="6" value="0" /></div>
               <div class="field" style="margin-bottom:8px;display:flex;align-items:flex-end;"><label class="check-pill-label" for="admCliFidelidad" style="width:100%;padding:9px 12px;"><input type="checkbox" id="admCliFidelidad" checked /><span>Activo en Fidelidad Cambio de Aceite</span></label></div>
             </div>
@@ -279,7 +339,6 @@ const ADMIN_PANEL_HTML = `
       <div id="admSecInventario" class="admin-section" data-master-only="true">
         <div class="logo-admin-box" style="margin-top:0;">
           <h3 style="font-size:14.5px;font-weight:800;margin-bottom:6px;">🔑 Claves de Acceso de Administradores (Bóveda Segura)</h3>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Las claves se guardan exclusivamente en la bóveda privada de Apps Script (nunca en la hoja de cálculo):</p>
           <div class="grid-2">
             <div class="field" style="margin-bottom:8px;"><label for="cfgPinStaff">Nuevo PIN Rango Citas (Operador)</label><input type="password" id="cfgPinStaff" placeholder="Nuevo PIN Operador..." autocomplete="new-password" /></div>
             <div class="field" style="margin-bottom:8px;"><label for="cfgPinMaster">Nuevo PIN Admin Mayor (Acceso Total)</label><input type="password" id="cfgPinMaster" placeholder="Nuevo PIN Admin Mayor..." autocomplete="new-password" /></div>
@@ -296,7 +355,6 @@ const ADMIN_PANEL_HTML = `
         </div>
         <div class="logo-admin-box">
           <h3 style="font-size:14.5px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:7px;"><span class="oil-engine-slot" data-size="20"></span> Logo de Tickera Cambio de Aceite (Fidelidad)</h3>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Por defecto usa la lámpara naranja con aceite cayendo al motor. Cuando tengas tu logo definitivo en imagen, puedes subirlo aquí en HD:</p>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><input type="file" id="adminLoyaltyLogoFile" aria-label="Adjuntar logo de tickera" accept="image/*" style="max-width:280px;" onchange="subirLoyaltyLogoAdmin(event)" /><button class="btn btn-soft btn-sm" type="button" onclick="resetearLoyaltyLogoAdmin()">Usar lámpara naranja + motor</button><span class="status-msg" id="loyaltyLogoStatusMsg" style="margin-top:0;"></span></div>
         </div>
         <div class="logo-admin-box" id="adminServiciosBox">
@@ -308,32 +366,30 @@ const ADMIN_PANEL_HTML = `
               <button class="btn btn-soft btn-sm" id="btnCancelarEdicionSrv" type="button" style="display:none;" onclick="cancelarEdicionServicio()">Cancelar edición</button>
             </div>
           </div>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Haz clic en <b>📷 Foto / Editar</b> en cualquier servicio existente del catálogo para subir su foto en <b>HD (conversión automática a WebP en Drive)</b>, encuadrar la zona visible o cambiar precio.</p>
           <form id="formServicioAdmin" onsubmit="guardarServicioAdmin(event)">
             <input type="hidden" id="srvEditId" value="" /><input type="hidden" id="srvImageData" value="" /><input type="hidden" id="srvImagePos" value="50% 50%" />
             <div class="grid-2">
               <div class="field"><label for="srvEmoji">Emoji del servicio *</label><input type="text" id="srvEmoji" value="🔧" maxlength="8" required /></div>
               <div class="field"><label for="srvPrice">Precio fijo opcional (vacío = precio variado)</label><input type="number" id="srvPrice" min="0" step="1" placeholder="Ej. 75" /></div>
-              <div class="field"><label for="srvImageFile">Adjuntar foto en HD desde tu dispositivo (WebP en Drive)</label><input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" /></div>
-              <div class="field"><label for="srvImageUrl">O pegar URL / ruta de foto HD (opcional)</label><input type="text" id="srvImageUrl" placeholder="https://... o assets/..." oninput="onSrvImageUrlChange()" /></div>
+              <div class="field"><label for="srvImageFile">Adjuntar foto en HD (WebP en Drive)</label><input type="file" id="srvImageFile" accept="image/*" onchange="subirFotoServicioAdmin(event)" /></div>
+              <div class="field"><label for="srvImageUrl">O pegar URL / ruta de foto HD</label><input type="text" id="srvImageUrl" placeholder="https://... o assets/..." oninput="onSrvImageUrlChange()" /></div>
               <div class="field"><label for="srvEnTitle">Título (EN) *</label><input type="text" id="srvEnTitle" required /></div>
               <div class="field"><label for="srvEsTitle">Título (ES) *</label><input type="text" id="srvEsTitle" required /></div>
               <div class="field"><label for="srvEnDesc">Descripción (EN) *</label><textarea id="srvEnDesc" rows="3" required></textarea></div>
               <div class="field"><label for="srvEsDesc">Descripción (ES) *</label><textarea id="srvEsDesc" rows="3" required></textarea></div>
             </div>
             <div class="cover-preview-wrap" id="srvCoverPreviewWrap">
-              <div class="crop-stage" id="srvCropStage" title="Arrastra para encuadrar la zona visible en la tarjeta"><img id="srvCoverPreviewImg" alt="Vista previa HD de portada" style="object-position:50% 50%;" /><div class="crop-grid"></div></div>
+              <div class="crop-stage" id="srvCropStage"><img id="srvCoverPreviewImg" alt="Vista previa" style="object-position:50% 50%;" /><div class="crop-grid"></div></div>
               <div style="flex:1;min-width:210px;font-size:12.5px;">
-                <b id="srvCoverPreviewTitle">Encuadre de tarjeta (arrastra la cuadrícula)</b>
-                <div style="color:var(--muted);margin-top:2px;" id="srvCoverPreviewInfo">Elige qué zona se verá en la tarjeta. Al hacer clic, el cliente verá la foto completa expandida a los lados.</div>
+                <b>Encuadre de tarjeta (arrastra la cuadrícula)</b>
                 <div class="crop-sliders">
-                  <div><label for="srvCropX">Horizontal (Izq ↔ Der): <span id="cropXVal">50%</span></label><input type="range" id="srvCropX" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
-                  <div><label for="srvCropY">Vertical (Arr ↕ Aba): <span id="cropYVal">50%</span></label><input type="range" id="srvCropY" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
+                  <div><label for="srvCropX">Horizontal: <span id="cropXVal">50%</span></label><input type="range" id="srvCropX" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
+                  <div><label for="srvCropY">Vertical: <span id="cropYVal">50%</span></label><input type="range" id="srvCropY" min="0" max="100" value="50" oninput="actualizarEncuadreDesdeSliders()" /></div>
                 </div>
                 <button type="button" class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="quitarFotoPortadaAdmin()">Quitar foto</button>
               </div>
             </div>
-            <div class="field"><label for="srvMobileDelivery" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="srvMobileDelivery" style="width:auto;" /><span>Servicio a domicilio / móvil (abre la ventana de agenda al agregar y exige dirección)</span></label></div>
+            <div class="field"><label for="srvMobileDelivery" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="srvMobileDelivery" style="width:auto;" /><span>Servicio a domicilio / móvil</span></label></div>
             <button class="btn btn-primary btn-sm" id="btnGuardarServicio" type="submit">+ Crear Servicio</button><span class="status-msg" id="srvAdminStatusMsg" style="margin-left:8px;"></span>
           </form>
           <div class="srv-admin-list" id="adminServicesList"></div>
@@ -377,19 +433,20 @@ const INVOICE_MODAL_HTML = `
         <div>
           <div class="grid-2" style="gap:8px;">
             <div class="field" style="margin-bottom:6px;"><label for="invFecha">Fecha de emisión *</label><input type="date" id="invFecha" oninput="recalcularTotalesFactura()" /></div>
-            <div class="field" style="margin-bottom:6px;"><label for="invMvReg">FL MV Registration # (FDACS)</label><input type="text" id="invMvReg" placeholder="Ej. MV-109284 (opcional)" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invMvReg">FL MV Registration # (FDACS)</label><input type="text" id="invMvReg" placeholder="Opcional" oninput="recalcularTotalesFactura()" /></div>
             <div class="field" style="margin-bottom:6px;"><label for="invClienteNombre">Nombre del cliente (editable)</label><input type="text" id="invClienteNombre" placeholder="Ej. Tere M." oninput="recalcularTotalesFactura()" /></div>
             <div class="field" style="margin-bottom:6px;"><label for="invClienteTel">Teléfono / WhatsApp</label><input type="text" id="invClienteTel" placeholder="+1 321..." oninput="recalcularTotalesFactura()" /></div>
             <div class="field" style="margin-bottom:6px;"><label for="invVehiculo">Vehículo (Año / Marca / Modelo)</label><input type="text" id="invVehiculo" placeholder="Ej. 2014 Nissan Rogue" oninput="recalcularTotalesFactura()" /></div>
             <div class="field" style="margin-bottom:6px;"><label for="invPlaca">Placa</label><input type="text" id="invPlaca" placeholder="ABC1234" oninput="recalcularTotalesFactura()" /></div>
-            <div class="field" style="margin-bottom:6px;"><label for="invMillaje">Odómetro / Millaje (FL req.)</label><input type="text" id="invMillaje" placeholder="Ej. 112,450 mi" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invMillaje">Odómetro / Millaje</label><input type="text" id="invMillaje" placeholder="Ej. 112,450 mi" oninput="recalcularTotalesFactura()" /></div>
             <div class="field" style="margin-bottom:6px;"><label for="invVin">VIN (17 dígitos)</label><input type="text" id="invVin" placeholder="Opcional" oninput="recalcularTotalesFactura()" /></div>
           </div>
           <div class="field" style="margin-bottom:8px;"><label for="invClienteDir">Dirección del cliente (opcional)</label><input type="text" id="invClienteDir" placeholder="Calle, ciudad, ZIP..." oninput="recalcularTotalesFactura()" /></div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px;flex-wrap:wrap;gap:6px;">
-            <b style="font-size:12.5px;">Desglose (Descripción · Tipo · Condición · Cant · Unit $)</b>
-            <button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaFactura('', 'part', 'New', 1, 0)">+ Añadir línea</button>
+          <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="invCatalogSelect" class="admin-inline-input" style="flex:1;min-width:190px;padding:6px 8px;font-size:12px;"></select>
+            <button type="button" class="btn btn-dark btn-sm" onclick="agregarServicioCatalogoAFactura()">+ Agregar del catálogo</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaFactura('', 'part', 'New', 1, 0)">+ Línea manual</button>
           </div>
           <div id="invLinesContainer"></div>
 
@@ -401,18 +458,18 @@ const INVOICE_MODAL_HTML = `
           <div id="invPagoMixtoBox" style="display:none;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:10px;padding:9px;margin:4px 0 8px;">
             <div style="font-size:11.5px;font-weight:800;color:#7C2D12;margin-bottom:6px;">💳 Cantidad por cada método (Pago Mixto):</div>
             <div class="grid-2" style="gap:6px;">
-              <div class="field" style="margin-bottom:0;"><label for="invMixtoPOS">POS / Tarjeta ($)</label><input type="number" id="invMixtoPOS" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
+              <div class="field" style="margin-bottom:0;"><label for="invMixtoPOS">POS ($)</label><input type="number" id="invMixtoPOS" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
               <div class="field" style="margin-bottom:0;"><label for="invMixtoPayPal">PayPal ($)</label><input type="number" id="invMixtoPayPal" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
               <div class="field" style="margin-bottom:0;"><label for="invMixtoCashApp">Cash App ($)</label><input type="number" id="invMixtoCashApp" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
-              <div class="field" style="margin-bottom:0;"><label for="invMixtoCash">Cash / Efectivo ($)</label><input type="number" id="invMixtoCash" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
+              <div class="field" style="margin-bottom:0;"><label for="invMixtoCash">Cash ($)</label><input type="number" id="invMixtoCash" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
             </div>
             <div id="invMixtoSumaInfo" style="font-size:11.5px;font-weight:800;color:#9A3412;margin-top:6px;"></div>
           </div>
 
-          <div class="field" style="margin-bottom:6px;"><label for="invGarantia">Garantía (visible en factura)</label><input type="text" id="invGarantia" value="Repuestos: 1 año de garantía (Parts: 1-Year Warranty). Mano de obra: 30 días." oninput="recalcularTotalesFactura()" /></div>
+          <div class="field" style="margin-bottom:6px;"><label for="invGarantia">Garantía (visible en factura)</label><input type="text" id="invGarantia" value="Repuestos: 1 año de garantía (Parts: 1-Year Warranty). Mano de obra: 30 días (Labor: 30 Days)." oninput="recalcularTotalesFactura()" /></div>
           <div class="field" style="margin-bottom:6px;"><label for="invNotas">Observaciones adicionales (opcional)</label><input type="text" id="invNotas" placeholder="Notas técnicas o recomendaciones..." oninput="recalcularTotalesFactura()" /></div>
 
-          <div class="field" style="margin-bottom:4px;"><label for="invCostoInterno">🔒 Costo interno de repuestos AutoZone/O'Reilly ($ — NO sale en el PDF)</label><input type="number" id="invCostoInterno" min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()" /></div>
+          <div class="field" style="margin-bottom:4px;"><label for="invCostoInterno">🔒 Costo interno de repuestos ($ — NO sale en el PDF)</label><input type="number" id="invCostoInterno" min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()" /></div>
           <div class="akad-inv-profit-box" id="invProfitBox"></div>
         </div>
 
@@ -422,13 +479,65 @@ const INVOICE_MODAL_HTML = `
   </div>
 </div>`;
 
+const DVI_MODAL_HTML = `
+<div class="modal-backdrop" id="dviModalBackdrop" onclick="if(event.target===this)cerrarModalDvi()">
+  <div class="modal-card modal-card-invoice" role="dialog" aria-modal="true" aria-labelledby="dviModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="dviModalTitle">🩺 Reporte de Inspección Digital (DVI)</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">ID: <b id="dviIdLabel">DVI-0000</b> · Semáforo, fotos WebP y envío por WhatsApp</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <select id="dviIdioma" aria-label="Idioma del reporte" style="padding:6px 9px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;font-weight:800;" onchange="renderDviPreview()">
+            <option value="es">🇪🇸 Español</option>
+            <option value="en">🇺🇸 English</option>
+          </select>
+          <button type="button" class="btn btn-wa-mini" style="margin-top:0;padding:7px 11px;font-size:12px;" onclick="enviarDviWhatsApp()">💬 WhatsApp</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="imprimirDviPDF()">🖨️ PDF</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnGuardarDvi" onclick="guardarDviAdmin()">☁️ Guardar en Drive</button>
+          <button type="button" class="modal-close" onclick="cerrarModalDvi()" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="akad-inv-layout">
+        <div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="field" style="margin-bottom:6px;"><label for="dviFecha">Fecha *</label><input type="date" id="dviFecha" oninput="renderDviPreview()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="dviTecnico">Técnico / Quien inspecciona *</label><input type="text" id="dviTecnico" placeholder="Ej. Lead Mechanic AKAD" oninput="renderDviPreview()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="dviClienteNombre">Cliente</label><input type="text" id="dviClienteNombre" placeholder="Nombre del cliente" oninput="renderDviPreview()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="dviClienteTel">WhatsApp</label><input type="text" id="dviClienteTel" placeholder="+1 321..." oninput="renderDviPreview()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="dviVehiculo">Vehículo (Año / Marca / Modelo)</label><input type="text" id="dviVehiculo" placeholder="Ej. 2022 Mazda CX-5" oninput="renderDviPreview()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="dviPlaca">Placa</label><input type="text" id="dviPlaca" placeholder="ABC1234" oninput="renderDviPreview()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="dviMillaje">Odómetro / Millaje</label><input type="text" id="dviMillaje" placeholder="Ej. 42,500 mi" oninput="renderDviPreview()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="dviObdCodes">Códigos de Escáner OBD-II (opcional)</label><input type="text" id="dviObdCodes" placeholder="Ej. P0300, P0420, C1103" oninput="renderDviPreview()" /></div>
+          </div>
+
+          <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:8px 10px;margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="dviPresetSelect" class="admin-inline-input" style="flex:1;min-width:185px;padding:6px 8px;font-size:12px;"></select>
+            <button type="button" class="btn btn-dark btn-sm" onclick="agregarPuntoDviDesdePreset()">+ Añadir punto</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="agregarPuntoDvi('', '', 'ok', '', [])">+ Punto libre</button>
+          </div>
+          <div id="dviItemsEditor"></div>
+
+          <div class="field" style="margin-top:8px;"><label for="dviRecomendacion">Observación / Recomendación final del técnico</label><textarea id="dviRecomendacion" rows="3" placeholder="Recomendaciones generales, prioridad de reparación o notas..." oninput="renderDviPreview()"></textarea></div>
+        </div>
+
+        <div class="akad-inv-sheet" id="dviPreviewSheet"></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+let dvisAdmin = [], dviActiveOrderId = "", dviActiveDriveUrl = "", dviItemsState = [];
+
 function montarDomAdmin() {
-  if (!$("akadInvoiceSheetStyles")) {
-    const st = Object.assign(document.createElement("style"), { id: "akadInvoiceSheetStyles", textContent: ADMIN_INVOICE_CSS });
-    document.head.appendChild(st);
+  if (!$("akadAdminExtraStyles")) {
+    document.head.appendChild(Object.assign(document.createElement("style"), { id: "akadAdminExtraStyles", textContent: ADMIN_EXTRA_CSS }));
   }
   if (!$("tabTaller")) document.querySelector("main")?.insertAdjacentHTML("beforeend", ADMIN_PANEL_HTML);
   if (!$("invoiceModalBackdrop")) document.body.insertAdjacentHTML("beforeend", INVOICE_MODAL_HTML);
+  if (!$("dviModalBackdrop")) document.body.insertAdjacentHTML("beforeend", DVI_MODAL_HTML);
   renderStaticOilEngineSlots();
   if ($("admTabBtnFidelidad")) $("admTabBtnFidelidad").innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${getLoyaltyEmblemHtml(17)}<span>Club Fidelidad Aceite</span></span>`;
 }
@@ -493,7 +602,7 @@ function aplicarPermisosRolAdmin() {
     badge.textContent = isMaster ? "👑 Admin Mayor (Acceso Total)" : "📋 Rango Citas (Operador)";
   }
   document.querySelectorAll("[data-master-only='true']").forEach(el => { el.style.display = isMaster ? "" : "none"; });
-  if (!isMaster && activeAdminSection !== "admSecCitas") switchAdminSection("admSecCitas", $("admTabBtnCitas"));
+  if (!isMaster && activeAdminSection !== "admSecCitas" && activeAdminSection !== "admSecDvi") switchAdminSection("admSecCitas", $("admTabBtnCitas"));
 }
 
 async function iniciarSesionAdmin(ev) {
@@ -514,18 +623,18 @@ async function iniciarSesionAdmin(ev) {
 
 function cerrarSesionAdmin() {
   currentAdminPin = currentAdminRole = "";
-  ordenesAdmin = clientesAdmin = gastosAdmin = crucesAdmin = facturasAdmin = inventarioAdmin = [];
+  ordenesAdmin = clientesAdmin = gastosAdmin = crucesAdmin = facturasAdmin = inventarioAdmin = dvisAdmin = [];
   cerrarEditor();
   $("tallerWorkspace").style.display = "none"; $("adminLoginBox").style.display = "block";
   setStatus("tallerStatusMsg", "");
 }
 
 function switchAdminSection(secId, btn) {
-  if (currentAdminRole !== "master" && secId !== "admSecCitas") return;
+  if (currentAdminRole !== "master" && secId !== "admSecCitas" && secId !== "admSecDvi") return;
   activeAdminSection = secId;
   document.querySelectorAll(".admin-section, .admin-subtab-btn").forEach(el => el.classList.remove("active"));
   $(secId)?.classList.add("active"); btn?.classList.add("active");
-  const handlers = { admSecFinanzas: renderFinanzasPanel, admSecFacturas: renderTablaFacturasAdmin, admSecLotes: renderTablaLotesAdmin, admSecFidelidad: renderTablaClientesAdmin, admSecInventario: renderAdminServicesList };
+  const handlers = { admSecDvi: renderTablaDviAdmin, admSecFinanzas: renderFinanzasPanel, admSecFacturas: renderTablaFacturasAdmin, admSecLotes: renderTablaLotesAdmin, admSecFidelidad: renderTablaClientesAdmin, admSecInventario: renderAdminServicesList };
   handlers[secId]?.();
 }
 
@@ -539,6 +648,7 @@ async function cargarPanelTaller() {
       currentAdminRole = res.role || currentAdminRole; aplicarPermisosRolAdmin();
       $("gasOutdatedBanner")?.classList.toggle("show", res.version !== EXPECTED_GAS_VERSION);
       ordenesAdmin = Array.isArray(res.orders) ? res.orders : [];
+      dvisAdmin = Array.isArray(res.dvis) ? res.dvis : [];
       if (Array.isArray(res.services)) { servicesCatalog = mergeServicesWithDefaults(res.services); renderServicesCatalog(); }
       if (res.config) applyCloudConfig(res.config);
       if (res.availability) applyAvailabilityData(res.availability);
@@ -546,7 +656,7 @@ async function cargarPanelTaller() {
         clientesAdmin = res.clients || []; gastosAdmin = res.gastos || []; crucesAdmin = res.cruces || [];
         facturasAdmin = res.facturas || []; inventarioAdmin = res.inventario || [];
       }
-      renderTablaTaller(); renderAdminAvailabilityTable();
+      renderTablaTaller(); renderAdminAvailabilityTable(); renderTablaDviAdmin();
       if (currentAdminRole === "master") {
         renderAdminServicesList(); renderTablaClientesAdmin(); renderTablaFacturasAdmin(); renderTablaLotesAdmin();
         if (activeAdminSection === "admSecFinanzas") renderFinanzasPanel();
@@ -621,7 +731,7 @@ function renderTablaTaller() {
     const waLink = tel10.length === 10 ? `<a class="btn-wa-mini" href="https://wa.me/1${tel10}?text=${encodeURIComponent(`Hola ${o.cliente_nombre}, te escribimos de AKAD Mobile Mechanics sobre tu orden ${o.id} (${o.estatus}).`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "";
     const paidBadge = isMaster && o.pagado ? `<span class="badge st-completada" style="margin-top:4px;">💵 Cobrada</span>` : "";
     const extraPill = isMaster && parseMoneyAmount(o.monto_extra) > 0 ? `<div class="extra-cat-pill">+Extra: ${formatUsd(parseMoneyAmount(o.monto_extra))}</div>` : "";
-    return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${paidBadge}</td><td><b>${esc(o.cliente_nombre)}</b>${visits > 1 ? `<span class="visits-pill">${visits} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${waLink}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${extraPill}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><span class="${badgeClass(o.estatus)}">${esc(o.estatus)}</span></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button>${isMaster ? `<button type="button" class="btn btn-dark btn-sm" onclick="abrirModalFactura('${esc(o.id)}')">🧾</button>` : ""}${visits > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
+    return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${paidBadge}</td><td><b>${esc(o.cliente_nombre)}</b>${visits > 1 ? `<span class="visits-pill">${visits} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${waLink}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${extraPill}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><span class="${badgeClass(o.estatus)}">${esc(o.estatus)}</span></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button><button type="button" class="btn btn-soft btn-sm" title="Inspección DVI" onclick="abrirModalDviDesdeOrden('${esc(o.id)}')">🩺</button>${isMaster ? `<button type="button" class="btn btn-dark btn-sm" title="Factura" onclick="abrirModalFactura('${esc(o.id)}')">🧾</button>` : ""}${visits > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
   }).join("");
 }
 
@@ -680,7 +790,7 @@ async function guardarCambiosOrden() {
 
 async function borrarOrdenPermanente(orderId) {
   if (currentAdminRole !== "master" || !orderId) return;
-  if (!(await openConfirmModal("Borrar orden permanentemente", `¿Seguro que deseas eliminar la orden ${orderId} y sus observaciones? Esta acción no se puede deshacer.`, "Sí, borrar"))) return;
+  if (!(await openConfirmModal("Borrar orden permanentemente", `¿Seguro que deseas eliminar la orden ${orderId} y sus observaciones?`, "Sí, borrar"))) return;
   await runAdminAction({ allowGet: true, payload: { action: "deleteTurno", id: orderId }, toastMsg: `Orden ${orderId} eliminada.`, errFallback: "Error al borrar orden.", onOk: async () => { cerrarEditor(); await cargarPanelTaller(); } });
 }
 
@@ -709,7 +819,7 @@ function verHistorialCliente(orderId) {
   $("historialBox").style.display = "block";
 }
 
-// ==================== FACTURAS FLORIDA (HOJA CARTA + MARCA DE AGUA + DRIVE) ====================
+// ==================== FACTURAS FLORIDA (BORRADOR + CATÁLOGO + EDITAR/ANULAR) ====================
 function numeroALetrasUsd(monto) {
   const cts = Math.round(Math.max(0, Number(monto) || 0) * 100), dol = Math.floor(cts / 100), cen = cts % 100;
   const u = ["","UN","DOS","TRES","CUATRO","CINCO","SEIS","SIETE","OCHO","NUEVE","DIEZ","ONCE","DOCE","TRECE","CATORCE","QUINCE","DIECISÉIS","DIECISIETE","DIECIOCHO","DIECINUEVE","VEINTE","VEINTIÚN","VEINTIDÓS","VEINTITRÉS","VEINTICUATRO","VEINTICINCO","VEINTISÉIS","VEINTISIETE","VEINTIOCHO","VEINTINUEVE"];
@@ -719,61 +829,93 @@ function numeroALetrasUsd(monto) {
   return `${!dol ? "CERO DÓLARES" : dol === 1 ? "UN DÓLAR" : `${conv(dol)} DÓLARES`} CON ${String(cen).padStart(2, "0")}/100 USD`;
 }
 
+function poblarSelectCatalogoFactura() {
+  const sel = $("invCatalogSelect"); if (!sel) return;
+  sel.innerHTML = `<option value="">— Elegir servicio de AKAD —</option>` + servicesCatalog.map(s => `<option value="${esc(s.id)}">${esc(s.esTitle)} ${typeof s.price === "number" ? `($${s.price})` : "(Variable)"}</option>`).join("");
+}
+
+function agregarServicioCatalogoAFactura() {
+  const id = $("invCatalogSelect")?.value; if (!id) return;
+  const s = servicesCatalog.find(x => x.id === id); if (!s) return;
+  const isDiag = /diag|scan|escan/i.test(s.id + " " + s.esTitle);
+  agregarLineaFactura(`${s.esTitle} (${s.enTitle})`, isDiag ? "labor" : "part", isDiag ? "N/A" : "New", 1, typeof s.price === "number" ? s.price : 0);
+  const allLabor = Array.from(document.querySelectorAll("#invLinesContainer .inv-type")).every(el => el.value === "labor");
+  if (isDiag && allLabor) { const r = document.querySelector('input[name="invTaxCase"][value="labor_only"]'); if (r) r.checked = true; recalcularTotalesFactura(); }
+  $("invCatalogSelect").value = "";
+}
+
 function toggleInvPagoMixtoBox() {
   if ($("invPagoMixtoBox")) $("invPagoMixtoBox").style.display = $("invMetodoPago")?.value === "Mixto" ? "block" : "none";
   recalcularTotalesFactura();
 }
 
+function cargarDatosEnModalFactura(f, o, facturaIdOverride) {
+  poblarSelectCatalogoFactura();
+  invoiceOrderId = f?.orden_id || o?.id || "";
+  $("invNumberLabel").textContent = facturaIdOverride || f?.factura_id || (o ? `INV-${o.id}` : `INV-${Date.now().toString().slice(-6)}`);
+  $("invFecha").value = f?.fecha || o?.fecha_cobro || formatIsoDate(new Date());
+  $("invMvReg").value = f?.mvReg || localStorage.getItem("akad_mv_reg") || "";
+  $("invClienteNombre").value = f?.cliente_nombre ?? o?.cliente_nombre ?? "";
+  $("invClienteTel").value = f?.cliente_telefono ?? o?.cliente_telefono ?? "";
+  $("invClienteDir").value = f?.cliente_dir ?? o?.direccion_referencia ?? "";
+  $("invVehiculo").value = f?.vehiculo ?? o?.modelo ?? "";
+  $("invPlaca").value = f?.placa ?? o?.placa ?? "";
+  $("invMillaje").value = f?.millaje || ""; $("invVin").value = f?.vin || "";
+  $("invShopFee").value = f?.shopFee ?? "0";
+  $("invCostoInterno").value = f?.costo_repuestos ?? o?.costo_repuestos ?? "0";
+  $("invGarantia").value = f?.garantia || "Repuestos: 1 año de garantía (Parts: 1-Year Warranty). Mano de obra: 30 días (Labor: 30 Days).";
+  $("invNotas").value = f?.notas || "";
+  const mp = f?.metodo_pago || o?.metodo_pago || "Cash";
+  $("invMetodoPago").value = ["Cash", "POS", "PayPal", "Cash App", "Mixto"].includes(mp) ? mp : (String(mp).startsWith("Mixto") ? "Mixto" : "Cash");
+  $("invTaxMode").value = f?.taxMode || "exclusive";
+
+  ["invMixtoPOS", "invMixtoPayPal", "invMixtoCashApp", "invMixtoCash"].forEach(id => { if ($(id)) $(id).value = ""; });
+  let mixtoObj = f?.pago_desglose || null;
+  if (!mixtoObj && o?.pago_desglose_json) { try { mixtoObj = JSON.parse(o.pago_desglose_json); } catch (_) {} }
+  if (mixtoObj) { $("invMixtoPOS").value = mixtoObj.POS || ""; $("invMixtoPayPal").value = mixtoObj.PayPal || ""; $("invMixtoCashApp").value = mixtoObj["Cash App"] || ""; $("invMixtoCash").value = mixtoObj.Cash || ""; }
+
+  $("invLinesContainer").innerHTML = "";
+  let onlyDiagAuto = false;
+  if (Array.isArray(f?.lines) && f.lines.length) {
+    f.lines.forEach(l => agregarLineaFactura(l.desc, l.type, l.cond || "New", l.qty, l.unit));
+  } else if (o) {
+    const srvTxt = String(o.servicios || "");
+    const parts = srvTxt.split(",").map(x => x.trim()).filter(Boolean);
+    const matched = parts.map(p => servicesCatalog.find(s => p.toLowerCase().includes(s.esTitle.toLowerCase()) || p.toLowerCase().includes(s.enTitle.toLowerCase()))).filter(Boolean);
+    if (matched.length) {
+      matched.forEach(s => {
+        const isDiag = /diag|scan|escan/i.test(s.id + " " + s.esTitle);
+        agregarLineaFactura(`${s.esTitle} (${s.enTitle})`, isDiag ? "labor" : "part", isDiag ? "N/A" : "New", 1, typeof s.price === "number" ? s.price : 0);
+      });
+      onlyDiagAuto = matched.every(s => /diag|scan|escan/i.test(s.id + " " + s.esTitle)) && !parseMoneyAmount(o.monto_extra);
+    } else {
+      agregarLineaFactura(srvTxt || "Diagnostic & Repair Service", "labor", "N/A", 1, parseMoneyAmount(o.precio_final));
+    }
+    if (parseMoneyAmount(o.monto_extra) > 0) agregarLineaFactura(o.detalle_extra || o.categoria_extra || "Extra Service / Parts", "part", "New", 1, parseMoneyAmount(o.monto_extra));
+  } else {
+    agregarLineaFactura("Diagnóstico y Escaneo en Taller (Shop Diagnostics)", "labor", "N/A", 1, 50);
+    onlyDiagAuto = true;
+  }
+
+  const tc = f?.taxCase || (f?.applyTax === false || onlyDiagAuto ? "labor_only" : "parts_labor");
+  const rEl = document.querySelector(`input[name="invTaxCase"][value="${tc}"]`); if (rEl) rEl.checked = true;
+  toggleInvPagoMixtoBox();
+  $("invoiceModalBackdrop").classList.add("open");
+}
+
 function abrirModalFactura(orderId) {
   if (currentAdminRole !== "master") return;
   const o = ordenesAdmin.find(x => x.id === orderId);
-  invoiceOrderId = o ? o.id : "";
-  $("invNumberLabel").textContent = o ? `INV-${o.id}` : `INV-${Date.now().toString().slice(-6)}`;
-  $("invFecha").value = o?.fecha_cobro || formatIsoDate(new Date());
-  $("invMvReg").value = localStorage.getItem("akad_mv_reg") || "";
-  $("invClienteNombre").value = o?.cliente_nombre || "";
-  $("invClienteTel").value = o?.cliente_telefono || "";
-  $("invClienteDir").value = o?.direccion_referencia || "";
-  $("invVehiculo").value = o?.modelo || "";
-  $("invPlaca").value = o?.placa || "";
-  $("invMillaje").value = ""; $("invVin").value = ""; $("invShopFee").value = "0";
-  $("invCostoInterno").value = o?.costo_repuestos || "0";
-  $("invGarantia").value = "Repuestos: 1 año de garantía (Parts: 1-Year Warranty). Mano de obra: 30 días.";
-  $("invNotas").value = "";
-  $("invMetodoPago").value = ["Cash", "POS", "PayPal", "Cash App", "Mixto"].includes(o?.metodo_pago) ? o.metodo_pago : (String(o?.metodo_pago || "").startsWith("Mixto") ? "Mixto" : "Cash");
-  $("invTaxMode").value = "exclusive";
-  const rDef = document.querySelector('input[name="invTaxCase"][value="parts_labor"]'); if (rDef) rDef.checked = true;
-  ["invMixtoPOS", "invMixtoPayPal", "invMixtoCashApp", "invMixtoCash"].forEach(id => { if ($(id)) $(id).value = ""; });
-  if (o?.pago_desglose_json) {
-    try { const m = JSON.parse(o.pago_desglose_json); $("invMixtoPOS").value = m.POS || ""; $("invMixtoPayPal").value = m.PayPal || ""; $("invMixtoCashApp").value = m["Cash App"] || ""; $("invMixtoCash").value = m.Cash || ""; } catch (_) {}
-  }
-  $("invLinesContainer").innerHTML = "";
-  let loaded = false;
-  if (o?.factura_json) {
-    try {
-      const f = JSON.parse(o.factura_json);
-      if (f.fecha) $("invFecha").value = f.fecha;
-      if (f.mvReg) $("invMvReg").value = f.mvReg;
-      if (f.cliente_dir) $("invClienteDir").value = f.cliente_dir;
-      if (f.millaje) $("invMillaje").value = f.millaje;
-      if (f.vin) $("invVin").value = f.vin;
-      if (f.shopFee !== undefined) $("invShopFee").value = f.shopFee;
-      if (f.garantia) $("invGarantia").value = f.garantia;
-      if (f.notas) $("invNotas").value = f.notas;
-      if (f.metodo_pago) $("invMetodoPago").value = f.metodo_pago;
-      if (f.taxMode) $("invTaxMode").value = f.taxMode;
-      const tc = f.taxCase || (f.applyTax === false ? "labor_only" : "parts_labor");
-      const rEl = document.querySelector(`input[name="invTaxCase"][value="${tc}"]`); if (rEl) rEl.checked = true;
-      if (f.pago_desglose) { $("invMixtoPOS").value = f.pago_desglose.POS || ""; $("invMixtoPayPal").value = f.pago_desglose.PayPal || ""; $("invMixtoCashApp").value = f.pago_desglose["Cash App"] || ""; $("invMixtoCash").value = f.pago_desglose.Cash || ""; }
-      if (Array.isArray(f.lines) && f.lines.length) { f.lines.forEach(l => agregarLineaFactura(l.desc, l.type, l.cond || "New", l.qty, l.unit)); loaded = true; }
-    } catch (_) {}
-  }
-  if (!loaded) {
-    agregarLineaFactura(o?.servicios || "Diagnostic & Repair Service", "labor", "N/A", 1, parseMoneyAmount(o?.precio_final));
-    if (parseMoneyAmount(o?.monto_extra) > 0) agregarLineaFactura(o.detalle_extra || o.categoria_extra || "Extra Service / Parts", "part", "New", 1, parseMoneyAmount(o.monto_extra));
-  }
-  toggleInvPagoMixtoBox();
-  $("invoiceModalBackdrop").classList.add("open");
+  let f = null; if (o?.factura_json) { try { f = JSON.parse(o.factura_json); } catch (_) {} }
+  cargarDatosEnModalFactura(f, o, null);
+}
+
+function editarFacturaExistente(facturaId) {
+  if (currentAdminRole !== "master") return;
+  const row = facturasAdmin.find(x => x.factura_id === facturaId); if (!row) return;
+  let f = null; if (row.factura_json) { try { f = JSON.parse(row.factura_json); } catch (_) {} }
+  const o = row.orden_id ? ordenesAdmin.find(x => x.id === row.orden_id) : null;
+  cargarDatosEnModalFactura(f || row, o, row.factura_id);
 }
 
 const abrirModalFacturaLibre = () => abrirModalFactura("");
@@ -798,11 +940,8 @@ function calcularDatosFacturaActual() {
     const type = r.querySelector(".inv-type").value, cond = r.querySelector(".inv-cond").value;
     return { desc: r.querySelector(".inv-desc").value.trim(), type, cond: type === "labor" ? "N/A" : cond, qty, unit, total: qty * unit };
   }).filter(l => l.desc || l.total > 0);
-  const shopFee = Math.max(0, parseFloat($("invShopFee")?.value) || 0);
-  const rawSum = lines.reduce((s, l) => s + l.total, 0) + shopFee;
-  const taxCase = document.querySelector('input[name="invTaxCase"]:checked')?.value || "parts_labor";
-  const taxMode = $("invTaxMode")?.value || "exclusive";
-  const applyTax = taxCase !== "labor_only";
+  const shopFee = Math.max(0, parseFloat($("invShopFee")?.value) || 0), rawSum = lines.reduce((s, l) => s + l.total, 0) + shopFee;
+  const taxCase = document.querySelector('input[name="invTaxCase"]:checked')?.value || "parts_labor", taxMode = $("invTaxMode")?.value || "exclusive", applyTax = taxCase !== "labor_only";
   let subtotal = rawSum, tax = 0, total = rawSum;
   if (applyTax) {
     if (taxMode === "inclusive") { subtotal = Number((rawSum / (1 + FL_TAX_RATE)).toFixed(2)); tax = Number((rawSum - subtotal).toFixed(2)); total = Number(rawSum.toFixed(2)); }
@@ -810,63 +949,48 @@ function calcularDatosFacturaActual() {
   } else { subtotal = Number(rawSum.toFixed(2)); total = subtotal; }
 
   const metodo_pago = $("invMetodoPago")?.value || "Cash";
-  const pago_desglose = metodo_pago === "Mixto" ? {
-    POS: parseMoneyAmount($("invMixtoPOS")?.value), PayPal: parseMoneyAmount($("invMixtoPayPal")?.value),
-    "Cash App": parseMoneyAmount($("invMixtoCashApp")?.value), Cash: parseMoneyAmount($("invMixtoCash")?.value)
-  } : null;
+  const pago_desglose = metodo_pago === "Mixto" ? { POS: parseMoneyAmount($("invMixtoPOS")?.value), PayPal: parseMoneyAmount($("invMixtoPayPal")?.value), "Cash App": parseMoneyAmount($("invMixtoCashApp")?.value), Cash: parseMoneyAmount($("invMixtoCash")?.value) } : null;
   const mvReg = ($("invMvReg")?.value || "").trim();
   if (mvReg) try { localStorage.setItem("akad_mv_reg", mvReg); } catch (_) {}
 
   return {
     factura_id: $("invNumberLabel").textContent.trim(), orden_id: invoiceOrderId || "", fecha: $("invFecha")?.value || formatIsoDate(new Date()),
     mvReg, cliente_nombre: $("invClienteNombre").value.trim(), cliente_telefono: $("invClienteTel").value.trim(), cliente_dir: ($("invClienteDir")?.value || "").trim(),
-    vehiculo: $("invVehiculo").value.trim(), placa: $("invPlaca").value.trim().toUpperCase(),
-    millaje: $("invMillaje").value.trim(), vin: $("invVin").value.trim().toUpperCase(),
-    shopFee, taxCase, taxMode, applyTax, lines, subtotal, tax, total, metodo_pago, pago_desglose,
-    garantia: ($("invGarantia")?.value || "").trim(), notas: ($("invNotas")?.value || "").trim(),
-    costo_repuestos: parseFloat($("invCostoInterno")?.value) || 0
+    vehiculo: $("invVehiculo").value.trim(), placa: $("invPlaca").value.trim().toUpperCase(), millaje: $("invMillaje").value.trim(), vin: $("invVin").value.trim().toUpperCase(),
+    shopFee, taxCase, taxMode, applyTax, lines, subtotal, tax, total, metodo_pago, pago_desglose, estatus: "PAGADA",
+    garantia: ($("invGarantia")?.value || "").trim(), notas: ($("invNotas")?.value || "").trim(), costo_repuestos: parseFloat($("invCostoInterno")?.value) || 0
   };
 }
 
 function buildInvoiceInnerHtml(d) {
   const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
-  const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : "";
-  const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div style="font-size:20px;font-weight:900;color:#F26522;">AKAD</div>`;
-  const rowsHtml = d.lines.length ? d.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Service")}</b> <span style="color:#5E5954;font-size:10px;">(${l.type === "part" ? `Part · ${esc(l.cond)}` : "Labor"})</span></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#5E5954;">Agrega ítems para ver el desglose</td></tr>`;
-  const payText = d.metodo_pago === "Mixto" && d.pago_desglose
-    ? "MIXTO (" + (Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" · ") || "Por detallar") + ")"
-    : d.metodo_pago.toUpperCase();
-  const taxNote = !d.applyTax ? "0% — Labor Only Exempt (FL § 212)" : `6.5% FL Sales Tax${d.taxMode === "inclusive" ? " (Included)" : ""}`;
+  const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : `<div class="akad-inv-wm-txt">AKAD MOBILE MECHANICS</div>`;
+  const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`;
+  const isVoid = d.estatus === "ANULADA";
+  const statusPill = isVoid ? `<span class="akad-inv-status-void">✕ VOID / ANULADA</span>` : `<span class="akad-inv-status-paid">✓ PAID / PAGADO</span>`;
+  const rowsHtml = d.lines.length ? d.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Service").toUpperCase()}</b> <span style="color:#64748B;font-size:10px;">(${l.type === "part" ? `Parts · ${esc(l.cond)}` : "Labor"})</span></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#64748B;">Agrega ítems para ver el desglose</td></tr>`;
+  const payText = d.metodo_pago === "Mixto" && d.pago_desglose ? "MIXTO (" + (Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" · ") || "Por detallar") + ")" : d.metodo_pago.toUpperCase();
+  const taxNote = !d.applyTax ? "0% — Labor Only Exempt (FL):" : `6.5% FL Sales Tax${d.taxMode === "inclusive" ? " (Included)" : ""}:`;
 
   return `${wmHtml}<div class="akad-inv-content">
     <div class="akad-inv-head">
-      <div style="display:flex;align-items:center;gap:10px;">${brandLogo}<div><div style="font-size:15px;font-weight:900;color:#FFB996;">AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</div><div style="font-size:10.5px;color:#E5DDD5;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel/WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div></div></div>
-      <div style="text-align:right;font-size:10.5px;line-height:1.45;"><b>FL Sales Tax #:</b> 58-8020199366-3<br>${d.mvReg ? `<b>FL MV Reg #:</b> ${esc(d.mvReg)}<br>` : ""}<span class="akad-inv-paid-stamp" style="margin-top:4px;background:rgba(22,163,74,.18);color:#86EFAC;border-color:#86EFAC;">PAID / PAGADO</span></div>
+      <div style="display:flex;align-items:center;gap:12px;">${brandLogo}<div><div style="font-size:18px;font-weight:900;letter-spacing:.3px;">AKAD MOBILE MECHANICS</div><div style="font-size:11px;color:#CBD5E1;">Car Repair &amp; Maintenance LLC · Reliable Mobile &amp; Shop Mechanics</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:4px;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div></div></div>
+      <div style="text-align:right;font-size:11px;"><div><b>FL Sales Tax #:</b> 58-8020199366-3</div>${d.mvReg ? `<div><b>FL MV Reg #:</b> ${esc(d.mvReg)}</div>` : ""}${statusPill}</div>
     </div>
-    <table class="akad-inv-table">
-      <tr><td colspan="2" style="text-align:center;font-size:13px;font-weight:900;">REPAIR INVOICE / FACTURA DE SERVICIO</td><td class="akad-inv-num" style="width:155px;">${esc(d.factura_id)}</td></tr>
-      <tr><td><b>CLIENTE / BILL TO:</b> ${esc(d.cliente_nombre || "—")}</td><td><b>TEL:</b> ${esc(d.cliente_telefono || "—")}</td><td><b>FECHA:</b> ${esc(d.fecha)}</td></tr>
-      ${d.cliente_dir ? `<tr><td colspan="3"><b>DIRECCIÓN:</b> ${esc(d.cliente_dir)}</td></tr>` : ""}
-      <tr><td><b>VEHÍCULO:</b> ${esc(d.vehiculo || "—")}</td><td><b>PLACA:</b> ${esc(d.placa || "—")} · <b>ODÓMETRO:</b> ${esc(d.millaje || "—")}</td><td><b>VIN:</b> ${esc(d.vin || "—")}</td></tr>
-      <tr><td colspan="3"><b>MÉTODO DE PAGO:</b> ${esc(payText)}</td></tr>
-    </table>
-    <table class="akad-inv-table">
-      <thead><tr><th style="width:52px;">QTY</th><th>DESCRIPCIÓN / TIPO / CONDICIÓN</th><th style="width:82px;">UNIT</th><th style="width:90px;">TOTAL</th></tr></thead>
-      <tbody>${rowsHtml}${d.shopFee > 0 ? `<tr><td style="text-align:center;">1</td><td>Shop Supplies / Waste Disposal Fee</td><td style="text-align:right;">${formatUsd(d.shopFee)}</td><td style="text-align:right;"><b>${formatUsd(d.shopFee)}</b></td></tr>` : ""}</tbody>
-      <tfoot>
-        <tr><td colspan="3" style="text-align:right;"><b>SUBTOTAL:</b></td><td style="text-align:right;"><b>${formatUsd(d.subtotal)}</b></td></tr>
-        <tr><td colspan="3" style="text-align:right;"><b>${esc(taxNote)}:</b></td><td style="text-align:right;"><b>${formatUsd(d.tax)}</b></td></tr>
-        <tr style="background:rgba(242,101,34,.14);"><td colspan="3" style="text-align:right;font-size:13px;"><b>TOTAL PAID (USD):</b></td><td style="text-align:right;font-size:13px;"><b>${formatUsd(d.total)}</b></td></tr>
-      </tfoot>
-    </table>
-    <div class="akad-inv-box"><b>SON / AMOUNT IN WORDS:</b> ${esc(numeroALetrasUsd(d.total))}</div>
-    ${d.garantia ? `<div class="akad-inv-box"><b>GARANTÍA / WARRANTY:</b> ${esc(d.garantia)}</div>` : ""}
-    ${d.notas ? `<div class="akad-inv-box"><b>NOTAS:</b> ${esc(d.notas)}</div>` : ""}
-    <div style="display:flex;justify-content:space-between;gap:24px;margin-top:26px;font-size:10.5px;text-align:center;">
-      <div style="flex:1;border-top:1px solid #2A2624;padding-top:4px;"><b>AKAD Mobile Mechanics</b><br>Authorized Signature</div>
-      <div style="flex:1;border-top:1px solid #2A2624;padding-top:4px;"><b>${esc(d.cliente_nombre || "Customer")}</b><br>Customer Signature / Received</div>
+    <div class="akad-inv-body">
+      <div class="akad-inv-banner"><span>REPAIR INVOICE / FACTURA DE SERVICIO</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span>FACTURA / INVOICE #: <span class="akad-inv-pill">${esc(d.factura_id)}</span></span>${d.orden_id ? `<span>ORDEN / ORDER #: <span class="akad-inv-pill">${esc(d.orden_id)}</span></span>` : ""}</div></div>
+      <div class="akad-inv-info-grid">
+        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>CLIENTE / BILL TO:</b> ${esc(d.cliente_nombre || "—")}</div><div class="akad-inv-info-row"><b>TEL:</b> ${esc(d.cliente_telefono || "—")}</div><div class="akad-inv-info-row"><b>MÉTODO DE PAGO:</b> ${esc(payText)}</div>${d.cliente_dir ? `<div class="akad-inv-info-row"><b>DIRECCIÓN:</b> ${esc(d.cliente_dir)}</div>` : ""}</div>
+        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>FECHA / DATE:</b> ${esc(d.fecha)}</div><div class="akad-inv-info-row"><b>VEHÍCULO / VEHICLE:</b> ${esc(d.vehiculo || "—")}</div><div class="akad-inv-info-row"><b>PLACA / LICENSE PLATE:</b> ${esc(d.placa || "—")}</div><div class="akad-inv-info-row"><b>ODÓMETRO / ODOMETER:</b> ${esc(d.millaje || "—")}</div><div class="akad-inv-info-row"><b>VIN:</b> ${esc(d.vin || "—")}</div></div>
+      </div>
+      <div class="akad-inv-table-wrap"><table class="akad-inv-table"><thead><tr><th style="width:62px;text-align:center;">CANT / QTY</th><th>DESCRIPCIÓN / TIPO / CONDICIÓN (SERVICIOS Y REPUESTOS)</th><th style="width:98px;text-align:right;">PRECIO UNIT. / UNIT</th><th style="width:92px;text-align:right;">TOTAL</th></tr></thead><tbody>${rowsHtml}${d.shopFee > 0 ? `<tr><td style="text-align:center;">1</td><td><b>SHOP SUPPLIES / WASTE DISPOSAL FEE</b></td><td style="text-align:right;">${formatUsd(d.shopFee)}</td><td style="text-align:right;"><b>${formatUsd(d.shopFee)}</b></td></tr>` : ""}</tbody></table></div>
+      <div class="akad-inv-totals-wrap"><table class="akad-inv-totals-tbl"><tr><td style="text-align:right;font-weight:700;">SUBTOTAL:</td><td style="text-align:right;font-weight:800;width:94px;">${formatUsd(d.subtotal)}</td></tr><tr><td style="text-align:right;font-weight:700;">${esc(taxNote)}</td><td style="text-align:right;font-weight:800;">${formatUsd(d.tax)}</td></tr><tr class="akad-inv-totals-grand"><td style="text-align:right;">${isVoid ? "FACTURA ANULADA / VOID:" : "TOTAL PAGADO / TOTAL PAID (USD):"}</td><td style="text-align:right;">${formatUsd(d.total)}</td></tr></table></div>
+      <div class="akad-inv-box"><b>SON / AMOUNT IN WORDS:</b> ${esc(numeroALetrasUsd(d.total))}</div>
+      ${d.garantia ? `<div class="akad-inv-box akad-inv-warranty"><span class="akad-inv-w-icon">🔧</span><div><b>GARANTÍA / WARRANTY:</b><br>${esc(d.garantia)}</div></div>` : ""}
+      ${d.notas ? `<div class="akad-inv-box"><b>OBSERVACIONES:</b> ${esc(d.notas)}</div>` : ""}
+      <div class="akad-inv-sigs"><div class="akad-inv-sig-line"><b>AKAD Mobile Mechanics</b><br><span style="color:#64748B;">Firma Autorizada / Authorized Signature</span></div><div class="akad-inv-sig-line"><b>${esc(d.cliente_nombre || "Cliente / Customer")}</b><br><span style="color:#64748B;">Recibe Cliente / Customer Signature / Received</span></div></div>
+      <div style="text-align:center;font-size:9.5px;color:#64748B;margin-top:14px;">Keep this slip for reference · Florida Motor Vehicle Repair Act (F.S. § 559.911)</div>
     </div>
-    <div style="text-align:center;font-size:9.5px;color:#5E5954;margin-top:12px;">Keep this slip for reference · Florida Motor Vehicle Repair Act (F.S. § 559.911)</div>
   </div>`;
 }
 
@@ -874,18 +998,15 @@ function recalcularTotalesFactura() {
   const d = calcularDatosFacturaActual();
   if ($("invPreviewSheet")) $("invPreviewSheet").innerHTML = buildInvoiceInnerHtml(d);
   const ganancia = d.subtotal - d.costo_repuestos;
-  if ($("invProfitBox")) {
-    $("invProfitBox").innerHTML = `<span>Subtotal: ${formatUsd(d.subtotal)} · Costo Rep: ${formatUsd(d.costo_repuestos)}</span><span style="color:${ganancia >= 0 ? "#065F46" : "#B91C1C"};">Ganancia Neta Est.: ${formatUsd(ganancia)}</span>`;
-  }
+  if ($("invProfitBox")) $("invProfitBox").innerHTML = `<span>Subtotal: ${formatUsd(d.subtotal)} · Costo Rep: ${formatUsd(d.costo_repuestos)}</span><span style="color:${ganancia >= 0 ? "#065F46" : "#B91C1C"};">Ganancia Neta Est.: ${formatUsd(ganancia)}</span>`;
   if (d.metodo_pago === "Mixto" && d.pago_desglose && $("invMixtoSumaInfo")) {
-    const sum = Object.values(d.pago_desglose).reduce((a, b) => a + b, 0);
-    const diff = Number((d.total - sum).toFixed(2));
+    const sum = Object.values(d.pago_desglose).reduce((a, b) => a + b, 0), diff = Number((d.total - sum).toFixed(2));
     $("invMixtoSumaInfo").textContent = `Suma desglose: ${formatUsd(sum)} / Total factura: ${formatUsd(d.total)}` + (Math.abs(diff) > 0.01 ? ` (Diferencia: ${formatUsd(diff)})` : " ✅ Cuadra exacto");
   }
 }
 
 function buildInvoicePrintHtml(d) {
-  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(d.factura_id)}</title><style>@page{size:letter portrait;margin:10mm;}body{font-family:Arial,sans-serif;color:#141417;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_INVOICE_CSS}.akad-inv-sheet{border:none;box-shadow:none;padding:0;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildInvoiceInnerHtml(d)}</div></body></html>`;
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(d.factura_id)}</title><style>@page{size:letter portrait;margin:8mm;}body{font-family:Arial,sans-serif;color:#1E293B;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_EXTRA_CSS}.akad-inv-sheet{border:none;box-shadow:none;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildInvoiceInnerHtml(d)}</div></body></html>`;
 }
 
 function enviarFacturaWhatsApp() {
@@ -899,11 +1020,9 @@ async function guardarFacturaEnOrden() {
   const d = calcularDatosFacturaActual();
   await runAdminAction({
     btnId: "btnGuardarFacturaOrden", toastMsg: `Factura ${d.factura_id} guardada en Google Drive.`, errFallback: "Error al guardar factura.",
-    payload: { action: "saveFacturaDrive", factura_id: d.factura_id, orden_id: d.orden_id, fecha: d.fecha, cliente_nombre: d.cliente_nombre, cliente_telefono: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, subtotal: d.subtotal, tax: d.tax, total: d.total, costo_repuestos: d.costo_repuestos, factura_json: JSON.stringify(d), html_factura: buildInvoicePrintHtml(d) },
+    payload: { action: "saveFacturaDrive", factura_id: d.factura_id, orden_id: d.orden_id, fecha: d.fecha, cliente_nombre: d.cliente_nombre, cliente_telefono: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, subtotal: d.subtotal, tax: d.tax, total: d.total, costo_repuestos: d.costo_repuestos, estatus: "PAGADA", factura_json: JSON.stringify(d), html_factura: buildInvoicePrintHtml(d) },
     onOk: async () => {
-      if (d.orden_id) {
-        try { await postApi({ action: "updateTurno", pin: currentAdminPin, id: d.orden_id, metodo_pago: d.metodo_pago, pago_desglose_json: d.pago_desglose ? JSON.stringify(d.pago_desglose) : "" }, { allowGetFallback: false }); } catch (_) {}
-      }
+      if (d.orden_id) { try { await postApi({ action: "updateTurno", pin: currentAdminPin, id: d.orden_id, metodo_pago: d.metodo_pago, pago_desglose_json: d.pago_desglose ? JSON.stringify(d.pago_desglose) : "" }, { allowGetFallback: false }); } catch (_) {} }
       cerrarModalFactura(); await cargarPanelTaller();
     }
   });
@@ -919,10 +1038,222 @@ function renderTablaFacturasAdmin() {
   const body = $("adminFacturasBody"); if (!body) return;
   const q = ($("filtroFacturasTexto")?.value || "").trim().toLowerCase(), fDate = ($("filtroFacturasFecha")?.value || "").trim();
   const rows = facturasAdmin.filter(f => (!fDate || f.fecha === fDate) && (!q || `${f.factura_id} ${f.orden_id} ${f.cliente_nombre} ${f.placa}`.toLowerCase().includes(q)));
-  body.innerHTML = rows.length ? rows.map(f => `<tr><td><b>${esc(f.factura_id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(f.fecha)} ${f.orden_id ? `· ${esc(f.orden_id)}` : ""}</div></td><td><b>${esc(f.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(f.vehiculo)} ${esc(f.placa)}</div></td><td>${formatUsd(f.subtotal)}<div style="font-size:11px;color:var(--muted);">Tax: ${formatUsd(f.tax)}</div></td><td><b>${formatUsd(f.total)}</b></td><td>${f.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(f.drive_url)}" target="_blank" rel="noopener noreferrer">📄 Ver PDF</a>` : "—"}</td></tr>`).join("") : emptyRow(5, "No hay facturas registradas.");
+  body.innerHTML = rows.length ? rows.map(f => {
+    const anulada = String(f.estatus || "").toUpperCase() === "ANULADA";
+    const badge = anulada ? `<span class="badge st-en-reparacion" style="margin-left:4px;">ANULADA</span>` : `<span class="badge st-completada" style="margin-left:4px;">PAGADA</span>`;
+    return `<tr style="${anulada ? "opacity:.65;" : ""}"><td><b>${esc(f.factura_id)}</b>${badge}<div style="font-size:11.5px;color:var(--muted);">${esc(f.fecha)} ${f.orden_id ? `· ${esc(f.orden_id)}` : ""}</div></td><td><b>${esc(f.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(f.vehiculo)} ${esc(f.placa)}</div></td><td>${formatUsd(f.subtotal)}<div style="font-size:11px;color:var(--muted);">Tax: ${formatUsd(f.tax)}</div></td><td><b>${formatUsd(f.total)}</b></td><td><div class="action-btns"><button type="button" class="btn btn-soft btn-sm" onclick="editarFacturaExistente('${esc(f.factura_id)}')">✏️ Editar</button>${f.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(f.drive_url)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}${!anulada ? `<button type="button" class="btn btn-danger btn-sm" onclick="anularFacturaAdmin('${esc(f.factura_id)}')">Anular</button>` : ""}</div></td></tr>`;
+  }).join("") : emptyRow(5, "No hay facturas registradas.");
 }
 
-// ==================== LOTES / INVENTARIO ====================
+async function anularFacturaAdmin(facturaId) {
+  if (!(await openConfirmModal("Anular factura", `¿Seguro que deseas ANULAR la factura ${facturaId}? Quedará marcada como ANULADA y se descontará del Balance.`, "Sí, anular"))) return;
+  await runAdminAction({ allowGet: true, payload: { action: "anularFactura", factura_id: facturaId }, toastMsg: `Factura ${facturaId} anulada.`, errFallback: "Error al anular factura.", onOk: cargarPanelTaller });
+}
+
+// ==================== INSPECCIÓN DIGITAL (DVI) ====================
+function poblarPresetsDvi() {
+  const sel = $("dviPresetSelect"); if (!sel) return;
+  sel.innerHTML = `<option value="">— Seleccionar punto universal —</option>` + DVI_PRESETS.map((p, i) => `<option value="${i}">[${esc(p.sys)}] ${esc(p.es)}</option>`).join("");
+}
+
+function abrirModalDvi(dviObj, orderObj) {
+  poblarPresetsDvi();
+  dviActiveOrderId = dviObj?.orden_id || orderObj?.id || "";
+  dviActiveDriveUrl = dviObj?.drive_url || "";
+  $("dviIdLabel").textContent = dviObj?.dvi_id || (orderObj ? `DVI-${orderObj.id}` : `DVI-${Date.now().toString().slice(-6)}`);
+  $("dviFecha").value = dviObj?.fecha || formatIsoDate(new Date());
+  $("dviIdioma").value = dviObj?.idioma || "es";
+  $("dviTecnico").value = dviObj?.tecnico || localStorage.getItem("akad_last_tech") || "AKAD Tech";
+  $("dviClienteNombre").value = dviObj?.cliente_nombre || orderObj?.cliente_nombre || "";
+  $("dviClienteTel").value = dviObj?.cliente_telefono || orderObj?.cliente_telefono || "";
+  $("dviVehiculo").value = dviObj?.vehiculo || orderObj?.modelo || "";
+  $("dviPlaca").value = dviObj?.placa || orderObj?.placa || "";
+  $("dviMillaje").value = dviObj?.millaje || "";
+  $("dviObdCodes").value = dviObj?.obd_codes || "";
+  $("dviRecomendacion").value = dviObj?.recomendacion || "";
+  dviItemsState = Array.isArray(dviObj?.items) && dviObj.items.length ? JSON.parse(JSON.stringify(dviObj.items)) : [
+    { sys: "Frenos / Brakes", title: "Pastillas de freno delanteras", status: "ok", note: "", photos: [] },
+    { sys: "Motor / Engine", title: "Aceite de motor y fugas", status: "ok", note: "", photos: [] }
+  ];
+  renderDviItemsEditor(); renderDviPreview();
+  $("dviModalBackdrop").classList.add("open");
+}
+
+function abrirModalDviDesdeOrden(orderId) {
+  const o = ordenesAdmin.find(x => x.id === orderId);
+  const existing = dvisAdmin.find(x => x.orden_id === orderId);
+  let parsed = null; if (existing?.dvi_json) { try { parsed = JSON.parse(existing.dvi_json); } catch (_) {} }
+  abrirModalDvi(parsed || existing, o);
+}
+
+function editarDviExistente(dviId) {
+  const row = dvisAdmin.find(x => x.dvi_id === dviId); if (!row) return;
+  let parsed = null; if (row.dvi_json) { try { parsed = JSON.parse(row.dvi_json); } catch (_) {} }
+  abrirModalDvi(parsed || row, null);
+}
+
+const cerrarModalDvi = () => $("dviModalBackdrop")?.classList.remove("open");
+
+function agregarPuntoDviDesdePreset() {
+  const idx = $("dviPresetSelect")?.value; if (idx === "") return;
+  const p = DVI_PRESETS[Number(idx)]; if (!p) return;
+  const isEn = $("dviIdioma")?.value === "en";
+  agregarPuntoDvi(p.sys, isEn ? p.en : p.es, "ok", "", []);
+  $("dviPresetSelect").value = "";
+}
+
+function agregarPuntoDvi(sys, title, status, note, photos) {
+  dviItemsState.push({ sys: sys || "General", title: title || "", status: status || "ok", note: note || "", photos: photos || [] });
+  renderDviItemsEditor(); renderDviPreview();
+}
+
+function eliminarPuntoDvi(idx) { dviItemsState.splice(idx, 1); renderDviItemsEditor(); renderDviPreview(); }
+
+async function subirFotosPuntoDvi(idx, input) {
+  const files = Array.from(input?.files || []); if (!files.length) return;
+  for (const f of files) {
+    try { const dataUrl = await comprimirImagenFile(f, 1080, 0.8); dviItemsState[idx].photos.push(dataUrl); } catch (_) {}
+  }
+  input.value = ""; renderDviItemsEditor(); renderDviPreview();
+}
+
+function quitarFotoPuntoDvi(idx, pIdx) { dviItemsState[idx].photos.splice(pIdx, 1); renderDviItemsEditor(); renderDviPreview(); }
+
+function renderDviItemsEditor() {
+  const box = $("dviItemsEditor"); if (!box) return;
+  box.innerHTML = dviItemsState.map((it, idx) => `
+    <div class="dvi-ed-item">
+      <div style="display:grid;grid-template-columns:1.2fr 1.5fr 1fr auto;gap:5px;margin-bottom:6px;">
+        <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;" placeholder="Sistema" value="${esc(it.sys)}" oninput="dviItemsState[${idx}].sys=this.value;renderDviPreview()" />
+        <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;" placeholder="Punto revisado" value="${esc(it.title)}" oninput="dviItemsState[${idx}].title=this.value;renderDviPreview()" />
+        <select class="admin-inline-input" style="padding:5px 7px;font-size:12px;" onchange="dviItemsState[${idx}].status=this.value;renderDviPreview()">
+          <option value="ok" ${it.status === "ok" ? "selected" : ""}>🟢 Buen estado</option>
+          <option value="warn" ${it.status === "warn" ? "selected" : ""}>🟡 Atención futura</option>
+          <option value="urgent" ${it.status === "urgent" ? "selected" : ""}>🔴 Urgente</option>
+        </select>
+        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarPuntoDvi(${idx})">✕</button>
+      </div>
+      <input class="admin-inline-input" style="padding:5px 7px;font-size:12px;margin-bottom:6px;" placeholder="Observación / hallazgo..." value="${esc(it.note)}" oninput="dviItemsState[${idx}].note=this.value;renderDviPreview()" />
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="file" accept="image/*" multiple style="font-size:11px;max-width:220px;" onchange="subirFotosPuntoDvi(${idx}, this)" />
+        <div class="dvi-photos-row">${(it.photos || []).map((ph, pIdx) => `<div style="position:relative;"><img class="dvi-photo-thumb" src="${esc(imgUrl(ph, 240))}" /><button type="button" style="position:absolute;top:2px;right:2px;background:#DC2626;color:#FFF;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;cursor:pointer;" onclick="quitarFotoPuntoDvi(${idx},${pIdx})">✕</button></div>`).join("")}</div>
+      </div>
+    </div>`).join("");
+}
+
+function getDviDataActual() {
+  const tecnico = ($("dviTecnico")?.value || "").trim();
+  if (tecnico) try { localStorage.setItem("akad_last_tech", tecnico); } catch (_) {}
+  return {
+    dvi_id: $("dviIdLabel").textContent.trim(), orden_id: dviActiveOrderId, fecha: $("dviFecha").value || formatIsoDate(new Date()),
+    idioma: $("dviIdioma").value || "es", tecnico, cliente_nombre: $("dviClienteNombre").value.trim(),
+    cliente_telefono: $("dviClienteTel").value.trim(), vehiculo: $("dviVehiculo").value.trim(),
+    placa: $("dviPlaca").value.trim().toUpperCase(), millaje: $("dviMillaje").value.trim(),
+    obd_codes: $("dviObdCodes").value.trim(), recomendacion: $("dviRecomendacion").value.trim(),
+    drive_url: dviActiveDriveUrl, items: dviItemsState
+  };
+}
+
+function buildDviInnerHtml(d) {
+  const isEn = d.idioma === "en";
+  const L = isEn
+    ? { title: "DIGITAL VEHICLE INSPECTION REPORT", sub: "Multi-Point Inspection", date: "DATE", tech: "TECHNICIAN", client: "CUSTOMER", veh: "VEHICLE", plate: "PLATE", odo: "ODOMETER", ok: "Good Condition", warn: "Future Attention", urgent: "Immediate Attention", obd: "OBD-II SCANNER CODES", rec: "TECHNICIAN RECOMMENDATION & NOTES", pts: "Inspection Details" }
+    : { title: "REPORTE DE INSPECCIÓN DIGITAL (DVI)", sub: "Inspección Multipunto", date: "FECHA", tech: "TÉCNICO", client: "CLIENTE", veh: "VEHÍCULO", plate: "PLACA", odo: "ODÓMETRO", ok: "En buen estado", warn: "Atención futura", urgent: "Atención inmediata", obd: "CÓDIGOS DE ESCÁNER OBD-II", rec: "OBSERVACIÓN / RECOMENDACIÓN DEL TÉCNICO", pts: "Detalles de la Inspección" };
+  const cOk = d.items.filter(x => x.status === "ok").length, cWarn = d.items.filter(x => x.status === "warn").length, cUrg = d.items.filter(x => x.status === "urgent").length;
+  const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
+  const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : `<div class="akad-inv-wm-txt">AKAD MOBILE MECHANICS</div>`;
+  const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`;
+  const stLabel = s => s === "urgent" ? `🔴 ${L.urgent.toUpperCase()}` : (s === "warn" ? `🟡 ${L.warn.toUpperCase()}` : `🟢 ${L.ok.toUpperCase()}`);
+
+  const itemsHtml = d.items.map(it => `<div class="dvi-item-card ${esc(it.status)}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+      <div><b style="font-size:12px;">${esc(it.title || "Item")}</b> <span style="font-size:10.5px;color:#64748B;">· ${esc(it.sys)}</span></div>
+      <span style="font-size:10px;font-weight:900;">${stLabel(it.status)}</span>
+    </div>
+    ${it.note ? `<div style="font-size:11px;color:#334155;">${esc(it.note)}</div>` : ""}
+    ${(it.photos || []).length ? `<div class="dvi-photos-row">${it.photos.map(ph => `<img class="dvi-photo-thumb" src="${esc(imgUrl(ph, 480))}" />`).join("")}</div>` : ""}
+  </div>`).join("");
+
+  return `${wmHtml}<div class="akad-inv-content">
+    <div class="akad-inv-head">
+      <div style="display:flex;align-items:center;gap:12px;">${brandLogo}<div><div style="font-size:17px;font-weight:900;">AKAD MOBILE MECHANICS</div><div style="font-size:10.5px;color:#E2E8F0;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807 · +1 321-914-6552</div></div></div>
+      <div style="text-align:right;font-size:11px;"><span class="akad-inv-pill">${esc(d.dvi_id)}</span><div style="margin-top:4px;">${L.date}: <b>${esc(d.fecha)}</b></div><div>${L.tech}: <b>${esc(d.tecnico || "AKAD")}</b></div></div>
+    </div>
+    <div class="akad-inv-body">
+      <div class="akad-inv-banner"><span>${L.title}</span><span>${L.sub}</span></div>
+      <div class="akad-inv-info-grid">
+        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${L.client}:</b> ${esc(d.cliente_nombre || "—")}</div><div class="akad-inv-info-row"><b>TEL:</b> ${esc(d.cliente_telefono || "—")}</div></div>
+        <div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${L.veh}:</b> ${esc(d.vehiculo || "—")}</div><div class="akad-inv-info-row"><b>${L.plate}:</b> ${esc(d.placa || "—")} · <b>${L.odo}:</b> ${esc(d.millaje || "—")}</div></div>
+      </div>
+      <div class="dvi-summary-grid">
+        <div class="dvi-sum-card ok"><div style="font-size:18px;font-weight:900;">${cOk}</div><b>${L.ok}</b></div>
+        <div class="dvi-sum-card warn"><div style="font-size:18px;font-weight:900;">${cWarn}</div><b>${L.warn}</b></div>
+        <div class="dvi-sum-card urgent"><div style="font-size:18px;font-weight:900;">${cUrg}</div><b>${L.urgent}</b></div>
+      </div>
+      ${d.obd_codes ? `<div class="akad-inv-box"><b>${L.obd}:</b> ${esc(d.obd_codes)}</div>` : ""}
+      <div style="font-size:12px;font-weight:900;margin:8px 0 6px;">${L.pts} (${d.items.length})</div>
+      ${itemsHtml}
+      ${d.recomendacion ? `<div class="akad-inv-box" style="margin-top:8px;"><b>${L.rec}:</b><br>${esc(d.recomendacion)}</div>` : ""}
+      <div style="text-align:center;font-size:9.5px;color:#64748B;margin-top:12px;">AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC · Orlando, FL</div>
+    </div>
+  </div>`;
+}
+
+function renderDviPreview() {
+  if ($("dviPreviewSheet")) $("dviPreviewSheet").innerHTML = buildDviInnerHtml(getDviDataActual());
+}
+
+function buildDviPrintHtml(d) {
+  return `<!DOCTYPE html><html lang="${d.idioma}"><head><meta charset="UTF-8"><title>${esc(d.dvi_id)}</title><style>@page{size:letter portrait;margin:8mm;}body{font-family:Arial,sans-serif;color:#1E293B;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_EXTRA_CSS}.akad-inv-sheet{border:none;box-shadow:none;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildDviInnerHtml(d)}</div></body></html>`;
+}
+
+function imprimirDviPDF() {
+  const w = window.open("", "_blank");
+  if (!w) return showToast("Habilita ventanas emergentes para imprimir.", "error");
+  w.document.write(buildDviPrintHtml(getDviDataActual())); w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+}
+
+function enviarDviWhatsApp() {
+  const d = getDviDataActual(), isEn = d.idioma === "en", tel10 = normalizarTel(d.cliente_telefono);
+  const cOk = d.items.filter(x => x.status === "ok").length, cWarn = d.items.filter(x => x.status === "warn").length, cUrg = d.items.filter(x => x.status === "urgent").length;
+  const lines = isEn
+    ? [`*DIGITAL INSPECTION REPORT ${d.dvi_id} — AKAD Mobile Mechanics*`, `Vehicle: ${d.vehiculo || "—"} (${d.placa || "—"})`, `🟢 Good: ${cOk} | 🟡 Future: ${cWarn} | 🔴 Urgent: ${cUrg}`, d.obd_codes ? `OBD-II Codes: ${d.obd_codes}` : null, d.recomendacion ? `Technician Note: ${d.recomendacion}` : null, d.drive_url ? `📄 View Full Report PDF: ${d.drive_url}` : null]
+    : [`*REPORTE DE INSPECCIÓN ${d.dvi_id} — AKAD Mobile Mechanics*`, `Vehículo: ${d.vehiculo || "—"} (${d.placa || "—"})`, `🟢 Buen estado: ${cOk} | 🟡 Futuro: ${cWarn} | 🔴 Urgente: ${cUrg}`, d.obd_codes ? `Códigos OBD-II: ${d.obd_codes}` : null, d.recomendacion ? `Recomendación: ${d.recomendacion}` : null, d.drive_url ? `📄 Ver Reporte PDF completo: ${d.drive_url}` : null];
+  window.open(`https://wa.me/${tel10.length === 10 ? "1" + tel10 : ""}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`, "_blank", "noopener,noreferrer");
+}
+
+async function guardarDviAdmin() {
+  const d = getDviDataActual();
+  await runAdminAction({
+    btnId: "btnGuardarDvi", toastMsg: `Inspección ${d.dvi_id} guardada en Google Drive.`, errFallback: "Error al guardar inspección.",
+    payload: { action: "saveDvi", dvi_json: JSON.stringify(d), html_dvi: buildDviPrintHtml(d) },
+    onOk: async r => { dviActiveDriveUrl = r.drive_url || ""; dvisAdmin = r.dvis || []; renderTablaDviAdmin(); cerrarModalDvi(); }
+  });
+}
+
+function renderTablaDviAdmin() {
+  const body = $("adminDviBody"); if (!body) return;
+  const q = ($("filtroDviTexto")?.value || "").trim().toLowerCase(), isMaster = currentAdminRole === "master";
+  const rows = dvisAdmin.filter(d => !q || `${d.dvi_id} ${d.orden_id} ${d.cliente_nombre} ${d.vehiculo} ${d.placa}`.toLowerCase().includes(q));
+  body.innerHTML = rows.length ? rows.map(d => `<tr>
+    <td><b>${esc(d.dvi_id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(d.fecha)} ${d.orden_id ? `· ${esc(d.orden_id)}` : ""}</div></td>
+    <td><b>${esc(d.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(d.vehiculo)} ${esc(d.placa)}</div></td>
+    <td>🟢 ${d.resumen_ok} · 🟡 ${d.resumen_warn} · 🔴 ${d.resumen_urgent}</td>
+    <td>${esc(d.tecnico || "AKAD")}<div style="font-size:11px;color:var(--muted);">${d.idioma === "en" ? "🇺🇸 EN" : "🇪🇸 ES"}</div></td>
+    <td><div class="action-btns">
+      <button type="button" class="btn btn-soft btn-sm" onclick="editarDviExistente('${esc(d.dvi_id)}')">✏️ Editar</button>
+      ${d.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(d.drive_url)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}
+      ${isMaster ? `<button type="button" class="btn btn-danger btn-sm" onclick="eliminarDviAdmin('${esc(d.dvi_id)}')">✕</button>` : ""}
+    </div></td>
+  </tr>`).join("") : emptyRow(5, "No hay inspecciones registradas.");
+}
+
+async function eliminarDviAdmin(dviId) {
+  if (!(await openConfirmModal("Eliminar inspección", `¿Eliminar el reporte ${dviId}?`, "Sí, eliminar"))) return;
+  await runAdminAction({ allowGet: true, payload: { action: "deleteDvi", dvi_id: dviId }, toastMsg: "Inspección eliminada.", onOk: r => { dvisAdmin = r.dvis || []; renderTablaDviAdmin(); } });
+}
+
+// ==================== LOTES, FINANZAS, FIDELIDAD, SERVICIOS Y CONFIG ====================
 async function guardarLoteInventarioAdmin(ev) {
   ev.preventDefault();
   await runAdminAction({
@@ -940,11 +1271,10 @@ async function eliminarLoteAdmin(id) {
 function renderTablaLotesAdmin() {
   const body = $("adminLotesBody"); if (!body) return;
   const q = ($("filtroLotesAdmin")?.value || "").trim().toLowerCase();
-  const rows = inventarioAdmin.filter(l => !q || `${l.producto} ${l.lote_ref} ${l.proveedor} ${l.fecha}`.toLowerCase().includes(q));
+  const rows = inventarioAdmin.filter(l => !q || `${l.producto} ${l.lote_ref} ${l.proveedor} ${l.notas} ${l.fecha}`.toLowerCase().includes(q));
   body.innerHTML = rows.length ? rows.map(l => `<tr><td><b>${esc(l.fecha)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(l.lote_ref || l.id)}</div></td><td><b>${esc(l.producto)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(l.proveedor || "—")} ${l.notas ? `· ${esc(l.notas)}` : ""}</div></td><td>${l.cantidad} u. · ${formatUsd(l.costo_unitario)}/u</td><td><b>${formatUsd(l.costo_total)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(l.metodo_pago)}</div></td><td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarLoteAdmin('${esc(l.id)}')">✕</button></td></tr>`).join("") : emptyRow(5, "No hay lotes registrados.");
 }
 
-// ==================== FINANZAS, GASTOS Y CRUCES ====================
 function seleccionarHoyFinanzas() { if ($("finFechaFiltro")) $("finFechaFiltro").value = formatIsoDate(new Date()); renderFinanzasPanel(); }
 
 function inFinPeriod(isoDate, period, refIso) {
@@ -1001,11 +1331,7 @@ async function renderFinanzasPanel() {
 
 async function guardarGastoAdmin(ev) {
   ev.preventDefault();
-  await runAdminAction({
-    btnId: "btnGuardarGasto", statusId: "gastoStatusMsg", toastMsg: "Gasto registrado.",
-    payload: { action: "saveGasto", fecha: $("gastoFecha").value, monto: $("gastoMonto").value, categoria: $("gastoCategoria").value, metodo_pago: $("gastoMetodo").value, concepto: $("gastoConcepto").value.trim() },
-    onOk: r => { $("formAdminGasto").reset(); $("gastoFecha").value = formatIsoDate(new Date()); gastosAdmin = r.gastos || []; renderFinanzasPanel(); }
-  });
+  await runAdminAction({ btnId: "btnGuardarGasto", statusId: "gastoStatusMsg", toastMsg: "Gasto registrado.", payload: { action: "saveGasto", fecha: $("gastoFecha").value, monto: $("gastoMonto").value, categoria: $("gastoCategoria").value, metodo_pago: $("gastoMetodo").value, concepto: $("gastoConcepto").value.trim() }, onOk: r => { $("formAdminGasto").reset(); $("gastoFecha").value = formatIsoDate(new Date()); gastosAdmin = r.gastos || []; renderFinanzasPanel(); } });
 }
 
 async function eliminarGastoAdmin(id) {
@@ -1015,11 +1341,7 @@ async function eliminarGastoAdmin(id) {
 
 async function guardarCruceAdmin(ev) {
   ev.preventDefault();
-  await runAdminAction({
-    btnId: "btnGuardarCruce", statusId: "cruceStatusMsg", toastMsg: "Cruce de caja registrado.",
-    payload: { action: "saveCruceCaja", fecha: $("cruceFecha").value, monto: $("cruceMonto").value, origen: $("cruceOrigen").value, destino: $("cruceDestino").value, nota: $("cruceNota").value.trim() },
-    onOk: r => { $("formAdminCruce").reset(); $("cruceFecha").value = formatIsoDate(new Date()); crucesAdmin = r.cruces || []; renderFinanzasPanel(); }
-  });
+  await runAdminAction({ btnId: "btnGuardarCruce", statusId: "cruceStatusMsg", toastMsg: "Cruce de caja registrado.", payload: { action: "saveCruceCaja", fecha: $("cruceFecha").value, monto: $("cruceMonto").value, origen: $("cruceOrigen").value, destino: $("cruceDestino").value, nota: $("cruceNota").value.trim() }, onOk: r => { $("formAdminCruce").reset(); $("cruceFecha").value = formatIsoDate(new Date()); crucesAdmin = r.cruces || []; renderFinanzasPanel(); } });
 }
 
 async function eliminarCruceAdmin(id) {
@@ -1027,7 +1349,6 @@ async function eliminarCruceAdmin(id) {
   await runAdminAction({ allowGet: true, payload: { action: "deleteCruceCaja", id }, onOk: r => { crucesAdmin = r.cruces || []; renderFinanzasPanel(); } });
 }
 
-// ==================== CLUB FIDELIDAD ACEITE ====================
 function renderTablaClientesAdmin() {
   const body = $("adminClientesBody"); if (!body) return;
   const q = ($("filtroClientesAdmin")?.value || "").trim().toLowerCase();
@@ -1042,11 +1363,7 @@ function renderTablaClientesAdmin() {
 
 async function guardarClienteAdmin(ev) {
   ev.preventDefault();
-  await runAdminAction({
-    btnId: "btnGuardarCliAdmin", statusId: "admCliStatusMsg", toastMsg: "Cliente guardado.",
-    payload: { action: "saveClienteFidelidad", id: $("admCliId").value.trim(), nombre: $("admCliNombre").value.trim(), telefono: $("admCliTel").value.trim(), vehiculo: $("admCliVehiculo").value.trim(), placa: $("admCliPlaca").value.trim().toUpperCase(), sellos_aceite: $("admCliSellos").value, en_fidelidad_aceite: $("admCliFidelidad").checked },
-    onOk: async () => { limpiarFormClienteAdmin(); await cargarPanelTaller(); }
-  });
+  await runAdminAction({ btnId: "btnGuardarCliAdmin", statusId: "admCliStatusMsg", toastMsg: "Cliente guardado.", payload: { action: "saveClienteFidelidad", id: $("admCliId").value.trim(), nombre: $("admCliNombre").value.trim(), telefono: $("admCliTel").value.trim(), vehiculo: $("admCliVehiculo").value.trim(), placa: $("admCliPlaca").value.trim().toUpperCase(), sellos_aceite: $("admCliSellos").value, en_fidelidad_aceite: $("admCliFidelidad").checked }, onOk: async () => { limpiarFormClienteAdmin(); await cargarPanelTaller(); } });
 }
 
 function editarClienteAdmin(id) {
@@ -1081,7 +1398,6 @@ async function borrarClienteAdmin(id) {
 
 const descargarTarjetaClienteAdmin = id => { const c = clientesAdmin.find(x => x.id === id); if (c) generarTarjetaFidelidadJPG(c); };
 
-// ==================== CONFIGURACIÓN Y SERVICIOS / FOTOS HD WEBP ====================
 async function guardarPinesAdmin() {
   const staff = ($("cfgPinStaff")?.value || "").trim(), master = ($("cfgPinMaster")?.value || "").trim();
   if (!staff && !master) return setStatus("pinConfigStatusMsg", "Escribe al menos un PIN nuevo.", true);
@@ -1100,9 +1416,7 @@ async function guardarCorreoAkad() {
 }
 
 function exportarCanvasOptimizado(canvas, quality = 0.84) {
-  for (const mime of ["image/webp", "image/jpeg"]) {
-    try { const dataUrl = canvas.toDataURL(mime, quality); if (dataUrl.startsWith("data:" + mime)) return dataUrl; } catch (_) {}
-  }
+  for (const mime of ["image/webp", "image/jpeg"]) { try { const dataUrl = canvas.toDataURL(mime, quality); if (dataUrl.startsWith("data:" + mime)) return dataUrl; } catch (_) {} }
   return canvas.toDataURL("image/jpeg", quality);
 }
 
@@ -1128,10 +1442,8 @@ function comprimirImagenFile(file, maxSide = 1200, quality = 0.84) {
 async function subirLogoAdmin(ev) {
   const file = ev.target?.files?.[0]; if (!file) return;
   setStatus("logoStatusMsg", "Optimizando y subiendo logo a Drive...");
-  try {
-    const dataUrl = await comprimirImagenFile(file, 480, 0.88);
-    await runAdminAction({ statusId: "logoStatusMsg", okMsg: "Logo actualizado en Drive.", payload: { action: "saveConfig", clave: "akad_logo", valor: dataUrl }, onOk: r => { akadLogoConfig = r.valor || dataUrl; applySavedLogo(akadLogoConfig); } });
-  } catch (err) { setStatus("logoStatusMsg", err.message || "Error", true); }
+  try { const dataUrl = await comprimirImagenFile(file, 480, 0.88); await runAdminAction({ statusId: "logoStatusMsg", okMsg: "Logo actualizado en Drive.", payload: { action: "saveConfig", clave: "akad_logo", valor: dataUrl }, onOk: r => { akadLogoConfig = r.valor || dataUrl; applySavedLogo(akadLogoConfig); } }); }
+  catch (err) { setStatus("logoStatusMsg", err.message || "Error", true); }
 }
 
 const resetearLogoAdmin = () => runAdminAction({ statusId: "logoStatusMsg", allowGet: true, okMsg: "Logo restaurado.", payload: { action: "saveConfig", clave: "akad_logo", valor: "" }, onOk: () => { akadLogoConfig = ""; applySavedLogo(""); } });
@@ -1139,10 +1451,8 @@ const resetearLogoAdmin = () => runAdminAction({ statusId: "logoStatusMsg", allo
 async function subirLoyaltyLogoAdmin(ev) {
   const file = ev.target?.files?.[0]; if (!file) return;
   setStatus("loyaltyLogoStatusMsg", "Subiendo logo a Drive...");
-  try {
-    const dataUrl = await comprimirImagenFile(file, 420, 0.88);
-    await runAdminAction({ statusId: "loyaltyLogoStatusMsg", okMsg: "Logo de fidelidad actualizado.", payload: { action: "saveConfig", clave: "akad_loyalty_logo", valor: dataUrl }, onOk: r => { akadLoyaltyLogoConfig = r.valor || dataUrl; preloadLoyaltyLogoIfNeeded(); applyTranslations(); } });
-  } catch (err) { setStatus("loyaltyLogoStatusMsg", err.message || "Error", true); }
+  try { const dataUrl = await comprimirImagenFile(file, 420, 0.88); await runAdminAction({ statusId: "loyaltyLogoStatusMsg", okMsg: "Logo de fidelidad actualizado.", payload: { action: "saveConfig", clave: "akad_loyalty_logo", valor: dataUrl }, onOk: r => { akadLoyaltyLogoConfig = r.valor || dataUrl; preloadLoyaltyLogoIfNeeded(); applyTranslations(); } }); }
+  catch (err) { setStatus("loyaltyLogoStatusMsg", err.message || "Error", true); }
 }
 
 const resetearLoyaltyLogoAdmin = () => runAdminAction({ statusId: "loyaltyLogoStatusMsg", allowGet: true, okMsg: "Logo restaurado.", payload: { action: "saveConfig", clave: "akad_loyalty_logo", valor: "" }, onOk: () => { akadLoyaltyLogoConfig = ""; preloadLoyaltyLogoIfNeeded(); applyTranslations(); } });
@@ -1173,12 +1483,8 @@ function initCropDrag() {
 async function subirFotoServicioAdmin(ev) {
   const file = ev.target?.files?.[0]; if (!file) return;
   setStatus("srvAdminStatusMsg", "Comprimiendo foto HD a WebP...");
-  try {
-    const dataUrl = await comprimirImagenFile(file, 1280, 0.84);
-    $("srvImageData").value = dataUrl; $("srvImageUrl").value = "";
-    actualizarVistaPreviaPortada(dataUrl, $("srvImagePos").value || "50% 50%");
-    setStatus("srvAdminStatusMsg", "Foto lista en WebP. Haz clic en Guardar Servicio para subirla a Drive.");
-  } catch (err) { setStatus("srvAdminStatusMsg", err.message || "Error al procesar foto.", true); }
+  try { const dataUrl = await comprimirImagenFile(file, 1280, 0.84); $("srvImageData").value = dataUrl; $("srvImageUrl").value = ""; actualizarVistaPreviaPortada(dataUrl, $("srvImagePos").value || "50% 50%"); setStatus("srvAdminStatusMsg", "Foto lista en WebP. Haz clic en Guardar Servicio."); }
+  catch (err) { setStatus("srvAdminStatusMsg", err.message || "Error al procesar foto.", true); }
 }
 
 function onSrvImageUrlChange() { const url = ($("srvImageUrl")?.value || "").trim(); if (url) { $("srvImageData").value = ""; actualizarVistaPreviaPortada(url, $("srvImagePos").value || "50% 50%"); } }
@@ -1212,7 +1518,7 @@ async function guardarServicioAdmin(ev) {
   ev.preventDefault();
   const priceRaw = ($("srvPrice").value || "").trim();
   await runAdminAction({
-    btnId: "btnGuardarServicio", statusId: "srvAdminStatusMsg", loadingMsg: "Guardando servicio y subiendo foto a Drive...", okMsg: "Servicio guardado y enlazado con Drive.", toastMsg: "Servicio guardado.", errFallback: "Error al guardar servicio.",
+    btnId: "btnGuardarServicio", statusId: "srvAdminStatusMsg", loadingMsg: "Guardando servicio...", okMsg: "Servicio guardado.", toastMsg: "Servicio guardado.", errFallback: "Error al guardar servicio.",
     payload: { action: "saveServicio", id: $("srvEditId").value.trim(), emoji: $("srvEmoji").value.trim() || "🔧", price: priceRaw, badgeType: priceRaw !== "" ? "price" : ($("srvEditId").value === "oil_loyalty" ? "loyalty" : "service"), mobileDelivery: $("srvMobileDelivery").checked, image: $("srvImageData").value || ($("srvImageUrl").value || "").trim(), imagePos: $("srvImagePos").value || "50% 50%", enTitle: $("srvEnTitle").value.trim(), esTitle: $("srvEsTitle").value.trim(), enDesc: $("srvEnDesc").value.trim(), esDesc: $("srvEsDesc").value.trim() },
     onOk: async () => { cancelarEdicionServicio(); await cargarPanelTaller(); await sincronizarBootstrapNube(true); }
   });
@@ -1223,48 +1529,38 @@ async function eliminarServicioAdmin(id) {
   await runAdminAction({ allowGet: true, payload: { action: "deleteServicio", id }, toastMsg: "Servicio eliminado.", onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); } });
 }
 
-function optimizarTodasLasFotosServicios() {
-  if (currentAdminRole === "master") showToast("Usa '📁 Sincronizar Fotos a Drive' para migrar y servir tus fotos en WebP desde Google Drive.", "success");
-}
-
 async function sincronizarCatalogoLocalANube() {
   if (currentAdminRole !== "master") return;
   const btn = $("btnSubirCatalogoPendiente"); btn.disabled = true;
-  setStatus("srvAdminStatusMsg", "Verificando servicios locales vs. base de datos en la nube...");
+  setStatus("srvAdminStatusMsg", "Verificando servicios locales vs. nube...");
   try {
     const cloudRes = await apiGet({ action: "bootstrap" });
-    if (!cloudRes?.ok) throw new Error(cloudRes?.error || "No se pudo consultar la base de datos.");
+    if (!cloudRes?.ok) throw new Error(cloudRes?.error || "Error");
     const cloudIds = new Set((cloudRes.services || []).map(s => String(s.id || "").trim())), localesMap = new Map();
     [...localCachedServicesSnapshot, ...servicesCatalog].forEach(s => { const id = String(s?.id || "").trim(); if (id) localesMap.set(id, s); });
     const pendientes = Array.from(localesMap.values()).filter(s => !cloudIds.has(String(s.id || "").trim()));
-    if (!pendientes.length) { setStatus("srvAdminStatusMsg", "Todo el catálogo de este dispositivo ya está guardado en la nube."); return showToast("Catálogo al día: todos los servicios ya están en la nube.", "success"); }
-    if (!(await openConfirmModal("Subir catálogo pendiente a la nube", `Se detectaron ${pendientes.length} servicio(s) en este dispositivo que no están guardados en Google Sheets (${pendientes.map(s => s.esTitle || s.enTitle || s.id).join(", ")}). ¿Subirlos ahora?`, "Sí, subir a la nube"))) return setStatus("srvAdminStatusMsg", "");
-    let subidos = 0, errores = 0;
-    for (let i = 0; i < pendientes.length; i++) {
-      const srv = pendientes[i];
-      setStatus("srvAdminStatusMsg", `Subiendo ${i + 1} de ${pendientes.length}: ${srv.esTitle || srv.enTitle || srv.id}...`);
-      try {
-        const r = await postApi({ action: "saveServicio", pin: getActiveAdminPin(), id: srv.id, emoji: srv.emoji || "🔧", price: typeof srv.price === "number" ? srv.price : "", badgeType: srv.badgeType || "service", mobileDelivery: Boolean(srv.mobileDelivery), image: srv.image || "", imagePos: srv.imagePos || "50% 50%", enTitle: srv.enTitle || srv.esTitle || "Service", esTitle: srv.esTitle || srv.enTitle || "Servicio", enDesc: srv.enDesc || srv.esDesc || "", esDesc: srv.esDesc || srv.enDesc || "" }, { allowGetFallback: false });
-        if (!r?.ok) throw new Error(r?.error || "Error al guardar");
-        subidos++;
-      } catch (_) { errores++; }
+    if (!pendientes.length) { setStatus("srvAdminStatusMsg", "Todo el catálogo ya está en la nube."); return showToast("Catálogo al día.", "success"); }
+    if (!(await openConfirmModal("Subir catálogo pendiente", `¿Subir ${pendientes.length} servicio(s) pendiente(s) a Google Sheets?`, "Sí, subir"))) return setStatus("srvAdminStatusMsg", "");
+    let subidos = 0;
+    for (const srv of pendientes) {
+      const r = await postApi({ action: "saveServicio", pin: getActiveAdminPin(), id: srv.id, emoji: srv.emoji || "🔧", price: typeof srv.price === "number" ? srv.price : "", badgeType: srv.badgeType || "service", mobileDelivery: Boolean(srv.mobileDelivery), image: srv.image || "", imagePos: srv.imagePos || "50% 50%", enTitle: srv.enTitle || srv.esTitle || "Service", esTitle: srv.esTitle || srv.enTitle || "Servicio", enDesc: srv.enDesc || srv.esDesc || "", esDesc: srv.esDesc || srv.enDesc || "" }, { allowGetFallback: false });
+      if (r?.ok) subidos++;
     }
     await cargarPanelTaller(); await sincronizarBootstrapNube(true);
-    const resumen = errores ? `Sincronización parcial: ${subidos} subido(s), ${errores} con error.` : `¡Listo! ${subidos} servicio(s) subidos a la nube.`;
-    setStatus("srvAdminStatusMsg", resumen, errores > 0 && subidos === 0); showToast(resumen, subidos > 0 ? "success" : "error");
-  } catch (err) { const msg = formatGasActionError(err, "Error al sincronizar el catálogo."); setStatus("srvAdminStatusMsg", msg, true); showToast(msg, "error"); }
+    setStatus("srvAdminStatusMsg", `¡Listo! ${subidos} servicio(s) subidos.`); showToast(`${subidos} servicio(s) subidos.`, "success");
+  } catch (err) { setStatus("srvAdminStatusMsg", formatGasActionError(err, "Error."), true); }
   finally { btn.disabled = false; }
 }
 
 async function sincronizarFotosADrive() {
   if (currentAdminRole !== "master") return;
-  if (!(await openConfirmModal("Sincronizar fotos a Google Drive", "Se creará (o revisará) la carpeta AKAD_Imagenes en Google Drive. Cada producto se guardará con su posición + ID (ej. 01_diag_shop.webp) para que ninguna foto quede cruzada. ¿Continuar?", "Sí, sincronizar a Drive"))) return;
+  if (!(await openConfirmModal("Sincronizar fotos a Google Drive", "Se revisará la carpeta AKAD_Imagenes en Google Drive para enlazar y ordenar tus fotos. ¿Continuar?", "Sí, sincronizar"))) return;
   await runAdminAction({
     btnId: "btnSyncFotosDrive", statusId: "srvAdminStatusMsg", allowGet: true,
-    loadingMsg: "Sincronizando imágenes con la carpeta AKAD_Imagenes en Google Drive...", errFallback: "Error al sincronizar fotos con Drive.",
+    loadingMsg: "Sincronizando imágenes con AKAD_Imagenes...", errFallback: "Error al sincronizar fotos.",
     payload: { action: "syncFotosDrive" },
-    okMsg: r => `¡Listo! Carpeta ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`,
-    toastMsg: r => `¡Listo! Carpeta ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`,
+    okMsg: r => `¡Listo! ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`,
+    toastMsg: r => `Fotos sincronizadas (${r.subidas} nuevas).`,
     onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); }
   });
 }
