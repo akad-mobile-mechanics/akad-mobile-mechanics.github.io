@@ -1,5 +1,30 @@
 window.__AKAD_ADMIN_READY__ = true;
 
+const ADMIN_INVOICE_CSS = `
+.modal-card-invoice{max-width:1160px;width:100%}
+.akad-inv-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}
+.akad-inv-tax-box{background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:12px;padding:11px 13px;margin-bottom:12px}
+.akad-inv-tax-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.akad-inv-radio{display:inline-flex;align-items:center;gap:6px;background:#FFF;border:1.5px solid #E4DDD4;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.akad-inv-radio input{width:auto;cursor:pointer}
+.akad-inv-line-row{display:grid;grid-template-columns:1.7fr .95fr .95fr .55fr .75fr auto;gap:5px;align-items:center;margin-bottom:6px}
+.akad-inv-line-row input,.akad-inv-line-row select{padding:6px 8px;border-radius:8px;border:1px solid var(--border);font-size:12px;background:#FFF;width:100%}
+.akad-inv-profit-box{background:#ECFDF5;border:1.5px solid #6EE7B7;color:#065F46;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.akad-inv-sheet{position:relative;background:#FFF;color:#141417;width:100%;max-width:215.9mm;min-height:252mm;margin:0 auto;padding:9mm 11mm;border:1px solid #D6CFC7;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.akad-inv-wm{position:absolute;top:52%;left:50%;width:64%;max-width:420px;transform:translate(-50%,-48%);opacity:.09;pointer-events:none;z-index:0;object-fit:contain}
+.akad-inv-content{position:relative;z-index:1;font-family:Arial,sans-serif}
+.akad-inv-head{background:#141417;color:#FFF;border-top:4px solid #F26522;padding:12px 14px;border-radius:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.akad-inv-logo{height:54px;width:auto;max-width:150px;object-fit:contain;display:block;border-radius:6px}
+.akad-inv-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;background:transparent}
+.akad-inv-table th,.akad-inv-table td{border:1px solid #2A2624;padding:5px 7px;background:rgba(255,255,255,.86);vertical-align:middle}
+.akad-inv-table th{background:rgba(244,240,234,.95);font-weight:800;text-align:center;color:#141417}
+.akad-inv-num{color:#C84D12;font-family:"Courier New",monospace;font-weight:900;font-size:13.5px;text-align:center}
+.akad-inv-box{border:1px solid #2A2624;padding:7px 9px;font-size:10.5px;line-height:1.4;margin-bottom:7px;background:rgba(255,255,255,.88)}
+.akad-inv-paid-stamp{display:inline-block;border:2px solid #16A34A;color:#15803D;font-weight:900;font-size:11px;padding:2px 8px;border-radius:6px;letter-spacing:.6px}
+@media(max-width:960px){.akad-inv-layout{grid-template-columns:1fr}.akad-inv-sheet{min-height:auto;padding:14px}}
+@media(max-width:640px){.akad-inv-line-row{grid-template-columns:1fr 1fr}}
+`;
+
 const ADMIN_PANEL_HTML = `
 <section id="tabTaller" class="panel">
   <div class="card-light">
@@ -320,35 +345,88 @@ const ADMIN_PANEL_HTML = `
 
 const INVOICE_MODAL_HTML = `
 <div class="modal-backdrop" id="invoiceModalBackdrop" onclick="if(event.target===this)cerrarModalFactura()">
-  <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
+  <div class="modal-card modal-card-invoice" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
     <div class="modal-content">
-      <div class="modal-header"><div class="modal-title" id="invModalTitle">🧾 Factura / Invoice — Florida</div><button type="button" class="modal-close" onclick="cerrarModalFactura()" aria-label="Close">✕</button></div>
-      <div class="inv-legal-head">
-        <div><h3>AKAD Mobile Mechanics Car LLC</h3><small>AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</small><small>549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219 · +1 321-914-6552</small></div>
-        <div style="text-align:right;"><small><b>FL Sales &amp; Use Tax Cert #:</b> 58-8020199366-3</small><small><b>FL Solid Waste Cert #:</b> 58-8020199366-3</small><small><b>Invoice #:</b> <span id="invNumberLabel">INV-0000</span></small></div>
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="invModalTitle">🧾 Factura / Invoice — Florida (§ 559.911)</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Invoice #: <b id="invNumberLabel">INV-0000</b> · Hoja Carta con marca de agua y respaldo PDF en Drive</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-wa-mini" style="margin-top:0;padding:7px 11px;font-size:12px;" onclick="enviarFacturaWhatsApp()">💬 WhatsApp</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="imprimirFacturaPDF()">🖨️ Imprimir / PDF</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnGuardarFacturaOrden" onclick="guardarFacturaEnOrden()">☁️ Guardar en Drive</button>
+          <button type="button" class="modal-close" onclick="cerrarModalFactura()" aria-label="Close">✕</button>
+        </div>
       </div>
-      <div class="grid-2">
-        <div class="field" style="margin-bottom:8px;"><label for="invClienteNombre">Cliente</label><input type="text" id="invClienteNombre" /></div>
-        <div class="field" style="margin-bottom:8px;"><label for="invClienteTel">Teléfono</label><input type="text" id="invClienteTel" /></div>
-        <div class="field" style="margin-bottom:8px;"><label for="invVehiculo">Vehículo</label><input type="text" id="invVehiculo" /></div>
-        <div class="field" style="margin-bottom:8px;"><label for="invPlaca">Placa</label><input type="text" id="invPlaca" /></div>
-        <div class="field" style="margin-bottom:8px;"><label for="invMillaje">Millaje / Odometer (opcional)</label><input type="text" id="invMillaje" placeholder="Ej. 84,210 mi" /></div>
-        <div class="field" style="margin-bottom:8px;"><label for="invVin">VIN (opcional)</label><input type="text" id="invVin" placeholder="17 dígitos" /></div>
+
+      <div class="akad-inv-tax-box">
+        <div style="font-size:12px;font-weight:900;color:#7C2D12;">⚖️ Clasificación Fiscal de Florida (FL Sales Tax 6.5% — Orange County):</div>
+        <div class="akad-inv-tax-opts">
+          <label class="akad-inv-radio"><input type="radio" name="invTaxCase" value="parts_labor" checked onchange="recalcularTotalesFactura()" /> Repuestos + Mano de Obra (6.5%)</label>
+          <label class="akad-inv-radio"><input type="radio" name="invTaxCase" value="parts_only" onchange="recalcularTotalesFactura()" /> Solo Repuestos (6.5%)</label>
+          <label class="akad-inv-radio"><input type="radio" name="invTaxCase" value="labor_only" onchange="recalcularTotalesFactura()" /> Solo Mano de Obra (0% Exento)</label>
+          <select id="invTaxMode" aria-label="Modo de impuesto" style="padding:6px 9px;border-radius:8px;border:1.5px solid #FDBA74;font-size:12px;font-weight:800;background:#FFF;" onchange="recalcularTotalesFactura()">
+            <option value="exclusive">Tax aparte (+6.5%)</option>
+            <option value="inclusive">Tax incluido (precio cerrado)</option>
+          </select>
+        </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;flex-wrap:wrap;gap:6px;"><b style="font-size:13px;">Desglose de Servicios, Mano de Obra y Repuestos</b><button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaFactura('', 'labor', 1, 0)">+ Añadir línea</button></div>
-      <div id="invLinesContainer"></div>
-      <div class="grid-2" style="margin-top:10px;">
-        <div class="field" style="margin-bottom:8px;"><label for="invShopFee">Shop Supplies / Waste Disposal Fee ($)</label><input type="number" id="invShopFee" min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()" /></div>
-        <div class="field" style="margin-bottom:8px;"><label for="invCostoInterno">Costo interno de repuestos comprados ($ — para tu rentabilidad)</label><input type="number" id="invCostoInterno" min="0" step="0.01" value="0" /></div>
+
+      <div class="akad-inv-layout">
+        <div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="field" style="margin-bottom:6px;"><label for="invFecha">Fecha de emisión *</label><input type="date" id="invFecha" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invMvReg">FL MV Registration # (FDACS)</label><input type="text" id="invMvReg" placeholder="Ej. MV-109284 (opcional)" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invClienteNombre">Nombre del cliente (editable)</label><input type="text" id="invClienteNombre" placeholder="Ej. Tere M." oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invClienteTel">Teléfono / WhatsApp</label><input type="text" id="invClienteTel" placeholder="+1 321..." oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invVehiculo">Vehículo (Año / Marca / Modelo)</label><input type="text" id="invVehiculo" placeholder="Ej. 2014 Nissan Rogue" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invPlaca">Placa</label><input type="text" id="invPlaca" placeholder="ABC1234" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invMillaje">Odómetro / Millaje (FL req.)</label><input type="text" id="invMillaje" placeholder="Ej. 112,450 mi" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invVin">VIN (17 dígitos)</label><input type="text" id="invVin" placeholder="Opcional" oninput="recalcularTotalesFactura()" /></div>
+          </div>
+          <div class="field" style="margin-bottom:8px;"><label for="invClienteDir">Dirección del cliente (opcional)</label><input type="text" id="invClienteDir" placeholder="Calle, ciudad, ZIP..." oninput="recalcularTotalesFactura()" /></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px;flex-wrap:wrap;gap:6px;">
+            <b style="font-size:12.5px;">Desglose (Descripción · Tipo · Condición · Cant · Unit $)</b>
+            <button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaFactura('', 'part', 'New', 1, 0)">+ Añadir línea</button>
+          </div>
+          <div id="invLinesContainer"></div>
+
+          <div class="grid-2" style="gap:8px;margin-top:8px;">
+            <div class="field" style="margin-bottom:6px;"><label for="invShopFee">Shop Supplies / Waste Fee ($)</label><input type="number" id="invShopFee" min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()" /></div>
+            <div class="field" style="margin-bottom:6px;"><label for="invMetodoPago">Método de pago</label><select id="invMetodoPago" onchange="toggleInvPagoMixtoBox()"><option value="Cash">Cash (Efectivo)</option><option value="POS">POS / Tarjeta</option><option value="PayPal">PayPal</option><option value="Cash App">Cash App</option><option value="Mixto">Mixto (Desglose por método)</option></select></div>
+          </div>
+
+          <div id="invPagoMixtoBox" style="display:none;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:10px;padding:9px;margin:4px 0 8px;">
+            <div style="font-size:11.5px;font-weight:800;color:#7C2D12;margin-bottom:6px;">💳 Cantidad por cada método (Pago Mixto):</div>
+            <div class="grid-2" style="gap:6px;">
+              <div class="field" style="margin-bottom:0;"><label for="invMixtoPOS">POS / Tarjeta ($)</label><input type="number" id="invMixtoPOS" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
+              <div class="field" style="margin-bottom:0;"><label for="invMixtoPayPal">PayPal ($)</label><input type="number" id="invMixtoPayPal" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
+              <div class="field" style="margin-bottom:0;"><label for="invMixtoCashApp">Cash App ($)</label><input type="number" id="invMixtoCashApp" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
+              <div class="field" style="margin-bottom:0;"><label for="invMixtoCash">Cash / Efectivo ($)</label><input type="number" id="invMixtoCash" min="0" step="0.01" placeholder="0.00" oninput="recalcularTotalesFactura()" /></div>
+            </div>
+            <div id="invMixtoSumaInfo" style="font-size:11.5px;font-weight:800;color:#9A3412;margin-top:6px;"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:6px;"><label for="invGarantia">Garantía (visible en factura)</label><input type="text" id="invGarantia" value="Repuestos: 1 año de garantía (Parts: 1-Year Warranty). Mano de obra: 30 días." oninput="recalcularTotalesFactura()" /></div>
+          <div class="field" style="margin-bottom:6px;"><label for="invNotas">Observaciones adicionales (opcional)</label><input type="text" id="invNotas" placeholder="Notas técnicas o recomendaciones..." oninput="recalcularTotalesFactura()" /></div>
+
+          <div class="field" style="margin-bottom:4px;"><label for="invCostoInterno">🔒 Costo interno de repuestos AutoZone/O'Reilly ($ — NO sale en el PDF)</label><input type="number" id="invCostoInterno" min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()" /></div>
+          <div class="akad-inv-profit-box" id="invProfitBox"></div>
+        </div>
+
+        <div class="akad-inv-sheet" id="invPreviewSheet"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;"><label class="check-pill-label" for="invApplyTax"><input type="checkbox" id="invApplyTax" checked onchange="recalcularTotalesFactura()" /><span>Aplicar FL Sales Tax (6.5% Orlando) — Desmarcar solo si es Mano de Obra pura sin repuestos</span></label></div>
-      <div class="inv-totals-box" id="invTotalsBox"></div>
-      <div class="modal-footer" style="margin-top:14px;"><button type="button" class="btn btn-soft btn-sm" onclick="cerrarModalFactura()">Cerrar</button><button type="button" class="btn btn-primary btn-sm" id="btnGuardarFacturaOrden" onclick="guardarFacturaEnOrden()">☁️ Guardar PDF en Drive y Balance</button><button type="button" class="btn btn-dark btn-sm" onclick="imprimirFacturaPDF()">🖨️ Imprimir / Guardar PDF</button></div>
     </div>
   </div>
 </div>`;
 
 function montarDomAdmin() {
+  if (!$("akadInvoiceSheetStyles")) {
+    const st = Object.assign(document.createElement("style"), { id: "akadInvoiceSheetStyles", textContent: ADMIN_INVOICE_CSS });
+    document.head.appendChild(st);
+  }
   if (!$("tabTaller")) document.querySelector("main")?.insertAdjacentHTML("beforeend", ADMIN_PANEL_HTML);
   if (!$("invoiceModalBackdrop")) document.body.insertAdjacentHTML("beforeend", INVOICE_MODAL_HTML);
   renderStaticOilEngineSlots();
@@ -631,65 +709,190 @@ function verHistorialCliente(orderId) {
   $("historialBox").style.display = "block";
 }
 
-// ==================== FACTURAS (DRIVE) ====================
+// ==================== FACTURAS FLORIDA (HOJA CARTA + MARCA DE AGUA + DRIVE) ====================
+function numeroALetrasUsd(monto) {
+  const cts = Math.round(Math.max(0, Number(monto) || 0) * 100), dol = Math.floor(cts / 100), cen = cts % 100;
+  const u = ["","UN","DOS","TRES","CUATRO","CINCO","SEIS","SIETE","OCHO","NUEVE","DIEZ","ONCE","DOCE","TRECE","CATORCE","QUINCE","DIECISÉIS","DIECISIETE","DIECIOCHO","DIECINUEVE","VEINTE","VEINTIÚN","VEINTIDÓS","VEINTITRÉS","VEINTICUATRO","VEINTICINCO","VEINTISÉIS","VEINTISIETE","VEINTIOCHO","VEINTINUEVE"];
+  const t = ["","","","TREINTA","CUARENTA","CINCUENTA","SESENTA","SETENTA","OCHENTA","NOVENTA"], h = ["","CIENTO","DOSCIENTOS","TRESCIENTOS","CUATROCIENTOS","QUINIENTOS","SEISCIENTOS","SETECIENTOS","OCHOCIENTOS","NOVECIENTOS"];
+  const c999 = n => !n ? "" : n === 100 ? "CIEN" : [Math.floor(n / 100) ? h[Math.floor(n / 100)] : "", (n % 100) < 30 ? u[n % 100] : (n % 10 === 0 ? t[Math.floor((n % 100) / 10)] : `${t[Math.floor((n % 100) / 10)]} Y ${u[n % 10]}`)].filter(Boolean).join(" ");
+  const conv = n => !n ? "CERO" : [Math.floor(n / 1e6) ? (Math.floor(n / 1e6) === 1 ? "UN MILLÓN" : `${c999(Math.floor(n / 1e6))} MILLONES`) : "", Math.floor((n % 1e6) / 1e3) ? (Math.floor((n % 1e6) / 1e3) === 1 ? "MIL" : `${c999(Math.floor((n % 1e6) / 1e3))} MIL`) : "", c999(n % 1e3)].filter(Boolean).join(" ");
+  return `${!dol ? "CERO DÓLARES" : dol === 1 ? "UN DÓLAR" : `${conv(dol)} DÓLARES`} CON ${String(cen).padStart(2, "0")}/100 USD`;
+}
+
+function toggleInvPagoMixtoBox() {
+  if ($("invPagoMixtoBox")) $("invPagoMixtoBox").style.display = $("invMetodoPago")?.value === "Mixto" ? "block" : "none";
+  recalcularTotalesFactura();
+}
+
 function abrirModalFactura(orderId) {
   if (currentAdminRole !== "master") return;
   const o = ordenesAdmin.find(x => x.id === orderId);
   invoiceOrderId = o ? o.id : "";
   $("invNumberLabel").textContent = o ? `INV-${o.id}` : `INV-${Date.now().toString().slice(-6)}`;
-  $("invClienteNombre").value = o?.cliente_nombre || ""; $("invClienteTel").value = o?.cliente_telefono || "";
-  $("invVehiculo").value = o?.modelo || ""; $("invPlaca").value = o?.placa || "";
+  $("invFecha").value = o?.fecha_cobro || formatIsoDate(new Date());
+  $("invMvReg").value = localStorage.getItem("akad_mv_reg") || "";
+  $("invClienteNombre").value = o?.cliente_nombre || "";
+  $("invClienteTel").value = o?.cliente_telefono || "";
+  $("invClienteDir").value = o?.direccion_referencia || "";
+  $("invVehiculo").value = o?.modelo || "";
+  $("invPlaca").value = o?.placa || "";
   $("invMillaje").value = ""; $("invVin").value = ""; $("invShopFee").value = "0";
-  $("invCostoInterno").value = o?.costo_repuestos || "0"; $("invApplyTax").checked = true; $("invLinesContainer").innerHTML = "";
+  $("invCostoInterno").value = o?.costo_repuestos || "0";
+  $("invGarantia").value = "Repuestos: 1 año de garantía (Parts: 1-Year Warranty). Mano de obra: 30 días.";
+  $("invNotas").value = "";
+  $("invMetodoPago").value = ["Cash", "POS", "PayPal", "Cash App", "Mixto"].includes(o?.metodo_pago) ? o.metodo_pago : (String(o?.metodo_pago || "").startsWith("Mixto") ? "Mixto" : "Cash");
+  $("invTaxMode").value = "exclusive";
+  const rDef = document.querySelector('input[name="invTaxCase"][value="parts_labor"]'); if (rDef) rDef.checked = true;
+  ["invMixtoPOS", "invMixtoPayPal", "invMixtoCashApp", "invMixtoCash"].forEach(id => { if ($(id)) $(id).value = ""; });
+  if (o?.pago_desglose_json) {
+    try { const m = JSON.parse(o.pago_desglose_json); $("invMixtoPOS").value = m.POS || ""; $("invMixtoPayPal").value = m.PayPal || ""; $("invMixtoCashApp").value = m["Cash App"] || ""; $("invMixtoCash").value = m.Cash || ""; } catch (_) {}
+  }
+  $("invLinesContainer").innerHTML = "";
   let loaded = false;
   if (o?.factura_json) {
     try {
       const f = JSON.parse(o.factura_json);
-      if (f.millaje) $("invMillaje").value = f.millaje; if (f.vin) $("invVin").value = f.vin;
-      if (f.shopFee !== undefined) $("invShopFee").value = f.shopFee; if (f.applyTax !== undefined) $("invApplyTax").checked = Boolean(f.applyTax);
-      if (Array.isArray(f.lines) && f.lines.length) { f.lines.forEach(l => agregarLineaFactura(l.desc, l.type, l.qty, l.unit)); loaded = true; }
+      if (f.fecha) $("invFecha").value = f.fecha;
+      if (f.mvReg) $("invMvReg").value = f.mvReg;
+      if (f.cliente_dir) $("invClienteDir").value = f.cliente_dir;
+      if (f.millaje) $("invMillaje").value = f.millaje;
+      if (f.vin) $("invVin").value = f.vin;
+      if (f.shopFee !== undefined) $("invShopFee").value = f.shopFee;
+      if (f.garantia) $("invGarantia").value = f.garantia;
+      if (f.notas) $("invNotas").value = f.notas;
+      if (f.metodo_pago) $("invMetodoPago").value = f.metodo_pago;
+      if (f.taxMode) $("invTaxMode").value = f.taxMode;
+      const tc = f.taxCase || (f.applyTax === false ? "labor_only" : "parts_labor");
+      const rEl = document.querySelector(`input[name="invTaxCase"][value="${tc}"]`); if (rEl) rEl.checked = true;
+      if (f.pago_desglose) { $("invMixtoPOS").value = f.pago_desglose.POS || ""; $("invMixtoPayPal").value = f.pago_desglose.PayPal || ""; $("invMixtoCashApp").value = f.pago_desglose["Cash App"] || ""; $("invMixtoCash").value = f.pago_desglose.Cash || ""; }
+      if (Array.isArray(f.lines) && f.lines.length) { f.lines.forEach(l => agregarLineaFactura(l.desc, l.type, l.cond || "New", l.qty, l.unit)); loaded = true; }
     } catch (_) {}
   }
   if (!loaded) {
-    agregarLineaFactura(o?.servicios || "Diagnostic & Repair Service", "labor", 1, parseMoneyAmount(o?.precio_final));
-    if (parseMoneyAmount(o?.monto_extra) > 0) agregarLineaFactura(o.detalle_extra || o.categoria_extra || "Extra Service / Parts", "part", 1, parseMoneyAmount(o.monto_extra));
+    agregarLineaFactura(o?.servicios || "Diagnostic & Repair Service", "labor", "N/A", 1, parseMoneyAmount(o?.precio_final));
+    if (parseMoneyAmount(o?.monto_extra) > 0) agregarLineaFactura(o.detalle_extra || o.categoria_extra || "Extra Service / Parts", "part", "New", 1, parseMoneyAmount(o.monto_extra));
   }
-  recalcularTotalesFactura(); $("invoiceModalBackdrop").classList.add("open");
+  toggleInvPagoMixtoBox();
+  $("invoiceModalBackdrop").classList.add("open");
 }
 
 const abrirModalFacturaLibre = () => abrirModalFactura("");
 const cerrarModalFactura = () => $("invoiceModalBackdrop")?.classList.remove("open");
 
-function agregarLineaFactura(desc, type, qty, unit) {
-  const row = Object.assign(document.createElement("div"), { className: "inv-item-row" });
-  row.innerHTML = `<input type="text" class="inv-desc" placeholder="Descripción..." value="${esc(desc || "")}" oninput="recalcularTotalesFactura()" /><select class="inv-type" onchange="recalcularTotalesFactura()"><option value="labor" ${type === "labor" ? "selected" : ""}>Labor / Mano Obra</option><option value="part" ${type === "part" ? "selected" : ""}>Part / Repuesto</option></select><input type="number" class="inv-qty" min="1" step="1" value="${Number(qty) || 1}" oninput="recalcularTotalesFactura()" /><input type="number" class="inv-unit" min="0" step="0.01" value="${Number(unit) || 0}" oninput="recalcularTotalesFactura()" /><button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove();recalcularTotalesFactura()">✕</button>`;
-  $("invLinesContainer").appendChild(row); recalcularTotalesFactura();
+function agregarLineaFactura(desc, type, cond, qty, unit) {
+  const row = Object.assign(document.createElement("div"), { className: "akad-inv-line-row" });
+  const c = cond || (type === "labor" ? "N/A" : "New");
+  row.innerHTML = `<input type="text" class="inv-desc" placeholder="Descripción..." value="${esc(desc || "")}" oninput="recalcularTotalesFactura()" />
+    <select class="inv-type" onchange="recalcularTotalesFactura()"><option value="part" ${type === "part" ? "selected" : ""}>Part / Repuesto</option><option value="labor" ${type === "labor" ? "selected" : ""}>Labor / Mano Obra</option></select>
+    <select class="inv-cond" onchange="recalcularTotalesFactura()"><option value="New" ${c === "New" ? "selected" : ""}>New (Nueva)</option><option value="Used" ${c === "Used" ? "selected" : ""}>Used (Usada)</option><option value="Rebuilt" ${c === "Rebuilt" ? "selected" : ""}>Rebuilt</option><option value="Reconditioned" ${c === "Reconditioned" ? "selected" : ""}>Recond.</option><option value="Warranty" ${c === "Warranty" ? "selected" : ""}>Warranty $0</option><option value="N/A" ${c === "N/A" ? "selected" : ""}>N/A (Labor)</option></select>
+    <input type="number" class="inv-qty" min="1" step="1" value="${Number(qty) || 1}" oninput="recalcularTotalesFactura()" />
+    <input type="number" class="inv-unit" min="0" step="0.01" value="${Number(unit) || 0}" oninput="recalcularTotalesFactura()" />
+    <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove();recalcularTotalesFactura()">✕</button>`;
+  $("invLinesContainer").appendChild(row);
+  recalcularTotalesFactura();
 }
 
 function calcularDatosFacturaActual() {
-  const lines = Array.from(document.querySelectorAll("#invLinesContainer .inv-item-row")).map(r => {
+  const lines = Array.from(document.querySelectorAll("#invLinesContainer .akad-inv-line-row")).map(r => {
     const qty = Math.max(1, parseFloat(r.querySelector(".inv-qty").value) || 1), unit = Math.max(0, parseFloat(r.querySelector(".inv-unit").value) || 0);
-    return { desc: r.querySelector(".inv-desc").value.trim(), type: r.querySelector(".inv-type").value, qty, unit, total: qty * unit };
+    const type = r.querySelector(".inv-type").value, cond = r.querySelector(".inv-cond").value;
+    return { desc: r.querySelector(".inv-desc").value.trim(), type, cond: type === "labor" ? "N/A" : cond, qty, unit, total: qty * unit };
   }).filter(l => l.desc || l.total > 0);
-  const shopFee = Math.max(0, parseFloat($("invShopFee").value) || 0), subtotal = lines.reduce((s, l) => s + l.total, 0) + shopFee;
-  const applyTax = Boolean($("invApplyTax").checked), tax = applyTax ? Number((subtotal * FL_TAX_RATE).toFixed(2)) : 0;
+  const shopFee = Math.max(0, parseFloat($("invShopFee")?.value) || 0);
+  const rawSum = lines.reduce((s, l) => s + l.total, 0) + shopFee;
+  const taxCase = document.querySelector('input[name="invTaxCase"]:checked')?.value || "parts_labor";
+  const taxMode = $("invTaxMode")?.value || "exclusive";
+  const applyTax = taxCase !== "labor_only";
+  let subtotal = rawSum, tax = 0, total = rawSum;
+  if (applyTax) {
+    if (taxMode === "inclusive") { subtotal = Number((rawSum / (1 + FL_TAX_RATE)).toFixed(2)); tax = Number((rawSum - subtotal).toFixed(2)); total = Number(rawSum.toFixed(2)); }
+    else { subtotal = Number(rawSum.toFixed(2)); tax = Number((subtotal * FL_TAX_RATE).toFixed(2)); total = Number((subtotal + tax).toFixed(2)); }
+  } else { subtotal = Number(rawSum.toFixed(2)); total = subtotal; }
+
+  const metodo_pago = $("invMetodoPago")?.value || "Cash";
+  const pago_desglose = metodo_pago === "Mixto" ? {
+    POS: parseMoneyAmount($("invMixtoPOS")?.value), PayPal: parseMoneyAmount($("invMixtoPayPal")?.value),
+    "Cash App": parseMoneyAmount($("invMixtoCashApp")?.value), Cash: parseMoneyAmount($("invMixtoCash")?.value)
+  } : null;
+  const mvReg = ($("invMvReg")?.value || "").trim();
+  if (mvReg) try { localStorage.setItem("akad_mv_reg", mvReg); } catch (_) {}
+
   return {
-    factura_id: $("invNumberLabel").textContent.trim(), orden_id: invoiceOrderId || "", fecha: formatIsoDate(new Date()),
-    cliente_nombre: $("invClienteNombre").value.trim(), cliente_telefono: $("invClienteTel").value.trim(),
+    factura_id: $("invNumberLabel").textContent.trim(), orden_id: invoiceOrderId || "", fecha: $("invFecha")?.value || formatIsoDate(new Date()),
+    mvReg, cliente_nombre: $("invClienteNombre").value.trim(), cliente_telefono: $("invClienteTel").value.trim(), cliente_dir: ($("invClienteDir")?.value || "").trim(),
     vehiculo: $("invVehiculo").value.trim(), placa: $("invPlaca").value.trim().toUpperCase(),
     millaje: $("invMillaje").value.trim(), vin: $("invVin").value.trim().toUpperCase(),
-    shopFee, applyTax, lines, subtotal, tax, total: Number((subtotal + tax).toFixed(2)), costo_repuestos: parseFloat($("invCostoInterno").value) || 0
+    shopFee, taxCase, taxMode, applyTax, lines, subtotal, tax, total, metodo_pago, pago_desglose,
+    garantia: ($("invGarantia")?.value || "").trim(), notas: ($("invNotas")?.value || "").trim(),
+    costo_repuestos: parseFloat($("invCostoInterno")?.value) || 0
   };
+}
+
+function buildInvoiceInnerHtml(d) {
+  const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
+  const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : "";
+  const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div style="font-size:20px;font-weight:900;color:#F26522;">AKAD</div>`;
+  const rowsHtml = d.lines.length ? d.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Service")}</b> <span style="color:#5E5954;font-size:10px;">(${l.type === "part" ? `Part · ${esc(l.cond)}` : "Labor"})</span></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#5E5954;">Agrega ítems para ver el desglose</td></tr>`;
+  const payText = d.metodo_pago === "Mixto" && d.pago_desglose
+    ? "MIXTO (" + (Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" · ") || "Por detallar") + ")"
+    : d.metodo_pago.toUpperCase();
+  const taxNote = !d.applyTax ? "0% — Labor Only Exempt (FL § 212)" : `6.5% FL Sales Tax${d.taxMode === "inclusive" ? " (Included)" : ""}`;
+
+  return `${wmHtml}<div class="akad-inv-content">
+    <div class="akad-inv-head">
+      <div style="display:flex;align-items:center;gap:10px;">${brandLogo}<div><div style="font-size:15px;font-weight:900;color:#FFB996;">AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</div><div style="font-size:10.5px;color:#E5DDD5;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel/WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div></div></div>
+      <div style="text-align:right;font-size:10.5px;line-height:1.45;"><b>FL Sales Tax #:</b> 58-8020199366-3<br>${d.mvReg ? `<b>FL MV Reg #:</b> ${esc(d.mvReg)}<br>` : ""}<span class="akad-inv-paid-stamp" style="margin-top:4px;background:rgba(22,163,74,.18);color:#86EFAC;border-color:#86EFAC;">PAID / PAGADO</span></div>
+    </div>
+    <table class="akad-inv-table">
+      <tr><td colspan="2" style="text-align:center;font-size:13px;font-weight:900;">REPAIR INVOICE / FACTURA DE SERVICIO</td><td class="akad-inv-num" style="width:155px;">${esc(d.factura_id)}</td></tr>
+      <tr><td><b>CLIENTE / BILL TO:</b> ${esc(d.cliente_nombre || "—")}</td><td><b>TEL:</b> ${esc(d.cliente_telefono || "—")}</td><td><b>FECHA:</b> ${esc(d.fecha)}</td></tr>
+      ${d.cliente_dir ? `<tr><td colspan="3"><b>DIRECCIÓN:</b> ${esc(d.cliente_dir)}</td></tr>` : ""}
+      <tr><td><b>VEHÍCULO:</b> ${esc(d.vehiculo || "—")}</td><td><b>PLACA:</b> ${esc(d.placa || "—")} · <b>ODÓMETRO:</b> ${esc(d.millaje || "—")}</td><td><b>VIN:</b> ${esc(d.vin || "—")}</td></tr>
+      <tr><td colspan="3"><b>MÉTODO DE PAGO:</b> ${esc(payText)}</td></tr>
+    </table>
+    <table class="akad-inv-table">
+      <thead><tr><th style="width:52px;">QTY</th><th>DESCRIPCIÓN / TIPO / CONDICIÓN</th><th style="width:82px;">UNIT</th><th style="width:90px;">TOTAL</th></tr></thead>
+      <tbody>${rowsHtml}${d.shopFee > 0 ? `<tr><td style="text-align:center;">1</td><td>Shop Supplies / Waste Disposal Fee</td><td style="text-align:right;">${formatUsd(d.shopFee)}</td><td style="text-align:right;"><b>${formatUsd(d.shopFee)}</b></td></tr>` : ""}</tbody>
+      <tfoot>
+        <tr><td colspan="3" style="text-align:right;"><b>SUBTOTAL:</b></td><td style="text-align:right;"><b>${formatUsd(d.subtotal)}</b></td></tr>
+        <tr><td colspan="3" style="text-align:right;"><b>${esc(taxNote)}:</b></td><td style="text-align:right;"><b>${formatUsd(d.tax)}</b></td></tr>
+        <tr style="background:rgba(242,101,34,.14);"><td colspan="3" style="text-align:right;font-size:13px;"><b>TOTAL PAID (USD):</b></td><td style="text-align:right;font-size:13px;"><b>${formatUsd(d.total)}</b></td></tr>
+      </tfoot>
+    </table>
+    <div class="akad-inv-box"><b>SON / AMOUNT IN WORDS:</b> ${esc(numeroALetrasUsd(d.total))}</div>
+    ${d.garantia ? `<div class="akad-inv-box"><b>GARANTÍA / WARRANTY:</b> ${esc(d.garantia)}</div>` : ""}
+    ${d.notas ? `<div class="akad-inv-box"><b>NOTAS:</b> ${esc(d.notas)}</div>` : ""}
+    <div style="display:flex;justify-content:space-between;gap:24px;margin-top:26px;font-size:10.5px;text-align:center;">
+      <div style="flex:1;border-top:1px solid #2A2624;padding-top:4px;"><b>AKAD Mobile Mechanics</b><br>Authorized Signature</div>
+      <div style="flex:1;border-top:1px solid #2A2624;padding-top:4px;"><b>${esc(d.cliente_nombre || "Customer")}</b><br>Customer Signature / Received</div>
+    </div>
+    <div style="text-align:center;font-size:9.5px;color:#5E5954;margin-top:12px;">Keep this slip for reference · Florida Motor Vehicle Repair Act (F.S. § 559.911)</div>
+  </div>`;
 }
 
 function recalcularTotalesFactura() {
   const d = calcularDatosFacturaActual();
-  $("invTotalsBox").innerHTML = `<div class="inv-totals-line"><span>Subtotal:</span><b>${formatUsd(d.subtotal)}</b></div><div class="inv-totals-line"><span>FL Sales Tax (${d.applyTax ? "6.5%" : "0%"}):</span><b>${formatUsd(d.tax)}</b></div><div class="inv-totals-grand"><span>TOTAL USD:</span><span>${formatUsd(d.total)}</span></div>`;
+  if ($("invPreviewSheet")) $("invPreviewSheet").innerHTML = buildInvoiceInnerHtml(d);
+  const ganancia = d.subtotal - d.costo_repuestos;
+  if ($("invProfitBox")) {
+    $("invProfitBox").innerHTML = `<span>Subtotal: ${formatUsd(d.subtotal)} · Costo Rep: ${formatUsd(d.costo_repuestos)}</span><span style="color:${ganancia >= 0 ? "#065F46" : "#B91C1C"};">Ganancia Neta Est.: ${formatUsd(ganancia)}</span>`;
+  }
+  if (d.metodo_pago === "Mixto" && d.pago_desglose && $("invMixtoSumaInfo")) {
+    const sum = Object.values(d.pago_desglose).reduce((a, b) => a + b, 0);
+    const diff = Number((d.total - sum).toFixed(2));
+    $("invMixtoSumaInfo").textContent = `Suma desglose: ${formatUsd(sum)} / Total factura: ${formatUsd(d.total)}` + (Math.abs(diff) > 0.01 ? ` (Diferencia: ${formatUsd(diff)})` : " ✅ Cuadra exacto");
+  }
 }
 
 function buildInvoicePrintHtml(d) {
-  const rowsHtml = d.lines.map(l => `<tr><td style="padding:8px;border-bottom:1px solid #ddd;">${esc(l.desc)} <small style="color:#666;">(${l.type === "part" ? "Part" : "Labor"})</small></td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:center;">${l.qty}</td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:right;">${formatUsd(l.unit)}</td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:right;">${formatUsd(l.total)}</td></tr>`).join("");
-  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(d.factura_id)}</title></head><body style="font-family:Arial,sans-serif;color:#141417;padding:24px;max-width:780px;margin:auto;"><div style="background:#141417;color:#fff;padding:18px;border-radius:10px;display:flex;justify-content:space-between;align-items:flex-start;"><div><h2 style="margin:0;color:#F26522;">AKAD Mobile Mechanics Car LLC</h2><div style="font-size:12px;margin-top:4px;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>+1 321-914-6552 · ${esc(akadEmailConfig)}</div></div><div style="text-align:right;font-size:12px;"><b>INVOICE #${esc(d.factura_id)}</b><br>Date: ${esc(d.fecha)}<br>FL Tax Cert #: 58-8020199366-3</div></div><div style="margin:16px 0;font-size:13px;display:flex;justify-content:space-between;gap:12px;"><div><b>Bill To:</b><br>${esc(d.cliente_nombre)}<br>${esc(d.cliente_telefono)}</div><div style="text-align:right;"><b>Vehicle:</b> ${esc(d.vehiculo || "—")}<br><b>Plate:</b> ${esc(d.placa || "—")} ${d.millaje ? `· <b>Odometer:</b> ${esc(d.millaje)}` : ""}${d.vin ? `<br><b>VIN:</b> ${esc(d.vin)}` : ""}</div></div><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;"><thead><tr style="background:#f4f0ea;"><th style="padding:8px;text-align:left;">Description</th><th style="padding:8px;">Qty</th><th style="padding:8px;text-align:right;">Unit</th><th style="padding:8px;text-align:right;">Total</th></tr></thead><tbody>${rowsHtml}${d.shopFee > 0 ? `<tr><td colspan="3" style="padding:8px;text-align:right;">Shop Supplies / Waste Disposal Fee:</td><td style="padding:8px;text-align:right;">${formatUsd(d.shopFee)}</td></tr>` : ""}</tbody></table><div style="margin-top:16px;text-align:right;font-size:14px;"><div>Subtotal: <b>${formatUsd(d.subtotal)}</b></div><div>FL Sales Tax (${d.applyTax ? "6.5%" : "0%"}): <b>${formatUsd(d.tax)}</b></div><div style="font-size:18px;margin-top:6px;">TOTAL: <b>${formatUsd(d.total)}</b></div></div><p style="margin-top:26px;font-size:11px;color:#666;border-top:1px solid #ddd;padding-top:10px;">Thank you for trusting AKAD Mobile Mechanics Car Repair & Maintenance LLC.</p></body></html>`;
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(d.factura_id)}</title><style>@page{size:letter portrait;margin:10mm;}body{font-family:Arial,sans-serif;color:#141417;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_INVOICE_CSS}.akad-inv-sheet{border:none;box-shadow:none;padding:0;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildInvoiceInnerHtml(d)}</div></body></html>`;
+}
+
+function enviarFacturaWhatsApp() {
+  const d = calcularDatosFacturaActual(), tel10 = normalizarTel(d.cliente_telefono);
+  const payTxt = d.metodo_pago === "Mixto" && d.pago_desglose ? Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" + ") : d.metodo_pago;
+  const msg = [`*INVOICE / FACTURA ${d.factura_id} — AKAD Mobile Mechanics*`, `Fecha: ${d.fecha}`, d.cliente_nombre ? `Cliente: ${d.cliente_nombre}` : null, d.vehiculo ? `Vehículo: ${d.vehiculo}${d.placa ? " (" + d.placa + ")" : ""}` : null, `Total Pagado: ${formatUsd(d.total)} (${payTxt})`, d.garantia ? `Garantía: ${d.garantia}` : null, "", "549 N Goldenrod Rd Ste 5, Orlando, FL · +1 321-914-6552"].filter(Boolean).join("\n");
+  window.open(`https://wa.me/${tel10.length === 10 ? "1" + tel10 : ""}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
 }
 
 async function guardarFacturaEnOrden() {
@@ -697,7 +900,12 @@ async function guardarFacturaEnOrden() {
   await runAdminAction({
     btnId: "btnGuardarFacturaOrden", toastMsg: `Factura ${d.factura_id} guardada en Google Drive.`, errFallback: "Error al guardar factura.",
     payload: { action: "saveFacturaDrive", factura_id: d.factura_id, orden_id: d.orden_id, fecha: d.fecha, cliente_nombre: d.cliente_nombre, cliente_telefono: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, subtotal: d.subtotal, tax: d.tax, total: d.total, costo_repuestos: d.costo_repuestos, factura_json: JSON.stringify(d), html_factura: buildInvoicePrintHtml(d) },
-    onOk: async () => { cerrarModalFactura(); await cargarPanelTaller(); }
+    onOk: async () => {
+      if (d.orden_id) {
+        try { await postApi({ action: "updateTurno", pin: currentAdminPin, id: d.orden_id, metodo_pago: d.metodo_pago, pago_desglose_json: d.pago_desglose ? JSON.stringify(d.pago_desglose) : "" }, { allowGetFallback: false }); } catch (_) {}
+      }
+      cerrarModalFactura(); await cargarPanelTaller();
+    }
   });
 }
 
