@@ -28,10 +28,10 @@
     .entity-title-btn{background:none;border:none;color:#FFF;font-size:21px;font-weight:900;letter-spacing:.2px;cursor:pointer;text-align:left;padding:0}
     .entity-title-btn:hover{color:#FFD7C2;text-decoration:underline;text-underline-offset:4px}
     .brand p{font-size:13px;color:#E7DFD8;margin-top:2px}
-    .header-links-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+    .header-links-row,.header-controls,.nav-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .header-links-row{gap:12px;margin-top:6px}.header-controls{gap:10px}
     .location-link,.header-contact-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#FFB996;text-decoration:none}
     .location-link:hover,.header-contact-link:hover{color:#FFF;text-decoration:underline;text-underline-offset:3px}
-    .header-controls,.nav-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.header-controls{gap:10px}
     .lang-switch{display:inline-flex;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.32)}
     .lang-btn{border:none;background:transparent;color:#E7DFD8;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
     .lang-btn.active{background:#FFF;color:var(--ink)}
@@ -43,7 +43,7 @@
     .card-light h2{font-size:18px;font-weight:900;margin-bottom:12px}
     .info-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
     .info-chip{background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:11px 13px;font-size:12.5px}
-    .info-chip strong{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+    .info-chip strong,.order-detail-item strong,.finance-kpi-label{display:block;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
     .info-chip span,.info-chip a{font-weight:700;color:var(--ink);text-decoration:none}
     .info-chip a:hover{color:var(--accent-dark);text-decoration:underline}
     .loyalty-promo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#16161B 0%,#2B1B12 100%);color:#FFF;border-radius:14px;padding:14px 16px;margin-bottom:16px;border:1px solid rgba(242,101,34,.45)}
@@ -141,7 +141,6 @@
     .ticket-box{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46}.ticket-code{font-size:20px;font-weight:900;letter-spacing:.5px}
     .order-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
     .order-detail-item{background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:12.5px}
-    .order-detail-item strong{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
     .btn{border:none;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s,opacity .12s}
     .btn:hover:not(:disabled){transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed}
     .btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
@@ -177,7 +176,7 @@
     .gas-outdated-banner{display:none;background:#FEF3C7;border:1.5px solid #F59E0B;color:#92400E;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:700;margin-bottom:12px;line-height:1.45}.gas-outdated-banner.show{display:block}
     .finance-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-bottom:14px}
     .finance-kpi-card{background:#FFF;border:1.5px solid var(--border);border-radius:12px;padding:12px 14px}.finance-kpi-card.highlight{border-color:var(--accent);background:#FFF7ED}
-    .finance-kpi-label{font-size:11px;text-transform:uppercase;font-weight:800;color:var(--muted)}.finance-kpi-val{font-size:21px;font-weight:900;color:var(--ink);margin-top:3px}.finance-kpi-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+    .finance-kpi-val{font-size:21px;font-weight:900;color:var(--ink);margin-top:3px}.finance-kpi-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
     .charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px}
     .chart-card{background:#FFF;border:1px solid var(--border);border-radius:12px;padding:13px}.chart-card h4{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:8px}
     .chart-wrap{position:relative;height:220px;width:100%}
@@ -416,7 +415,7 @@
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbxwrZiV2Zc93OEHGUe1Pr_A_9aosQQHgfh3GrjJYVSdn_HLZ1j0hVkSYnv78uC1EyPT/exec";
     const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/";
-    const EXPECTED_GAS_VERSION = "2026.12.05";
+    const EXPECTED_GAS_VERSION = "2026.12.06";
     const AKAD_WA_NUMBER = "13219146552", AKAD_SMS_NUMBER = "3219146552";
     const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7", DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
     const BOOT_CACHE_KEY = "akad_swr_boot_v2", FL_TAX_RATE = 0.065;
