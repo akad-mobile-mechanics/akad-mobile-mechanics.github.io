@@ -19,8 +19,9 @@ const ADMIN_EXTRA_CSS = `
 .akad-inv-body{padding:14px 22px 0}
 .akad-inv-banner{background:#1E293B;color:#FFF;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;font-weight:800}
 .akad-inv-pill{background:#F26522;color:#FFF;padding:3px 9px;border-radius:6px;font-family:"Courier New",monospace;font-weight:900;font-size:11.5px}
-.akad-inv-status-paid{background:#22C55E;color:#FFF;border:1.5px solid #86EFAC;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}
-.akad-inv-status-void{background:#DC2626;color:#FFF;border:1.5px solid #FCA5A5;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}
+.akad-inv-status-paid,.akad-inv-status-void{color:#FFF;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}
+.akad-inv-status-paid{background:#22C55E;border:1.5px solid #86EFAC}
+.akad-inv-status-void{background:#DC2626;border:1.5px solid #FCA5A5}
 .akad-inv-info-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:12px;background:rgba(255,255,255,.88)}
 .akad-inv-info-col{padding:8px 12px;display:flex;flex-direction:column;gap:6px;font-size:11px}
 .akad-inv-info-col:first-child{border-right:1px solid #CBD5E1}
@@ -29,9 +30,8 @@ const ADMIN_EXTRA_CSS = `
 .akad-inv-table-wrap{border:1px solid #CBD5E1;border-radius:8px 8px 0 8px;overflow:hidden;background:rgba(255,255,255,.88)}
 .akad-inv-table{width:100%;border-collapse:collapse;font-size:11px}
 .akad-inv-table th{background:#1E293B;color:#FFF;padding:7px 8px;font-weight:800;font-size:10.5px;text-align:left;border-right:1px solid #334155}
-.akad-inv-table th:last-child{border-right:none}
+.akad-inv-table th:last-child,.akad-inv-table td:last-child{border-right:none}
 .akad-inv-table td{padding:7px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #E2E8F0;vertical-align:middle}
-.akad-inv-table td:last-child{border-right:none}
 .akad-inv-totals-wrap{display:flex;justify-content:flex-end;margin-bottom:10px}
 .akad-inv-totals-tbl{width:54%;border-collapse:collapse;font-size:11.5px;border:1px solid #CBD5E1;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;background:rgba(255,255,255,.92)}
 .akad-inv-totals-tbl td{padding:6px 10px;border-bottom:1px solid #E2E8F0}
@@ -410,7 +410,6 @@ const ADMIN_PANEL_HTML = `
     </div>
   </div>
 </section>`;
-
 const INVOICE_MODAL_HTML = `
 <div class="modal-backdrop" id="invoiceModalBackdrop" onclick="if(event.target===this)cerrarModalFactura()">
   <div class="modal-card modal-card-invoice" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
@@ -988,25 +987,25 @@ function calcularDatosFacturaActual() {
   };
 }
 
+function buildDocBrandHeader(logoSrc, rightHtml, subLine) {
+  const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : `<div class="akad-inv-wm-txt">AKAD MOBILE MECHANICS</div>`;
+  const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`;
+  return `${wmHtml}<div class="akad-inv-content"><div class="akad-inv-head"><div style="display:flex;align-items:center;gap:12px;">${brandLogo}<div><div style="font-size:18px;font-weight:900;letter-spacing:.3px;">AKAD MOBILE MECHANICS</div>${subLine}</div></div><div style="text-align:right;font-size:11px;">${rightHtml}</div></div>`;
+}
+
 function buildInvoiceInnerHtml(d) {
-  const isVoid = d.estatus === "ANULADA";
-  const isEn = akadDocLang === "en";
+  const isVoid = d.estatus === "ANULADA", isEn = akadDocLang === "en";
   const T = isEn
     ? { title: "REPAIR INVOICE", inv: "INVOICE #", ord: "ORDER #", paid: "✓ PAID", void: "✕ VOID", client: "BILL TO", tel: "PHONE", pay: "PAYMENT METHOD", dir: "ADDRESS", date: "DATE", veh: "VEHICLE", plate: "LICENSE PLATE", odo: "ODOMETER", qty: "QTY", desc: "DESCRIPTION / TYPE / CONDITION", unit: "UNIT PRICE", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "VOID INVOICE:" : "TOTAL PAID (USD):", words: "AMOUNT IN WORDS:", war: "WARRANTY:", obs: "NOTES:", authSig: "Authorized Signature", custSig: "Customer Signature / Received" }
     : { title: "FACTURA DE SERVICIO", inv: "FACTURA #", ord: "ORDEN #", paid: "✓ PAGADO", void: "✕ ANULADA", client: "CLIENTE", tel: "TELÉFONO", pay: "MÉTODO DE PAGO", dir: "DIRECCIÓN", date: "FECHA", veh: "VEHÍCULO", plate: "PLACA", odo: "ODÓMETRO", qty: "CANT", desc: "DESCRIPCIÓN / TIPO / CONDICIÓN", unit: "PRECIO UNIT.", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "FACTURA ANULADA:" : "TOTAL PAGADO (USD):", words: "SON:", war: "GARANTÍA:", obs: "OBSERVACIONES:", authSig: "Firma Autorizada", custSig: "Recibe Cliente / Firma" };
   const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
-  const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : `<div class="akad-inv-wm-txt">AKAD MOBILE MECHANICS</div>`;
-  const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`;
-  const statusPill = isVoid ? `<span class="akad-inv-status-void">${T.void}</span>` : `<span class="akad-inv-status-paid">${T.paid}</span>`;
+  const subLine = `<div style="font-size:11px;color:#CBD5E1;">Car Repair &amp; Maintenance LLC · Reliable Mobile &amp; Shop Mechanics</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:4px;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div>`;
+  const rightHtml = `<div><b>FL Sales Tax #:</b> 58-8020199366-3</div>${d.mvReg ? `<div><b>FL MV Reg #:</b> ${esc(d.mvReg)}</div>` : ""}<span class="${isVoid ? "akad-inv-status-void" : "akad-inv-status-paid"}">${isVoid ? T.void : T.paid}</span>`;
   const rowsHtml = d.lines.length ? d.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Service").toUpperCase()}</b> <span style="color:#64748B;font-size:10px;">(${l.type === "part" ? `Parts · ${esc(l.cond)}` : "Labor"})</span></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#64748B;">Agrega ítems para ver el desglose</td></tr>`;
   const payText = d.metodo_pago === "Mixto" && d.pago_desglose ? "MIXTO (" + (Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" · ") || "Por detallar") + ")" : d.metodo_pago.toUpperCase();
   const taxNote = !d.applyTax ? "0% — Labor Only Exempt (FL):" : `6.5% FL Sales Tax${d.taxMode === "inclusive" ? " (Included)" : ""}:`;
 
-  return `${wmHtml}<div class="akad-inv-content">
-    <div class="akad-inv-head">
-      <div style="display:flex;align-items:center;gap:12px;">${brandLogo}<div><div style="font-size:18px;font-weight:900;letter-spacing:.3px;">AKAD MOBILE MECHANICS</div><div style="font-size:11px;color:#CBD5E1;">Car Repair &amp; Maintenance LLC · Reliable Mobile &amp; Shop Mechanics</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:4px;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div></div></div>
-      <div style="text-align:right;font-size:11px;"><div><b>FL Sales Tax #:</b> 58-8020199366-3</div>${d.mvReg ? `<div><b>FL MV Reg #:</b> ${esc(d.mvReg)}</div>` : ""}${statusPill}</div>
-    </div>
+  return `${buildDocBrandHeader(logoSrc, rightHtml, subLine)}
     <div class="akad-inv-body">
       <div class="akad-inv-banner"><span>${T.title}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span>${T.inv} <span class="akad-inv-pill">${esc(d.factura_id)}</span></span>${d.orden_id ? `<span>${T.ord} <span class="akad-inv-pill">${esc(d.orden_id)}</span></span>` : ""}</div></div>
       <div class="akad-inv-info-grid">
@@ -1035,9 +1034,13 @@ function recalcularTotalesFactura() {
   }
 }
 
-function buildInvoicePrintHtml(d) {
-  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(d.factura_id)}</title><style>@page{size:letter portrait;margin:8mm;}body{font-family:Arial,sans-serif;color:#1E293B;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_EXTRA_CSS}.akad-inv-sheet{border:none;box-shadow:none;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildInvoiceInnerHtml(d)}</div></body></html>`;
-}
+const openPrintWindow = (lang, title, innerHtml) => {
+  const w = window.open("", "_blank");
+  if (!w) return showToast("Habilita ventanas emergentes para imprimir.", "error");
+  w.document.write(`<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:letter portrait;margin:8mm;}body{font-family:Arial,sans-serif;color:#1E293B;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_EXTRA_CSS}.akad-inv-sheet{border:none;box-shadow:none;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${innerHtml}</div></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+};
+const buildInvoicePrintHtml = d => `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(d.factura_id)}</title><style>@page{size:letter portrait;margin:8mm;}body{font-family:Arial,sans-serif;color:#1E293B;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_EXTRA_CSS}.akad-inv-sheet{border:none;box-shadow:none;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildInvoiceInnerHtml(d)}</div></body></html>`;
 
 function enviarFacturaWhatsApp() {
   const d = calcularDatosFacturaActual(), tel10 = normalizarTel(d.cliente_telefono);
@@ -1058,11 +1061,7 @@ async function guardarFacturaEnOrden() {
   });
 }
 
-function imprimirFacturaPDF() {
-  const w = window.open("", "_blank");
-  if (!w) return showToast("Habilita ventanas emergentes para imprimir.", "error");
-  w.document.write(buildInvoicePrintHtml(calcularDatosFacturaActual())); w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
-}
+function imprimirFacturaPDF() { const d = calcularDatosFacturaActual(); openPrintWindow("es", d.factura_id, buildInvoiceInnerHtml(d)); }
 
 function renderTablaFacturasAdmin() {
   const body = $("adminFacturasBody"); if (!body) return;
@@ -1210,8 +1209,8 @@ function buildDviInnerHtml(d) {
     : { title: "REPORTE DE INSPECCIÓN DIGITAL (DVI)", sub: "Inspección Multipunto", date: "FECHA", tech: "TÉCNICO", client: "CLIENTE", veh: "VEHÍCULO", plate: "PLACA", odo: "ODÓMETRO", ok: "En buen estado", warn: "Atención futura", urgent: "Atención inmediata", obd: "CÓDIGOS DE ESCÁNER OBD-II", rec: "OBSERVACIÓN / RECOMENDACIÓN DEL TÉCNICO", pts: "Detalles de la Inspección" };
   const cOk = d.items.filter(x => x.status === "ok").length, cWarn = d.items.filter(x => x.status === "warn").length, cUrg = d.items.filter(x => x.status === "urgent").length;
   const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
-  const wmHtml = logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : `<div class="akad-inv-wm-txt">AKAD MOBILE MECHANICS</div>`;
-  const brandLogo = logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`;
+  const subLine = `<div style="font-size:10.5px;color:#E2E8F0;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807 · +1 321-914-6552</div>`;
+  const rightHtml = `<span class="akad-inv-pill">${esc(d.dvi_id)}</span><div style="margin-top:4px;">${L.date}: <b>${esc(d.fecha)}</b></div><div>${L.tech}: <b>${esc(d.tecnico || "AKAD")}</b></div>`;
   const stLabel = s => s === "urgent" ? `🔴 ${L.urgent.toUpperCase()}` : (s === "warn" ? `🟡 ${L.warn.toUpperCase()}` : `🟢 ${L.ok.toUpperCase()}`);
 
   const presetsAll = getDviPresetsAll();
@@ -1230,11 +1229,7 @@ function buildDviInnerHtml(d) {
     </div>`;
   }).join("");
 
-  return `${wmHtml}<div class="akad-inv-content">
-    <div class="akad-inv-head">
-      <div style="display:flex;align-items:center;gap:12px;">${brandLogo}<div><div style="font-size:17px;font-weight:900;">AKAD MOBILE MECHANICS</div><div style="font-size:10.5px;color:#E2E8F0;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807 · +1 321-914-6552</div></div></div>
-      <div style="text-align:right;font-size:11px;"><span class="akad-inv-pill">${esc(d.dvi_id)}</span><div style="margin-top:4px;">${L.date}: <b>${esc(d.fecha)}</b></div><div>${L.tech}: <b>${esc(d.tecnico || "AKAD")}</b></div></div>
-    </div>
+  return `${buildDocBrandHeader(logoSrc, rightHtml, subLine)}
     <div class="akad-inv-body">
       <div class="akad-inv-banner"><span>${L.title}</span><span>${L.sub}</span></div>
       <div class="akad-inv-info-grid">
@@ -1259,15 +1254,8 @@ function renderDviPreview() {
   if ($("dviPreviewSheet")) $("dviPreviewSheet").innerHTML = buildDviInnerHtml(getDviDataActual());
 }
 
-function buildDviPrintHtml(d) {
-  return `<!DOCTYPE html><html lang="${d.idioma}"><head><meta charset="UTF-8"><title>${esc(d.dvi_id)}</title><style>@page{size:letter portrait;margin:8mm;}body{font-family:Arial,sans-serif;color:#1E293B;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_EXTRA_CSS}.akad-inv-sheet{border:none;box-shadow:none;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildDviInnerHtml(d)}</div></body></html>`;
-}
-
-function imprimirDviPDF() {
-  const w = window.open("", "_blank");
-  if (!w) return showToast("Habilita ventanas emergentes para imprimir.", "error");
-  w.document.write(buildDviPrintHtml(getDviDataActual())); w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
-}
+const buildDviPrintHtml = d => `<!DOCTYPE html><html lang="${d.idioma}"><head><meta charset="UTF-8"><title>${esc(d.dvi_id)}</title><style>@page{size:letter portrait;margin:8mm;}body{font-family:Arial,sans-serif;color:#1E293B;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}${ADMIN_EXTRA_CSS}.akad-inv-sheet{border:none;box-shadow:none;min-height:auto;}</style></head><body><div class="akad-inv-sheet">${buildDviInnerHtml(d)}</div></body></html>`;
+function imprimirDviPDF() { const d = getDviDataActual(); openPrintWindow(d.idioma, d.dvi_id, buildDviInnerHtml(d)); }
 
 function enviarDviWhatsApp() {
   const d = getDviDataActual(), isEn = d.idioma === "en", tel10 = normalizarTel(d.cliente_telefono);
@@ -1495,23 +1483,19 @@ function comprimirImagenFile(file, maxSide = 1200, quality = 0.84) {
   });
 }
 
-async function subirLogoAdmin(ev) {
+const uploadConfigImage = (ev, opts) => {
   const file = ev.target?.files?.[0]; if (!file) return;
-  setStatus("logoStatusMsg", "Optimizando y subiendo logo a Drive...");
-  try { const dataUrl = await comprimirImagenFile(file, 480, 0.88); await runAdminAction({ statusId: "logoStatusMsg", okMsg: "Logo actualizado en Drive.", payload: { action: "saveConfig", clave: "akad_logo", valor: dataUrl }, onOk: r => { akadLogoConfig = r.valor || dataUrl; applySavedLogo(akadLogoConfig); } }); }
-  catch (err) { setStatus("logoStatusMsg", err.message || "Error", true); }
-}
+  setStatus(opts.statusId, opts.loadingMsg);
+  comprimirImagenFile(file, opts.maxSide, 0.88)
+    .then(dataUrl => runAdminAction({ statusId: opts.statusId, okMsg: opts.okMsg, payload: { action: "saveConfig", clave: opts.key, valor: dataUrl }, onOk: r => opts.onDone(r.valor || dataUrl) }))
+    .catch(err => setStatus(opts.statusId, err.message || "Error", true));
+};
+const resetConfigImage = (statusId, key, okMsg, onDone) => runAdminAction({ statusId, allowGet: true, okMsg, payload: { action: "saveConfig", clave: key, valor: "" }, onOk: onDone });
 
-const resetearLogoAdmin = () => runAdminAction({ statusId: "logoStatusMsg", allowGet: true, okMsg: "Logo restaurado.", payload: { action: "saveConfig", clave: "akad_logo", valor: "" }, onOk: () => { akadLogoConfig = ""; applySavedLogo(""); } });
-
-async function subirLoyaltyLogoAdmin(ev) {
-  const file = ev.target?.files?.[0]; if (!file) return;
-  setStatus("loyaltyLogoStatusMsg", "Subiendo logo a Drive...");
-  try { const dataUrl = await comprimirImagenFile(file, 420, 0.88); await runAdminAction({ statusId: "loyaltyLogoStatusMsg", okMsg: "Logo de fidelidad actualizado.", payload: { action: "saveConfig", clave: "akad_loyalty_logo", valor: dataUrl }, onOk: r => { akadLoyaltyLogoConfig = r.valor || dataUrl; preloadLoyaltyLogoIfNeeded(); applyTranslations(); } }); }
-  catch (err) { setStatus("loyaltyLogoStatusMsg", err.message || "Error", true); }
-}
-
-const resetearLoyaltyLogoAdmin = () => runAdminAction({ statusId: "loyaltyLogoStatusMsg", allowGet: true, okMsg: "Logo restaurado.", payload: { action: "saveConfig", clave: "akad_loyalty_logo", valor: "" }, onOk: () => { akadLoyaltyLogoConfig = ""; preloadLoyaltyLogoIfNeeded(); applyTranslations(); } });
+const subirLogoAdmin = ev => uploadConfigImage(ev, { statusId: "logoStatusMsg", loadingMsg: "Optimizando y subiendo logo a Drive...", okMsg: "Logo actualizado en Drive.", key: "akad_logo", maxSide: 480, onDone: v => { akadLogoConfig = v; applySavedLogo(akadLogoConfig); } });
+const resetearLogoAdmin = () => resetConfigImage("logoStatusMsg", "akad_logo", "Logo restaurado.", () => { akadLogoConfig = ""; applySavedLogo(""); });
+const subirLoyaltyLogoAdmin = ev => uploadConfigImage(ev, { statusId: "loyaltyLogoStatusMsg", loadingMsg: "Subiendo logo a Drive...", okMsg: "Logo de fidelidad actualizado.", key: "akad_loyalty_logo", maxSide: 420, onDone: v => { akadLoyaltyLogoConfig = v; preloadLoyaltyLogoIfNeeded(); applyTranslations(); } });
+const resetearLoyaltyLogoAdmin = () => resetConfigImage("loyaltyLogoStatusMsg", "akad_loyalty_logo", "Logo restaurado.", () => { akadLoyaltyLogoConfig = ""; preloadLoyaltyLogoIfNeeded(); applyTranslations(); });
 
 function actualizarVistaPreviaPortada(src, pos) {
   const wrap = $("srvCoverPreviewWrap"), img = $("srvCoverPreviewImg"); if (!wrap || !img) return;
