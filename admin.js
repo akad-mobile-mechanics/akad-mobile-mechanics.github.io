@@ -173,7 +173,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
           <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalFacturaLibre()">+ Nueva Factura Manual</button>
         </div>
       </div>
-      <div class="grid-2" style="margin-bottom:10px;">${fld("filtroFacturasTexto", "Buscar por Cliente, N° Factura, Orden o Placa", inp("filtroFacturasTexto", "text", 'placeholder="Ej. INV-1001, Carlos, ABC123..." oninput="renderTablaFacturasAdmin()"'), 0)}${fld("filtroFacturasFecha", "Filtrar por fecha exacta (opcional)", inp("filtroFacturasFecha", "date", 'onchange="renderTablaFacturasAdmin()"'), 0)}</div>
+      <div class="grid-2" style="margin-bottom:10px;">${fld("filtroFacturasTexto", "Buscar por Cliente, N° Factura, Orden o Placa", inp("filtroFacturasTexto", "text", 'placeholder="Ej. 1001, Carlos, ABC123..." oninput="renderTablaFacturasAdmin()"'), 0)}${fld("filtroFacturasFecha", "Filtrar por fecha exacta (opcional)", inp("filtroFacturasFecha", "date", 'onchange="renderTablaFacturasAdmin()"'), 0)}</div>
       <div class="table-wrap"><table><thead><tr><th>Factura / Fecha</th><th>Cliente / Vehículo</th><th>Subtotal / Tax</th><th>Total</th><th>Acciones / Drive</th></tr></thead><tbody id="adminFacturasBody"></tbody></table></div>
     </div></div>
 
@@ -224,7 +224,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
         <input type="hidden" id="admCliId" value="" /><div class="grid-2">${fld("admCliNombre", "Nombre del cliente *", inp("admCliNombre", "text", 'required placeholder="Ej. Carlos Pérez"'))}${fld("admCliTel", "WhatsApp (obligatorio si no hay Placa)", inp("admCliTel", "text", 'placeholder="+1 3219146552"'))}${fld("admCliVehiculo", "Vehículo (opcional)", inp("admCliVehiculo", "text", 'placeholder="Ej. 2020 Toyota Corolla"'))}${fld("admCliPlaca", "Placa de referencia", inp("admCliPlaca", "text", 'placeholder="ABC1234"'))}${fld("admCliSellos", "Sellos iniciales (0 a 6)", inp("admCliSellos", "number", 'min="0" max="6" value="0"'))}<div class="field" style="margin-bottom:8px;display:flex;align-items:flex-end;"><label class="check-pill-label" for="admCliFidelidad" style="width:100%;padding:9px 12px;"><input type="checkbox" id="admCliFidelidad" checked /><span>Activo en Fidelidad Cambio de Aceite</span></label></div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button type="submit" class="btn btn-primary btn-sm" id="btnGuardarCliAdmin">+ Registrar / Actualizar Cliente</button><button type="button" class="btn btn-soft btn-sm" id="btnCancelarCliAdmin" style="display:none;" onclick="limpiarFormClienteAdmin()">Cancelar</button><span class="status-msg" id="admCliStatusMsg" style="margin-top:0;"></span></div>
       </form>
-      ${fld("filtroClientesAdmin", "Buscar cliente por nombre, teléfono, placa o código", inp("filtroClientesAdmin", "text", 'placeholder="Buscar cliente..." oninput="renderTablaClientesAdmin()"'), 10)}
+      ${fld("filtroClientesAdmin", "Buscar cliente por nombre, teléfono, placa, vehículo o código", inp("filtroClientesAdmin", "text", 'placeholder="Buscar cliente..." oninput="renderTablaClientesAdmin()"'), 10)}
       <div class="table-wrap"><table><thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>Tarjeta .JPG / WhatsApp</th></tr></thead><tbody id="adminClientesBody"></tbody></table></div>
     </div></div>
 
@@ -250,7 +250,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
 
 const INVOICE_MODAL_HTML = `<div class="modal-backdrop" id="invoiceModalBackdrop" onclick="if(event.target===this)cerrarModalFactura()"><div class="modal-card modal-card-invoice" role="dialog" aria-modal="true" aria-labelledby="invModalTitle"><div class="modal-content">
   <div class="modal-header">
-    <div><div class="modal-title" id="invModalTitle">🧾 Factura / Invoice — Florida (§ 559.911)</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Invoice #: <b id="invNumberLabel">INV-1001</b> · Tax automático (6.5% con repuestos / 0% solo mano de obra)</div></div>
+    <div><div class="modal-title" id="invModalTitle">🧾 Factura / Invoice — Florida (§ 559.911)</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Invoice #: <b id="invNumberLabel">1001</b> · Tax automático (6.5% con repuestos / 0% solo mano de obra)</div></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
       <select id="invLangSelect" aria-label="Idioma de factura" style="padding:5px 8px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;font-weight:800;cursor:pointer;" onchange="setAdminDocLang(this.value)"><option value="es" selected>🇪🇸 ES</option><option value="en">🇺🇸 EN</option></select>
       <button type="button" class="btn btn-soft btn-sm" id="btnTraducirInv" onclick="traducirFacturaActual()" title="Traducir textos al idioma seleccionado">🌐 Traducir</button>
@@ -272,7 +272,7 @@ const INVOICE_MODAL_HTML = `<div class="modal-backdrop" id="invoiceModalBackdrop
       <div id="invLinesContainer"></div>
       <div class="grid-2" style="gap:8px;margin-top:8px;">${fld("invShopFee", "Shop Supplies / Waste Fee ($)", inp("invShopFee", "number", 'min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()"'), 6)}${fld("invMetodoPago", "Método de pago", sel("invMetodoPago", PAY_OPTS_5, 'onchange="toggleInvPagoMixtoBox()"'), 6)}</div>
       ${mixtoHtml("invPagoMixtoBox", "invMixto", "💳 Cantidad por cada método (Pago Mixto):", "recalcularTotalesFactura", "invMixtoSumaInfo")}
-      ${fld("invGarantia", "Garantía (visible en factura)", inp("invGarantia", "text", 'value="Repuestos: 1 año de garantía (Parts: 1-Year Warranty). Mano de obra: 30 días (Labor: 30 Days)." oninput="recalcularTotalesFactura()"'), 6)}
+      ${fld("invGarantia", "Garantía (visible en factura)", inp("invGarantia", "text", 'value="Repuestos: 1 año o 12,000 millas (Parts: 1 Yr / 12,000 mi). Mano de obra: 30 días o 1,000 millas (Labor: 30 Days / 1,000 mi)." oninput="recalcularTotalesFactura()"'), 6)}
       ${fld("invNotas", "Observaciones adicionales (opcional)", inp("invNotas", "text", 'placeholder="Notas técnicas o recomendaciones..." oninput="recalcularTotalesFactura()"'), 6)}
       ${fld("invCostoInterno", "🔒 Costo interno de repuestos ($ — NO sale en el PDF)", inp("invCostoInterno", "number", 'min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()"'), 4)}
       <div class="akad-inv-profit-box" id="invProfitBox"></div>
@@ -342,7 +342,7 @@ window._abrirAccesoAdminReal = function () {
   const logged = Boolean(currentAdminPin && currentAdminRole);
   $("adminLoginBox").style.display = logged ? "none" : "block";
   $("tallerWorkspace").style.display = logged ? "block" : "none";
-  if (logged) { aplicarPermisosRolAdmin(); cargarPanelTaller(); } else $("adminPinInput")?.focus();
+  if (logged) { aplicarPermisosRolAdmin(); cargarPanelTaller(true); } else $("adminPinInput")?.focus();
 };
 
 function aplicarPermisosRolAdmin() {
@@ -356,13 +356,18 @@ async function iniciarSesionAdmin(ev) {
   ev.preventDefault();
   const pin = ($("adminPinInput")?.value || "").trim(); if (!pin) return;
   await runAdminAction({
-    btnId: "btnLoginAdmin", statusId: "adminLoginMsg", payload: { action: "authPin", pin },
-    loadingMsg: "Verificando PIN en la bóveda...", okMsg: "", errFallback: "Clave incorrecta.",
-    onOk: async r => {
+    btnId: "btnLoginAdmin", statusId: "adminLoginMsg", payload: { action: "adminList", pin, lite: "1" },
+    loadingMsg: "Entrando y cargando citas...", okMsg: "", errFallback: "Clave incorrecta.",
+    onOk: r => {
       if (!r.role) throw new Error("Clave incorrecta.");
       currentAdminPin = pin; currentAdminRole = r.role; $("adminPinInput").value = "";
       $("adminLoginBox").style.display = "none"; $("tallerWorkspace").style.display = "block";
-      aplicarPermisosRolAdmin(); await cargarPanelTaller();
+      aplicarPermisosRolAdmin();
+      $("gasOutdatedBanner")?.classList.toggle("show", r.version !== EXPECTED_GAS_VERSION);
+      ordenesAdmin = r.orders || [];
+      if (r.availability) applyAvailabilityData(r.availability);
+      renderTablaTaller(); renderAdminAvailabilityTable();
+      setTimeout(() => cargarPanelTaller(false), 150);
     }
   });
 }
@@ -525,15 +530,15 @@ function verHistorialCliente(id) {
 function getNextInvoiceNumber() {
   const start = Math.max(1, parseInt($("admInvStartNum")?.value || localStorage.getItem("akad_inv_start_num") || "1001", 10) || 1001);
   let max = start - 1;
-  facturasAdmin.forEach(f => { const m = String(f.factura_id || "").match(/^INV-(\d+)$/i); if (m) max = Math.max(max, parseInt(m[1], 10)); });
-  return `INV-${max + 1}`;
+  facturasAdmin.forEach(f => { const m = String(f.factura_id || "").match(/(\d+)$/); if (m) max = Math.max(max, parseInt(m[1], 10)); });
+  return String(max + 1);
 }
 
 async function guardarInicioFacturaAdmin() {
   const n = Math.max(1, parseInt($("admInvStartNum")?.value || "1001", 10) || 1001);
   $("admInvStartNum").value = n;
   try { localStorage.setItem("akad_inv_start_num", String(n)); } catch (_) {}
-  await runAdminAction({ allowGet: true, payload: { action: "saveConfig", clave: "inv_start_num", valor: String(n) }, toastMsg: `Próxima factura iniciará desde INV-${n}.` });
+  await runAdminAction({ allowGet: true, payload: { action: "saveConfig", clave: "inv_start_num", valor: String(n) }, toastMsg: `Próxima factura iniciará desde ${n}.` });
 }
 
 const poblarSelectCatalogoFactura = () => { if ($("invCatalogSelect")) $("invCatalogSelect").innerHTML = `<option value="">— Elegir servicio de AKAD —</option>` + servicesCatalog.map(s => `<option value="${esc(s.id)}">${esc(akadDocLang === "en" ? s.enTitle : s.esTitle)} ${typeof s.price === "number" ? `($${s.price})` : "(Variable)"}</option>`).join(""); };
@@ -628,7 +633,7 @@ function buildInvoiceInnerHtml(d) {
     ? { title: "REPAIR INVOICE", inv: "INVOICE #", ord: "ORDER #", paid: "✓ PAID", void: "✕ VOID", client: "BILL TO", tel: "PHONE", pay: "PAYMENT METHOD", dir: "ADDRESS", date: "DATE", veh: "VEHICLE", plate: "LICENSE PLATE", odo: "ODOMETER", qty: "QTY", desc: "DESCRIPTION / TYPE / CONDITION", unit: "UNIT PRICE", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "VOID INVOICE:" : "TOTAL PAID (USD):", war: "WARRANTY:", obs: "NOTES:", authSig: "Authorized Signature", custSig: "Customer Signature / Received" }
     : { title: "FACTURA DE SERVICIO", inv: "FACTURA #", ord: "ORDEN #", paid: "✓ PAGADO", void: "✕ ANULADA", client: "CLIENTE", tel: "TELÉFONO", pay: "MÉTODO DE PAGO", dir: "DIRECCIÓN", date: "FECHA", veh: "VEHÍCULO", plate: "PLACA", odo: "ODÓMETRO", qty: "CANT", desc: "DESCRIPCIÓN / TIPO / CONDICIÓN", unit: "PRECIO UNIT.", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "FACTURA ANULADA:" : "TOTAL PAGADO (USD):", war: "GARANTÍA:", obs: "OBSERVACIONES:", authSig: "Firma Autorizada", custSig: "Recibe Cliente / Firma" };
   const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
-  const subLine = `<div style="font-size:11px;color:#CBD5E1;">Car Repair &amp; Maintenance LLC · Reliable Mobile &amp; Shop Mechanics</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:4px;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div>`;
+  const subLine = `<div style="font-size:11px;color:#F26522;font-weight:800;letter-spacing:.3px;">www.akad.repair</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:3px;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div>`;
   const rightHtml = `<div><b>FL Sales Tax #:</b> 58-8020199366-3</div><div><b>FL LLC Doc #:</b> L25000086994</div><span class="${isVoid ? "akad-inv-status-void" : "akad-inv-status-paid"}">${isVoid ? T.void : T.paid}</span>`;
   const rowsHtml = d.lines.length ? d.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Service").toUpperCase()}</b> <span style="color:#64748B;font-size:10px;">(${l.type === "part" ? `${isEn ? "Parts" : "Repuestos"} · ${esc(l.cond)}` : (isEn ? "Labor" : "Mano de obra")})</span></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#64748B;">Agrega ítems para ver el desglose</td></tr>`;
   const payText = d.metodo_pago === "Mixto" && d.pago_desglose ? "MIXTO (" + (Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" · ") || "Por detallar") + ")" : d.metodo_pago.toUpperCase();
@@ -653,14 +658,14 @@ const imprimirFacturaPDF = () => { const d = calcularDatosFacturaActual(); openP
 function enviarFacturaWhatsApp() {
   const d = calcularDatosFacturaActual(), t10 = normalizarTel(d.cliente_telefono);
   const pay = d.metodo_pago === "Mixto" && d.pago_desglose ? Object.entries(d.pago_desglose).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatUsd(v)}`).join(" + ") : d.metodo_pago;
-  const msg = [`*INVOICE / FACTURA ${d.factura_id} — AKAD Mobile Mechanics*`, `Fecha: ${d.fecha}`, d.cliente_nombre && `Cliente: ${d.cliente_nombre}`, d.vehiculo && `Vehículo: ${d.vehiculo}${d.placa ? ` (${d.placa})` : ""}`, `Total Pagado: ${formatUsd(d.total)} (${pay})`, d.garantia && `Garantía: ${d.garantia}`, "", "549 N Goldenrod Rd Ste 5, Orlando, FL · +1 321-914-6552"].filter(Boolean).join("\n");
+  const msg = [`*INVOICE / FACTURA #${d.factura_id} — AKAD Mobile Mechanics*`, `Fecha: ${d.fecha}`, d.cliente_nombre && `Cliente: ${d.cliente_nombre}`, d.vehiculo && `Vehículo: ${d.vehiculo}${d.placa ? ` (${d.placa})` : ""}`, `Total Pagado: ${formatUsd(d.total)} (${pay})`, d.garantia && `Garantía: ${d.garantia}`, "", "www.akad.repair · 549 N Goldenrod Rd Ste 5, Orlando, FL · +1 321-914-6552"].filter(Boolean).join("\n");
   window.open(`https://wa.me/${t10.length === 10 ? "1" + t10 : ""}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
 }
 
 async function guardarFacturaEnOrden() {
   const d = calcularDatosFacturaActual();
   await runAdminAction({
-    btnId: "btnGuardarFacturaOrden", toastMsg: `Factura ${d.factura_id} guardada en Google Drive.`, errFallback: "Error al guardar factura.",
+    btnId: "btnGuardarFacturaOrden", toastMsg: `Factura #${d.factura_id} guardada en Google Drive.`, errFallback: "Error al guardar factura.",
     payload: { action: "saveFacturaDrive", factura_id: d.factura_id, orden_id: d.orden_id, fecha: d.fecha, cliente_nombre: d.cliente_nombre, cliente_telefono: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, subtotal: d.subtotal, tax: d.tax, total: d.total, costo_repuestos: d.costo_repuestos, estatus: "PAGADA", factura_json: JSON.stringify(d), html_factura: buildDocPrintHtml(akadDocLang, d.factura_id, buildInvoiceInnerHtml(d)) },
     onOk: async () => {
       if (d.orden_id) try { await postApi({ action: "updateTurno", pin: currentAdminPin, id: d.orden_id, metodo_pago: d.metodo_pago, pago_desglose_json: d.pago_desglose ? JSON.stringify(d.pago_desglose) : "" }, { allowGetFallback: false }); } catch (_) {}
@@ -883,10 +888,10 @@ const eliminarCruceAdmin = async id => (await openConfirmModal("Eliminar cruce",
 function renderTablaClientesAdmin() {
   const body = $("adminClientesBody"); if (!body) return;
   const q = ($("filtroClientesAdmin")?.value || "").trim().toLowerCase();
-  const rows = clientesAdmin.filter(c => !q || `${c.nombre} ${c.telefono} ${c.placa} ${c.id}`.toLowerCase().includes(q));
+  const rows = clientesAdmin.filter(c => !q || `${c.nombre} ${c.telefono} ${c.placa} ${c.vehiculo} ${c.id}`.toLowerCase().includes(q));
   body.innerHTML = rows.length ? rows.map(c => {
     const wa = buildGiftCardWhatsappInfo(c), stamps = [1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="stamp-check-btn ${n === 6 ? "free-btn" : ""} ${n <= c.sellos_aceite ? "checked" : ""}" onclick="setSellosClienteAdmin('${esc(c.id)}',${n === c.sellos_aceite ? n - 1 : n})">${n === 6 ? "🎁" : n}</button>`).join("");
-    return `<tr><td><b>${esc(c.nombre)}</b><div style="font-size:11.5px;color:var(--muted);">ID: <b>${esc(c.id)}</b> · ${esc(c.telefono || "Sin tel")} ${c.placa ? `· ${esc(c.placa)}` : ""}</div></td><td><label class="check-pill-label"><input type="checkbox" ${c.en_fidelidad_aceite ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}',this.checked)" /><span>${c.en_fidelidad_aceite ? "Activo" : "Inactivo"}</span></label><div style="font-size:11px;color:var(--muted);margin-top:3px;">Canjes: ${c.canjes_gratis || 0}</div></td><td><div class="admin-stamp-bar">${stamps}</div>${c.sellos_aceite >= 5 ? `<button type="button" class="btn btn-soft btn-sm" style="margin-top:5px;" onclick="resetCicloClienteAdmin('${esc(c.id)}')">🔄 Canjear y reiniciar</button>` : ""}</td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaClienteAdmin('${esc(c.id)}')">JPG</button><a class="btn btn-wa-mini" style="margin-top:0;" href="${esc(wa.waHref)}" target="_blank" rel="noopener noreferrer">💬</a><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="borrarClienteAdmin('${esc(c.id)}')">✕</button></div></td></tr>`;
+    return `<tr><td><b>${esc(c.nombre)}</b><div style="font-size:11.5px;color:var(--muted);">ID: <b>${esc(c.id)}</b> · ${esc(c.telefono || "Sin tel")} ${c.placa ? `· ${esc(c.placa)}` : ""}${c.vehiculo ? ` · ${esc(c.vehiculo)}` : ""}</div></td><td><label class="check-pill-label"><input type="checkbox" ${c.en_fidelidad_aceite ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}',this.checked)" /><span>${c.en_fidelidad_aceite ? "Activo" : "Inactivo"}</span></label><div style="font-size:11px;color:var(--muted);margin-top:3px;">Canjes: ${c.canjes_gratis || 0}</div></td><td><div class="admin-stamp-bar">${stamps}</div>${c.sellos_aceite >= 5 ? `<button type="button" class="btn btn-soft btn-sm" style="margin-top:5px;" onclick="resetCicloClienteAdmin('${esc(c.id)}')">🔄 Canjear y reiniciar</button>` : ""}</td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaClienteAdmin('${esc(c.id)}')">JPG</button><a class="btn btn-wa-mini" style="margin-top:0;" href="${esc(wa.waHref)}" target="_blank" rel="noopener noreferrer">💬</a><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="borrarClienteAdmin('${esc(c.id)}')">✕</button></div></td></tr>`;
   }).join("") : emptyRow(4, "No hay clientes registrados.");
 }
 
