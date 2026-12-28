@@ -157,9 +157,10 @@
     th{background:#F4F0EA;font-weight:800;font-size:12px;text-transform:uppercase;color:var(--muted)}
     .action-btns{display:flex;gap:5px;flex-wrap:wrap}
     .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800}
+    .st-recibida{background:#DBEAFE;color:#1E40AF}.st-en-curso{background:#FEF3C7;color:#92400E}.st-completada{background:#DCFCE7;color:#166534}.st-cancelada{background:#FEE2E2;color:#991B1B}
     .st-en-fila{background:#E5E7EB;color:#1F2937}.st-aceptada{background:#DBEAFE;color:#1E40AF}.st-reprogramada{background:#FEF3C7;color:#92400E}
     .st-en-revision{background:#E0E7FF;color:#3730A3}.st-esperando-aprobacion{background:#FFEDD5;color:#9A3412}.st-en-reparacion{background:#FEE2E2;color:#991B1B}
-    .st-listo-para-retirar{background:#CCFBF1;color:#115E59}.st-completada{background:#DCFCE7;color:#166534}.st-rechazada{background:#F3F4F6;color:#4B5563}
+    .st-listo-para-retirar{background:#CCFBF1;color:#115E59}.st-rechazada{background:#F3F4F6;color:#4B5563}
     .visits-pill,.mode-pill,.shop-pill,.extra-cat-pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
     .visits-pill{background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;margin-left:6px}
     .mode-pill{background:#FFF7ED;color:#9A3412;border:1px solid #FDBA74;margin-top:3px}
@@ -300,9 +301,9 @@
             </div>
             <div class="loyalty-subcard">
               <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;" id="tLookupCardTitle">Check My Virtual Loyalty Card</h3>
-              <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;" id="tLookupCardDesc">Already registered? Search by your name, phone number, license plate, or 12-char AKAD Card ID.</p>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;" id="tLookupCardDesc">Already registered? Search by your name, phone number, license plate, vehicle, or 12-char AKAD Card ID.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                <input class="admin-inline-input" type="text" id="lookupClienteInput" aria-label="Search loyalty card" placeholder="Name, 3219146552, or Card ID" style="flex:1;min-width:180px;" />
+                <input class="admin-inline-input" type="text" id="lookupClienteInput" aria-label="Search loyalty card" placeholder="Name, 3219146552, Plate, Vehicle or ID" style="flex:1;min-width:180px;" />
                 <button type="button" class="btn btn-dark btn-sm" id="btnLookupCliente" onclick="buscarTarjetaFidelidadPublica()">Check Card</button>
               </div>
               <div class="status-msg" id="lookupClienteMsg"></div>
@@ -385,7 +386,7 @@
           <div class="domicilio-box" id="domicilioBox"><div class="field" style="margin-bottom:0;"><label for="cliDireccionRef" id="lblDireccionRef">Service address (required for mobile/home service) *</label><input type="text" id="cliDireccionRef" placeholder="Street, apartment/house number, landmark or ZIP code..." /></div></div>
           <div class="grid-2">
             <div class="field"><label for="cliVehiculo" id="lblVehiculo">Vehicle (Optional)</label><input type="text" id="cliVehiculo" placeholder="e.g. 2019 Honda Civic" /></div>
-            <div class="field"><label for="cliPlaca" id="lblCliPlaca">License Plate (Optional)</label><input type="text" id="cliPlaca" placeholder="ABC1234" /></div>
+            <div class="field"><label for="cliPlaca" id="lblCliPlaca">License Plate (Optional — auto-fills if registered)</label><input type="text" id="cliPlaca" placeholder="ABC1234" onblur="autocompletarPorPlaca()" /></div>
           </div>
           <div class="field"><label for="cliInscribirFidelidad" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="cliInscribirFidelidad" style="width:auto;margin-top:3px;" /><span id="lblCliFidelidad">Also register me in the Oil Change Loyalty Program (5 paid + 6th FREE)</span></label></div>
           <div style="margin-top:14px;"><button class="btn btn-primary" id="btnCrearTurno" type="submit">Submit Order &amp; View Queue</button></div>
@@ -413,9 +414,9 @@
     </button>
   </div>
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbxxykpe5xd2NDTeuQ0F14hh3PgsjZ_gSgB_jktYf_Sg7HF1DWtnVcIcHQiRedvPmRg/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxdzFaOmxGU8dq7Mnk9TgOtjp-IVqCVXOBE_EaQhJ3enGaGQXPFS0ZdVJ_QK4b0AS43/exec";
     const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/";
-const EXPECTED_GAS_VERSION = "2026.12.08";
+    const EXPECTED_GAS_VERSION = "2026.12.09";
     const AKAD_WA_NUMBER = "13219146552", AKAD_SMS_NUMBER = "3219146552";
     const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7", DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
     const BOOT_CACHE_KEY = "akad_swr_boot_v2", FL_TAX_RATE = 0.065;
@@ -425,7 +426,7 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
     const imgUrl = (u, w = 360) => { const s = String(u || "").trim(); return s.includes("lh3.googleusercontent.com/d/") ? `${s.split("=")[0]}=w${w}-rw` : s; };
     const setStatus = (elOrId, msg, isErr = false) => { const el = typeof elOrId === "string" ? $(elOrId) : elOrId; if (el) { el.classList.toggle("err-msg", Boolean(isErr)); el.textContent = msg || ""; } };
 
-    const STATUS_KEYS = ["En fila", "Aceptada", "Reprogramada", "En revisión", "Esperando aprobación", "En reparación", "Listo para retirar", "Completada", "Rechazada"];
+    const STATUS_KEYS = ["Recibida", "En curso", "Completada", "Cancelada"];
     const BUSINESS_TIME_SLOTS = [
       { value: "8:00 AM - 10:00 AM", startMin: 480, endMin: 600 }, { value: "10:00 AM - 11:00 AM", startMin: 600, endMin: 660 },
       { value: "11:00 AM - 12:00 PM", startMin: 660, endMin: 720 }, { value: "12:00 PM - 1:00 PM", startMin: 720, endMin: 780 },
@@ -467,8 +468,8 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
         lblRegNombre: "Full Name *", lblRegTelefono: "WhatsApp (10 US digits — required if no Plate)", lblRegEmail: "Email (Optional)", lblRegPlaca: "License Plate (Optional if WhatsApp given)",
         lblRegVehiculo: "Vehicle Model / Year (Optional)", errLoyaltyPhoneOrPlate: "To join the Oil Change Loyalty Club, you must enter your License Plate or WhatsApp number (10 digits).",
         lblRegOilCheck: "Enroll me in the Oil Change Loyalty Program (5 paid + 6th FREE)", btnRegCliente: "Register & Get Virtual Card",
-        lookupCardTitle: "Check My Virtual Loyalty Card", lookupCardDesc: "Already registered? Search by your name, phone number, license plate, or 12-char AKAD Card ID.",
-        btnLookupCliente: "Check Card", regSuccessMsg: "Client profile ready! Here is your Oil Change Loyalty virtual card.", lookupNotFound: "No registered client found with that name, phone, plate, or ID.",
+        lookupCardTitle: "Check My Virtual Loyalty Card", lookupCardDesc: "Already registered? Search by your name, phone number, license plate, vehicle, or 12-char AKAD Card ID.",
+        btnLookupCliente: "Check Card", regSuccessMsg: "Client profile ready! Here is your Oil Change Loyalty virtual card.", lookupNotFound: "No registered client found with that name, phone, plate, vehicle, or ID.",
         vcDownloadJpg: "⬇️ Download GIFT Card (.JPG)", openCartLabel: "Cart & Schedule", addMoreLabel: "Keep adding services", formTitle: "Cart & Appointment Schedule",
         hoursLabel: "Business Hours", hoursValue: "Mon – Sat · 8:00 AM – 6:30 PM", emailInfoLabel: "Email", lblNombre: "Name *",
         lblTelefono: "WhatsApp / Phone Number (10 US digits — no \"1\") *", phPhoneUsCa: "3219146552", usPhoneBadge: "🇺🇸 10 digits",
@@ -487,7 +488,7 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
         errConflictMobileInShop: "You cannot mix a Mobile Service with Shop/At-Shop services in the same order. Please place a separate order.",
         errConflictShopInMobile: "You cannot mix a Shop service with Mobile/Home services in the same order. Please place a separate order.",
         errConflictModeShop: "Your cart contains a Mobile Service. Switch Service mode to Mobile Service or remove the mobile service first.",
-        lblVehiculo: "Vehicle (Optional)", lblCliPlaca: "License Plate (Optional)", lblCliFidelidad: "Also register me in the Oil Change Loyalty Program (5 paid + 6th FREE)",
+        lblVehiculo: "Vehicle (Optional)", lblCliPlaca: "License Plate (Optional — auto-fills if registered)", lblCliFidelidad: "Also register me in the Oil Change Loyalty Program (5 paid + 6th FREE)",
         lblPago: "Payment method *", payPosLabel: "Card / POS Terminal (Debit & Credit)", payPaypalLabel: "PayPal", payCashAppLabel: "Cash App", payCashLabel: "Cash", payMixtoLabel: "Mixed Payment (2+ methods)",
         lblMixtoHint: "Select 2 or more payment methods:", cartTitle: "Selected Services Cart", cartEmpty: "No services added yet. Click any service to view details or add it to your cart.",
         btnDetails: "Details", btnAddCart: "+ Add to cart", btnModalClose: "Keep browsing", btnRemoveCart: "Remove", cartTotalLabel: "Estimated Total:",
@@ -499,7 +500,7 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
         lblSearchQueue: "Search by order code", btnLookupOrderDirect: "View Order Details", thOrder: "Order", thApproxTime: "Date & Hour", thStatus: "Status", thOrderAction: "Details",
         btnRowViewOrder: "View Order", emptyQueue: "No orders in the queue to display.", updatingQueue: "Loading live queue from the database...", errQueue: "Could not load the queue from the database.",
         orderModalTitle: "Order Details", orderModalClose: "Close",
-        statuses: { "En fila": "In Queue", "Aceptada": "Accepted", "Reprogramada": "Rescheduled", "En revisión": "In Inspection", "Esperando aprobación": "Awaiting Approval", "En reparación": "In Repair", "Listo para retirar": "Ready for Pickup", "Completada": "Completed", "Rechazada": "Rejected" }
+        statuses: { "Recibida": "Received", "En curso": "In Progress", "Completada": "Completed", "Cancelada": "Canceled", "En fila": "Received", "Aceptada": "In Progress", "En reparación": "In Progress", "Rechazada": "Canceled" }
       },
       es: {
         htmlLang: "es", docTitle: "AKAD Mobile Mechanics — Servicios, Fidelidad y Cola",
@@ -516,8 +517,8 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
         lblRegNombre: "Nombre completo *", lblRegTelefono: "WhatsApp (10 dígitos EE. UU. — obligatorio si no pones Placa)", lblRegEmail: "Correo (Opcional)", lblRegPlaca: "Placa (Opcional si pones WhatsApp)",
         lblRegVehiculo: "Vehículo / Año (Opcional)", errLoyaltyPhoneOrPlate: "Para ser miembro del Club de Cambio de Aceite es obligatorio registrar tu Placa o tu número de WhatsApp (10 dígitos).",
         lblRegOilCheck: "Inscribirme en el Programa de Fidelidad de Cambio de Aceite (5 pagados + 6° GRATIS)", btnRegCliente: "Registrarme y Ver Mi Tarjeta",
-        lookupCardTitle: "Consultar Mi Tarjeta Virtual", lookupCardDesc: "¿Ya estás registrado? Busca por tu nombre, teléfono, placa o código AKAD de 12 letras.",
-        btnLookupCliente: "Ver Mi Tarjeta", regSuccessMsg: "¡Registro listo! Aquí tienes tu tarjeta virtual de fidelidad.", lookupNotFound: "No encontramos un cliente registrado con ese nombre, teléfono, placa o código.",
+        lookupCardTitle: "Consultar Mi Tarjeta Virtual", lookupCardDesc: "¿Ya estás registrado? Busca por tu nombre, teléfono, placa, vehículo o código AKAD de 12 letras.",
+        btnLookupCliente: "Ver Mi Tarjeta", regSuccessMsg: "¡Registro listo! Aquí tienes tu tarjeta virtual de fidelidad.", lookupNotFound: "No encontramos un cliente registrado con ese nombre, teléfono, placa, vehículo o código.",
         vcDownloadJpg: "⬇️ Descargar Tarjeta GIFT (.JPG)", openCartLabel: "Carrito y Agenda", addMoreLabel: "Seguir agregando servicios", formTitle: "Carrito y Agenda de Citas",
         hoursLabel: "Horario de Atención", hoursValue: "Lun – Sáb · 8:00 AM – 6:30 PM", emailInfoLabel: "Correo", lblNombre: "Nombre *",
         lblTelefono: "WhatsApp / Teléfono (10 dígitos EE. UU., sin el 1) *", phPhoneUsCa: "3219146552", usPhoneBadge: "🇺🇸 10 dígitos",
@@ -536,7 +537,7 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
         errConflictMobileInShop: "No puedes mezclar un servicio a domicilio con servicios de local/taller en la misma orden. Haz una orden aparte.",
         errConflictShopInMobile: "No puedes mezclar un servicio de local/taller con servicios a domicilio en la misma orden. Haz una orden aparte.",
         errConflictModeShop: "Tienes un servicio a domicilio en el carrito. Cambia la modalidad a A domicilio o quita primero el servicio a domicilio.",
-        lblVehiculo: "Vehículo (Opcional)", lblCliPlaca: "Placa (Opcional)", lblCliFidelidad: "También inscribirme en el Programa de Fidelidad de Cambio de Aceite (5 + 6° GRATIS)",
+        lblVehiculo: "Vehículo (Opcional)", lblCliPlaca: "Placa (Opcional — autocompleta si estás registrado)", lblCliFidelidad: "También inscribirme en el Programa de Fidelidad de Cambio de Aceite (5 + 6° GRATIS)",
         lblPago: "Método de pago *", payPosLabel: "Tarjeta / Punto de Venta (POS)", payPaypalLabel: "PayPal", payCashAppLabel: "Cash App", payCashLabel: "Efectivo (Cash)", payMixtoLabel: "Pago Mixto (2 o más métodos)",
         lblMixtoHint: "Selecciona 2 o más métodos de pago:", cartTitle: "Carrito de Servicios", cartEmpty: "Aún no has agregado servicios. Agrega servicios de taller o elige uno a domicilio.",
         btnDetails: "Ver detalle", btnAddCart: "+ Agregar al carrito", btnModalClose: "Seguir viendo", btnRemoveCart: "Quitar", cartTotalLabel: "Total estimado:",
@@ -563,14 +564,14 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
 
     const getActiveAdminPin = () => currentAdminPin;
     const tClient = langCode => I18N[langCode === "es" ? "es" : "en"];
-    const statusLabelClient = (raw, lang) => (tClient(lang || currentLang).statuses || {})[String(raw || "En fila").trim()] || String(raw || "En fila").trim();
+    const statusLabelClient = (raw, lang) => (tClient(lang || currentLang).statuses || {})[String(raw || "Recibida").trim()] || String(raw || "Recibida").trim();
     const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     const limpiarTelefonoValido = raw => { const s = String(raw || "").trim(); return (!s || s === "#ERROR!") ? "" : s.replace(/^'+/, ""); };
     const sanitizeUs10DigitsValue = raw => { let d = String(raw || "").replace(/\D/g, ""); return (d.length >= 11 && d[0] === "1" ? d.slice(1) : d).slice(0, 10); };
     const normalizarTel = t => sanitizeUs10DigitsValue(limpiarTelefonoValido(t));
     const normalizarPlaca = p => String(p || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const formatIsoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    const badgeClass = est => `badge st-${String(est || "En fila").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}`;
+    const badgeClass = est => `badge st-${String(est || "Recibida").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}`;
     const formatUsd = num => "$" + (Number(num) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     function loadAdminModule() {
@@ -832,7 +833,6 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
       box.classList.toggle("open", esDom); dirInput.required = esDom;
       if (!esDom) dirInput.value = "";
     }
-
     function getCartSummaryText(items, langCode) {
       const isEs = langCode === "es", d = tClient(langCode);
       if (!items?.length) return { servicesText: isEs ? "Por definir en taller" : "To be determined at shop", fixedTotal: 0, hasVariable: false, shortBadge: "", savedPriceText: "" };
@@ -1094,6 +1094,21 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
       try { const res = await apiGet({ action: "bootstrap" }); if (res?.ok) { aplicarBootstrapPayload(res); idbSet(BOOT_CACHE_KEY, res); } } catch (_) {}
     }
 
+    async function autocompletarPorPlaca() {
+      const placa = normalizarPlaca($("cliPlaca")?.value);
+      if (placa.length < 4) return;
+      try {
+        const res = await apiGet({ action: "lookupCliente", query: placa });
+        if (!res?.ok || !res.found || !res.client) return;
+        const c = res.client;
+        if (!$("cliNombre").value.trim() && c.nombre) $("cliNombre").value = c.nombre;
+        if (!$("cliPhoneLocal").value.trim() && c.telefono) $("cliPhoneLocal").value = sanitizeUs10DigitsValue(c.telefono);
+        if (!$("cliVehiculo").value.trim() && c.vehiculo) $("cliVehiculo").value = c.vehiculo;
+        if (c.en_fidelidad_aceite && $("cliInscribirFidelidad")) $("cliInscribirFidelidad").checked = true;
+        showToast(currentLang === "es" ? `¡Hola ${c.nombre}! Datos cargados automáticamente.` : `Hi ${c.nombre}! Your details were auto-filled.`, "success");
+      } catch (_) {}
+    }
+
     async function crearTurno(ev) {
       ev.preventDefault(); updateAvailableTimeSlots();
       if (!validarFechaLaboral()) return;
@@ -1113,7 +1128,7 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
         const res = await postApi({ action: "createTurno", cliente_nombre: nombre, cliente_telefono: tel, hora_aproximada: agendaTexto, modelo: vehiculo, placa, modalidad, direccion_referencia: exigenDomicilio ? direccionRef : "", metodo_pago: pago, servicios: summary.servicesText, precio_final: summary.savedPriceText, inscribir_fidelidad: Boolean($("cliInscribirFidelidad")?.checked) }, { allowGetFallback: false });
         if (!res?.ok || !res.data) throw new Error(res?.error || msgDict.errCreateTurn);
         ultimoCodigoGenerado = res.data.id;
-        lastCreatedOrderObj = { id: res.data.id, fecha_registro: res.data.fecha_registro || new Date().toISOString().slice(0, 16).replace("T", " "), cliente_nombre: nombre, cliente_telefono: tel, hora_aproximada: agendaTexto, modelo: vehiculo, placa: res.data.placa || placa, estatus: res.data.estatus || "En fila", modalidad, direccion_referencia: exigenDomicilio ? direccionRef : "", metodo_pago: pago, servicios: summary.servicesText, precio_final: res.data.precio_final || summary.savedPriceText || "", observaciones: [] };
+        lastCreatedOrderObj = { id: res.data.id, fecha_registro: res.data.fecha_registro || new Date().toISOString().slice(0, 16).replace("T", " "), cliente_nombre: nombre, cliente_telefono: tel, hora_aproximada: agendaTexto, modelo: vehiculo, placa: res.data.placa || placa, estatus: res.data.estatus || "Recibida", modalidad, direccion_referencia: exigenDomicilio ? direccionRef : "", metodo_pago: pago, servicios: summary.servicesText, precio_final: res.data.precio_final || summary.savedPriceText || "", observaciones: [] };
         if (res.data.client) lastPublicClientCard = res.data.client;
         if (res.availability) applyAvailabilityData(res.availability);
         cartItems = []; setStatus("cartConflictMsg", ""); renderCart();
@@ -1158,7 +1173,7 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
       $("orderModalStatusWrap").innerHTML = `<span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span>`;
       $("btnOrderModalQueue").textContent = d.btnViewQueue; $("btnOrderModalClose").textContent = d.orderModalClose;
       const obsHtml = Array.isArray(o.observaciones) && o.observaciones.length ? `<div class="obs-list">${o.observaciones.map(x => `<div class="obs-item"><div class="obs-meta">${esc(x.fecha_hora)} • ${esc(x.mecanico)}</div><div>${esc(x.texto)}</div></div>`).join("")}</div>` : `<p style="font-size:12.5px;color:var(--muted);">${isEs ? "Sin notas del taller aún." : "No workshop notes yet."}</p>`;
-      $("orderModalBody").innerHTML = `<div class="order-detail-grid">${o.cliente_nombre ? `<div class="order-detail-item"><strong>${isEs ? "Cliente" : "Client"}</strong><span>${esc(o.cliente_nombre)}</span></div>` : ""}<div class="order-detail-item"><strong>${isEs ? "Agenda" : "Scheduled Window"}</strong><span>${esc(o.hora_aproximada || "—")}</span></div><div class="order-detail-item"><strong>${isEs ? "Modalidad" : "Service Mode"}</strong><span>${esc(o.modalidad === "A domicilio" ? d.optDomicilio : d.optTaller)}</span></div>${o.metodo_pago ? `<div class="order-detail-item"><strong>${isEs ? "Pago" : "Payment"}</strong><span>${esc(formatPaymentLabel(o.metodo_pago, currentLang))}</span></div>` : ""}${o.precio_final ? `<div class="order-detail-item"><strong>${isEs ? "Precio / Cotización" : "Price / Quote"}</strong><span>${esc(o.precio_final)}</span></div>` : ""}${o.modelo ? `<div class="order-detail-item"><strong>${isEs ? "Vehículo" : "Vehicle"}</strong><span>${esc(o.modelo)}</span></div>` : ""}${o.placa ? `<div class="order-detail-item"><strong>${isEs ? "Placa" : "Plate"}</strong><span>${esc(o.placa)}</span></div>` : ""}</div>${o.factura_drive_url ? `<div style="margin-bottom:10px;"><a class="btn btn-dark btn-sm" href="${esc(o.factura_drive_url)}" target="_blank" rel="noopener noreferrer">📄 ${isEs ? "Ver Factura PDF" : "View Invoice PDF"}</a></div>` : ""}${o.direccion_referencia ? `<div class="order-detail-item" style="margin-bottom:10px;"><strong>${isEs ? "Dirección" : "Service Address"}</strong><span>${esc(o.direccion_referencia)}</span></div>` : ""}<div class="order-detail-item" style="margin-bottom:12px;"><strong>${isEs ? "Servicios" : "Selected Services"}</strong><span>${esc(o.servicios || (isEs ? "Por definir en taller" : "To be determined at shop"))}</span></div><div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">${isEs ? "Notas / Avance del taller" : "Workshop Notes / Progress"}</div>${obsHtml}`;
+      $("orderModalBody").innerHTML = `<div class="order-detail-grid">${o.cliente_nombre ? `<div class="order-detail-item"><strong>${isEs ? "Cliente" : "Client"}</strong><span>${esc(o.cliente_nombre)}</span></div>` : ""}<div class="order-detail-item"><strong>${isEs ? "Agenda" : "Scheduled Window"}</strong><span>${esc(o.hora_aproximada || "—")}</span></div><div class="order-detail-item"><strong>${isEs ? "Modalidad" : "Service Mode"}</strong><span>${esc(o.modalidad === "A domicilio" ? d.optDomicilio : d.optTaller)}</span></div>${o.metodo_pago ? `<div class="order-detail-item"><strong>${isEs ? "Pago" : "Payment"}</strong><span>${esc(formatPaymentLabel(o.metodo_pago, currentLang))}</span></div>` : ""}${o.modelo ? `<div class="order-detail-item"><strong>${isEs ? "Vehículo" : "Vehicle"}</strong><span>${esc(o.modelo)}</span></div>` : ""}${o.placa ? `<div class="order-detail-item"><strong>${isEs ? "Placa" : "Plate"}</strong><span>${esc(o.placa)}</span></div>` : ""}</div>${o.factura_drive_url ? `<div style="margin-bottom:10px;"><a class="btn btn-dark btn-sm" href="${esc(o.factura_drive_url)}" target="_blank" rel="noopener noreferrer">📄 ${isEs ? "Ver Factura PDF" : "View Invoice PDF"}</a></div>` : ""}${o.direccion_referencia ? `<div class="order-detail-item" style="margin-bottom:10px;"><strong>${isEs ? "Dirección" : "Service Address"}</strong><span>${esc(o.direccion_referencia)}</span></div>` : ""}<div class="order-detail-item" style="margin-bottom:12px;"><strong>${isEs ? "Servicios" : "Selected Services"}</strong><span>${esc(o.servicios || (isEs ? "Por definir en taller" : "To be determined at shop"))}</span></div><div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">${isEs ? "Notas / Avance del taller" : "Workshop Notes / Progress"}</div>${obsHtml}`;
       $("orderDetailModalBackdrop").classList.add("open");
     }
 
@@ -1180,7 +1195,7 @@ const EXPECTED_GAS_VERSION = "2026.12.08";
       const d = tClient(currentLang), body = $("colaBody"), q = ($("buscarCola").value || "").trim().toLowerCase();
       if (!colaCargadaDesdeSheets) return (body.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${esc(d.updatingQueue)}</td></tr>`);
       const rows = colaPublica.filter(o => !q || String(o.id || "").toLowerCase().includes(q));
-      body.innerHTML = rows.length ? rows.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.hora_aproximada)}</td><td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td><td><button type="button" class="btn btn-soft btn-sm" onclick="abrirDetalleOrdenPorCodigo('${esc(o.id)}')">${esc(d.btnRowViewOrder)}${o.precio_final ? `<span class="queue-price-pill">${esc(o.precio_final)}</span>` : ""}</button></td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">${esc(d.emptyQueue)}</td></tr>`;
+      body.innerHTML = rows.length ? rows.map(o => `<tr><td><b>${esc(o.id)}</b></td><td>${esc(o.hora_aproximada)}</td><td><span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span></td><td><button type="button" class="btn btn-soft btn-sm" onclick="abrirDetalleOrdenPorCodigo('${esc(o.id)}')">${esc(d.btnRowViewOrder)}</button></td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">${esc(d.emptyQueue)}</td></tr>`;
     }
 
     function preloadLoyaltyLogoIfNeeded() {
