@@ -339,7 +339,7 @@ const DVI_MODAL_HTML = `<div class="modal-backdrop" id="dviModalBackdrop" onclic
         ${fld("dviVehiculo", "Vehículo (Año / Marca / Modelo)", inp("dviVehiculo", "text", 'placeholder="Ej. 2022 Mazda CX-5" oninput="renderDviPreview()"'), 6)}${fld("dviPlaca", "Placa", inp("dviPlaca", "text", 'placeholder="ABC1234" oninput="renderDviPreview()"'), 6)}
         ${fld("dviMillaje", "Odómetro / Millaje", inp("dviMillaje", "text", 'placeholder="Ej. 42,500 mi" oninput="renderDviPreview()"'), 6)}${fld("dviObdCodes", "Códigos de Escáner OBD-II (opcional)", inp("dviObdCodes", "text", 'placeholder="Ej. P0300, P0420, C1103" oninput="renderDviPreview()"'), 6)}
       </div>
-      <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:8px 10px;margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><select id="dviPresetSelect" class="admin-inline-input" style="flex:1;min-width:185px;padding:6px 8px;font-size:12px;"></select><button type="button" class="btn btn-dark btn-sm" onclick="agregarPuntoDviDesdePreset()">+ Añadir punto</button><button type="button" class="btn btn-soft btn-sm" onclick="agregarPuntoDvi('', '', 'ok', '', [])">+ Punto libre</button></div>
+      <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:8px 10px;margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><select id="dviPresetSelect" class="admin-inline-input" style="flex:1;min-width:170px;padding:6px 8px;font-size:12px;"></select><button type="button" class="btn btn-dark btn-sm" onclick="agregarPuntoDviDesdePreset()">+ Añadir punto</button><select id="dviCatalogSelect" class="admin-inline-input" style="flex:1;min-width:170px;padding:6px 8px;font-size:12px;"></select><button type="button" class="btn btn-soft btn-sm" onclick="agregarPuntoDviDesdeCatalogo()">+ Servicio AKAD</button><button type="button" class="btn btn-soft btn-sm" onclick="agregarPuntoDvi('', '', 'ok', '', [])">+ Punto libre</button></div>
       <div id="dviItemsEditor"></div>
       <div class="field" style="margin-top:8px;"><label for="dviRecomendacion">Observación / Recomendación final del técnico</label><textarea id="dviRecomendacion" rows="3" placeholder="Recomendaciones generales, prioridad de reparación o notas..." oninput="renderDviPreview()"></textarea></div>
     </div>
@@ -807,6 +807,7 @@ function abrirModalPrefacturaDesdeOrden(orderId) {
 function abrirPrefacturaDesdeDvi() {
   const d = getDviDataActual();
   const lines = (d.items || []).filter(it => it.status === "urgent" || it.status === "warn").map(it => ({ desc: `${it.title}${it.note ? " — " + it.note : ""}`, type: "part", qty: 1, unit: 0 }));
+  cerrarModalDvi();
   abrirModalPrefactura({ orden_id: d.orden_id || "", fecha: d.fecha, cliente: d.cliente_nombre, tel: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, notas: d.recomendacion || d.obd_codes || "", lines: lines.length ? lines : [{ desc: "Diagnóstico / Revisión DVI", type: "labor", qty: 1, unit: 50 }] });
 }
 
@@ -843,7 +844,7 @@ function convertirPrefacturaAFactura() {
   if (currentAdminRole !== "master") return showToast("Solo Admin Mayor puede generar factura.", "error");
   const p = calcularDatosPrefactura();
   prefacturasAdmin = [p, ...prefacturasAdmin.filter(x => x.id !== p.id)];
-  cerrarModalPrefactura(); abrirModalFacturaLibre();
+  cerrarModalPrefactura(); cerrarModalDvi(); abrirModalFacturaLibre();
   invoiceOrderId = p.orden_id || "";
   setFields({ invFecha: p.fecha, invClienteNombre: p.cliente, invClienteTel: p.tel, invVehiculo: p.vehiculo, invPlaca: p.placa, invNotas: p.notas, invEstatus: "PENDIENTE" });
   if ($("invTaxExempt")) $("invTaxExempt").checked = p.taxExempt === "yes";
@@ -855,14 +856,27 @@ function convertirPrefacturaAFactura() {
   linesToAdd.forEach(l => agregarLineaFactura(l.desc, l.type, "", l.qty, l.unit));
   recalcularTotalesFactura();
   renderTablaPrefacturasAdmin();
-  showToast(`Factura #${$("invNumberLabel")?.textContent || ""} asignada en estado PENDIENTE.`, "success");
+  showToast(`Factura #${$("invNumberLabel")?.textContent || ""} generada desde Pre-factura en estado PENDIENTE.`, "success");
 }
 
 // ==================== INSPECCIÓN DIGITAL (DVI) ====================
 const poblarPresetsDvi = () => { if ($("dviPresetSelect")) $("dviPresetSelect").innerHTML = `<option value="">— SELECCIONAR PUNTO —</option>` + getDviPresetsAll().map((p, i) => `<option value="${i}">[${esc(p.sysEs)}] ${esc(p.es)}</option>`).join(""); };
 
+function poblarCatalogoDvi() {
+  const el = $("dviCatalogSelect"); if (!el) return;
+  el.innerHTML = `<option value="">— SERVICIO AKAD —</option>` + servicesCatalog.map(s => `<option value="${esc(s.id)}">${esc(akadDocLang === "en" ? s.enTitle : s.esTitle)}</option>`).join("");
+}
+
+function agregarPuntoDviDesdeCatalogo() {
+  const s = servicesCatalog.find(x => x.id === $("dviCatalogSelect")?.value); if (!s) return;
+  const sys = /freno|brake/i.test(s.id) ? "FRENOS" : (/susp/i.test(s.id) ? "SUSPENSIÓN" : (/elec/i.test(s.id) ? "ELÉCTRICO" : "DIAGNÓSTICO"));
+  agregarPuntoDvi(sys, akadDocLang === "en" ? s.enTitle : s.esTitle, "warn", "", []);
+  $("dviCatalogSelect").value = "";
+}
+
 function abrirModalDvi(dviObj, orderObj) {
-  poblarPresetsDvi(); dviActiveOrderId = dviObj?.orden_id || orderObj?.id || ""; dviActiveDriveUrl = dviObj?.drive_url || "";
+  poblarPresetsDvi(); poblarCatalogoDvi();
+  dviActiveOrderId = dviObj?.orden_id || orderObj?.id || ""; dviActiveDriveUrl = dviObj?.drive_url || "";
   $("dviIdLabel").textContent = dviObj?.dvi_id || (orderObj ? `DVI-${orderObj.id}` : `DVI-${Date.now().toString().slice(-6)}`);
   setFields({ dviFecha: dviObj?.fecha || formatIsoDate(new Date()), dviIdioma: dviObj?.idioma || akadDocLang || "es", dviTecnico: dviObj?.tecnico || localStorage.getItem("akad_last_tech") || "AKAD Tech", dviClienteNombre: dviObj?.cliente_nombre || orderObj?.cliente_nombre || "", dviClienteTel: dviObj?.cliente_telefono || orderObj?.cliente_telefono || "", dviVehiculo: dviObj?.vehiculo || orderObj?.modelo || "", dviPlaca: dviObj?.placa || orderObj?.placa || "", dviMillaje: dviObj?.millaje || "", dviObdCodes: dviObj?.obd_codes || "", dviRecomendacion: dviObj?.recomendacion || "" });
   dviItemsState = Array.isArray(dviObj?.items) && dviObj.items.length ? JSON.parse(JSON.stringify(dviObj.items)) : [
