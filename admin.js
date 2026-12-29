@@ -56,7 +56,7 @@ function resolverBaseDesdeTotalInclusivo(totalFinal, applyTax, taxExempt) {
 
 function setAdminDocLang(lang) {
   akadDocLang = lang === "en" ? "en" : "es";
-  ["adminGlobalLang", "invLangSelect", "dviIdioma"].forEach(id => { if ($(id)) $(id).value = akadDocLang; });
+  ["adminGlobalLang", "invLangSelect", "dviIdioma", "preLangSelect"].forEach(id => { if ($(id)) $(id).value = akadDocLang; });
   if ($("invoiceModalBackdrop")?.classList.contains("open")) recalcularTotalesFactura();
   if ($("dviModalBackdrop")?.classList.contains("open")) renderDviPreview();
   if ($("prefacturaModalBackdrop")?.classList.contains("open")) renderPrefacturaPreview();
@@ -355,10 +355,11 @@ const PREFACTURA_MODAL_HTML = `<div class="modal-backdrop" id="prefacturaModalBa
   <div class="modal-header">
     <div><div class="modal-title">📋 Presupuesto / Pre-factura Manual</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Sin número de factura ni sello de pagado · Tax estimado (6.5% con repuestos / 0% solo mano de obra)</div></div>
     <div class="akad-modal-toolbar">
+      <select id="preLangSelect" aria-label="Idioma de pre-factura" style="padding:5px 7px;border-radius:9px;border:1.5px solid var(--border);font-size:11.5px;font-weight:800;cursor:pointer;" onchange="setAdminDocLang(this.value)"><option value="es" selected>🇪🇸 ES</option><option value="en">🇺🇸 EN</option></select>
+      <button type="button" class="akad-doc-action-btn" id="btnTraducirPre" onclick="traducirPrefacturaActual()" title="Traducir conceptos y notas">🌐 Traducir</button>
       <button type="button" class="akad-doc-action-btn" onclick="imprimirPrefacturaPDF()">🖨️ PDF</button>
       <button type="button" class="akad-doc-action-btn" onclick="guardarPrefacturaLocal()">💾 Guardar</button>
       <button type="button" class="akad-doc-action-btn wa" onclick="enviarPrefacturaWhatsApp()">💬 WhatsApp</button>
-      <button type="button" class="akad-doc-action-btn" onclick="limpiarLineasPrefactura()">🧹 Limpiar</button>
       <button type="button" class="btn btn-primary btn-sm" id="btnGenerarFacturaDesdePre" data-master-only="true" onclick="convertirPrefacturaAFactura()">🧾 Generar Factura</button>
       <button type="button" class="akad-btn-back" onclick="cerrarModalPrefactura()">← Menú</button>
     </div>
@@ -380,6 +381,7 @@ const PREFACTURA_MODAL_HTML = `<div class="modal-backdrop" id="prefacturaModalBa
         <button type="button" class="btn btn-dark btn-sm" onclick="agregarServicioCatalogoAPrefactura()">+ Agregar del catálogo</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaPrefactura('Atención personalizada', 'labor', 1, 0)">+ Atención personalizada</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaPrefactura('', 'part', 1, 0)">+ Línea pieza</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="limpiarLineasPrefactura()">🧹 Limpiar</button>
       </div>
       <div id="preLinesBox"></div>
       ${fld("preNotas", "Observaciones / Diagnóstico previo", inp("preNotas", "text", 'oninput="renderPrefacturaPreview()"'), 6)}
@@ -835,6 +837,15 @@ function agregarLineaPrefactura(desc = "", type = "part", qty = 1, unit = 0) {
   renderPrefacturaPreview();
 }
 
+async function traducirPrefacturaActual() {
+  const descEls = Array.from(document.querySelectorAll("#preLinesBox .pre-desc"));
+  const out = await traducirTextosGAS([...descEls.map(e => e.value), $("preNotas")?.value || ""], akadDocLang, "btnTraducirPre");
+  if (!out) return;
+  descEls.forEach((e, i) => { if (out[i] !== undefined) e.value = out[i]; });
+  if (out[descEls.length] !== undefined && $("preNotas")) $("preNotas").value = out[descEls.length];
+  renderPrefacturaPreview();
+}
+
 function guardarPrefacturaLocal() {
   const p = calcularDatosPrefactura();
   prefacturasAdmin = [p, ...prefacturasAdmin.filter(x => x.id !== p.id)];
@@ -868,6 +879,7 @@ function limpiarLineasPrefactura() {
 function abrirModalPrefactura(baseObj = null) {
   if (!isMasterAdmin()) return showToast("Solo Admin Mayor puede editar pre-facturas o presupuestos.", "error");
   montarDomAdmin(); poblarSelectCatalogoPrefactura();
+  if ($("preLangSelect")) $("preLangSelect").value = akadDocLang;
   prefacturaActivaId = baseObj?.id || ("PRE-" + Date.now().toString().slice(-5));
   prefacturaOrdenId = baseObj?.orden_id || "";
   setFields({ preFecha: baseObj?.fecha || formatIsoDate(new Date()), preTaxExempt: baseObj?.taxExempt || "no", preCliente: baseObj?.cliente || "", preTel: baseObj?.tel || "", preVehiculo: baseObj?.vehiculo || "", prePlaca: baseObj?.placa || "", preExtraDiag: baseObj?.extraDiag ?? "0", preSubidaEst: baseObj?.subidaEst ?? "0", preNotas: baseObj?.notas || "" });
