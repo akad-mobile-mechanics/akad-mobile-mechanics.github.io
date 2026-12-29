@@ -1328,3 +1328,4 @@ async function sincronizarCatalogoLocalANube() {
 }
 
 const sincronizarFotosADrive = async () => isMasterAdmin() && (await openConfirmModal("Sincronizar fotos a Google Drive", "Se revisará la carpeta AKAD_Imagenes en Google Drive para enlazar y ordenar tus fotos. ¿Continuar?", "Sí, sincronizar")) && runAdminAction({ btnId: "btnSyncFotosDrive", statusId: "srvAdminStatusMsg", allowGet: true, loadingMsg: "Sincronizando imágenes con AKAD_Imagenes...", errFallback: "Error al sincronizar fotos.", payload: { action: "syncFotosDrive" }, okMsg: r => `¡Listo! ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`, toastMsg: r => `Fotos sincronizadas (${r.subidas} nuevas).`, onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); } });
+ 
