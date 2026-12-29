@@ -416,7 +416,7 @@
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbxdzFaOmxGU8dq7Mnk9TgOtjp-IVqCVXOBE_EaQhJ3enGaGQXPFS0ZdVJ_QK4b0AS43/exec";
     const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/";
-    const EXPECTED_GAS_VERSION = "2026.12.09";
+    const EXPECTED_GAS_VERSION = "2026.12.10";
     const AKAD_WA_NUMBER = "13219146552", AKAD_SMS_NUMBER = "3219146552";
     const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7", DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
     const BOOT_CACHE_KEY = "akad_swr_boot_v2", FL_TAX_RATE = 0.065;
@@ -556,7 +556,7 @@
     let currentLang = "en", currentAdminPin = "", currentAdminRole = "", activeAdminSection = "admSecCitas";
     let colaPublica = [], colaCargadaDesdeSheets = false, ordenesAdmin = [], clientesAdmin = [], gastosAdmin = [], crucesAdmin = [], facturasAdmin = [], inventarioAdmin = [];
     let availabilityState = { maxPerSlot: 3, slots: {} }, servicesCatalog = INITIAL_SERVICES.slice();
-    let akadEmailConfig = DEFAULT_AKAD_EMAIL, akadLogoConfig = "", akadLoyaltyLogoConfig = "";
+    let akadEmailConfig = DEFAULT_AKAD_EMAIL, akadLogoConfig = "", akadLoyaltyLogoConfig = "", akadFdacsConfig = "";
     let cartItems = [], ordenActivaId = null, invoiceOrderId = null, ultimoCodigoGenerado = "", lastCreatedOrderObj = null, lastPublicClientCard = null;
     let modalServicioId = null, confirmResolver = null, toastTimer = null, cachedLoyaltyLogoUrl = "", cachedLoyaltyLogoImg = null;
     let localCachedServicesSnapshot = [], chartJsPromise = null, adminScriptPromise = null, lastServicesSig = "";
@@ -1050,6 +1050,10 @@
     function applyCloudConfig(cfg) {
       if (!cfg || typeof cfg !== "object") return;
       if (cfg.akad_email && cfg.akad_email !== akadEmailConfig) { akadEmailConfig = cfg.akad_email; renderCorreoAkad(); }
+      if (cfg.akad_fdacs !== undefined) {
+        akadFdacsConfig = String(cfg.akad_fdacs || "").trim();
+        if ($("akadFdacsInput") && document.activeElement !== $("akadFdacsInput")) $("akadFdacsInput").value = akadFdacsConfig;
+      }
       if (cfg.akad_logo !== undefined && cfg.akad_logo !== akadLogoConfig) { akadLogoConfig = cfg.akad_logo || ""; applySavedLogo(akadLogoConfig); }
       if (cfg.akad_loyalty_logo !== undefined && cfg.akad_loyalty_logo !== akadLoyaltyLogoConfig) {
         akadLoyaltyLogoConfig = cfg.akad_loyalty_logo || ""; preloadLoyaltyLogoIfNeeded(); applyTranslations();
