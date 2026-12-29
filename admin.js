@@ -1,9 +1,9 @@
 window.__AKAD_ADMIN_READY__ = true;
 
-const ADMIN_EXTRA_CSS = `.modal-card-invoice{max-width:1180px;width:100%}.akad-inv-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}.akad-inv-line-row{display:grid;grid-template-columns:2.1fr .95fr .65fr .85fr auto;gap:5px;align-items:center;margin-bottom:6px}.akad-inv-line-row input,.akad-inv-line-row select{padding:6px 8px;border-radius:8px;border:1px solid var(--border);font-size:12px;background:#FFF;width:100%}.akad-inv-profit-box{background:#ECFDF5;border:1.5px solid #6EE7B7;color:#065F46;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.akad-inv-sheet{position:relative;background:#FFF;color:#1E293B;width:100%;max-width:215.9mm;min-height:252mm;margin:0 auto;padding:0 0 10mm;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12)}.akad-inv-wm{position:absolute;top:54%;left:50%;width:62%;max-width:400px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0;object-fit:contain}.akad-inv-wm-txt{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:52px;font-weight:900;color:#1E293B;opacity:.05;letter-spacing:4px;white-space:nowrap;pointer-events:none;z-index:0}.akad-inv-content{position:relative;z-index:1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.akad-inv-head{background:linear-gradient(135deg,#0F172A 0%,#1E293B 65%,#293548 100%);color:#FFF;border-bottom:4px solid #F26522;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.akad-inv-logo{height:52px;width:52px;object-fit:contain;display:block;border-radius:10px;background:rgba(255,255,255,.06);padding:3px}.akad-inv-body{padding:14px 22px 0}.akad-inv-banner{background:#1E293B;color:#FFF;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;font-weight:800}.akad-inv-pill{background:#F26522;color:#FFF;padding:3px 9px;border-radius:6px;font-family:"Courier New",monospace;font-weight:900;font-size:11.5px}.akad-inv-status-paid,.akad-inv-status-void,.akad-inv-status-quote{color:#FFF;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}.akad-inv-status-paid{background:#22C55E;border:1.5px solid #86EFAC}.akad-inv-status-void{background:#DC2626;border:1.5px solid #FCA5A5}.akad-inv-status-quote{background:#334155;color:#F8FAFC;border:1.5px solid #94A3B8}.akad-inv-info-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:12px;background:rgba(255,255,255,.88)}.akad-inv-info-col{padding:8px 12px;display:flex;flex-direction:column;gap:6px;font-size:11px}.akad-inv-info-col:first-child{border-right:1px solid #CBD5E1}.akad-inv-info-row{border-left:3px solid #F26522;padding-left:7px;border-bottom:1px solid #F1F5F9;padding-bottom:4px}.akad-inv-info-row:last-child{border-bottom:none;padding-bottom:0}.akad-inv-table-wrap{border:1px solid #CBD5E1;border-radius:8px 8px 0 8px;overflow:hidden;background:rgba(255,255,255,.88)}.akad-inv-table{width:100%;border-collapse:collapse;font-size:11px}.akad-inv-table th{background:#1E293B;color:#FFF;padding:7px 8px;font-weight:800;font-size:10.5px;text-align:left;border-right:1px solid #334155}.akad-inv-table th:last-child,.akad-inv-table td:last-child{border-right:none}.akad-inv-table td{padding:7px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #E2E8F0;vertical-align:middle}.akad-inv-totals-wrap{display:flex;justify-content:flex-end;margin-bottom:10px}.akad-inv-totals-tbl{width:54%;border-collapse:collapse;font-size:11.5px;border:1px solid #CBD5E1;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;background:rgba(255,255,255,.92)}.akad-inv-totals-tbl td{padding:6px 10px;border-bottom:1px solid #E2E8F0}.akad-inv-totals-grand{background:#FFF7ED;color:#C84D12;font-weight:900;font-size:12.5px;border-top:2px solid #F26522}.akad-inv-box{border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;font-size:11px;line-height:1.45;margin-bottom:8px;background:rgba(255,255,255,.9)}.akad-inv-warranty{display:flex;align-items:center;gap:10px}.akad-inv-w-icon{width:28px;height:28px;border-radius:50%;background:#F26522;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}.akad-inv-sigs{display:flex;justify-content:space-between;gap:36px;margin-top:28px;padding:0 18px;font-size:10.5px;text-align:center}.akad-inv-sig-line{flex:1;border-top:1.5px dashed #94A3B8;padding-top:6px}.dvi-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.dvi-sum-card{border-radius:10px;padding:9px 11px;border:1.5px solid #E2E8F0;background:#FFF;font-size:11.5px}.dvi-sum-card.ok{border-top:3px solid #16A34A;background:#F0FDF4;color:#166534}.dvi-sum-card.warn{border-top:3px solid #F59E0B;background:#FFFBEB;color:#92400E}.dvi-sum-card.urgent{border-top:3px solid #DC2626;background:#FEF2F2;color:#991B1B}.dvi-item-card{border:1px solid #E2E8F0;border-left:4px solid #94A3B8;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#FFF;break-inside:avoid}.dvi-item-card.ok{border-left-color:#16A34A}.dvi-item-card.warn{border-left-color:#F59E0B}.dvi-item-card.urgent{border-left-color:#DC2626}.dvi-photos-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dvi-photo-thumb{width:84px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #CBD5E1}.dvi-ed-item{background:#FFF;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}@media(max-width:960px){.akad-inv-layout{grid-template-columns:1fr}.akad-inv-sheet{min-height:auto}}@media(max-width:640px){.akad-inv-line-row{grid-template-columns:1fr 1fr}.akad-inv-info-grid,.dvi-summary-grid{grid-template-columns:1fr}.akad-inv-totals-tbl{width:100%}}`;
+const ADMIN_EXTRA_CSS = `.modal-card-invoice{max-width:98vw;width:98vw;max-height:94vh;overflow-y:auto;border-radius:14px}.modal-card-invoice .modal-header{position:sticky;top:0;z-index:20;background:#FFF;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px}.akad-btn-back{background:#F1F5F9;color:#0F172A;border:1.5px solid #CBD5E1;font-weight:800;font-size:12px;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.akad-btn-back:hover{background:#E2E8F0}.akad-inv-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}.akad-inv-line-row{display:grid;grid-template-columns:2.1fr .95fr .65fr .85fr auto;gap:5px;align-items:center;margin-bottom:6px}.akad-inv-line-row input,.akad-inv-line-row select{padding:6px 8px;border-radius:8px;border:1px solid var(--border);font-size:12px;background:#FFF;width:100%}.akad-inv-profit-box{background:#ECFDF5;border:1.5px solid #6EE7B7;color:#065F46;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.akad-inv-sheet{position:relative;background:#FFF;color:#1E293B;width:100%;max-width:215.9mm;min-height:252mm;margin:0 auto;padding:0 0 10mm;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12)}.akad-inv-wm{position:absolute;top:54%;left:50%;width:62%;max-width:400px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0;object-fit:contain}.akad-inv-wm-txt{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:52px;font-weight:900;color:#1E293B;opacity:.05;letter-spacing:4px;white-space:nowrap;pointer-events:none;z-index:0}.akad-inv-content{position:relative;z-index:1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.akad-inv-head{background:linear-gradient(135deg,#0F172A 0%,#1E293B 65%,#293548 100%);color:#FFF;border-bottom:4px solid #F26522;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.akad-inv-logo{height:52px;width:52px;object-fit:contain;display:block;border-radius:10px;background:rgba(255,255,255,.06);padding:3px}.akad-inv-body{padding:14px 22px 0}.akad-inv-banner{background:#1E293B;color:#FFF;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;font-weight:800}.akad-inv-pill{background:#F26522;color:#FFF;padding:3px 9px;border-radius:6px;font-family:"Courier New",monospace;font-weight:900;font-size:11.5px}.akad-inv-status-paid,.akad-inv-status-void,.akad-inv-status-quote{color:#FFF;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}.akad-inv-status-paid{background:#22C55E;border:1.5px solid #86EFAC}.akad-inv-status-void{background:#DC2626;border:1.5px solid #FCA5A5}.akad-inv-status-quote{background:#334155;color:#F8FAFC;border:1.5px solid #94A3B8}.akad-inv-info-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:12px;background:rgba(255,255,255,.88)}.akad-inv-info-col{padding:8px 12px;display:flex;flex-direction:column;gap:6px;font-size:11px}.akad-inv-info-col:first-child{border-right:1px solid #CBD5E1}.akad-inv-info-row{border-left:3px solid #F26522;padding-left:7px;border-bottom:1px solid #F1F5F9;padding-bottom:4px}.akad-inv-info-row:last-child{border-bottom:none;padding-bottom:0}.akad-inv-table-wrap{border:1px solid #CBD5E1;border-radius:8px 8px 0 8px;overflow:hidden;background:rgba(255,255,255,.88)}.akad-inv-table{width:100%;border-collapse:collapse;font-size:11px}.akad-inv-table th{background:#1E293B;color:#FFF;padding:7px 8px;font-weight:800;font-size:10.5px;text-align:left;border-right:1px solid #334155}.akad-inv-table th:last-child,.akad-inv-table td:last-child{border-right:none}.akad-inv-table td{padding:7px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #E2E8F0;vertical-align:middle}.akad-inv-totals-wrap{display:flex;justify-content:flex-end;margin-bottom:10px}.akad-inv-totals-tbl{width:54%;border-collapse:collapse;font-size:11.5px;border:1px solid #CBD5E1;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;background:rgba(255,255,255,.92)}.akad-inv-totals-tbl td{padding:6px 10px;border-bottom:1px solid #E2E8F0}.akad-inv-totals-grand{background:#FFF7ED;color:#C84D12;font-weight:900;font-size:12.5px;border-top:2px solid #F26522}.akad-inv-box{border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;font-size:11px;line-height:1.45;margin-bottom:8px;background:rgba(255,255,255,.9)}.akad-inv-warranty{display:flex;align-items:center;gap:10px}.akad-inv-w-icon{width:28px;height:28px;border-radius:50%;background:#F26522;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}.akad-inv-sigs{display:flex;justify-content:space-between;gap:36px;margin-top:28px;padding:0 18px;font-size:10.5px;text-align:center}.akad-inv-sig-line{flex:1;border-top:1.5px dashed #94A3B8;padding-top:6px}.dvi-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.dvi-sum-card{border-radius:10px;padding:9px 11px;border:1.5px solid #E2E8F0;background:#FFF;font-size:11.5px}.dvi-sum-card.ok{border-top:3px solid #16A34A;background:#F0FDF4;color:#166534}.dvi-sum-card.warn{border-top:3px solid #F59E0B;background:#FFFBEB;color:#92400E}.dvi-sum-card.urgent{border-top:3px solid #DC2626;background:#FEF2F2;color:#991B1B}.dvi-item-card{border:1px solid #E2E8F0;border-left:4px solid #94A3B8;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#FFF;break-inside:avoid}.dvi-item-card.ok{border-left-color:#16A34A}.dvi-item-card.warn{border-left-color:#F59E0B}.dvi-item-card.urgent{border-left-color:#DC2626}.dvi-photos-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dvi-photo-thumb{width:84px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #CBD5E1}.dvi-ed-item{background:#FFF;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}@media(max-width:960px){.akad-inv-layout{grid-template-columns:1fr}.akad-inv-sheet{min-height:auto}}@media(max-width:640px){.akad-inv-line-row{grid-template-columns:1fr 1fr}.akad-inv-info-grid,.dvi-summary-grid{grid-template-columns:1fr}.akad-inv-totals-tbl{width:100%}}`;
 
 let akadDocLang = "es", dvisAdmin = [], dviActiveOrderId = "", dviActiveDriveUrl = "", dviItemsState = [];
-let prefacturaActivaId = "", prefacturaOrdenId = "", prefacturasAdmin = [];
+let prefacturaActivaId = "", prefacturaOrdenId = "", prefacturasAdmin = [], invoiceSourcePrefacturaId = "";
 const PAY_OPTS_4 = [["Cash", "Cash (Efectivo)"], ["POS", "POS / Tarjeta"], ["Cash App", "Cash App"], ["PayPal", "PayPal"]];
 const PAY_OPTS_5 = [...PAY_OPTS_4, ["Mixto", "Mixto (Desglose por método)"]];
 const DVI_PRESETS_BASE = [
@@ -23,6 +23,8 @@ const DVI_PRESETS_BASE = [
   ["A/C Y CABINA", "A/C & CABIN", "AIRE ACONDICIONADO Y FILTRO DE CABINA", "A/C SYSTEM & CABIN FILTER"]
 ].map(([sysEs, sysEn, es, en]) => ({ sysEs, sysEn, es, en }));
 
+const isMasterAdmin = () => currentAdminRole === "master";
+const canUseFactura = () => currentAdminRole === "master" || currentAdminRole === "staff";
 const readCustomDviPresets = () => { try { const c = JSON.parse(localStorage.getItem("akad_custom_dvi_presets") || "[]"); return Array.isArray(c) ? c : []; } catch (_) { return []; } };
 const getDviPresetsAll = () => [...DVI_PRESETS_BASE, ...readCustomDviPresets()];
 const emptyRow = (cols, txt) => `<tr><td colspan="${cols}" style="color:var(--muted);">${esc(txt)}</td></tr>`;
@@ -94,7 +96,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><h2 style="margin-bottom:0;">Panel de Administración AKAD</h2><button class="btn btn-soft btn-sm" type="button" onclick="volverAFormulario()">Volver a servicios</button></div>
   <div id="adminLoginBox" class="admin-login-box">
     <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">🔐 Acceso por Rango de Administrador</h3>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">Ingresa tu clave según tu nivel de acceso:<br>- <b>Rango Citas (Operador):</b> citas, walk-ins, estatus e inspecciones DVI.<br>- <b>Admin Mayor:</b> acceso total, facturas en Drive, inventario, balance y caja.</p>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">Ingresa tu clave según tu nivel de acceso:<br>- <b>Rango Citas (Operador):</b> citas, walk-ins, estatus, DVI y ver/crear facturas.<br>- <b>Admin Mayor:</b> acceso total, pre-facturas/presupuestos, generar facturas, inventario, balance y caja.</p>
     <form onsubmit="iniciarSesionAdmin(event)">${fld("adminPinInput", "Clave / PIN de Acceso *", inp("adminPinInput", "password", 'required placeholder="Ingresa tu PIN..." autocomplete="current-password"'), 12)}<button type="submit" class="btn btn-primary" id="btnLoginAdmin" style="width:100%;">🔓 Entrar al Panel</button><div class="status-msg" id="adminLoginMsg"></div></form>
   </div>
   <div id="tallerWorkspace" style="display:none;">
@@ -104,7 +106,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
     </div>
     <div class="gas-outdated-banner" id="gasOutdatedBanner">⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas, Anulación e Inspección DVI.</div>
     <div class="admin-subtabs" id="adminSubTabs">
-      ${[["admTabBtnCitas", "admSecCitas", "📋 Citas y Órdenes", 0], ["admTabBtnDvi", "admSecDvi", "🩺 Inspección DVI", 0], ["admTabBtnFacturas", "admSecFacturas", "🧾 Facturas (Drive)", 1], ["admTabBtnLotes", "admSecLotes", "📦 Lotes / Piezas", 1], ["admTabBtnFinanzas", "admSecFinanzas", "📊 Balance y Gráficas", 1], ["admTabBtnFidelidad", "admSecFidelidad", "Club Fidelidad Aceite", 1], ["admTabBtnInventario", "admSecInventario", "🛠️ Servicios y Config", 1]].map(([id, sec, lbl, m], i) => `<button type="button" class="admin-subtab-btn${i === 0 ? " active" : ""}" id="${id}"${m ? ' data-master-only="true"' : ""} onclick="switchAdminSection('${sec}', this)">${lbl}</button>`).join("")}
+      ${[["admTabBtnCitas", "admSecCitas", "📋 Citas y Órdenes", 0], ["admTabBtnDvi", "admSecDvi", "🩺 Inspección DVI", 0], ["admTabBtnFacturas", "admSecFacturas", "🧾 Facturas (Drive)", 0], ["admTabBtnLotes", "admSecLotes", "📦 Lotes / Piezas", 1], ["admTabBtnFinanzas", "admSecFinanzas", "📊 Balance y Gráficas", 1], ["admTabBtnFidelidad", "admSecFidelidad", "Club Fidelidad Aceite", 1], ["admTabBtnInventario", "admSecInventario", "🛠️ Servicios y Config", 1]].map(([id, sec, lbl, m], i) => `<button type="button" class="admin-subtab-btn${i === 0 ? " active" : ""}" id="${id}"${m ? ' data-master-only="true"' : ""} onclick="switchAdminSection('${sec}', this)">${lbl}</button>`).join("")}
     </div>
     <div class="status-msg" id="tallerStatusMsg" style="margin-bottom:10px;"></div>
 
@@ -144,7 +146,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
       <div class="editor-box" id="editorOrdenBox">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
           <h3 style="font-size:15px;font-weight:800;">Editando Orden: <span id="editOrdenId"></span></h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="abrirModalDviDesdeOrden(ordenActivaId)">🩺 Inspección DVI</button><button class="btn btn-soft btn-sm" data-master-only="true" type="button" onclick="abrirModalPrefacturaDesdeOrden(ordenActivaId)">📋 Pre-factura</button><button class="btn btn-dark btn-sm" data-master-only="true" type="button" onclick="abrirModalFactura(ordenActivaId)">🧾 Abrir Factura</button><button class="btn btn-danger btn-sm" id="btnBorrarOrdenEditor" data-master-only="true" type="button" onclick="borrarOrdenPermanente(ordenActivaId)">Borrar permanentemente</button><button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="abrirModalDviDesdeOrden(ordenActivaId)">🩺 Inspección DVI</button><button class="btn btn-soft btn-sm" data-master-only="true" type="button" onclick="abrirModalPrefacturaDesdeOrden(ordenActivaId)">📋 Pre-factura</button><button class="btn btn-dark btn-sm" type="button" onclick="abrirModalFactura(ordenActivaId)">🧾 Abrir Factura</button><button class="btn btn-danger btn-sm" id="btnBorrarOrdenEditor" data-master-only="true" type="button" onclick="borrarOrdenPermanente(ordenActivaId)">Borrar permanentemente</button><button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button></div>
         </div>
         <div class="grid-2">
           ${fld("editTelefono", "Teléfono / WhatsApp del cliente", inp("editTelefono", "text", 'placeholder="+1 3219146552"'), 10)}
@@ -185,18 +187,18 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
       <div class="table-wrap"><table><thead><tr><th>Reporte / Fecha</th><th>Cliente / Vehículo</th><th>Semáforo</th><th>Técnico / Idioma</th><th>Acciones</th></tr></thead><tbody id="adminDviBody"></tbody></table></div>
     </div></div>
 
-    <div id="admSecFacturas" class="admin-section" data-master-only="true"><div class="logo-admin-box" style="margin-top:0;">
+    <div id="admSecFacturas" class="admin-section"><div class="logo-admin-box" style="margin-top:0;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <div><h3 style="font-size:16px;font-weight:900;margin-bottom:2px;">🧾 Archivo de Facturas en Google Drive</h3><span style="font-size:12px;color:var(--muted);">Crea, edita o anula facturas. Cada PDF se guarda en tu carpeta <b>AKAD_Facturas</b> de Google Drive.</span></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <label for="admInvStartNum" style="font-size:12px;font-weight:800;color:var(--muted);">Iniciar N° Factura en:</label>
-          <input type="number" id="admInvStartNum" min="1" step="1" class="admin-inline-input" style="width:96px;padding:6px 8px;" placeholder="1001" />
-          <button type="button" class="btn btn-soft btn-sm" onclick="guardarInicioFacturaAdmin()">Guardar N°</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="abrirModalPrefactura(null)">+ Nueva Pre-factura</button>
+          <label for="admInvStartNum" data-master-only="true" style="font-size:12px;font-weight:800;color:var(--muted);">Iniciar N° Factura en:</label>
+          <input type="number" id="admInvStartNum" data-master-only="true" min="1" step="1" class="admin-inline-input" style="width:96px;padding:6px 8px;" placeholder="1001" />
+          <button type="button" class="btn btn-soft btn-sm" data-master-only="true" onclick="guardarInicioFacturaAdmin()">Guardar N°</button>
+          <button type="button" class="btn btn-soft btn-sm" data-master-only="true" onclick="abrirModalPrefactura(null)">+ Nueva Pre-factura</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalFacturaLibre()">+ Nueva Factura Manual</button>
         </div>
       </div>
-      <div id="adminPrefacturasWrap" style="margin-bottom:14px;">
+      <div id="adminPrefacturasWrap" data-master-only="true" style="margin-bottom:14px;">
         <h4 style="font-size:13.5px;font-weight:800;margin-bottom:6px;">📋 Pre-facturas / Presupuestos (pendientes de generar factura)</h4>
         <div class="table-wrap"><table><thead><tr><th>Ref. / Fecha</th><th>Cliente / Vehículo</th><th>Estimado</th><th>Acciones</th></tr></thead><tbody id="adminPrefacturasBody"></tbody></table></div>
       </div>
@@ -285,7 +287,8 @@ const INVOICE_MODAL_HTML = `<div class="modal-backdrop" id="invoiceModalBackdrop
       <button type="button" class="btn btn-wa-mini" style="margin-top:0;padding:7px 11px;font-size:12px;" onclick="enviarFacturaWhatsApp()">💬 WhatsApp</button>
       <button type="button" class="btn btn-dark btn-sm" onclick="imprimirFacturaPDF()">🖨️ Imprimir / PDF</button>
       <button type="button" class="btn btn-primary btn-sm" id="btnGuardarFacturaOrden" onclick="guardarFacturaEnOrden()">☁️ Guardar en Drive</button>
-      <button type="button" class="modal-close" onclick="cerrarModalFactura()" aria-label="Close">✕</button>
+      <button type="button" class="akad-btn-back" id="btnVolverAPrefactura" style="display:none;" onclick="volverAPrefacturaDesdeFactura()">← Pre-factura</button>
+      <button type="button" class="akad-btn-back" onclick="cerrarModalFactura()">← Volver al menú</button>
     </div>
   </div>
   <div class="akad-inv-layout">
@@ -324,11 +327,11 @@ const DVI_MODAL_HTML = `<div class="modal-backdrop" id="dviModalBackdrop" onclic
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
       <select id="dviIdioma" aria-label="Idioma del reporte" style="padding:6px 9px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;font-weight:800;" onchange="setAdminDocLang(this.value)"><option value="es">🇪🇸 Español</option><option value="en">🇺🇸 English</option></select>
       <button type="button" class="btn btn-soft btn-sm" id="btnTraducirDvi" onclick="traducirDviActual()" title="Traducir hallazgos y recomendación">🌐 Traducir</button>
-      <button type="button" class="btn btn-soft btn-sm" id="btnAbrirPrefacturaDvi" onclick="abrirPrefacturaDesdeDvi()">📋 Pre-factura</button>
+      <button type="button" class="btn btn-soft btn-sm" id="btnAbrirPrefacturaDvi" data-master-only="true" onclick="abrirPrefacturaDesdeDvi()">📋 Pre-factura</button>
       <button type="button" class="btn btn-wa-mini" style="margin-top:0;padding:7px 11px;font-size:12px;" onclick="enviarDviWhatsApp()">💬 WhatsApp</button>
       <button type="button" class="btn btn-dark btn-sm" onclick="imprimirDviPDF()">🖨️ PDF</button>
       <button type="button" class="btn btn-primary btn-sm" id="btnGuardarDvi" onclick="guardarDviAdmin()">☁️ Guardar en Drive</button>
-      <button type="button" class="modal-close" onclick="cerrarModalDvi()" aria-label="Close">✕</button>
+      <button type="button" class="akad-btn-back" onclick="cerrarModalDvi()">← Volver al menú</button>
     </div>
   </div>
   <div class="akad-inv-layout">
@@ -353,7 +356,7 @@ const PREFACTURA_MODAL_HTML = `<div class="modal-backdrop" id="prefacturaModalBa
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
       <button type="button" class="btn btn-soft btn-sm" onclick="imprimirPrefacturaPDF()">🖨️ Imprimir / PDF</button>
       <button type="button" class="btn btn-primary btn-sm" id="btnGenerarFacturaDesdePre" onclick="convertirPrefacturaAFactura()">🧾 Generar Factura</button>
-      <button type="button" class="modal-close" onclick="cerrarModalPrefactura()" aria-label="Close">✕</button>
+      <button type="button" class="akad-btn-back" onclick="cerrarModalPrefactura()">← Volver al menú</button>
     </div>
   </div>
   <div class="akad-inv-layout">
@@ -368,8 +371,10 @@ const PREFACTURA_MODAL_HTML = `<div class="modal-backdrop" id="prefacturaModalBa
         ${fld("preExtraDiag", "Diagnóstico / extra inicial ($)", inp("preExtraDiag", "number", 'min="0" step="0.01" value="0" oninput="renderPrefacturaPreview()"'), 6)}
         ${fld("preSubidaEst", "Subida / ajuste de presupuesto ($)", inp("preSubidaEst", "number", 'min="0" step="0.01" value="0" oninput="renderPrefacturaPreview()"'), 6)}
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;">
-        <button type="button" class="btn btn-dark btn-sm" onclick="agregarLineaPrefactura('Diagnóstico / Escaneo', 'labor', 1, 50)">+ Diagnóstico</button>
+      <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:8px 10px;margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <select id="preCatalogSelect" class="admin-inline-input" style="flex:1;min-width:190px;padding:6px 8px;font-size:12px;"></select>
+        <button type="button" class="btn btn-dark btn-sm" onclick="agregarServicioCatalogoAPrefactura()">+ Agregar del catálogo</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaPrefactura('Atención personalizada', 'labor', 1, 0)">+ Atención personalizada</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="agregarLineaPrefactura('', 'part', 1, 0)">+ Línea pieza</button>
       </div>
       <div id="preLinesBox"></div>
@@ -415,10 +420,12 @@ window._abrirAccesoAdminReal = function () {
 };
 
 function aplicarPermisosRolAdmin() {
-  const m = currentAdminRole === "master", b = $("adminRoleBadge");
+  const m = isMasterAdmin(), s = canUseFactura(), b = $("adminRoleBadge");
   if (b) { b.className = "admin-role-pill " + (m ? "master" : "staff"); b.textContent = m ? "👑 Admin Mayor (Acceso Total)" : "📋 Rango Citas (Operador)"; }
   document.querySelectorAll("[data-master-only='true']").forEach(el => { el.style.display = m ? "" : "none"; });
-  if (!m && activeAdminSection !== "admSecCitas" && activeAdminSection !== "admSecDvi") switchAdminSection("admSecCitas", $("admTabBtnCitas"));
+  if ($("admTabBtnFacturas")) $("admTabBtnFacturas").style.display = s ? "" : "none";
+  if ($("adminPrefacturasWrap")) $("adminPrefacturasWrap").style.display = m ? "" : "none";
+  if (!m && !["admSecCitas", "admSecDvi", "admSecFacturas"].includes(activeAdminSection)) switchAdminSection("admSecCitas", $("admTabBtnCitas"));
 }
 
 async function iniciarSesionAdmin(ev) {
@@ -441,12 +448,12 @@ async function iniciarSesionAdmin(ev) {
 function cerrarSesionAdmin() {
   currentAdminPin = currentAdminRole = "";
   ordenesAdmin = clientesAdmin = gastosAdmin = crucesAdmin = facturasAdmin = inventarioAdmin = dvisAdmin = prefacturasAdmin = [];
-  prefacturaOrdenId = "";
+  prefacturaOrdenId = invoiceSourcePrefacturaId = "";
   cerrarEditor(); $("tallerWorkspace").style.display = "none"; $("adminLoginBox").style.display = "block"; setStatus("tallerStatusMsg", "");
 }
 
 function switchAdminSection(secId, btn) {
-  if (currentAdminRole !== "master" && secId !== "admSecCitas" && secId !== "admSecDvi") return;
+  if (!isMasterAdmin() && !["admSecCitas", "admSecDvi", "admSecFacturas"].includes(secId)) return;
   activeAdminSection = secId;
   document.querySelectorAll(".admin-section, .admin-subtab-btn").forEach(el => el.classList.remove("active"));
   $(secId)?.classList.add("active"); btn?.classList.add("active");
@@ -468,9 +475,10 @@ async function cargarPanelTaller(lite = false) {
       if (Array.isArray(r.services)) { servicesCatalog = mergeServicesWithDefaults(r.services); renderServicesCatalog(); }
       if (r.config) { applyCloudConfig(r.config); if (r.config.inv_start_num && $("admInvStartNum")) { $("admInvStartNum").value = r.config.inv_start_num; try { localStorage.setItem("akad_inv_start_num", r.config.inv_start_num); } catch (_) {} } }
       renderTablaDviAdmin();
-      if (currentAdminRole === "master") {
-        clientesAdmin = r.clients || []; gastosAdmin = r.gastos || []; crucesAdmin = r.cruces || []; facturasAdmin = r.facturas || []; inventarioAdmin = r.inventario || [];
-        renderAdminServicesList(); renderTablaClientesAdmin(); renderTablaFacturasAdmin(); renderTablaLotesAdmin();
+      if (canUseFactura()) { facturasAdmin = r.facturas || []; renderTablaFacturasAdmin(); }
+      if (isMasterAdmin()) {
+        clientesAdmin = r.clients || []; gastosAdmin = r.gastos || []; crucesAdmin = r.cruces || []; inventarioAdmin = r.inventario || [];
+        renderAdminServicesList(); renderTablaClientesAdmin(); renderTablaLotesAdmin();
         if (activeAdminSection === "admSecFinanzas") renderFinanzasPanel();
       }
     }
@@ -506,18 +514,18 @@ function renderAdminAvailabilityTable() {
 const saveDisp = (p, l, ok, t) => runAdminAction({ statusId: "admDispStatusMsg", allowGet: true, loadingMsg: l, okMsg: ok, toastMsg: t, payload: Object.assign({ action: "saveDisponibilidad" }, p), onOk: r => r.availability && applyAvailabilityData(r.availability) });
 const cambiarWalkinsAdmin = (fecha, franja, delta_walkins) => saveDisp({ fecha, franja, delta_walkins }, "Actualizando walk-ins...", "Disponibilidad actualizada.");
 const toggleOcupadoManualAdmin = (fecha, franja, ocupado_manual) => saveDisp({ fecha, franja, ocupado_manual }, "Actualizando estado...", ocupado_manual ? "Franja marcada como OCUPADO." : "Franja liberada.");
-const guardarMaxClientesHoraAdmin = () => currentAdminRole === "master" && saveDisp({ max_clientes_hora: parseInt($("admDispMaxClientes")?.value || "3", 10) || 3 }, "Guardando límite...", `Límite guardado: ${$("admDispMaxClientes")?.value || 3} clientes/hora.`, "Límite por hora actualizado.");
+const guardarMaxClientesHoraAdmin = () => isMasterAdmin() && saveDisp({ max_clientes_hora: parseInt($("admDispMaxClientes")?.value || "3", 10) || 3 }, "Guardando límite...", `Límite guardado: ${$("admDispMaxClientes")?.value || 3} clientes/hora.`, "Límite por hora actualizado.");
 
 // ==================== TABLA Y EDITOR DE ÓRDENES ====================
 function renderTablaTaller() {
   const body = $("tallerBody"); if (!body) return;
-  const q = ($("filtroTaller")?.value || "").trim().toLowerCase(), stF = ($("filtroEstatusTaller")?.value || "").trim(), m = currentAdminRole === "master", vc = {};
+  const q = ($("filtroTaller")?.value || "").trim().toLowerCase(), stF = ($("filtroEstatusTaller")?.value || "").trim(), m = isMasterAdmin(), s = canUseFactura(), vc = {};
   ordenesAdmin.forEach(o => { const k = normalizarTel(o.cliente_telefono) || normalizarPlaca(o.placa); if (k) vc[k] = (vc[k] || 0) + 1; });
   const rows = ordenesAdmin.filter(o => (!stF || o.estatus === stF) && (!q || `${o.id} ${o.cliente_nombre} ${o.cliente_telefono} ${o.modelo} ${o.placa} ${o.direccion_referencia} ${o.servicios}`.toLowerCase().includes(q)));
   body.innerHTML = rows.length ? rows.map(o => {
     const t10 = normalizarTel(o.cliente_telefono), k = t10 || normalizarPlaca(o.placa), v = k ? (vc[k] || 1) : 1;
     const wa = t10.length === 10 ? `<a class="btn-wa-mini" href="https://wa.me/1${t10}?text=${encodeURIComponent(`Hola ${o.cliente_nombre}, te escribimos de AKAD Mobile Mechanics sobre tu orden ${o.id} (${o.estatus}).`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "";
-    return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${m && o.pagado ? `<span class="badge st-completada" style="margin-top:4px;">💵 Cobrada</span>` : ""}</td><td><b>${esc(o.cliente_nombre)}</b>${v > 1 ? `<span class="visits-pill">${v} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${wa}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${m && parseMoneyAmount(o.monto_extra) > 0 ? `<div class="extra-cat-pill">+Extra: ${formatUsd(parseMoneyAmount(o.monto_extra))}</div>` : ""}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><span class="${badgeClass(o.estatus)}">${esc(o.estatus)}</span></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button><button type="button" class="btn btn-soft btn-sm" title="Inspección DVI" onclick="abrirModalDviDesdeOrden('${esc(o.id)}')">🩺</button>${m ? `<button type="button" class="btn btn-soft btn-sm" title="Pre-factura" onclick="abrirModalPrefacturaDesdeOrden('${esc(o.id)}')">📋</button><button type="button" class="btn btn-dark btn-sm" title="Factura" onclick="abrirModalFactura('${esc(o.id)}')">🧾</button>` : ""}${v > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
+    return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${m && o.pagado ? `<span class="badge st-completada" style="margin-top:4px;">💵 Cobrada</span>` : ""}</td><td><b>${esc(o.cliente_nombre)}</b>${v > 1 ? `<span class="visits-pill">${v} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${wa}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${m && parseMoneyAmount(o.monto_extra) > 0 ? `<div class="extra-cat-pill">+Extra: ${formatUsd(parseMoneyAmount(o.monto_extra))}</div>` : ""}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><span class="${badgeClass(o.estatus)}">${esc(o.estatus)}</span></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button><button type="button" class="btn btn-soft btn-sm" title="Inspección DVI" onclick="abrirModalDviDesdeOrden('${esc(o.id)}')">🩺</button>${m ? `<button type="button" class="btn btn-soft btn-sm" title="Pre-factura" onclick="abrirModalPrefacturaDesdeOrden('${esc(o.id)}')">📋</button>` : ""}${s ? `<button type="button" class="btn btn-dark btn-sm" title="Factura" onclick="abrirModalFactura('${esc(o.id)}')">🧾</button>` : ""}${v > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
   }).join("") : emptyRow(6, "No hay órdenes que coincidan con el filtro.");
 }
 
@@ -529,7 +537,7 @@ function editarOrden(orderId) {
   ordenActivaId = o.id; $("editOrdenId").textContent = o.id;
   setFields({ editTelefono: o.cliente_telefono, editModelo: o.modelo, editPlaca: o.placa, editHora: o.hora_aproximada, editMinutosTrabajo: o.minutos_trabajo });
   $("editEstatus").value = STATUS_KEYS.includes(o.estatus) ? o.estatus : STATUS_KEYS[0];
-  if (currentAdminRole === "master") {
+  if (isMasterAdmin()) {
     setFields({ editPrecioFinal: o.precio_final, editMontoExtra: o.monto_extra, editCostoRepuestos: o.costo_repuestos, editTaxCobrado: o.tax_cobrado, editCategoriaExtra: o.categoria_extra, editDetalleExtra: o.detalle_extra });
     $("editMetodoPago").value = ["POS", "PayPal", "Cash App", "Cash", "Mixto"].includes(o.metodo_pago) ? o.metodo_pago : (String(o.metodo_pago || "").startsWith("Mixto") ? "Mixto" : "POS");
     $("editFechaCobro").value = o.fecha_cobro || formatIsoDate(new Date()); $("editPagado").checked = Boolean(o.pagado);
@@ -540,7 +548,7 @@ function editarOrden(orderId) {
 }
 
 const cerrarEditor = () => { ordenActivaId = null; if ($("editorOrdenBox")) $("editorOrdenBox").style.display = "none"; };
-const onEditEstatusChange = () => { if (currentAdminRole === "master" && $("editEstatus").value === "Completada" && !$("editPagado").checked) { $("editPagado").checked = true; onEditPagadoToggle(); } };
+const onEditEstatusChange = () => { if (isMasterAdmin() && $("editEstatus").value === "Completada" && !$("editPagado").checked) { $("editPagado").checked = true; onEditPagadoToggle(); } };
 const onEditPagadoToggle = () => { if ($("editPagado").checked && !$("editFechaCobro").value) $("editFechaCobro").value = formatIsoDate(new Date()); actualizarTotalEditorPreview(); };
 const toggleEditPagoMixtoBox = () => { if ($("editPagoMixtoBox")) $("editPagoMixtoBox").style.display = $("editMetodoPago")?.value === "Mixto" ? "block" : "none"; actualizarTotalEditorPreview(); };
 
@@ -553,12 +561,12 @@ function actualizarTotalEditorPreview() {
 async function guardarCambiosOrden() {
   if (!ordenActivaId) return;
   const payload = { action: "updateTurno", id: ordenActivaId, cliente_telefono: $("editTelefono").value.trim(), modelo: $("editModelo").value.trim(), placa: $("editPlaca").value.trim().toUpperCase(), estatus: $("editEstatus").value, hora_aproximada: $("editHora").value.trim(), minutos_trabajo: $("editMinutosTrabajo").value.trim() };
-  if (currentAdminRole === "master") Object.assign(payload, { precio_final: $("editPrecioFinal").value.trim(), monto_extra: $("editMontoExtra").value.trim(), costo_repuestos: $("editCostoRepuestos").value.trim(), tax_cobrado: $("editTaxCobrado").value.trim(), categoria_extra: $("editCategoriaExtra").value, detalle_extra: $("editDetalleExtra").value.trim(), metodo_pago: $("editMetodoPago").value, pagado: $("editPagado").checked, fecha_cobro: $("editPagado").checked ? ($("editFechaCobro").value || formatIsoDate(new Date())) : "", pago_desglose_json: $("editMetodoPago").value === "Mixto" ? JSON.stringify(getMixtoObj("mixto")) : "" });
+  if (isMasterAdmin()) Object.assign(payload, { precio_final: $("editPrecioFinal").value.trim(), monto_extra: $("editMontoExtra").value.trim(), costo_repuestos: $("editCostoRepuestos").value.trim(), tax_cobrado: $("editTaxCobrado").value.trim(), categoria_extra: $("editCategoriaExtra").value, detalle_extra: $("editDetalleExtra").value.trim(), metodo_pago: $("editMetodoPago").value, pagado: $("editPagado").checked, fecha_cobro: $("editPagado").checked ? ($("editFechaCobro").value || formatIsoDate(new Date())) : "", pago_desglose_json: $("editMetodoPago").value === "Mixto" ? JSON.stringify(getMixtoObj("mixto")) : "" });
   await runAdminAction({ btnId: "btnGuardarOrden", statusId: "editorStatusMsg", payload, loadingMsg: "Guardando cambios...", okMsg: "Orden actualizada.", toastMsg: `Orden ${ordenActivaId} guardada.`, errFallback: "Error al guardar.", onOk: () => cargarPanelTaller(true) });
 }
 
 async function borrarOrdenPermanente(id) {
-  if (currentAdminRole !== "master" || !id || !(await openConfirmModal("Borrar orden permanentemente", `¿Seguro que deseas eliminar la orden ${id} y sus observaciones?`, "Sí, borrar"))) return;
+  if (!isMasterAdmin() || !id || !(await openConfirmModal("Borrar orden permanentemente", `¿Seguro que deseas eliminar la orden ${id} y sus observaciones?`, "Sí, borrar"))) return;
   await runAdminAction({ allowGet: true, payload: { action: "deleteTurno", id }, toastMsg: `Orden ${id} eliminada.`, errFallback: "Error al borrar orden.", onOk: async () => { cerrarEditor(); await cargarPanelTaller(true); } });
 }
 
@@ -590,6 +598,7 @@ function getNextInvoiceNumber() {
 }
 
 async function guardarInicioFacturaAdmin() {
+  if (!isMasterAdmin()) return;
   const n = Math.max(1, parseInt($("admInvStartNum")?.value || "1001", 10) || 1001);
   $("admInvStartNum").value = n; try { localStorage.setItem("akad_inv_start_num", String(n)); } catch (_) {}
   await runAdminAction({ allowGet: true, payload: { action: "saveConfig", clave: "inv_start_num", valor: String(n) }, toastMsg: `Próxima factura iniciará desde ${n}.` });
@@ -634,19 +643,23 @@ function cargarDatosEnModalFactura(f, o, idOvr) {
 }
 
 function abrirModalFactura(orderId) {
-  if (currentAdminRole !== "master") return;
+  if (!canUseFactura()) return;
   const o = ordenesAdmin.find(x => x.id === orderId);
   cargarDatosEnModalFactura(parseJsonSafe(o?.factura_json, null), o, null);
 }
 
 function editarFacturaExistente(facturaId) {
-  if (currentAdminRole !== "master") return;
+  if (!canUseFactura()) return;
   const row = facturasAdmin.find(x => x.factura_id === facturaId); if (!row) return;
   cargarDatosEnModalFactura(parseJsonSafe(row.factura_json, null) || row, row.orden_id ? ordenesAdmin.find(x => x.id === row.orden_id) : null, row.factura_id);
 }
 
 const abrirModalFacturaLibre = () => abrirModalFactura("");
-const cerrarModalFactura = () => $("invoiceModalBackdrop")?.classList.remove("open");
+const cerrarModalFactura = () => {
+  invoiceSourcePrefacturaId = "";
+  if ($("btnVolverAPrefactura")) $("btnVolverAPrefactura").style.display = "none";
+  $("invoiceModalBackdrop")?.classList.remove("open");
+};
 
 function agregarLineaFactura(desc, type, _cond, qty, unit) {
   const row = Object.assign(document.createElement("div"), { className: "akad-inv-line-row" });
@@ -749,21 +762,33 @@ function renderTablaPrefacturasAdmin() {
 function renderTablaFacturasAdmin() {
   renderTablaPrefacturasAdmin();
   const body = $("adminFacturasBody"); if (!body) return;
-  const q = ($("filtroFacturasTexto")?.value || "").trim().toLowerCase(), fDate = ($("filtroFacturasFecha")?.value || "").trim();
+  const q = ($("filtroFacturasTexto")?.value || "").trim().toLowerCase(), fDate = ($("filtroFacturasFecha")?.value || "").trim(), m = isMasterAdmin();
   const rows = facturasAdmin.filter(f => (!fDate || f.fecha === fDate) && (!q || `${f.factura_id} ${f.orden_id} ${f.cliente_nombre} ${f.placa}`.toLowerCase().includes(q)));
   body.innerHTML = rows.length ? rows.map(f => {
     const st = String(f.estatus || "PAGADA").toUpperCase(), an = st === "ANULADA", pend = st === "PENDIENTE";
     const badgeCls = an ? "st-en-reparacion" : (pend ? "st-en-curso" : "st-completada");
-    return `<tr style="${an ? "opacity:.65;" : ""}"><td><b>${esc(f.factura_id)}</b><span class="badge ${badgeCls}" style="margin-left:4px;">${esc(st)}</span><div style="font-size:11.5px;color:var(--muted);">${esc(f.fecha)} ${f.orden_id ? `· ${esc(f.orden_id)}` : ""}</div></td><td><b>${esc(f.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(f.vehiculo)} ${esc(f.placa)}</div></td><td>${formatUsd(f.subtotal)}<div style="font-size:11px;color:var(--muted);">Tax: ${formatUsd(f.tax)}</div></td><td><b>${formatUsd(f.total)}</b></td><td><div class="action-btns"><button type="button" class="btn btn-soft btn-sm" onclick="editarFacturaExistente('${esc(f.factura_id)}')">✏️ Editar</button>${f.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(f.drive_url)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}${!an ? `<button type="button" class="btn btn-danger btn-sm" onclick="anularFacturaAdmin('${esc(f.factura_id)}')">Anular</button>` : ""}</div></td></tr>`;
+    return `<tr style="${an ? "opacity:.65;" : ""}"><td><b>${esc(f.factura_id)}</b><span class="badge ${badgeCls}" style="margin-left:4px;">${esc(st)}</span><div style="font-size:11.5px;color:var(--muted);">${esc(f.fecha)} ${f.orden_id ? `· ${esc(f.orden_id)}` : ""}</div></td><td><b>${esc(f.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(f.vehiculo)} ${esc(f.placa)}</div></td><td>${formatUsd(f.subtotal)}<div style="font-size:11px;color:var(--muted);">Tax: ${formatUsd(f.tax)}</div></td><td><b>${formatUsd(f.total)}</b></td><td><div class="action-btns"><button type="button" class="btn btn-soft btn-sm" onclick="editarFacturaExistente('${esc(f.factura_id)}')">👁️ Ver / Editar</button>${f.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(f.drive_url)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}${m && !an ? `<button type="button" class="btn btn-danger btn-sm" onclick="anularFacturaAdmin('${esc(f.factura_id)}')">Anular</button>` : ""}</div></td></tr>`;
   }).join("") : emptyRow(5, "No hay facturas registradas.");
 }
 
 async function anularFacturaAdmin(id) {
-  if (!(await openConfirmModal("Anular factura", `¿Seguro que deseas ANULAR la factura ${id}? Quedará marcada como ANULADA y se descontará del Balance.`, "Sí, anular"))) return;
+  if (!isMasterAdmin() || !(await openConfirmModal("Anular factura", `¿Seguro que deseas ANULAR la factura ${id}? Quedará marcada como ANULADA y se descontará del Balance.`, "Sí, anular"))) return;
   await runAdminAction({ allowGet: true, payload: { action: "anularFactura", factura_id: id }, toastMsg: `Factura ${id} anulada.`, errFallback: "Error al anular factura.", onOk: cargarPanelTaller });
 }
 
-// ==================== PRESUPUESTO / PRE-FACTURA MANUAL ====================
+// ==================== PRESUPUESTO / PRE-FACTURA MANUAL (SOLO ADMIN MAYOR) ====================
+const poblarSelectCatalogoPrefactura = () => {
+  const el = $("preCatalogSelect"); if (!el) return;
+  el.innerHTML = `<option value="">— Elegir servicio de AKAD —</option>` + servicesCatalog.map(s => `<option value="${esc(s.id)}">${esc(akadDocLang === "en" ? s.enTitle : s.esTitle)} ${typeof s.price === "number" ? `($${s.price})` : "(Variable)"}</option>`).join("");
+};
+
+function agregarServicioCatalogoAPrefactura() {
+  const s = servicesCatalog.find(x => x.id === $("preCatalogSelect")?.value); if (!s) return;
+  const isDiag = /diag|scan|escan/i.test(s.id + " " + s.esTitle);
+  agregarLineaPrefactura(akadDocLang === "en" ? s.enTitle : s.esTitle, isDiag ? "labor" : "part", 1, typeof s.price === "number" ? s.price : 0);
+  $("preCatalogSelect").value = "";
+}
+
 function agregarLineaPrefactura(desc = "", type = "part", qty = 1, unit = 0) {
   const row = document.createElement("div");
   row.className = "akad-inv-line-row";
@@ -773,7 +798,8 @@ function agregarLineaPrefactura(desc = "", type = "part", qty = 1, unit = 0) {
 }
 
 function abrirModalPrefactura(baseObj = null) {
-  montarDomAdmin();
+  if (!isMasterAdmin()) return showToast("Solo Admin Mayor puede editar pre-facturas o presupuestos.", "error");
+  montarDomAdmin(); poblarSelectCatalogoPrefactura();
   prefacturaActivaId = baseObj?.id || ("PRE-" + Date.now().toString().slice(-5));
   prefacturaOrdenId = baseObj?.orden_id || "";
   setFields({ preFecha: baseObj?.fecha || formatIsoDate(new Date()), preTaxExempt: baseObj?.taxExempt || "no", preCliente: baseObj?.cliente || "", preTel: baseObj?.tel || "", preVehiculo: baseObj?.vehiculo || "", prePlaca: baseObj?.placa || "", preExtraDiag: baseObj?.extraDiag ?? "0", preSubidaEst: baseObj?.subidaEst ?? "0", preNotas: baseObj?.notas || "" });
@@ -785,6 +811,7 @@ function abrirModalPrefactura(baseObj = null) {
 }
 
 function abrirModalPrefacturaDesdeOrden(orderId) {
+  if (!isMasterAdmin()) return showToast("Solo Admin Mayor puede editar pre-facturas.", "error");
   const o = ordenesAdmin.find(x => x.id === orderId);
   if (!o) return abrirModalPrefactura(null);
   const lines = String(o.servicios || "").split(",").map(s => s.trim()).filter(Boolean).map(desc => {
@@ -792,19 +819,11 @@ function abrirModalPrefacturaDesdeOrden(orderId) {
     const isLabor = /diag|scan|escan/i.test(desc);
     return { desc, type: isLabor ? "labor" : "part", qty: 1, unit: match && typeof match.price === "number" ? match.price : parseMoneyAmount(o.precio_final) };
   });
-  abrirModalPrefactura({
-    orden_id: o.id,
-    fecha: String(o.hora_aproximada || "").split("|")[0].trim() || formatIsoDate(new Date()),
-    cliente: o.cliente_nombre,
-    tel: o.cliente_telefono,
-    vehiculo: o.modelo,
-    placa: o.placa,
-    notas: o.direccion_referencia ? `Ref: ${o.direccion_referencia}` : "",
-    lines: lines.length ? lines : [{ desc: o.servicios || "Servicio", type: "labor", qty: 1, unit: 0 }]
-  });
+  abrirModalPrefactura({ orden_id: o.id, fecha: String(o.hora_aproximada || "").split("|")[0].trim() || formatIsoDate(new Date()), cliente: o.cliente_nombre, tel: o.cliente_telefono, vehiculo: o.modelo, placa: o.placa, notas: o.direccion_referencia ? `Ref: ${o.direccion_referencia}` : "", lines: lines.length ? lines : [{ desc: o.servicios || "Servicio", type: "labor", qty: 1, unit: 0 }] });
 }
 
 function abrirPrefacturaDesdeDvi() {
+  if (!isMasterAdmin()) return showToast("Solo Admin Mayor puede crear pre-facturas.", "error");
   const d = getDviDataActual();
   const lines = (d.items || []).filter(it => it.status === "urgent" || it.status === "warn").map(it => ({ desc: `${it.title}${it.note ? " — " + it.note : ""}`, type: "part", qty: 1, unit: 0 }));
   cerrarModalDvi();
@@ -841,11 +860,13 @@ const renderPrefacturaPreview = () => { if ($("prePreviewSheet")) $("prePreviewS
 const imprimirPrefacturaPDF = () => { const p = calcularDatosPrefactura(); openPrintWindow(akadDocLang, "PRE-FACTURA", buildPrefacturaHtml(p)); };
 
 function convertirPrefacturaAFactura() {
-  if (currentAdminRole !== "master") return showToast("Solo Admin Mayor puede generar factura.", "error");
+  if (!isMasterAdmin()) return showToast("Solo Admin Mayor puede generar factura.", "error");
   const p = calcularDatosPrefactura();
   prefacturasAdmin = [p, ...prefacturasAdmin.filter(x => x.id !== p.id)];
   cerrarModalPrefactura(); cerrarModalDvi(); abrirModalFacturaLibre();
   invoiceOrderId = p.orden_id || "";
+  invoiceSourcePrefacturaId = p.id;
+  if ($("btnVolverAPrefactura")) $("btnVolverAPrefactura").style.display = "inline-flex";
   setFields({ invFecha: p.fecha, invClienteNombre: p.cliente, invClienteTel: p.tel, invVehiculo: p.vehiculo, invPlaca: p.placa, invNotas: p.notas, invEstatus: "PENDIENTE" });
   if ($("invTaxExempt")) $("invTaxExempt").checked = p.taxExempt === "yes";
   toggleInvTaxExempt();
@@ -857,6 +878,14 @@ function convertirPrefacturaAFactura() {
   recalcularTotalesFactura();
   renderTablaPrefacturasAdmin();
   showToast(`Factura #${$("invNumberLabel")?.textContent || ""} generada desde Pre-factura en estado PENDIENTE.`, "success");
+}
+
+function volverAPrefacturaDesdeFactura() {
+  if (!isMasterAdmin() || !invoiceSourcePrefacturaId) return cerrarModalFactura();
+  const d = calcularDatosFacturaActual(), prev = prefacturasAdmin.find(x => x.id === invoiceSourcePrefacturaId);
+  const base = { id: invoiceSourcePrefacturaId, orden_id: d.orden_id || prev?.orden_id || "", fecha: d.fecha, cliente: d.cliente_nombre, tel: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, taxExempt: d.taxExempt ? "yes" : "no", extraDiag: prev?.extraDiag ?? "0", subidaEst: prev?.subidaEst ?? "0", notas: d.notas, lines: d.lines.map(l => ({ desc: l.desc, type: l.type, qty: l.qty, unit: l.unit })) };
+  prefacturasAdmin = [base, ...prefacturasAdmin.filter(x => x.id !== base.id)];
+  renderTablaPrefacturasAdmin(); cerrarModalFactura(); abrirModalPrefactura(base);
 }
 
 // ==================== INSPECCIÓN DIGITAL (DVI) ====================
@@ -961,7 +990,9 @@ function buildDviInnerHtml(d) {
     const tOut = isEn ? (it.titleEn || m?.en || it.title) : it.title, sOut = isEn ? (it.sysEn || m?.sysEn || it.sys) : it.sys;
     return `<div class="dvi-item-card ${esc(it.status)}"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;"><div><b style="font-size:12px;">${esc(tOut)}</b>${sOut ? ` <span style="font-size:10.5px;color:#64748B;">· ${esc(sOut)}</span>` : ""}</div><span style="font-size:10px;font-weight:900;">${stLabel(it.status)}</span></div>${it.note ? `<div style="font-size:11px;color:#334155;">${esc(it.note)}</div>` : ""}${it.photos?.length ? `<div class="dvi-photos-row">${it.photos.map(ph => `<img class="dvi-photo-thumb" src="${esc(imgUrl(ph, 480))}" />`).join("")}</div>` : ""}</div>`;
   }).join("");
-  return `${buildDocBrandHeader(akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "", `<span class="akad-inv-pill">${esc(d.dvi_id)}</span><div style="margin-top:4px;">${L.date}: <b>${esc(d.fecha)}</b></div><div>${L.tech}: <b>${esc(d.tecnico || "AKAD")}</b></div>`, `<div style="font-size:10.5px;color:#E2E8F0;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807 · +1 321-914-6552</div>`)}<div class="akad-inv-body"><div class="akad-inv-banner"><span>${L.title}</span><span>${L.sub}</span></div><div class="akad-inv-info-grid"><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${L.client}:</b> ${esc(d.cliente_nombre || "—")}</div><div class="akad-inv-info-row"><b>TEL:</b> ${esc(d.cliente_telefono || "—")}</div></div><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${L.veh}:</b> ${esc(d.vehiculo || "—")}</div><div class="akad-inv-info-row"><b>${L.plate}:</b> ${esc(d.placa || "—")} · <b>${L.odo}:</b> ${esc(d.millaje || "—")}</div></div></div><div class="dvi-summary-grid"><div class="dvi-sum-card ok"><div style="font-size:18px;font-weight:900;">${cnt("ok")}</div><b>${L.ok}</b></div><div class="dvi-sum-card warn"><div style="font-size:18px;font-weight:900;">${cnt("warn")}</div><b>${L.warn}</b></div><div class="dvi-sum-card urgent"><div style="font-size:18px;font-weight:900;">${cnt("urgent")}</div><b>${L.urgent}</b></div></div>${d.obd_codes ? `<div class="akad-inv-box"><b>${L.obd}:</b> ${esc(d.obd_codes)}</div>` : ""}<div style="font-size:12px;font-weight:900;margin:8px 0 6px;">${L.pts} (${d.items.length})</div>${itemsHtml}${d.recomendacion ? `<div class="akad-inv-box" style="margin-top:8px;"><b>${L.rec}:</b><br>${esc(d.recomendacion)}</div>` : ""}<div style="text-align:center;font-size:9.5px;color:#64748B;margin-top:12px;">AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC · Orlando, FL</div></div></div>`;
+  const subLineDvi = `<div style="font-size:11px;color:#F26522;font-weight:800;letter-spacing:.3px;">www.akad.repair</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:3px;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div>`;
+  const rightDvi = `<span class="akad-inv-pill">${esc(d.dvi_id)}</span><div style="margin-top:4px;">${L.date}: <b>${esc(d.fecha)}</b></div><div>${L.tech}: <b>${esc(d.tecnico || "AKAD")}</b></div>`;
+  return `${buildDocBrandHeader(akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "", rightDvi, subLineDvi)}<div class="akad-inv-body"><div class="akad-inv-banner"><span>${L.title}</span><span>${L.sub}</span></div><div class="akad-inv-info-grid"><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${L.client}:</b> ${esc(d.cliente_nombre || "—")}</div><div class="akad-inv-info-row"><b>TEL:</b> ${esc(d.cliente_telefono || "—")}</div></div><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>${L.veh}:</b> ${esc(d.vehiculo || "—")}</div><div class="akad-inv-info-row"><b>${L.plate}:</b> ${esc(d.placa || "—")} · <b>${L.odo}:</b> ${esc(d.millaje || "—")}</div></div></div><div class="dvi-summary-grid"><div class="dvi-sum-card ok"><div style="font-size:18px;font-weight:900;">${cnt("ok")}</div><b>${L.ok}</b></div><div class="dvi-sum-card warn"><div style="font-size:18px;font-weight:900;">${cnt("warn")}</div><b>${L.warn}</b></div><div class="dvi-sum-card urgent"><div style="font-size:18px;font-weight:900;">${cnt("urgent")}</div><b>${L.urgent}</b></div></div>${d.obd_codes ? `<div class="akad-inv-box"><b>${L.obd}:</b> ${esc(d.obd_codes)}</div>` : ""}<div style="font-size:12px;font-weight:900;margin:8px 0 6px;">${L.pts} (${d.items.length})</div>${itemsHtml}${d.recomendacion ? `<div class="akad-inv-box" style="margin-top:8px;"><b>${L.rec}:</b><br>${esc(d.recomendacion)}</div>` : ""}<div style="text-align:center;font-size:9.5px;color:#64748B;margin-top:12px;">AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC · Orlando, FL</div></div></div>`;
 }
 
 const renderDviPreview = () => { if ($("dviPreviewSheet")) $("dviPreviewSheet").innerHTML = buildDviInnerHtml(getDviDataActual()); };
@@ -981,13 +1012,13 @@ async function guardarDviAdmin() {
 
 function renderTablaDviAdmin() {
   const body = $("adminDviBody"); if (!body) return;
-  const q = ($("filtroDviTexto")?.value || "").trim().toLowerCase(), m = currentAdminRole === "master";
+  const q = ($("filtroDviTexto")?.value || "").trim().toLowerCase(), m = isMasterAdmin();
   const rows = dvisAdmin.filter(d => !q || `${d.dvi_id} ${d.orden_id} ${d.cliente_nombre} ${d.vehiculo} ${d.placa}`.toLowerCase().includes(q));
   body.innerHTML = rows.length ? rows.map(d => `<tr><td><b>${esc(d.dvi_id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(d.fecha)} ${d.orden_id ? `· ${esc(d.orden_id)}` : ""}</div></td><td><b>${esc(d.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(d.vehiculo)} ${esc(d.placa)}</div></td><td>🟢 ${d.resumen_ok} · 🟡 ${d.resumen_warn} · 🔴 ${d.resumen_urgent}</td><td>${esc(d.tecnico || "AKAD")}<div style="font-size:11px;color:var(--muted);">${d.idioma === "en" ? "🇺🇸 EN" : "🇪🇸 ES"}</div></td><td><div class="action-btns"><button type="button" class="btn btn-soft btn-sm" onclick="editarDviExistente('${esc(d.dvi_id)}')">✏️ Editar</button>${d.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(d.drive_url)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}${m ? `<button type="button" class="btn btn-danger btn-sm" onclick="eliminarDviAdmin('${esc(d.dvi_id)}')">✕</button>` : ""}</div></td></tr>`).join("") : emptyRow(5, "No hay inspecciones registradas.");
 }
 
 async function eliminarDviAdmin(dvi_id) {
-  if (!(await openConfirmModal("Eliminar inspección", `¿Eliminar el reporte ${dvi_id}?`, "Sí, eliminar"))) return;
+  if (!isMasterAdmin() || !(await openConfirmModal("Eliminar inspección", `¿Eliminar el reporte ${dvi_id}?`, "Sí, eliminar"))) return;
   await runAdminAction({ allowGet: true, payload: { action: "deleteDvi", dvi_id }, toastMsg: "Inspección eliminada.", onOk: r => { dvisAdmin = r.dvis || []; renderTablaDviAdmin(); } });
 }
 
@@ -1013,7 +1044,7 @@ const seleccionarHoyFinanzas = () => { if ($("finFechaFiltro")) $("finFechaFiltr
 const inFinPeriod = (iso, p, ref) => p === "all" || (Boolean(iso) && (p === "day" ? iso === ref : p === "month" ? iso.slice(0, 7) === ref.slice(0, 7) : p === "week" ? ((new Date(ref + "T00:00:00") - new Date(iso + "T00:00:00")) / 86400000) >= 0 && ((new Date(ref + "T00:00:00") - new Date(iso + "T00:00:00")) / 86400000) <= 6 : true));
 
 async function renderFinanzasPanel() {
-  if (currentAdminRole !== "master") return;
+  if (!isMasterAdmin()) return;
   const period = $("finPeriodoFiltro")?.value || "month", ref = $("finFechaFiltro")?.value || formatIsoDate(new Date());
   const paid = ordenesAdmin.filter(o => o.pagado && inFinPeriod(o.fecha_cobro || String(o.fecha_registro || "").slice(0, 10), period, ref));
   const fGastos = gastosAdmin.filter(g => inFinPeriod(g.fecha, period, ref)), fCruces = crucesAdmin.filter(c => inFinPeriod(c.fecha, period, ref));
@@ -1187,7 +1218,7 @@ function guardarServicioAdmin(ev) {
 const eliminarServicioAdmin = async id => (await openConfirmModal("Eliminar servicio", "¿Seguro que deseas eliminar este servicio del catálogo?", "Sí, eliminar")) && runAdminAction({ allowGet: true, payload: { action: "deleteServicio", id }, toastMsg: "Servicio eliminado.", onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); } });
 
 async function sincronizarCatalogoLocalANube() {
-  if (currentAdminRole !== "master") return;
+  if (!isMasterAdmin()) return;
   const btn = $("btnSubirCatalogoPendiente"); btn.disabled = true; setStatus("srvAdminStatusMsg", "Verificando servicios locales vs. nube...");
   try {
     const cloud = await apiGet({ action: "bootstrap" }); if (!cloud?.ok) throw new Error(cloud?.error || "Error");
@@ -1204,4 +1235,4 @@ async function sincronizarCatalogoLocalANube() {
   finally { btn.disabled = false; }
 }
 
-const sincronizarFotosADrive = async () => currentAdminRole === "master" && (await openConfirmModal("Sincronizar fotos a Google Drive", "Se revisará la carpeta AKAD_Imagenes en Google Drive para enlazar y ordenar tus fotos. ¿Continuar?", "Sí, sincronizar")) && runAdminAction({ btnId: "btnSyncFotosDrive", statusId: "srvAdminStatusMsg", allowGet: true, loadingMsg: "Sincronizando imágenes con AKAD_Imagenes...", errFallback: "Error al sincronizar fotos.", payload: { action: "syncFotosDrive" }, okMsg: r => `¡Listo! ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`, toastMsg: r => `Fotos sincronizadas (${r.subidas} nuevas).`, onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); } });
+const sincronizarFotosADrive = async () => isMasterAdmin() && (await openConfirmModal("Sincronizar fotos a Google Drive", "Se revisará la carpeta AKAD_Imagenes en Google Drive para enlazar y ordenar tus fotos. ¿Continuar?", "Sí, sincronizar")) && runAdminAction({ btnId: "btnSyncFotosDrive", statusId: "srvAdminStatusMsg", allowGet: true, loadingMsg: "Sincronizando imágenes con AKAD_Imagenes...", errFallback: "Error al sincronizar fotos.", payload: { action: "syncFotosDrive" }, okMsg: r => `¡Listo! ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`, toastMsg: r => `Fotos sincronizadas (${r.subidas} nuevas).`, onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); } });
