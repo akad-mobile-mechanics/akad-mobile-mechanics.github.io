@@ -415,16 +415,15 @@
   </div>
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbxdzFaOmxGU8dq7Mnk9TgOtjp-IVqCVXOBE_EaQhJ3enGaGQXPFS0ZdVJ_QK4b0AS43/exec";
-    const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/";
-    const EXPECTED_GAS_VERSION = "2026.12.10";
-    const AKAD_WA_NUMBER = "13219146552", AKAD_SMS_NUMBER = "3219146552";
-    const AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7", DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
+    const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/", EXPECTED_GAS_VERSION = "2026.12.10";
+    const AKAD_WA_NUMBER = "13219146552", AKAD_SMS_NUMBER = "3219146552", AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7", DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
     const BOOT_CACHE_KEY = "akad_swr_boot_v2", FL_TAX_RATE = 0.065;
 
     const $ = id => document.getElementById(id);
     const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
     const imgUrl = (u, w = 360) => { const s = String(u || "").trim(); return s.includes("lh3.googleusercontent.com/d/") ? `${s.split("=")[0]}=w${w}-rw` : s; };
     const setStatus = (elOrId, msg, isErr = false) => { const el = typeof elOrId === "string" ? $(elOrId) : elOrId; if (el) { el.classList.toggle("err-msg", Boolean(isErr)); el.textContent = msg || ""; } };
+    const setTextMap = map => Object.entries(map).forEach(([id, v]) => { if ($(id)) $(id).textContent = v; });
 
     const STATUS_KEYS = ["Recibida", "En curso", "Completada", "Cancelada"];
     const BUSINESS_TIME_SLOTS = [
@@ -452,18 +451,15 @@
       { id: "oil_loyalty", emoji: "🛢️", price: null, badgeType: "loyalty", mobileDelivery: false, imagePos: "50% 50%", image: "", enTitle: "Oil Change Loyalty Program", esTitle: "Programa de Lealtad de Cambio de Aceite", enDesc: "Full synthetic or conventional engine oil and filter replacement plus multi-point fluid check. Every paid oil change earns a stamp on your AKAD virtual card—complete 5 oil changes and get your 6th FREE. Valid for multiple vehicles under your name. Rule: valid only when the client brings NO supplies; all materials are provided by AKAD.", esDesc: "Cambio completo de aceite de motor y filtro junto con inspección preventiva de fluidos. Con cada servicio acumulas un sello en tu tiquera virtual AKAD (válida para varios vehículos bajo tu nombre): al completar 5 cambios pagados, tu 6° cambio es totalmente GRATIS. Regla: aplica únicamente cuando el cliente NO trae ningún suministro; todo lo aporta el taller." }
     ];
 
+    const SHARED_MSG = "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.";
+    const SHARED_MSG_ES = "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.";
     const I18N = {
       en: {
-        htmlLang: "en", docTitle: "AKAD Mobile Mechanics — Services, Loyalty & Queue",
-        subtitle: "Reliable Mobile & Shop Mechanics · Quality Service & Fair Prices",
+        htmlLang: "en", docTitle: "AKAD Mobile Mechanics — Services, Loyalty & Queue", subtitle: "Reliable Mobile & Shop Mechanics · Quality Service & Fair Prices",
         locationLink: "📍 AKAD Location · Google Maps", locationInfoLabel: "Location", locationChipText: "Open in Google Maps 📍",
-        smsClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
-        waClientMessage: "Hello, I saw your portal and would like to reach out regarding a case / I'm interested in AKAD's services.",
-        tabServicios: "1. AKAD Services", tabCola: "2. Live Queue", tabFidelidad: "3. Oil Loyalty (5+1 Free)",
-        loyaltyBannerTitle: "Oil Change Loyalty Club — Buy 5, Get the 6th FREE!",
-        loyaltyBannerDesc: "Register with your name for multi-vehicle accumulation (5 paid + 6th FREE). Rule: valid only when the client brings NO supplies—all oil & filter provided by AKAD.",
-        btnBannerLoyalty: "Register / View My Card", loyaltyTabTitle: "Client Registration & Oil Change Loyalty (5 + 6th FREE)",
-        regCardTitle: "Register as an AKAD Client",
+        smsClientMessage: SHARED_MSG, waClientMessage: SHARED_MSG, tabServicios: "1. AKAD Services", tabCola: "2. Live Queue", tabFidelidad: "3. Oil Loyalty (5+1 Free)",
+        loyaltyBannerTitle: "Oil Change Loyalty Club — Buy 5, Get the 6th FREE!", loyaltyBannerDesc: "Register with your name for multi-vehicle accumulation (5 paid + 6th FREE). Rule: valid only when the client brings NO supplies—all oil & filter provided by AKAD.",
+        btnBannerLoyalty: "Register / View My Card", loyaltyTabTitle: "Client Registration & Oil Change Loyalty (5 + 6th FREE)", regCardTitle: "Register as an AKAD Client",
         regCardDesc: "Register with your full name to get your AKAD Oil Change Card (5 paid + 6th FREE). Valid for multiple vehicles under your name. Condition: valid only when the client brings NO supplies—all oil, filter & materials are provided by the shop.",
         lblRegNombre: "Full Name *", lblRegTelefono: "WhatsApp (10 US digits — required if no Plate)", lblRegEmail: "Email (Optional)", lblRegPlaca: "License Plate (Optional if WhatsApp given)",
         lblRegVehiculo: "Vehicle Model / Year (Optional)", errLoyaltyPhoneOrPlate: "To join the Oil Change Loyalty Club, you must enter your License Plate or WhatsApp number (10 digits).",
@@ -473,15 +469,13 @@
         vcDownloadJpg: "⬇️ Download GIFT Card (.JPG)", openCartLabel: "Cart & Schedule", addMoreLabel: "Keep adding services", formTitle: "Cart & Appointment Schedule",
         hoursLabel: "Business Hours", hoursValue: "Mon – Sat · 8:00 AM – 6:30 PM", emailInfoLabel: "Email", lblNombre: "Name *",
         lblTelefono: "WhatsApp / Phone Number (10 US digits — no \"1\") *", phPhoneUsCa: "3219146552", usPhoneBadge: "🇺🇸 10 digits",
-        errPhoneUsCa: "Please enter a valid 10-digit US phone number (do not include 1).",
-        availTitle: "📅 Live Shop Availability", availSubtitle: "Live slots combining online bookings & shop walk-ins. Click an available slot to book.",
+        errPhoneUsCa: "Please enter a valid 10-digit US phone number (do not include 1).", availTitle: "📅 Live Shop Availability", availSubtitle: "Live slots combining online bookings & shop walk-ins. Click an available slot to book.",
         availRefresh: "🔄 Refresh", availOpenLabel: "Available", availBusyLabel: "BUSY", availPastLabel: "Passed", availLeftSuffix: "left",
         availSundayMsg: "Closed on Sundays — showing next open business day.", slotBusyTag: "BUSY (Full)",
         allBusyOrPassedErr: "All remaining time slots for this date are BUSY or already passed. Please pick another date.", slotBecameBusyErr: "That hour is currently BUSY. Please choose an available hour.",
         lblFecha: "Preferred date (Mon – Sat · up to 15 days) *", lblFranja: "Service hour window (8:00 AM – 6:30 PM) *",
         sundayErr: "We are closed on Sundays. Please select a date from Monday to Saturday.", noHoursTodayErr: "No open or available business-hour windows remain for today. Please select another day (Mon – Sat).",
-        noHoursOption: "No hours available left today — pick another date",
-        timeNotice: "Open Monday to Saturday, 8:00 AM – 6:30 PM. You can book today or up to 15 days in advance. Selected date and hour window are approximate and subject to change or rescheduling.",
+        noHoursOption: "No hours available left today — pick another date", timeNotice: "Open Monday to Saturday, 8:00 AM – 6:30 PM. You can book today or up to 15 days in advance. Selected date and hour window are approximate and subject to change or rescheduling.",
         lblModalidad: "Service mode *", optTaller: "At Shop (AKAD Location)", optDomicilio: "Mobile Service (At your location)",
         lblDireccionRef: "Service address (required for mobile/home service) *", phDireccionRef: "Street, apartment/house number, landmark or ZIP code...",
         errDireccionRef: "Please enter your service address because a mobile/home service is selected.",
@@ -503,16 +497,11 @@
         statuses: { "Recibida": "Received", "En curso": "In Progress", "Completada": "Completed", "Cancelada": "Canceled", "En fila": "Received", "Aceptada": "In Progress", "En reparación": "In Progress", "Rechazada": "Canceled" }
       },
       es: {
-        htmlLang: "es", docTitle: "AKAD Mobile Mechanics — Servicios, Fidelidad y Cola",
-        subtitle: "Mecánica Confiable a Domicilio y en Taller · Servicio, Calidad y Buenos Precios",
+        htmlLang: "es", docTitle: "AKAD Mobile Mechanics — Servicios, Fidelidad y Cola", subtitle: "Mecánica Confiable a Domicilio y en Taller · Servicio, Calidad y Buenos Precios",
         locationLink: "📍 Ubicación AKAD · Google Maps", locationInfoLabel: "Ubicación", locationChipText: "Ver en Google Maps 📍",
-        smsClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
-        waClientMessage: "Hola, vi su portal y quisiera comunicarme con ustedes por un caso / estoy interesado en sus servicios.",
-        tabServicios: "1. Servicios de AKAD", tabCola: "2. Cola en Vivo", tabFidelidad: "3. Fidelidad (5+1 Gratis)",
-        loyaltyBannerTitle: "Club de Fidelidad Cambio de Aceite — ¡5 servicios y el 6° es GRATIS!",
-        loyaltyBannerDesc: "Regístrate con tu nombre y acumula sellos con varios vehículos (5 pagados + 6° GRATIS). Regla: el cliente no trae ningún suministro; todo lo aporta el taller.",
-        btnBannerLoyalty: "Registrarme / Ver Tarjeta", loyaltyTabTitle: "Registro de Cliente y Fidelidad de Cambio de Aceite (5 + 6° Gratis)",
-        regCardTitle: "Regístrate como Cliente AKAD",
+        smsClientMessage: SHARED_MSG_ES, waClientMessage: SHARED_MSG_ES, tabServicios: "1. Servicios de AKAD", tabCola: "2. Cola en Vivo", tabFidelidad: "3. Fidelidad (5+1 Gratis)",
+        loyaltyBannerTitle: "Club de Fidelidad Cambio de Aceite — ¡5 servicios y el 6° es GRATIS!", loyaltyBannerDesc: "Regístrate con tu nombre y acumula sellos con varios vehículos (5 pagados + 6° GRATIS). Regla: el cliente no trae ningún suministro; todo lo aporta el taller.",
+        btnBannerLoyalty: "Registrarme / Ver Tarjeta", loyaltyTabTitle: "Registro de Cliente y Fidelidad de Cambio de Aceite (5 + 6° Gratis)", regCardTitle: "Regístrate como Cliente AKAD",
         regCardDesc: "Regístrate con tu nombre para obtener tu tiquera AKAD (5 cambios pagados + 6° GRATIS). Puedes traer varios vehículos y acumularlos en tu misma tiquera. Condición: aplica solo cuando el cliente NO trae ningún suministro; todo lo aporta el taller.",
         lblRegNombre: "Nombre completo *", lblRegTelefono: "WhatsApp (10 dígitos EE. UU. — obligatorio si no pones Placa)", lblRegEmail: "Correo (Opcional)", lblRegPlaca: "Placa (Opcional si pones WhatsApp)",
         lblRegVehiculo: "Vehículo / Año (Opcional)", errLoyaltyPhoneOrPlate: "Para ser miembro del Club de Cambio de Aceite es obligatorio registrar tu Placa o tu número de WhatsApp (10 dígitos).",
@@ -522,15 +511,13 @@
         vcDownloadJpg: "⬇️ Descargar Tarjeta GIFT (.JPG)", openCartLabel: "Carrito y Agenda", addMoreLabel: "Seguir agregando servicios", formTitle: "Carrito y Agenda de Citas",
         hoursLabel: "Horario de Atención", hoursValue: "Lun – Sáb · 8:00 AM – 6:30 PM", emailInfoLabel: "Correo", lblNombre: "Nombre *",
         lblTelefono: "WhatsApp / Teléfono (10 dígitos EE. UU., sin el 1) *", phPhoneUsCa: "3219146552", usPhoneBadge: "🇺🇸 10 dígitos",
-        errPhoneUsCa: "Ingresa un número válido de 10 dígitos de EE. UU. (sin incluir el 1).",
-        availTitle: "📅 Disponibilidad del Taller en Vivo", availSubtitle: "Horarios reales combinando citas web y clientes que llegan sin cita. Toca un horario libre para agendar.",
+        errPhoneUsCa: "Ingresa un número válido de 10 dígitos de EE. UU. (sin incluir el 1).", availTitle: "📅 Disponibilidad del Taller en Vivo", availSubtitle: "Horarios reales combinando citas web y clientes que llegan sin cita. Toca un horario libre para agendar.",
         availRefresh: "🔄 Actualizar", availOpenLabel: "Disponible", availBusyLabel: "OCUPADO", availPastLabel: "Pasó", availLeftSuffix: "cupos",
         availSundayMsg: "Cerrado los domingos — mostrando el próximo día laboral.", slotBusyTag: "OCUPADO (Lleno)",
         allBusyOrPassedErr: "Todos los horarios restantes de esta fecha están OCUPADOS o ya pasaron. Elige otra fecha.", slotBecameBusyErr: "Ese horario está OCUPADO en este momento. Elige otro horario disponible.",
         lblFecha: "Fecha deseada (Lun – Sáb · hasta 15 días) *", lblFranja: "Franja horaria (8:00 AM – 6:30 PM) *",
         sundayErr: "No trabajamos los domingos. Elige una fecha de lunes a sábado.", noHoursTodayErr: "Ya no quedan horarios disponibles para hoy. Por favor elige otro día (Lun – Sáb).",
-        noHoursOption: "Sin horarios disponibles hoy — elige otra fecha",
-        timeNotice: "Atención de lunes a sábado de 8:00 AM a 6:30 PM. Puedes agendar para hoy o hasta con 15 días de anticipación. La fecha y franja horaria seleccionadas son aproximadas y están sujetas a reprogramación.",
+        noHoursOption: "Sin horarios disponibles hoy — elige otra fecha", timeNotice: "Atención de lunes a sábado de 8:00 AM a 6:30 PM. Puedes agendar para hoy o hasta con 15 días de anticipación. La fecha y franja horaria seleccionadas son aproximadas y están sujetas a reprogramación.",
         lblModalidad: "Modalidad de atención *", optTaller: "En taller (Ubicación AKAD)", optDomicilio: "A domicilio (Servicio móvil)",
         lblDireccionRef: "Dirección de servicio (obligatoria para domicilio) *", phDireccionRef: "Calle, número de casa/apto, punto de referencia o código postal...",
         errDireccionRef: "Debes indicar tu dirección en el formulario porque seleccionaste un servicio a domicilio.",
@@ -548,8 +535,7 @@
         btnViewMyOrder: "👁️ Ver Mi Orden", btnCopyCode: "Copiar código", btnViewQueue: "Ver en la Cola", servicesTitle: "Servicios de AKAD", queueTitle: "Cola de Órdenes", btnRefreshQueue: "Actualizar cola",
         lblSearchQueue: "Buscar por código de orden", btnLookupOrderDirect: "Ver Detalle de Orden", thOrder: "Orden", thApproxTime: "Fecha y Hora", thStatus: "Estatus", thOrderAction: "Detalle",
         btnRowViewOrder: "Ver Orden", emptyQueue: "No hay órdenes en la cola por mostrar.", updatingQueue: "Cargando cola desde la base de datos...", errQueue: "No se pudo cargar la cola desde la base de datos.",
-        orderModalTitle: "Detalle de Orden", orderModalClose: "Cerrar",
-        statuses: Object.fromEntries(STATUS_KEYS.map(k => [k, k]))
+        orderModalTitle: "Detalle de Orden", orderModalClose: "Cerrar", statuses: Object.fromEntries(STATUS_KEYS.map(k => [k, k]))
       }
     };
 
@@ -577,17 +563,12 @@
     function loadAdminModule() {
       if (window.__AKAD_ADMIN_READY__) return Promise.resolve();
       return adminScriptPromise || (adminScriptPromise = new Promise((resolve, reject) => {
-        const s = Object.assign(document.createElement("script"), { src: "./admin.js?v=" + EXPECTED_GAS_VERSION });
-        s.onload = () => resolve();
-        s.onerror = () => { adminScriptPromise = null; reject(new Error("No se pudo cargar admin.js")); };
+        const s = Object.assign(document.createElement("script"), { src: "./admin.js?v=" + EXPECTED_GAS_VERSION, onload: resolve, onerror: () => { adminScriptPromise = null; reject(new Error("No se pudo cargar admin.js")); } });
         document.body.appendChild(s);
       }));
     }
 
-    async function abrirAccesoAdminPorTitulo() {
-      try { await loadAdminModule(); window._abrirAccesoAdminReal?.(); }
-      catch (err) { showToast(err.message || "Error cargando panel admin.", "error"); }
-    }
+    async function abrirAccesoAdminPorTitulo() { try { await loadAdminModule(); window._abrirAccesoAdminReal?.(); } catch (err) { showToast(err.message || "Error cargando panel admin.", "error"); } }
 
     function parseMoneyAmount(raw) {
       if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
@@ -600,15 +581,12 @@
       return s.startsWith("Mixto") ? s : ({ POS: d.payPosLabel, PayPal: d.payPaypalLabel, "Cash App": d.payCashAppLabel, Cash: d.payCashLabel, Efectivo: d.payCashLabel }[s] || s);
     }
 
-    function togglePagoMixto(selectId, boxId) { const box = $(boxId); if (box) box.style.display = $(selectId)?.value === "Mixto" ? "block" : "none"; }
+    const togglePagoMixto = (selectId, boxId) => { const box = $(boxId); if (box) box.style.display = $(selectId)?.value === "Mixto" ? "block" : "none"; };
 
     function obtenerMetodoPagoCliente() {
-      const base = $("cliPago")?.value || "POS";
-      if (base !== "Mixto") return { ok: true, value: base };
+      const base = $("cliPago")?.value || "POS"; if (base !== "Mixto") return { ok: true, value: base };
       const elegidos = Array.from(document.querySelectorAll(".cli-mixto-chk:checked")).map(el => el.value);
-      return elegidos.length < 2
-        ? { ok: false, error: currentLang === "es" ? "En Pago Mixto debes seleccionar al menos 2 métodos de pago." : "For Mixed Payment, please select at least 2 payment methods." }
-        : { ok: true, value: `Mixto (${elegidos.join(" + ")})` };
+      return elegidos.length < 2 ? { ok: false, error: currentLang === "es" ? "En Pago Mixto debes seleccionar al menos 2 métodos de pago." : "For Mixed Payment, please select at least 2 payment methods." } : { ok: true, value: `Mixto (${elegidos.join(" + ")})` };
     }
 
     const makeServiceSvg = (emoji, bgStart, bgEnd) => "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgStart}"/><stop offset="100%" stop-color="${bgEnd}"/></linearGradient></defs><rect width="600" height="320" fill="url(#g)"/><circle cx="300" cy="160" r="82" fill="rgba(255,255,255,0.14)"/><text x="300" y="186" font-size="88" text-anchor="middle">${emoji}</text></svg>`);
@@ -619,12 +597,7 @@
       const merged = cloudServices.map(srv => {
         const def = defs[srv.id], img = String(srv.image || "").trim(), isSvg = !img || img.startsWith("data:image/svg+xml");
         const enDesc = String(srv.enDesc || "").trim(), esDesc = String(srv.esDesc || "").trim();
-        return Object.assign({}, srv, {
-          image: isSvg && def?.image ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")),
-          imagePos: String(srv.imagePos || "50% 50%").trim(),
-          enDesc: def && (!enDesc || LEGACY_SHORT_DESCS.has(enDesc)) ? def.enDesc : enDesc,
-          esDesc: def && (!esDesc || LEGACY_SHORT_DESCS.has(esDesc)) ? def.esDesc : esDesc
-        });
+        return Object.assign({}, srv, { image: isSvg && def?.image ? def.image : (img || makeServiceSvg(srv.emoji || "🔧", "#1E293B", "#334155")), imagePos: String(srv.imagePos || "50% 50%").trim(), enDesc: def && (!enDesc || LEGACY_SHORT_DESCS.has(enDesc)) ? def.enDesc : enDesc, esDesc: def && (!esDesc || LEGACY_SHORT_DESCS.has(esDesc)) ? def.esDesc : esDesc });
       });
       INITIAL_SERVICES.forEach(def => { if (!merged.some(s => s.id === def.id)) merged.push(def); });
       return merged;
@@ -638,11 +611,8 @@
 
     function openConfirmModal(title, message, okLabel) {
       return new Promise(resolve => {
-        if (confirmResolver) confirmResolver(false);
-        confirmResolver = resolve;
-        $("confirmModalTitle").textContent = title || "Confirmar acción";
-        $("confirmModalMsg").textContent = message || "";
-        $("confirmModalOkBtn").textContent = okLabel || "Confirmar";
+        if (confirmResolver) confirmResolver(false); confirmResolver = resolve;
+        setTextMap({ confirmModalTitle: title || "Confirmar acción", confirmModalMsg: message || "", confirmModalOkBtn: okLabel || "Confirmar" });
         $("confirmModalBackdrop").classList.add("open");
       });
     }
@@ -653,13 +623,8 @@
     }
 
     function formatGasActionError(err, fallbackMsg) {
-      const raw = String((err && err.message) || err || "");
-      if (raw.includes("Acción no válida")) {
-        return ($("tabTaller")?.classList.contains("active") || currentLang === "es")
-          ? `Función pendiente de actualización en la base de datos (${raw}). Publica la nueva versión de Codigo.gs.`
-          : `Database service update pending (${raw}). Please reload the page or contact support.`;
-      }
-      return raw || fallbackMsg;
+      const raw = String(err?.message || err || "");
+      return raw.includes("Acción no válida") ? (($("tabTaller")?.classList.contains("active") || currentLang === "es") ? `Función pendiente de actualización en la base de datos (${raw}). Publica la nueva versión de Codigo.gs.` : `Database service update pending (${raw}). Please reload the page or contact support.`) : (raw || fallbackMsg);
     }
 
     function getOilLampEngineSvg(size) {
@@ -695,15 +660,8 @@
       ctx.fillStyle = "#FFB996"; roundRectPath(ctx, 34, 8.5, 9, 4, 1.5); ctx.fill(); ctx.restore();
     }
 
-    function sanitizeUs10DigitsInput(inputId) {
-      const input = $(inputId); if (!input) return;
-      input.maxLength = 10; input.placeholder = tClient(currentLang).phPhoneUsCa; input.value = sanitizeUs10DigitsValue(input.value);
-    }
-
-    function initPhoneInputs() {
-      sanitizeUs10DigitsInput("cliPhoneLocal"); sanitizeUs10DigitsInput("regPhoneLocal");
-      document.querySelectorAll(".us-phone-badge").forEach(el => { el.textContent = tClient(currentLang).usPhoneBadge; });
-    }
+    function sanitizeUs10DigitsInput(inputId) { const input = $(inputId); if (!input) return; input.maxLength = 10; input.placeholder = tClient(currentLang).phPhoneUsCa; input.value = sanitizeUs10DigitsValue(input.value); }
+    function initPhoneInputs() { sanitizeUs10DigitsInput("cliPhoneLocal"); sanitizeUs10DigitsInput("regPhoneLocal"); document.querySelectorAll(".us-phone-badge").forEach(el => { el.textContent = tClient(currentLang).usPhoneBadge; }); }
 
     function detectarIdiomaSolicitud(texto) {
       const clean = String(texto || "").trim(); if (!clean) return currentLang;
@@ -714,8 +672,7 @@
 
     const esDomingo = iso => { const p = String(iso || "").split("-").map(Number); return p.length === 3 && new Date(p[0], p[1] - 1, p[2]).getDay() === 0; };
     function ajustarSiEsDomingo(dateObj, maxDateObj) {
-      const d = new Date(dateObj);
-      if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+      const d = new Date(dateObj); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
       if (maxDateObj && d > maxDateObj) { d.setTime(maxDateObj.getTime()); while (d.getDay() === 0) d.setDate(d.getDate() - 1); }
       return d;
     }
@@ -724,8 +681,7 @@
       if (!avail || typeof avail !== "object") return;
       const cap = parseInt(String(avail.maxPerSlot || "3"), 10);
       availabilityState = { maxPerSlot: !isNaN(cap) && cap >= 1 ? cap : 3, slots: avail.slots || {} };
-      const maxInput = $("admDispMaxClientes");
-      if (maxInput && document.activeElement !== maxInput) maxInput.value = String(availabilityState.maxPerSlot);
+      const maxInput = $("admDispMaxClientes"); if (maxInput && document.activeElement !== maxInput) maxInput.value = String(availabilityState.maxPerSlot);
       renderPublicAvailabilityBoard(); updateAvailableTimeSlots();
       if (typeof renderAdminAvailabilityTable === "function" && $("tabTaller")?.classList.contains("active")) renderAdminAvailabilityTable();
     }
@@ -736,14 +692,10 @@
       return { online, walkins, total, maxPerSlot, manualBusy, busy: Boolean(manualBusy || total >= maxPerSlot), remaining: Math.max(0, maxPerSlot - total) };
     }
 
-    function isSlotPastForDate(isoDate, slotObj) {
-      const now = new Date(), todayIso = formatIsoDate(now);
-      return Boolean(isoDate && isoDate <= todayIso) && (isoDate < todayIso || slotObj.startMin <= now.getHours() * 60 + now.getMinutes());
-    }
+    const isSlotPastForDate = (isoDate, slotObj) => { const now = new Date(), todayIso = formatIsoDate(now); return Boolean(isoDate && isoDate <= todayIso) && (isoDate < todayIso || slotObj.startMin <= now.getHours() * 60 + now.getMinutes()); };
 
     function getAvailableSlotsForDate(isoDate) {
-      const now = new Date(), todayIso = formatIsoDate(now);
-      if (isoDate && isoDate < todayIso) return [];
+      const now = new Date(), todayIso = formatIsoDate(now); if (isoDate && isoDate < todayIso) return [];
       const nowMin = now.getHours() * 60 + now.getMinutes();
       return BUSINESS_TIME_SLOTS.filter(s => !isoDate || isoDate > todayIso || s.startMin > nowMin).map(s => { const avail = getSlotAvailability(isoDate, s.value); return Object.assign({}, s, { avail, busy: avail.busy }); });
     }
@@ -751,8 +703,7 @@
     function agendarEnFranjaDisponible(isoDate, franja) {
       if ($("cliFecha") && isoDate) $("cliFecha").value = isoDate;
       updateAvailableTimeSlots();
-      const franjaEl = $("cliFranja");
-      if (franjaEl && franja && Array.from(franjaEl.options).some(o => o.value === franja && !o.disabled)) franjaEl.value = franja;
+      const franjaEl = $("cliFranja"); if (franjaEl && franja && Array.from(franjaEl.options).some(o => o.value === franja && !o.disabled)) franjaEl.value = franja;
       abrirVentanaCarrito();
     }
 
@@ -762,10 +713,7 @@
       let target = new Date(now.getFullYear(), now.getMonth(), now.getDate()), sundayNote = false;
       if (target.getDay() === 0) { target.setDate(target.getDate() + 1); sundayNote = true; }
       const targetIso = formatIsoDate(target);
-      if ($("tAvailTitle")) $("tAvailTitle").textContent = `${d.availTitle} (${targetIso})`;
-      if ($("tAvailSubtitle")) $("tAvailSubtitle").textContent = sundayNote ? d.availSundayMsg : d.availSubtitle;
-      if ($("btnRefreshAvail")) $("btnRefreshAvail").textContent = d.availRefresh;
-
+      setTextMap({ tAvailTitle: `${d.availTitle} (${targetIso})`, tAvailSubtitle: sundayNote ? d.availSundayMsg : d.availSubtitle, btnRefreshAvail: d.availRefresh });
       grid.innerHTML = BUSINESS_TIME_SLOTS.map(slot => {
         if (isSlotPastForDate(targetIso, slot)) return `<div class="avail-pill avail-past"><div class="avail-slot-time">${esc(slot.value)}</div><div class="avail-badge"><span>${esc(d.availPastLabel)}</span></div></div>`;
         const info = getSlotAvailability(targetIso, slot.value);
@@ -778,15 +726,9 @@
       const fechaEl = $("cliFecha"), franjaEl = $("cliFranja"), closedAlert = $("timeClosedAlert"), submitBtn = $("btnCrearTurno");
       if (!fechaEl || !franjaEl) return;
       const d = tClient(currentLang), selectedDate = fechaEl.value, prevVal = franjaEl.value;
-      const disableWith = (optText, alertText) => {
-        if (optText !== null) franjaEl.innerHTML = `<option value="">${esc(optText)}</option>`;
-        franjaEl.disabled = true;
-        if (closedAlert) { closedAlert.textContent = alertText; closedAlert.classList.add("show"); }
-        if (submitBtn) submitBtn.disabled = true;
-      };
+      const disableWith = (optText, alertText) => { if (optText !== null) franjaEl.innerHTML = `<option value="">${esc(optText)}</option>`; franjaEl.disabled = true; if (closedAlert) { closedAlert.textContent = alertText; closedAlert.classList.add("show"); } if (submitBtn) submitBtn.disabled = true; };
       if (esDomingo(selectedDate)) return disableWith(d.sundayErr, d.sundayErr);
-      const slots = getAvailableSlotsForDate(selectedDate);
-      if (!slots.length) return disableWith(d.noHoursOption, d.noHoursTodayErr);
+      const slots = getAvailableSlotsForDate(selectedDate); if (!slots.length) return disableWith(d.noHoursOption, d.noHoursTodayErr);
       const openSlots = slots.filter(s => !s.busy);
       franjaEl.innerHTML = slots.map(s => `<option value="${esc(s.value)}" ${s.busy ? "disabled" : ""}>${esc(s.busy ? `${s.value} — ${d.slotBusyTag} (${s.avail.total}/${s.avail.maxPerSlot})` : `${s.value} (${s.avail.remaining}/${s.avail.maxPerSlot} ${d.availLeftSuffix})`)}</option>`).join("");
       if (!openSlots.length) return disableWith(null, d.allBusyOrPassedErr);
@@ -796,19 +738,16 @@
 
     function configurarRangoFechaAgenda() {
       const input = $("cliFecha"), now = new Date(), hoy = new Date(now.getFullYear(), now.getMonth(), now.getDate()), maxFecha = new Date(hoy);
-      maxFecha.setDate(maxFecha.getDate() + 15);
-      input.min = formatIsoDate(hoy); input.max = formatIsoDate(maxFecha);
+      maxFecha.setDate(maxFecha.getDate() + 15); input.min = formatIsoDate(hoy); input.max = formatIsoDate(maxFecha);
       let inicial = ajustarSiEsDomingo(hoy, maxFecha);
       if (!getAvailableSlotsForDate(formatIsoDate(inicial)).some(s => !s.busy)) { const manana = new Date(inicial); manana.setDate(manana.getDate() + 1); inicial = ajustarSiEsDomingo(manana, maxFecha); }
-      input.value = formatIsoDate(inicial);
-      updateAvailableTimeSlots();
+      input.value = formatIsoDate(inicial); updateAvailableTimeSlots();
     }
 
     const onFechaChange = () => { updateAvailableTimeSlots(); validarFechaLaboral(); };
 
     function validarFechaLaboral() {
-      const input = $("cliFecha"), franjaEl = $("cliFranja"), d = tClient(currentLang);
-      setStatus("turnoStatusMsg", "");
+      const input = $("cliFecha"), franjaEl = $("cliFranja"), d = tClient(currentLang); setStatus("turnoStatusMsg", "");
       if (esDomingo(input.value)) return setStatus("turnoStatusMsg", d.sundayErr, true), false;
       const slots = getAvailableSlotsForDate(input.value), openSlots = slots.filter(s => !s.busy);
       if (!openSlots.length) return setStatus("turnoStatusMsg", slots.length ? d.allBusyOrPassedErr : d.noHoursTodayErr, true), false;
@@ -820,27 +759,22 @@
 
     function onModalidadChange() {
       const modSel = $("cliModalidad"); if (!modSel) return;
-      if (modSel.value === "En taller" && cartItems.some(i => i.mobileDelivery)) { modSel.value = "A domicilio"; setStatus("cartConflictMsg", tClient(currentLang).errConflictModeShop, true); }
-      else setStatus("cartConflictMsg", "");
+      if (modSel.value === "En taller" && cartItems.some(i => i.mobileDelivery)) { modSel.value = "A domicilio"; setStatus("cartConflictMsg", tClient(currentLang).errConflictModeShop, true); } else setStatus("cartConflictMsg", "");
       toggleDireccionDomicilio();
     }
 
     function toggleDireccionDomicilio() {
-      const modSel = $("cliModalidad"), box = $("domicilioBox"), dirInput = $("cliDireccionRef");
-      if (!modSel || !box || !dirInput) return;
-      const esDom = requiereDireccionEnFormulario();
-      if (esDom && modSel.value !== "A domicilio") modSel.value = "A domicilio";
-      box.classList.toggle("open", esDom); dirInput.required = esDom;
-      if (!esDom) dirInput.value = "";
+      const modSel = $("cliModalidad"), box = $("domicilioBox"), dirInput = $("cliDireccionRef"); if (!modSel || !box || !dirInput) return;
+      const esDom = requiereDireccionEnFormulario(); if (esDom && modSel.value !== "A domicilio") modSel.value = "A domicilio";
+      box.classList.toggle("open", esDom); dirInput.required = esDom; if (!esDom) dirInput.value = "";
     }
+
     function getCartSummaryText(items, langCode) {
       const isEs = langCode === "es", d = tClient(langCode);
       if (!items?.length) return { servicesText: isEs ? "Por definir en taller" : "To be determined at shop", fixedTotal: 0, hasVariable: false, shortBadge: "", savedPriceText: "" };
       let fixedTotal = 0, hasVariable = false;
       const names = items.map(i => { if (typeof i.price === "number") fixedTotal += i.price; else hasVariable = true; return `${i.emoji ? i.emoji + " " : ""}${isEs ? i.esTitle : i.enTitle}`; });
-      const shortBadge = hasVariable ? (fixedTotal > 0 ? `$${fixedTotal} + ${d.variedShort}` : d.variedShort) : (fixedTotal > 0 ? `$${fixedTotal}` : "");
-      const savedPriceText = hasVariable ? (fixedTotal > 0 ? `$${fixedTotal} + Variable` : "Variable") : (fixedTotal > 0 ? `$${fixedTotal}` : "");
-      return { servicesText: names.join(", "), fixedTotal, hasVariable, shortBadge, savedPriceText };
+      return { servicesText: names.join(", "), fixedTotal, hasVariable, shortBadge: hasVariable ? (fixedTotal > 0 ? `$${fixedTotal} + ${d.variedShort}` : d.variedShort) : (fixedTotal > 0 ? `$${fixedTotal}` : ""), savedPriceText: hasVariable ? (fixedTotal > 0 ? `$${fixedTotal} + Variable` : "Variable") : (fixedTotal > 0 ? `$${fixedTotal}` : "") };
     }
 
     function updateCartCounters() {
@@ -855,22 +789,18 @@
 
     function getServiceTitleHtml(srv, iconSize = 22) {
       const baseTitle = currentLang === "es" ? srv.esTitle : srv.enTitle;
-      return (srv.id === "oil_loyalty" || srv.badgeType === "loyalty" || srv.emoji === "🛢️")
-        ? `${esc(baseTitle)} ${getLoyaltyEmblemHtml(iconSize)}`.trim()
-        : esc(`${baseTitle} ${srv.emoji || ""}`.trim());
+      return (srv.id === "oil_loyalty" || srv.badgeType === "loyalty" || srv.emoji === "🛢️") ? `${esc(baseTitle)} ${getLoyaltyEmblemHtml(iconSize)}`.trim() : esc(`${baseTitle} ${srv.emoji || ""}`.trim());
     }
 
     function getServicePhotosList(srv) {
-      const raw = String(srv?.image || "").trim();
-      if (!raw) return [makeServiceSvg(srv?.emoji || "🔧", "#1E293B", "#334155")];
+      const raw = String(srv?.image || "").trim(); if (!raw) return [makeServiceSvg(srv?.emoji || "🔧", "#1E293B", "#334155")];
       if (raw.startsWith("data:")) return [raw];
       const parts = raw.split(/\s*[\n|]\s*|\s*,\s*(?=https?:|assets\/)/i).map(s => s.trim()).filter(Boolean);
       return parts.length ? parts : [raw];
     }
 
     function syncModalCarouselIndicator() {
-      const car = $("modalSrvCarousel"), counter = $("modalSrvCounter"), dotsWrap = $("modalSrvDots");
-      if (!car || car.children.length <= 1) return;
+      const car = $("modalSrvCarousel"), counter = $("modalSrvCounter"), dotsWrap = $("modalSrvDots"); if (!car || car.children.length <= 1) return;
       const total = car.children.length, idx = Math.max(0, Math.min(total - 1, Math.round(car.scrollLeft / Math.max(1, car.clientWidth))));
       if (counter) counter.textContent = `${idx + 1}/${total}`;
       if (dotsWrap) Array.from(dotsWrap.children).forEach((dot, i) => dot.classList.toggle("active", i === idx));
@@ -888,8 +818,7 @@
       $("modalSrvDots").style.display = multi ? "flex" : "none";
       $("modalSrvDots").innerHTML = multi ? photos.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? "active" : ""}" aria-label="Foto ${i + 1}" onclick="irASlideModal(${i})"></button>`).join("") : "";
       $("modalSrvTitle").innerHTML = getServiceTitleHtml(srv, 24);
-      $("modalSrvDesc").textContent = currentLang === "es" ? srv.esDesc : srv.enDesc;
-      $("btnModalClose").textContent = d.btnModalClose; $("btnModalAddCart").textContent = d.btnAddCart;
+      setTextMap({ modalSrvDesc: currentLang === "es" ? srv.esDesc : srv.enDesc, btnModalClose: d.btnModalClose, btnModalAddCart: d.btnAddCart });
       const priceHtml = typeof srv.price === "number" ? `<span class="service-price">$${srv.price}</span>` : `<span class="service-tag">${esc(srv.badgeType === "loyalty" ? d.tagLoyalty : d.tagService)}</span>`;
       $("modalSrvBadges").innerHTML = `${priceHtml} ${srv.mobileDelivery ? `<span class="mode-pill">${esc(d.tagMobile)}</span>` : `<span class="shop-pill">${esc(d.tagShop)}</span>`}`;
       $("btnModalAddCart").onclick = () => { const id = modalServicioId; cerrarModalServicio(); addServiceToCart(id); };
@@ -908,8 +837,7 @@
       if (modSel) modSel.value = esDom ? "A domicilio" : "En taller";
       toggleDireccionDomicilio(); renderCart();
       if (srv.id === "oil_loyalty" && $("cliInscribirFidelidad")) $("cliInscribirFidelidad").checked = true;
-      if (esDom) abrirVentanaCarrito();
-      else showToast(currentLang === "es" ? `Agregado al carrito: ${srv.esTitle}` : `Added to cart: ${srv.enTitle}`, "success");
+      if (esDom) abrirVentanaCarrito(); else showToast(currentLang === "es" ? `Agregado al carrito: ${srv.esTitle}` : `Added to cart: ${srv.enTitle}`, "success");
     }
 
     function removeServiceFromCart(uid) { cartItems = cartItems.filter(i => i.uid !== uid); setStatus("cartConflictMsg", ""); toggleDireccionDomicilio(); renderCart(); }
@@ -950,7 +878,7 @@
       const d = tClient(currentLang);
       document.documentElement.lang = d.htmlLang; document.title = d.docTitle;
       $("btnLangEn").classList.toggle("active", currentLang === "en"); $("btnLangEs").classList.toggle("active", currentLang === "es");
-      Object.entries({
+      setTextMap({
         tSubtitle: d.subtitle, tLocationLink: d.locationLink, tLocationInfoLabel: d.locationInfoLabel, tLocationChipLink: d.locationChipText,
         tabBtnServicios: d.tabServicios, tabBtnCola: d.tabCola, tabBtnFidelidad: d.tabFidelidad, tLoyaltyBannerDesc: d.loyaltyBannerDesc, btnBannerLoyalty: d.btnBannerLoyalty,
         tRegCardTitle: d.regCardTitle, tRegCardDesc: d.regCardDesc, lblRegNombre: d.lblRegNombre, lblRegTelefono: d.lblRegTelefono, lblRegEmail: d.lblRegEmail, lblRegPlaca: d.lblRegPlaca,
@@ -961,7 +889,7 @@
         cartPostServiceNote: d.cartPostServiceNote, btnCrearTurno: d.btnCrearTurno, btnViewMyOrder: d.btnViewMyOrder, btnCopyCode: d.btnCopyCode, btnViewQueue: d.btnViewQueue,
         tServicesTitle: d.servicesTitle, tQueueTitle: d.queueTitle, btnRefreshQueue: d.btnRefreshQueue, lblSearchQueue: d.lblSearchQueue, btnLookupOrderDirect: d.btnLookupOrderDirect,
         thOrder: d.thOrder, thApproxTime: d.thApproxTime, thStatus: d.thStatus, thOrderAction: d.thOrderAction
-      }).forEach(([id, val]) => { if ($(id)) $(id).textContent = val; });
+      });
       $("tLocationLink").href = $("tLocationChipLink").href = AKAD_MAPS_URL;
       $("tHeaderWaLink").href = $("floatingWaBtn").href = `https://wa.me/${AKAD_WA_NUMBER}?text=${encodeURIComponent(d.waClientMessage)}`;
       if ($("tHeaderSmsLink")) $("tHeaderSmsLink").href = `sms:+1${AKAD_SMS_NUMBER}?body=${encodeURIComponent(d.smsClientMessage)}`;
@@ -991,8 +919,7 @@
     const volverAFormulario = () => switchTab("tabServicios", $("tabBtnServicios"));
 
     function parseGasResponseText(text) {
-      const trimmed = String(text || "").trim();
-      if (!trimmed) throw new Error("Respuesta vacía de la base de datos.");
+      const trimmed = String(text || "").trim(); if (!trimmed) throw new Error("Respuesta vacía de la base de datos.");
       if (trimmed.startsWith("<")) throw new Error("La base de datos devolvió una respuesta inválida. Verifica la conexión e intenta de nuevo.");
       return JSON.parse(trimmed);
     }
@@ -1024,25 +951,15 @@
 
     async function apiGet(params) {
       const url = `${GAS_URL}?${new URLSearchParams(Object.assign({}, params, { _ts: String(Date.now()) }))}`;
-      if (typeof fetch === "function") {
-        try { const resp = await fetch(url, { method: "GET", cache: "no-store", redirect: "follow" }); if (resp.ok) return parseGasResponseText(await resp.text()); }
-        catch (err) { if (String(err?.message || "").includes("respuesta inválida")) throw err; }
-      }
+      if (typeof fetch === "function") { try { const resp = await fetch(url, { method: "GET", cache: "no-store", redirect: "follow" }); if (resp.ok) return parseGasResponseText(await resp.text()); } catch (err) { if (String(err?.message || "").includes("respuesta inválida")) throw err; } }
       try { return await xhrRequest("GET", url, null); } catch (_) {}
       return callGasJsonp(params);
     }
 
     async function postApi(payload, options) {
       const allowGetFallback = !options || options.allowGetFallback !== false, bodyStr = JSON.stringify(payload);
-      if (typeof fetch === "function") {
-        try {
-          const resp = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: bodyStr, redirect: "follow" });
-          if (resp.ok) return parseGasResponseText(await resp.text());
-          throw new Error(`Error HTTP ${resp.status} en la base de datos.`);
-        } catch (err) { if (/respuesta inválida|Error HTTP/.test(String(err?.message || ""))) throw err; }
-      }
-      try { return await xhrRequest("POST", GAS_URL, bodyStr); }
-      catch (err) { if (/respuesta inválida|Error HTTP/.test(String(err?.message || "")) || !allowGetFallback) throw err; }
+      if (typeof fetch === "function") { try { const resp = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: bodyStr, redirect: "follow" }); if (resp.ok) return parseGasResponseText(await resp.text()); throw new Error(`Error HTTP ${resp.status} en la base de datos.`); } catch (err) { if (/respuesta inválida|Error HTTP/.test(String(err?.message || ""))) throw err; } }
+      try { return await xhrRequest("POST", GAS_URL, bodyStr); } catch (err) { if (/respuesta inválida|Error HTTP/.test(String(err?.message || "")) || !allowGetFallback) throw err; }
       if (allowGetFallback && new URLSearchParams(payload).toString().length < 1800) return apiGet(payload);
       throw new Error("No se pudo conectar con la base de datos.");
     }
@@ -1050,14 +967,9 @@
     function applyCloudConfig(cfg) {
       if (!cfg || typeof cfg !== "object") return;
       if (cfg.akad_email && cfg.akad_email !== akadEmailConfig) { akadEmailConfig = cfg.akad_email; renderCorreoAkad(); }
-      if (cfg.akad_fdacs !== undefined) {
-        akadFdacsConfig = String(cfg.akad_fdacs || "").trim();
-        if ($("akadFdacsInput") && document.activeElement !== $("akadFdacsInput")) $("akadFdacsInput").value = akadFdacsConfig;
-      }
+      if (cfg.akad_fdacs !== undefined) { akadFdacsConfig = String(cfg.akad_fdacs || "").trim(); if ($("akadFdacsInput") && document.activeElement !== $("akadFdacsInput")) $("akadFdacsInput").value = akadFdacsConfig; }
       if (cfg.akad_logo !== undefined && cfg.akad_logo !== akadLogoConfig) { akadLogoConfig = cfg.akad_logo || ""; applySavedLogo(akadLogoConfig); }
-      if (cfg.akad_loyalty_logo !== undefined && cfg.akad_loyalty_logo !== akadLoyaltyLogoConfig) {
-        akadLoyaltyLogoConfig = cfg.akad_loyalty_logo || ""; preloadLoyaltyLogoIfNeeded(); applyTranslations();
-      }
+      if (cfg.akad_loyalty_logo !== undefined && cfg.akad_loyalty_logo !== akadLoyaltyLogoConfig) { akadLoyaltyLogoConfig = cfg.akad_loyalty_logo || ""; preloadLoyaltyLogoIfNeeded(); applyTranslations(); }
     }
 
     function aplicarBootstrapPayload(res) {
@@ -1076,21 +988,14 @@
     }
 
     const idbReq = (mode, fn) => new Promise(resolve => {
-      try {
-        const open = indexedDB.open("akad_cache_db", 1);
-        open.onupgradeneeded = () => open.result.createObjectStore("kv");
-        open.onsuccess = () => { const req = fn(open.result.transaction("kv", mode).objectStore("kv")); req.onsuccess = () => resolve(req.result); req.onerror = () => resolve(null); };
-        open.onerror = () => resolve(null);
-      } catch (_) { resolve(null); }
+      try { const open = indexedDB.open("akad_cache_db", 1); open.onupgradeneeded = () => open.result.createObjectStore("kv"); open.onsuccess = () => { const req = fn(open.result.transaction("kv", mode).objectStore("kv")); req.onsuccess = () => resolve(req.result); req.onerror = () => resolve(null); }; open.onerror = () => resolve(null); } catch (_) { resolve(null); }
     });
     const idbGet = k => idbReq("readonly", s => s.get(k)), idbSet = (k, v) => idbReq("readwrite", s => s.put(v, k));
 
     async function cargarBootstrapDesdeCacheLocal() {
-      const parsed = (await idbGet(BOOT_CACHE_KEY)) || lsGet(BOOT_CACHE_KEY);
-      if (!parsed) return false;
+      const parsed = (await idbGet(BOOT_CACHE_KEY)) || lsGet(BOOT_CACHE_KEY); if (!parsed) return false;
       if (Array.isArray(parsed?.services) && parsed.services.length) localCachedServicesSnapshot = parsed.services.slice();
-      aplicarBootstrapPayload(parsed);
-      return true;
+      aplicarBootstrapPayload(parsed); return true;
     }
 
     async function sincronizarBootstrapNube(skipCache) {
@@ -1099,11 +1004,9 @@
     }
 
     async function autocompletarPorPlaca() {
-      const placa = normalizarPlaca($("cliPlaca")?.value);
-      if (placa.length < 4) return;
+      const placa = normalizarPlaca($("cliPlaca")?.value); if (placa.length < 4) return;
       try {
-        const res = await apiGet({ action: "lookupCliente", query: placa });
-        if (!res?.ok || !res.found || !res.client) return;
+        const res = await apiGet({ action: "lookupCliente", query: placa }); if (!res?.ok || !res.found || !res.client) return;
         const c = res.client;
         if (!$("cliNombre").value.trim() && c.nombre) $("cliNombre").value = c.nombre;
         if (!$("cliPhoneLocal").value.trim() && c.telefono) $("cliPhoneLocal").value = sanitizeUs10DigitsValue(c.telefono);
@@ -1114,8 +1017,7 @@
     }
 
     async function crearTurno(ev) {
-      ev.preventDefault(); updateAvailableTimeSlots();
-      if (!validarFechaLaboral()) return;
+      ev.preventDefault(); updateAvailableTimeSlots(); if (!validarFechaLaboral()) return;
       const btn = $("btnCrearTurno"), nombre = $("cliNombre").value.trim(), digitsLocal = sanitizeUs10DigitsValue($("cliPhoneLocal").value);
       $("cliPhoneLocal").value = digitsLocal;
       const reqLang = detectarIdiomaSolicitud(`${nombre} ${$("cliVehiculo").value} ${$("cliDireccionRef").value}`), msgDict = tClient(reqLang);
@@ -1137,10 +1039,8 @@
         if (res.availability) applyAvailabilityData(res.availability);
         cartItems = []; setStatus("cartConflictMsg", ""); renderCart();
         $("formTurno").reset(); togglePagoMixto("cliPago", "cliPagoMixtoBox"); initPhoneInputs(); toggleDireccionDomicilio(); configurarRangoFechaAgenda();
-        $("tTicketRegistered").textContent = msgDict.ticketRegistered; $("tTicketHelp").textContent = msgDict.ticketHelp;
-        $("btnViewMyOrder").textContent = msgDict.btnViewMyOrder; $("btnCopyCode").textContent = msgDict.btnCopyCode; $("btnViewQueue").textContent = msgDict.btnViewQueue;
-        $("ticketCodigo").textContent = res.data.id; $("ticketBox").style.display = "block"; setStatus("turnoStatusMsg", "");
-        await cargarColaPublica(false);
+        setTextMap({ tTicketRegistered: msgDict.ticketRegistered, tTicketHelp: msgDict.ticketHelp, btnViewMyOrder: msgDict.btnViewMyOrder, btnCopyCode: msgDict.btnCopyCode, btnViewQueue: msgDict.btnViewQueue, ticketCodigo: res.data.id });
+        $("ticketBox").style.display = "block"; setStatus("turnoStatusMsg", ""); await cargarColaPublica(false);
       } catch (err) { setStatus("turnoStatusMsg", err.message || msgDict.errCreateTurn, true); cargarColaPublica(false); }
       finally { btn.disabled = false; }
     }
@@ -1163,19 +1063,15 @@
       try {
         const res = await apiGet({ action: "orderDetail", id });
         if (res?.ok && res.order) mostrarModalOrden(isLast ? Object.assign({}, lastCreatedOrderObj, res.order) : res.order);
-        else if (!isLast) {
-          const fallback = colaPublica.find(q => String(q.id || "").toUpperCase() === id);
-          if (fallback) mostrarModalOrden(fallback); else $("orderModalBody").innerHTML = `<p class="err-msg" style="font-size:13px;">${esc(res?.error || "Order not found.")}</p>`;
-        }
+        else if (!isLast) { const fallback = colaPublica.find(q => String(q.id || "").toUpperCase() === id); if (fallback) mostrarModalOrden(fallback); else $("orderModalBody").innerHTML = `<p class="err-msg" style="font-size:13px;">${esc(res?.error || "Order not found.")}</p>`; }
       } catch (_) {}
     }
 
     function mostrarModalOrden(o) {
-      const d = tClient(currentLang), isEs = currentLang === "es";
-      ultimoCodigoGenerado = o.id || ultimoCodigoGenerado;
+      const d = tClient(currentLang), isEs = currentLang === "es"; ultimoCodigoGenerado = o.id || ultimoCodigoGenerado;
       $("orderModalTitle").textContent = `${d.orderModalTitle}: ${o.id || ""}`;
       $("orderModalStatusWrap").innerHTML = `<span class="${badgeClass(o.estatus)}">${esc(statusLabelClient(o.estatus, currentLang))}</span>`;
-      $("btnOrderModalQueue").textContent = d.btnViewQueue; $("btnOrderModalClose").textContent = d.orderModalClose;
+      setTextMap({ btnOrderModalQueue: d.btnViewQueue, btnOrderModalClose: d.orderModalClose });
       const obsHtml = Array.isArray(o.observaciones) && o.observaciones.length ? `<div class="obs-list">${o.observaciones.map(x => `<div class="obs-item"><div class="obs-meta">${esc(x.fecha_hora)} • ${esc(x.mecanico)}</div><div>${esc(x.texto)}</div></div>`).join("")}</div>` : `<p style="font-size:12.5px;color:var(--muted);">${isEs ? "Sin notas del taller aún." : "No workshop notes yet."}</p>`;
       $("orderModalBody").innerHTML = `<div class="order-detail-grid">${o.cliente_nombre ? `<div class="order-detail-item"><strong>${isEs ? "Cliente" : "Client"}</strong><span>${esc(o.cliente_nombre)}</span></div>` : ""}<div class="order-detail-item"><strong>${isEs ? "Agenda" : "Scheduled Window"}</strong><span>${esc(o.hora_aproximada || "—")}</span></div><div class="order-detail-item"><strong>${isEs ? "Modalidad" : "Service Mode"}</strong><span>${esc(o.modalidad === "A domicilio" ? d.optDomicilio : d.optTaller)}</span></div>${o.metodo_pago ? `<div class="order-detail-item"><strong>${isEs ? "Pago" : "Payment"}</strong><span>${esc(formatPaymentLabel(o.metodo_pago, currentLang))}</span></div>` : ""}${o.modelo ? `<div class="order-detail-item"><strong>${isEs ? "Vehículo" : "Vehicle"}</strong><span>${esc(o.modelo)}</span></div>` : ""}${o.placa ? `<div class="order-detail-item"><strong>${isEs ? "Placa" : "Plate"}</strong><span>${esc(o.placa)}</span></div>` : ""}</div>${o.factura_drive_url ? `<div style="margin-bottom:10px;"><a class="btn btn-dark btn-sm" href="${esc(o.factura_drive_url)}" target="_blank" rel="noopener noreferrer">📄 ${isEs ? "Ver Factura PDF" : "View Invoice PDF"}</a></div>` : ""}${o.direccion_referencia ? `<div class="order-detail-item" style="margin-bottom:10px;"><strong>${isEs ? "Dirección" : "Service Address"}</strong><span>${esc(o.direccion_referencia)}</span></div>` : ""}<div class="order-detail-item" style="margin-bottom:12px;"><strong>${isEs ? "Servicios" : "Selected Services"}</strong><span>${esc(o.servicios || (isEs ? "Por definir en taller" : "To be determined at shop"))}</span></div><div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">${isEs ? "Notas / Avance del taller" : "Workshop Notes / Progress"}</div>${obsHtml}`;
       $("orderDetailModalBackdrop").classList.add("open");
@@ -1190,8 +1086,7 @@
       try {
         const res = await apiGet({ action: "queue" }); if (!res?.ok) throw new Error(res?.error || d.errQueue);
         colaPublica = Array.isArray(res.queue) ? res.queue.slice() : []; colaCargadaDesdeSheets = true;
-        if (res.availability) applyAvailabilityData(res.availability);
-        renderColaPublica(); setStatus("colaStatusMsg", "");
+        if (res.availability) applyAvailabilityData(res.availability); renderColaPublica(); setStatus("colaStatusMsg", "");
       } catch (err) { setStatus("colaStatusMsg", err.message || d.errQueue, true); }
     }
 
@@ -1203,17 +1098,12 @@
     }
 
     function preloadLoyaltyLogoIfNeeded() {
-      if (!akadLoyaltyLogoConfig) { cachedLoyaltyLogoUrl = ""; cachedLoyaltyLogoImg = null; return; }
+      if (!akadLoyaltyLogoConfig) { cachedLoyaltyLogoUrl = cachedLoyaltyLogoImg = null; return; }
       if (cachedLoyaltyLogoUrl === akadLoyaltyLogoConfig && cachedLoyaltyLogoImg) return;
-      const img = new Image(); img.crossOrigin = "anonymous";
-      img.onload = () => { cachedLoyaltyLogoUrl = akadLoyaltyLogoConfig; cachedLoyaltyLogoImg = img; };
-      img.src = imgUrl(akadLoyaltyLogoConfig, 180);
+      const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => { cachedLoyaltyLogoUrl = akadLoyaltyLogoConfig; cachedLoyaltyLogoImg = img; }; img.src = imgUrl(akadLoyaltyLogoConfig, 180);
     }
 
-    function getLoyaltyShareUrl(cardId) {
-      const base = window.location.origin?.startsWith("http") ? `${window.location.origin}${window.location.pathname}` : PUBLIC_PORTAL_URL;
-      return `${base}?tab=fidelidad&code=${encodeURIComponent(String(cardId || "").trim())}`;
-    }
+    const getLoyaltyShareUrl = cardId => `${window.location.origin?.startsWith("http") ? `${window.location.origin}${window.location.pathname}` : PUBLIC_PORTAL_URL}?tab=fidelidad&code=${encodeURIComponent(String(cardId || "").trim())}`;
 
     function buildGiftCardWhatsappInfo(cliente) {
       const sellos = Math.max(0, Math.min(6, Number(cliente?.sellos_aceite) || 0)), rawName = String(cliente?.nombre || "").trim() || "Cliente AKAD";
@@ -1273,15 +1163,11 @@
       roundRectPath(ctx, 26, 26, 1028, 588, 28); ctx.strokeStyle = "#F26522"; ctx.lineWidth = 4; ctx.stroke();
       roundRectPath(ctx, 64, 52, 76, 76, 18); ctx.fillStyle = "rgba(255,255,255,0.09)"; ctx.fill(); ctx.strokeStyle = "rgba(242,101,34,0.75)"; ctx.lineWidth = 2; ctx.stroke();
       if (customLogoImg) ctx.drawImage(customLogoImg, 72, 60, 60, 60); else drawOilLampEngineCanvas(ctx, 102, 90, 56);
-      txt("AKAD MOBILE MECHANICS", 156, 86, "900 32px", "#F26522");
-      txt(`OIL CHANGE GIFT CARD · ID: ${info.cardId}`, 156, 118, "700 18px", "#E7DFD8");
-      roundRectPath(ctx, 816, 58, 200, 44, 22); ctx.fillStyle = "#16A34A"; ctx.fill();
-      txt("🎁 GIFT CARD", 916, 86, "900 17px", "#FFFFFF", "center");
+      txt("AKAD MOBILE MECHANICS", 156, 86, "900 32px", "#F26522"); txt(`OIL CHANGE GIFT CARD · ID: ${info.cardId}`, 156, 118, "700 18px", "#E7DFD8");
+      roundRectPath(ctx, 816, 58, 200, 44, 22); ctx.fillStyle = "#16A34A"; ctx.fill(); txt("🎁 GIFT CARD", 916, 86, "900 17px", "#FFFFFF", "center");
       roundRectPath(ctx, 64, 154, 952, 122, 18); ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.5; ctx.stroke();
-      txt("CLIENT NAME · VALID FOR MULTIPLE VEHICLES", 96, 190, "800 14.5px", "#FFB996");
-      txt(info.clientName.slice(0, 22), 96, 244, "900 38px", "#FFFFFF");
-      txt("OIL CHANGES", 984, 190, "800 14.5px", "#FFB996", "right");
-      txt(info.changesDisplay, 984, 244, "900 40px", "#86EFAC", "right");
+      txt("CLIENT NAME · VALID FOR MULTIPLE VEHICLES", 96, 190, "800 14.5px", "#FFB996"); txt(info.clientName.slice(0, 22), 96, 244, "900 38px", "#FFFFFF");
+      txt("OIL CHANGES", 984, 190, "800 14.5px", "#FFB996", "right"); txt(info.changesDisplay, 984, 244, "900 40px", "#86EFAC", "right");
       for (let i = 1; i <= 6; i++) {
         const cx = 128 + (i - 1) * 165, cy = 392, filled = i <= sellos, isSixth = i === 6;
         ctx.beginPath(); ctx.arc(cx, cy, 62, 0, Math.PI * 2);
@@ -1306,14 +1192,11 @@
       if (cachedLoyaltyLogoUrl === akadLoyaltyLogoConfig && cachedLoyaltyLogoImg) return onReady(buildGiftCardCanvasSync(cliente, cachedLoyaltyLogoImg));
       const img = new Image(); img.crossOrigin = "anonymous";
       img.onload = () => { cachedLoyaltyLogoUrl = akadLoyaltyLogoConfig; cachedLoyaltyLogoImg = img; onReady(buildGiftCardCanvasSync(cliente, img)); };
-      img.onerror = () => onReady(buildGiftCardCanvasSync(cliente, null));
-      img.src = imgUrl(akadLoyaltyLogoConfig, 180);
+      img.onerror = () => onReady(buildGiftCardCanvasSync(cliente, null)); img.src = imgUrl(akadLoyaltyLogoConfig, 180);
     }
 
     function downloadAndPreviewGiftUrl(hrefUrl, fileName) {
-      if ($("publicJpgPreviewWrap") && $("publicJpgPreviewImg") && $("publicJpgManualLink")) {
-        $("publicJpgPreviewImg").src = hrefUrl; $("publicJpgManualLink").href = hrefUrl; $("publicJpgManualLink").download = fileName; $("publicJpgPreviewWrap").style.display = "block";
-      }
+      if ($("publicJpgPreviewWrap") && $("publicJpgPreviewImg") && $("publicJpgManualLink")) { $("publicJpgPreviewImg").src = hrefUrl; $("publicJpgManualLink").href = hrefUrl; $("publicJpgManualLink").download = fileName; $("publicJpgPreviewWrap").style.display = "block"; }
       const link = Object.assign(document.createElement("a"), { href: hrefUrl, download: fileName }); document.body.appendChild(link); link.click(); link.remove();
     }
 
@@ -1322,24 +1205,19 @@
       const info = buildGiftCardWhatsappInfo(cliente);
       renderGiftCardCanvasWithLogo(cliente, canvas => {
         const done = href => { downloadAndPreviewGiftUrl(href, info.fileName); showToast(currentLang === "es" ? `Tarjeta GIFT JPG lista (${info.sellos}/6).` : `GIFT Card JPG ready (${info.sellos}/6).`, "success"); };
-        if (canvas.toBlob) canvas.toBlob(b => done(b ? URL.createObjectURL(b) : canvas.toDataURL("image/jpeg", 0.94)), "image/jpeg", 0.94);
-        else done(canvas.toDataURL("image/jpeg", 0.94));
+        if (canvas.toBlob) canvas.toBlob(b => done(b ? URL.createObjectURL(b) : canvas.toDataURL("image/jpeg", 0.94)), "image/jpeg", 0.94); else done(canvas.toDataURL("image/jpeg", 0.94));
       });
     }
 
-    applySavedLogo(); renderPublicAvailabilityBoard();
-    cargarBootstrapDesdeCacheLocal().then(hadCache => { if (!hadCache) renderServicesCatalog(); });
+    applySavedLogo(); renderPublicAvailabilityBoard(); cargarBootstrapDesdeCacheLocal().then(hadCache => { if (!hadCache) renderServicesCatalog(); });
     const initDeferredForms = () => { configurarRangoFechaAgenda(); initPhoneInputs(); renderStaticOilEngineSlots(); toggleDireccionDomicilio(); renderCart(); };
-    if (typeof requestIdleCallback === "function") requestIdleCallback(initDeferredForms, { timeout: 1500 });
-    else setTimeout(initDeferredForms, 300);
+    if (typeof requestIdleCallback === "function") requestIdleCallback(initDeferredForms, { timeout: 1500 }); else setTimeout(initDeferredForms, 300);
     window.addEventListener("load", () => setTimeout(() => sincronizarBootstrapNube(true), 150));
 
     (function procesarEnlacesDirectos() {
       const params = new URLSearchParams(window.location.search), tabParam = (params.get("tab") || "").trim().toLowerCase(), codeParam = (params.get("code") || "").trim(), ticketId = (params.get("ticket") || params.get("order") || "").trim().toUpperCase();
-      if (tabParam === "fidelidad" || codeParam) {
-        switchTab("tabFidelidad", $("tabBtnFidelidad"));
-        if (codeParam && $("lookupClienteInput")) { $("lookupClienteInput").value = codeParam; buscarTarjetaFidelidadPublica().then(() => $("lookupClienteInput")?.scrollIntoView({ behavior: "smooth", block: "center" })); }
-      } else if (ticketId) { switchTab("tabCola", $("tabBtnCola")); if ($("buscarCola")) $("buscarCola").value = ticketId; abrirDetalleOrdenPorCodigo(ticketId); }
+      if (tabParam === "fidelidad" || codeParam) { switchTab("tabFidelidad", $("tabBtnFidelidad")); if (codeParam && $("lookupClienteInput")) { $("lookupClienteInput").value = codeParam; buscarTarjetaFidelidadPublica().then(() => $("lookupClienteInput")?.scrollIntoView({ behavior: "smooth", block: "center" })); } }
+      else if (ticketId) { switchTab("tabCola", $("tabBtnCola")); if ($("buscarCola")) $("buscarCola").value = ticketId; abrirDetalleOrdenPorCodigo(ticketId); }
     })();
   </script>
 </body>
