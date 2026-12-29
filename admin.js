@@ -144,7 +144,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
       <div class="editor-box" id="editorOrdenBox">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
           <h3 style="font-size:15px;font-weight:800;">Editando Orden: <span id="editOrdenId"></span></h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="abrirModalDviDesdeOrden(ordenActivaId)">🩺 Inspección DVI</button><button class="btn btn-dark btn-sm" data-master-only="true" type="button" onclick="abrirModalPrefacturaDesdeOrden(ordenActivaId)">📋 Pre-factura</button><button class="btn btn-danger btn-sm" id="btnBorrarOrdenEditor" data-master-only="true" type="button" onclick="borrarOrdenPermanente(ordenActivaId)">Borrar permanentemente</button><button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-soft btn-sm" type="button" onclick="abrirModalDviDesdeOrden(ordenActivaId)">🩺 Inspección DVI</button><button class="btn btn-soft btn-sm" data-master-only="true" type="button" onclick="abrirModalPrefacturaDesdeOrden(ordenActivaId)">📋 Pre-factura</button><button class="btn btn-dark btn-sm" data-master-only="true" type="button" onclick="abrirModalFactura(ordenActivaId)">🧾 Abrir Factura</button><button class="btn btn-danger btn-sm" id="btnBorrarOrdenEditor" data-master-only="true" type="button" onclick="borrarOrdenPermanente(ordenActivaId)">Borrar permanentemente</button><button class="btn btn-soft btn-sm" type="button" onclick="cerrarEditor()">Cerrar</button></div>
         </div>
         <div class="grid-2">
           ${fld("editTelefono", "Teléfono / WhatsApp del cliente", inp("editTelefono", "text", 'placeholder="+1 3219146552"'), 10)}
@@ -195,6 +195,10 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
           <button type="button" class="btn btn-soft btn-sm" onclick="abrirModalPrefactura(null)">+ Nueva Pre-factura</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalFacturaLibre()">+ Nueva Factura Manual</button>
         </div>
+      </div>
+      <div id="adminPrefacturasWrap" style="margin-bottom:14px;">
+        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:6px;">📋 Pre-facturas / Presupuestos (pendientes de generar factura)</h4>
+        <div class="table-wrap"><table><thead><tr><th>Ref. / Fecha</th><th>Cliente / Vehículo</th><th>Estimado</th><th>Acciones</th></tr></thead><tbody id="adminPrefacturasBody"></tbody></table></div>
       </div>
       <div class="grid-2" style="margin-bottom:10px;">${fld("filtroFacturasTexto", "Buscar por Cliente, N° Factura, Orden o Placa", inp("filtroFacturasTexto", "text", 'placeholder="Ej. 1001, Carlos, ABC123..." oninput="renderTablaFacturasAdmin()"'), 0)}${fld("filtroFacturasFecha", "Filtrar por fecha exacta (opcional)", inp("filtroFacturasFecha", "date", 'onchange="renderTablaFacturasAdmin()"'), 0)}</div>
       <div class="table-wrap"><table><thead><tr><th>Factura / Fecha</th><th>Cliente / Vehículo</th><th>Subtotal / Tax</th><th>Total</th><th>Acciones / Drive</th></tr></thead><tbody id="adminFacturasBody"></tbody></table></div>
@@ -275,6 +279,7 @@ const INVOICE_MODAL_HTML = `<div class="modal-backdrop" id="invoiceModalBackdrop
   <div class="modal-header">
     <div><div class="modal-title" id="invModalTitle">🧾 Factura / Invoice — Florida (§ 559.911)</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Invoice #: <b id="invNumberLabel">1001</b> · Tax automático (6.5% con repuestos / 0% solo mano de obra)</div></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <select id="invEstatus" aria-label="Estatus de factura" style="padding:5px 8px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;font-weight:800;cursor:pointer;" onchange="recalcularTotalesFactura()"><option value="PAGADA">✓ PAGADA</option><option value="PENDIENTE">⏳ PENDIENTE / CRÉDITO</option><option value="ANULADA">✕ ANULADA</option></select>
       <select id="invLangSelect" aria-label="Idioma de factura" style="padding:5px 8px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;font-weight:800;cursor:pointer;" onchange="setAdminDocLang(this.value)"><option value="es" selected>🇪🇸 ES</option><option value="en">🇺🇸 EN</option></select>
       <button type="button" class="btn btn-soft btn-sm" id="btnTraducirInv" onclick="traducirFacturaActual()" title="Traducir textos al idioma seleccionado">🌐 Traducir</button>
       <button type="button" class="btn btn-wa-mini" style="margin-top:0;padding:7px 11px;font-size:12px;" onclick="enviarFacturaWhatsApp()">💬 WhatsApp</button>
@@ -360,6 +365,8 @@ const PREFACTURA_MODAL_HTML = `<div class="modal-backdrop" id="prefacturaModalBa
         ${fld("preTel", "Teléfono / WhatsApp", inp("preTel", "text", 'oninput="renderPrefacturaPreview()"'), 6)}
         ${fld("preVehiculo", "Vehículo", inp("preVehiculo", "text", 'oninput="renderPrefacturaPreview()"'), 6)}
         ${fld("prePlaca", "Placa", inp("prePlaca", "text", 'oninput="renderPrefacturaPreview()"'), 6)}
+        ${fld("preExtraDiag", "Diagnóstico / extra inicial ($)", inp("preExtraDiag", "number", 'min="0" step="0.01" value="0" oninput="renderPrefacturaPreview()"'), 6)}
+        ${fld("preSubidaEst", "Subida / ajuste de presupuesto ($)", inp("preSubidaEst", "number", 'min="0" step="0.01" value="0" oninput="renderPrefacturaPreview()"'), 6)}
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;">
         <button type="button" class="btn btn-dark btn-sm" onclick="agregarLineaPrefactura('Diagnóstico / Escaneo', 'labor', 1, 50)">+ Diagnóstico</button>
@@ -510,7 +517,7 @@ function renderTablaTaller() {
   body.innerHTML = rows.length ? rows.map(o => {
     const t10 = normalizarTel(o.cliente_telefono), k = t10 || normalizarPlaca(o.placa), v = k ? (vc[k] || 1) : 1;
     const wa = t10.length === 10 ? `<a class="btn-wa-mini" href="https://wa.me/1${t10}?text=${encodeURIComponent(`Hola ${o.cliente_nombre}, te escribimos de AKAD Mobile Mechanics sobre tu orden ${o.id} (${o.estatus}).`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "";
-    return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${m && o.pagado ? `<span class="badge st-completada" style="margin-top:4px;">💵 Cobrada</span>` : ""}</td><td><b>${esc(o.cliente_nombre)}</b>${v > 1 ? `<span class="visits-pill">${v} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${wa}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${m && parseMoneyAmount(o.monto_extra) > 0 ? `<div class="extra-cat-pill">+Extra: ${formatUsd(parseMoneyAmount(o.monto_extra))}</div>` : ""}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><span class="${badgeClass(o.estatus)}">${esc(o.estatus)}</span></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button><button type="button" class="btn btn-soft btn-sm" title="Inspección DVI" onclick="abrirModalDviDesdeOrden('${esc(o.id)}')">🩺</button>${m ? `<button type="button" class="btn btn-dark btn-sm" title="Pre-factura" onclick="abrirModalPrefacturaDesdeOrden('${esc(o.id)}')">🧾</button>` : ""}${v > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
+    return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${m && o.pagado ? `<span class="badge st-completada" style="margin-top:4px;">💵 Cobrada</span>` : ""}</td><td><b>${esc(o.cliente_nombre)}</b>${v > 1 ? `<span class="visits-pill">${v} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${wa}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${m && parseMoneyAmount(o.monto_extra) > 0 ? `<div class="extra-cat-pill">+Extra: ${formatUsd(parseMoneyAmount(o.monto_extra))}</div>` : ""}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><span class="${badgeClass(o.estatus)}">${esc(o.estatus)}</span></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button><button type="button" class="btn btn-soft btn-sm" title="Inspección DVI" onclick="abrirModalDviDesdeOrden('${esc(o.id)}')">🩺</button>${m ? `<button type="button" class="btn btn-soft btn-sm" title="Pre-factura" onclick="abrirModalPrefacturaDesdeOrden('${esc(o.id)}')">📋</button><button type="button" class="btn btn-dark btn-sm" title="Factura" onclick="abrirModalFactura('${esc(o.id)}')">🧾</button>` : ""}${v > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
   }).join("") : emptyRow(6, "No hay órdenes que coincidan con el filtro.");
 }
 
@@ -609,7 +616,7 @@ function cargarDatosEnModalFactura(f, o, idOvr) {
   poblarSelectCatalogoFactura(); invoiceOrderId = f?.orden_id || o?.id || "";
   $("invNumberLabel").textContent = idOvr || f?.factura_id || getNextInvoiceNumber();
   const defGarantia = "Repuestos: 1 año o 12,000 millas (Parts: 1 Yr / 12,000 mi). Mano de obra: 30 días o 1,000 millas (Labor: 30 Days / 1,000 mi).";
-  setFields({ invFecha: f?.fecha || o?.fecha_cobro || formatIsoDate(new Date()), invClienteNombre: f?.cliente_nombre ?? o?.cliente_nombre ?? "", invClienteTel: f?.cliente_telefono ?? o?.cliente_telefono ?? "", invClienteDir: f?.cliente_dir ?? o?.direccion_referencia ?? "", invVehiculo: f?.vehiculo ?? o?.modelo ?? "", invPlaca: f?.placa ?? o?.placa ?? "", invMillaje: f?.millaje || "", invShopFee: f?.shopFee ?? "0", invCostoInterno: f?.costo_repuestos ?? o?.costo_repuestos ?? "0", invGarantia: f?.garantia || defGarantia, invNotas: f?.notas || "", invTaxMode: f?.taxMode || "exclusive", invTaxExemptRef: f?.taxExemptRef || "" });
+  setFields({ invFecha: f?.fecha || o?.fecha_cobro || formatIsoDate(new Date()), invClienteNombre: f?.cliente_nombre ?? o?.cliente_nombre ?? "", invClienteTel: f?.cliente_telefono ?? o?.cliente_telefono ?? "", invClienteDir: f?.cliente_dir ?? o?.direccion_referencia ?? "", invVehiculo: f?.vehiculo ?? o?.modelo ?? "", invPlaca: f?.placa ?? o?.placa ?? "", invMillaje: f?.millaje || "", invShopFee: f?.shopFee ?? "0", invCostoInterno: f?.costo_repuestos ?? o?.costo_repuestos ?? "0", invGarantia: f?.garantia || defGarantia, invNotas: f?.notas || "", invTaxMode: f?.taxMode || "exclusive", invTaxExemptRef: f?.taxExemptRef || "", invEstatus: (f?.estatus || "PAGADA").toUpperCase() });
   if ($("invTaxExempt")) $("invTaxExempt").checked = Boolean(f?.taxExempt);
   if ($("invTaxExemptRefWrap")) $("invTaxExemptRefWrap").style.display = f?.taxExempt ? "block" : "none";
   const mp = f?.metodo_pago || o?.metodo_pago || "Cash";
@@ -676,19 +683,21 @@ function calcularDatosFacturaActual() {
     }
   }
   const metodo_pago = $("invMetodoPago")?.value || "Cash";
-  return { factura_id: $("invNumberLabel").textContent.trim(), orden_id: invoiceOrderId || "", fecha: $("invFecha")?.value || formatIsoDate(new Date()), cliente_nombre: $("invClienteNombre").value.trim(), cliente_telefono: $("invClienteTel").value.trim(), cliente_dir: ($("invClienteDir")?.value || "").trim(), vehiculo: $("invVehiculo").value.trim(), placa: $("invPlaca").value.trim().toUpperCase(), millaje: $("invMillaje").value.trim(), shopFee, taxMode, taxExempt, taxExemptRef, applyTax, lines, subtotal, tax, total, metodo_pago, pago_desglose: metodo_pago === "Mixto" ? getMixtoObj("invMixto") : null, estatus: "PAGADA", garantia: ($("invGarantia")?.value || "").trim(), notas: ($("invNotas")?.value || "").trim(), costo_repuestos: parseFloat($("invCostoInterno")?.value) || 0 };
+  const estatus = ($("invEstatus")?.value || "PAGADA").toUpperCase();
+  return { factura_id: $("invNumberLabel").textContent.trim(), orden_id: invoiceOrderId || "", fecha: $("invFecha")?.value || formatIsoDate(new Date()), cliente_nombre: $("invClienteNombre").value.trim(), cliente_telefono: $("invClienteTel").value.trim(), cliente_dir: ($("invClienteDir")?.value || "").trim(), vehiculo: $("invVehiculo").value.trim(), placa: $("invPlaca").value.trim().toUpperCase(), millaje: $("invMillaje").value.trim(), shopFee, taxMode, taxExempt, taxExemptRef, applyTax, lines, subtotal, tax, total, metodo_pago, pago_desglose: metodo_pago === "Mixto" ? getMixtoObj("invMixto") : null, estatus, garantia: ($("invGarantia")?.value || "").trim(), notas: ($("invNotas")?.value || "").trim(), costo_repuestos: parseFloat($("invCostoInterno")?.value) || 0 };
 }
 
 const buildDocBrandHeader = (logoSrc, rightHtml, subLine) => `${logoSrc ? `<img class="akad-inv-wm" src="${esc(logoSrc)}" alt="" />` : `<div class="akad-inv-wm-txt">AKAD MOBILE MECHANICS</div>`}<div class="akad-inv-content"><div class="akad-inv-head"><div style="display:flex;align-items:center;gap:12px;">${logoSrc ? `<img class="akad-inv-logo" src="${esc(logoSrc)}" alt="AKAD" />` : `<div class="akad-inv-logo" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🔧</div>`}<div><div style="font-size:18px;font-weight:900;letter-spacing:.3px;">AKAD MOBILE MECHANICS</div>${subLine}</div></div><div style="text-align:right;font-size:11px;">${rightHtml}</div></div>`;
 
 function buildInvoiceInnerHtml(d) {
-  const isVoid = d.estatus === "ANULADA", isEn = akadDocLang === "en";
+  const isVoid = d.estatus === "ANULADA", isPending = d.estatus === "PENDIENTE", isEn = akadDocLang === "en";
   const T = isEn
-    ? { title: "REPAIR INVOICE", inv: "INVOICE #", ord: "ORDER #", paid: "✓ PAID", void: "✕ VOID", client: "BILL TO", tel: "PHONE", pay: "PAYMENT METHOD", dir: "ADDRESS", date: "DATE", veh: "VEHICLE", plate: "LICENSE PLATE", odo: "ODOMETER", qty: "QTY", desc: "DESCRIPTION / TYPE", unit: "UNIT PRICE", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "VOID INVOICE:" : "TOTAL PAID (USD):", war: "WARRANTY:", obs: "NOTES:", authSig: "Authorized Signature", custSig: "Customer Signature / Received" }
-    : { title: "FACTURA DE SERVICIO", inv: "FACTURA #", ord: "ORDEN #", paid: "✓ PAGADO", void: "✕ ANULADA", client: "CLIENTE", tel: "TELÉFONO", pay: "MÉTODO DE PAGO", dir: "DIRECCIÓN", date: "FECHA", veh: "VEHÍCULO", plate: "PLACA", odo: "ODÓMETRO", qty: "CANT", desc: "DESCRIPCIÓN / TIPO", unit: "PRECIO UNIT.", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "FACTURA ANULADA:" : "TOTAL PAGADO (USD):", war: "GARANTÍA:", obs: "OBSERVACIONES:", authSig: "Firma Autorizada", custSig: "Recibe Cliente / Firma" };
+    ? { title: "REPAIR INVOICE", inv: "INVOICE #", ord: "ORDER #", paid: "✓ PAID", pending: "⏳ PENDING / CREDIT", void: "✕ VOID", client: "BILL TO", tel: "PHONE", pay: "PAYMENT METHOD", dir: "ADDRESS", date: "DATE", veh: "VEHICLE", plate: "LICENSE PLATE", odo: "ODOMETER", qty: "QTY", desc: "DESCRIPTION / TYPE", unit: "UNIT PRICE", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "VOID INVOICE:" : (isPending ? "BALANCE DUE (USD):" : "TOTAL PAID (USD):"), war: "WARRANTY:", obs: "NOTES:", authSig: "Authorized Signature", custSig: "Customer Signature / Received" }
+    : { title: "FACTURA DE SERVICIO", inv: "FACTURA #", ord: "ORDEN #", paid: "✓ PAGADO", pending: "⏳ PENDIENTE / CRÉDITO", void: "✕ ANULADA", client: "CLIENTE", tel: "TELÉFONO", pay: "MÉTODO DE PAGO", dir: "DIRECCIÓN", date: "FECHA", veh: "VEHÍCULO", plate: "PLACA", odo: "ODÓMETRO", qty: "CANT", desc: "DESCRIPCIÓN / TIPO", unit: "PRECIO UNIT.", total: "TOTAL", sub: "SUBTOTAL:", grand: isVoid ? "FACTURA ANULADA:" : (isPending ? "SALDO PENDIENTE (USD):" : "TOTAL PAGADO (USD):"), war: "GARANTÍA:", obs: "OBSERVACIONES:", authSig: "Firma Autorizada", custSig: "Recibe Cliente / Firma" };
   const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
   const subLine = `<div style="font-size:11px;color:#F26522;font-weight:800;letter-spacing:.3px;">www.akad.repair</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:3px;line-height:1.4;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div>`;
-  const rightHtml = `<div><b>FL Sales Tax #:</b> 58-8020199366-3</div><div><b>FL LLC Doc #:</b> L25000086994</div><span class="${isVoid ? "akad-inv-status-void" : "akad-inv-status-paid"}">${isVoid ? T.void : T.paid}</span>`;
+  const badgeHtml = isVoid ? `<span class="akad-inv-status-void">${T.void}</span>` : (isPending ? `<span class="akad-inv-status-quote">${T.pending}</span>` : `<span class="akad-inv-status-paid">${T.paid}</span>`);
+  const rightHtml = `<div><b>FL Sales Tax #:</b> 58-8020199366-3</div><div><b>FL LLC Doc #:</b> L25000086994</div>${badgeHtml}`;
   const rowsHtml = d.lines.length ? d.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Service").toUpperCase()}</b> <span style="color:#64748B;font-size:10px;">(${l.type === "part" ? (isEn ? "Parts" : "Repuestos") : (isEn ? "Labor" : "Mano de obra")})</span></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#64748B;">Agrega ítems para ver el desglose</td></tr>`;
   const mix = mixtoEntriesText(d.pago_desglose);
   const payText = d.metodo_pago === "Mixto" && d.pago_desglose ? `MIXTO (${mix.join(" · ") || "Por detallar"})` : d.metodo_pago.toUpperCase();
@@ -715,28 +724,37 @@ const openWhatsAppText = (telRaw, lines) => { const t10 = normalizarTel(telRaw);
 
 function enviarFacturaWhatsApp() {
   const d = calcularDatosFacturaActual(), pay = d.metodo_pago === "Mixto" && d.pago_desglose ? mixtoEntriesText(d.pago_desglose).join(" + ") : d.metodo_pago;
-  openWhatsAppText(d.cliente_telefono, [`*INVOICE / FACTURA #${d.factura_id} — AKAD Mobile Mechanics*`, `Fecha: ${d.fecha}`, d.cliente_nombre && `Cliente: ${d.cliente_nombre}`, d.vehiculo && `Vehículo: ${d.vehiculo}${d.placa ? ` (${d.placa})` : ""}`, `Total Pagado: ${formatUsd(d.total)} (${pay})`, d.garantia && `Garantía: ${d.garantia}`, "", "www.akad.repair · 549 N Goldenrod Rd Ste 5, Orlando, FL · +1 321-914-6552"]);
+  openWhatsAppText(d.cliente_telefono, [`*INVOICE / FACTURA #${d.factura_id} — AKAD Mobile Mechanics*`, `Estatus: ${d.estatus}`, `Fecha: ${d.fecha}`, d.cliente_nombre && `Cliente: ${d.cliente_nombre}`, d.vehiculo && `Vehículo: ${d.vehiculo}${d.placa ? ` (${d.placa})` : ""}`, `Total: ${formatUsd(d.total)} (${pay})`, d.garantia && `Garantía: ${d.garantia}`, "", "www.akad.repair · 549 N Goldenrod Rd Ste 5, Orlando, FL · +1 321-914-6552"]);
 }
 
 async function guardarFacturaEnOrden() {
   const d = calcularDatosFacturaActual();
   await runAdminAction({
-    btnId: "btnGuardarFacturaOrden", toastMsg: `Factura #${d.factura_id} guardada en Google Drive.`, errFallback: "Error al guardar factura.",
-    payload: { action: "saveFacturaDrive", factura_id: d.factura_id, orden_id: d.orden_id, fecha: d.fecha, cliente_nombre: d.cliente_nombre, cliente_telefono: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, subtotal: d.subtotal, tax: d.tax, total: d.total, costo_repuestos: d.costo_repuestos, estatus: "PAGADA", factura_json: JSON.stringify(d), html_factura: buildDocPrintHtml(akadDocLang, d.factura_id, buildInvoiceInnerHtml(d)) },
+    btnId: "btnGuardarFacturaOrden", toastMsg: `Factura #${d.factura_id} (${d.estatus}) guardada en Google Drive.`, errFallback: "Error al guardar factura.",
+    payload: { action: "saveFacturaDrive", factura_id: d.factura_id, orden_id: d.orden_id, fecha: d.fecha, cliente_nombre: d.cliente_nombre, cliente_telefono: d.cliente_telefono, vehiculo: d.vehiculo, placa: d.placa, subtotal: d.subtotal, tax: d.tax, total: d.total, costo_repuestos: d.costo_repuestos, estatus: d.estatus, factura_json: JSON.stringify(d), html_factura: buildDocPrintHtml(akadDocLang, d.factura_id, buildInvoiceInnerHtml(d)) },
     onOk: async () => {
-      if (d.orden_id) try { await postApi({ action: "updateTurno", pin: currentAdminPin, id: d.orden_id, metodo_pago: d.metodo_pago, pago_desglose_json: d.pago_desglose ? JSON.stringify(d.pago_desglose) : "" }, { allowGetFallback: false }); } catch (_) {}
+      if (d.orden_id) try { await postApi({ action: "updateTurno", pin: currentAdminPin, id: d.orden_id, metodo_pago: d.metodo_pago, pago_desglose_json: d.pago_desglose ? JSON.stringify(d.pago_desglose) : "", pagado: d.estatus === "PAGADA" }, { allowGetFallback: false }); } catch (_) {}
       cerrarModalFactura(); await cargarPanelTaller();
     }
   });
 }
 
+function renderTablaPrefacturasAdmin() {
+  const body = $("adminPrefacturasBody"); if (!body) return;
+  body.innerHTML = prefacturasAdmin.length
+    ? prefacturasAdmin.map((p, idx) => `<tr><td><b>${esc(p.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(p.fecha)} ${p.orden_id ? `· ${esc(p.orden_id)}` : ""}</div></td><td><b>${esc(p.cliente || "—")}</b><div style="font-size:11.5px;color:var(--muted);">${esc(p.vehiculo || "")} ${esc(p.placa || "")}</div></td><td><b>${formatUsd(p.total)}</b></td><td><div class="action-btns"><button type="button" class="btn btn-soft btn-sm" onclick="abrirModalPrefactura(prefacturasAdmin[${idx}])">✏️ Abrir</button><button type="button" class="btn btn-primary btn-sm" onclick="prefacturaActivaId=prefacturasAdmin[${idx}].id;prefacturaOrdenId=prefacturasAdmin[${idx}].orden_id||'';convertirPrefacturaAFactura()">🧾 Generar Factura</button></div></td></tr>`).join("")
+    : emptyRow(4, "No hay pre-facturas guardadas en esta sesión.");
+}
+
 function renderTablaFacturasAdmin() {
+  renderTablaPrefacturasAdmin();
   const body = $("adminFacturasBody"); if (!body) return;
   const q = ($("filtroFacturasTexto")?.value || "").trim().toLowerCase(), fDate = ($("filtroFacturasFecha")?.value || "").trim();
   const rows = facturasAdmin.filter(f => (!fDate || f.fecha === fDate) && (!q || `${f.factura_id} ${f.orden_id} ${f.cliente_nombre} ${f.placa}`.toLowerCase().includes(q)));
   body.innerHTML = rows.length ? rows.map(f => {
-    const an = String(f.estatus || "").toUpperCase() === "ANULADA";
-    return `<tr style="${an ? "opacity:.65;" : ""}"><td><b>${esc(f.factura_id)}</b><span class="badge ${an ? "st-en-reparacion" : "st-completada"}" style="margin-left:4px;">${an ? "ANULADA" : "PAGADA"}</span><div style="font-size:11.5px;color:var(--muted);">${esc(f.fecha)} ${f.orden_id ? `· ${esc(f.orden_id)}` : ""}</div></td><td><b>${esc(f.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(f.vehiculo)} ${esc(f.placa)}</div></td><td>${formatUsd(f.subtotal)}<div style="font-size:11px;color:var(--muted);">Tax: ${formatUsd(f.tax)}</div></td><td><b>${formatUsd(f.total)}</b></td><td><div class="action-btns"><button type="button" class="btn btn-soft btn-sm" onclick="editarFacturaExistente('${esc(f.factura_id)}')">✏️ Editar</button>${f.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(f.drive_url)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}${!an ? `<button type="button" class="btn btn-danger btn-sm" onclick="anularFacturaAdmin('${esc(f.factura_id)}')">Anular</button>` : ""}</div></td></tr>`;
+    const st = String(f.estatus || "PAGADA").toUpperCase(), an = st === "ANULADA", pend = st === "PENDIENTE";
+    const badgeCls = an ? "st-en-reparacion" : (pend ? "st-en-curso" : "st-completada");
+    return `<tr style="${an ? "opacity:.65;" : ""}"><td><b>${esc(f.factura_id)}</b><span class="badge ${badgeCls}" style="margin-left:4px;">${esc(st)}</span><div style="font-size:11.5px;color:var(--muted);">${esc(f.fecha)} ${f.orden_id ? `· ${esc(f.orden_id)}` : ""}</div></td><td><b>${esc(f.cliente_nombre)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(f.vehiculo)} ${esc(f.placa)}</div></td><td>${formatUsd(f.subtotal)}<div style="font-size:11px;color:var(--muted);">Tax: ${formatUsd(f.tax)}</div></td><td><b>${formatUsd(f.total)}</b></td><td><div class="action-btns"><button type="button" class="btn btn-soft btn-sm" onclick="editarFacturaExistente('${esc(f.factura_id)}')">✏️ Editar</button>${f.drive_url ? `<a class="btn btn-dark btn-sm" href="${esc(f.drive_url)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""}${!an ? `<button type="button" class="btn btn-danger btn-sm" onclick="anularFacturaAdmin('${esc(f.factura_id)}')">Anular</button>` : ""}</div></td></tr>`;
   }).join("") : emptyRow(5, "No hay facturas registradas.");
 }
 
@@ -758,7 +776,7 @@ function abrirModalPrefactura(baseObj = null) {
   montarDomAdmin();
   prefacturaActivaId = baseObj?.id || ("PRE-" + Date.now().toString().slice(-5));
   prefacturaOrdenId = baseObj?.orden_id || "";
-  setFields({ preFecha: baseObj?.fecha || formatIsoDate(new Date()), preTaxExempt: baseObj?.taxExempt || "no", preCliente: baseObj?.cliente || "", preTel: baseObj?.tel || "", preVehiculo: baseObj?.vehiculo || "", prePlaca: baseObj?.placa || "", preNotas: baseObj?.notas || "" });
+  setFields({ preFecha: baseObj?.fecha || formatIsoDate(new Date()), preTaxExempt: baseObj?.taxExempt || "no", preCliente: baseObj?.cliente || "", preTel: baseObj?.tel || "", preVehiculo: baseObj?.vehiculo || "", prePlaca: baseObj?.placa || "", preExtraDiag: baseObj?.extraDiag ?? "0", preSubidaEst: baseObj?.subidaEst ?? "0", preNotas: baseObj?.notas || "" });
   if ($("preLinesBox")) $("preLinesBox").innerHTML = "";
   const lines = Array.isArray(baseObj?.lines) && baseObj.lines.length ? baseObj.lines : [{ desc: "Diagnóstico y Escaneo", type: "labor", qty: 1, unit: 50 }];
   lines.forEach(l => agregarLineaPrefactura(l.desc, l.type, l.qty, l.unit));
@@ -799,18 +817,23 @@ function calcularDatosPrefactura() {
     const qty = Math.max(1, parseFloat(r.querySelector(".pre-qty").value) || 1), unit = Math.max(0, parseFloat(r.querySelector(".pre-unit").value) || 0), type = r.querySelector(".pre-type").value;
     return { desc: r.querySelector(".pre-desc").value.trim(), type, qty, unit, total: qty * unit };
   }).filter(l => l.desc || l.total > 0);
-  const subtotal = Number(lines.reduce((s, l) => s + l.total, 0).toFixed(2));
+  const linesSum = Number(lines.reduce((s, l) => s + l.total, 0).toFixed(2));
+  const extraDiag = Math.max(0, parseFloat($("preExtraDiag")?.value) || 0);
+  const subidaEst = Math.max(0, parseFloat($("preSubidaEst")?.value) || 0);
+  const subtotal = Number((linesSum + extraDiag + subidaEst).toFixed(2));
   const exempt = $("preTaxExempt")?.value === "yes", applyTax = !exempt && lines.some(l => l.type === "part");
   const tax = applyTax ? calcularFlSalesTax(subtotal) : 0;
-  return { id: prefacturaActivaId, orden_id: prefacturaOrdenId, fecha: $("preFecha")?.value || formatIsoDate(new Date()), taxExempt: exempt ? "yes" : "no", applyTax, cliente: ($("preCliente")?.value || "").trim(), tel: ($("preTel")?.value || "").trim(), vehiculo: ($("preVehiculo")?.value || "").trim(), placa: ($("prePlaca")?.value || "").trim().toUpperCase(), notas: ($("preNotas")?.value || "").trim(), lines, subtotal, tax, total: Number((subtotal + tax).toFixed(2)) };
+  return { id: prefacturaActivaId, orden_id: prefacturaOrdenId, fecha: $("preFecha")?.value || formatIsoDate(new Date()), taxExempt: exempt ? "yes" : "no", applyTax, cliente: ($("preCliente")?.value || "").trim(), tel: ($("preTel")?.value || "").trim(), vehiculo: ($("preVehiculo")?.value || "").trim(), placa: ($("prePlaca")?.value || "").trim().toUpperCase(), extraDiag, subidaEst, notas: ($("preNotas")?.value || "").trim(), lines, subtotal, tax, total: Number((subtotal + tax).toFixed(2)) };
 }
 
 function buildPrefacturaHtml(p) {
   const logoSrc = akadLogoConfig ? imgUrl(akadLogoConfig, 420) : "";
   const subLine = `<div style="font-size:11px;color:#F26522;font-weight:800;">www.akad.repair</div><div style="font-size:10.5px;color:#E2E8F0;margin-top:3px;">549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219<br>Tel / WhatsApp: +1 321-914-6552 · ${esc(akadEmailConfig)}</div>`;
   const rightHtml = `<div><b>FL Sales Tax #:</b> 58-8020199366-3</div><div><b>FL LLC Doc #:</b> L25000086994</div><span class="akad-inv-status-quote">PRE-FACTURA</span>`;
-  const rows = p.lines.length ? p.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Diagnóstico").toUpperCase()}</b></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:#64748B;">Sin conceptos</td></tr>`;
-  return `${buildDocBrandHeader(logoSrc, rightHtml, subLine)}<div class="akad-inv-body"><div class="akad-inv-banner"><span>PRE-FACTURA / PRESUPUESTO</span><span>SIN NÚMERO DE FACTURA</span></div><div class="akad-inv-info-grid"><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>CLIENTE:</b> ${esc(p.cliente || "—")}</div><div class="akad-inv-info-row"><b>TELÉFONO:</b> ${esc(p.tel || "—")}</div></div><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>FECHA:</b> ${esc(p.fecha)}</div><div class="akad-inv-info-row"><b>VEHÍCULO / PLACA:</b> ${esc(p.vehiculo || "—")} ${p.placa ? `(${esc(p.placa)})` : ""}</div></div></div><div class="akad-inv-table-wrap"><table class="akad-inv-table"><thead><tr><th style="width:62px;text-align:center;">CANT</th><th>DESCRIPCIÓN</th><th style="width:98px;text-align:right;">UNIT.</th><th style="width:92px;text-align:right;">TOTAL</th></tr></thead><tbody>${rows}</tbody></table></div><div class="akad-inv-totals-wrap"><table class="akad-inv-totals-tbl"><tr><td style="text-align:right;font-weight:700;">SUBTOTAL:</td><td style="text-align:right;font-weight:800;">${formatUsd(p.subtotal)}</td></tr><tr><td style="text-align:right;font-weight:700;">${p.applyTax ? "6.5% FL TAX (EST.):" : "0% TAX (EXENTO):"}</td><td style="text-align:right;font-weight:800;">${formatUsd(p.tax)}</td></tr><tr class="akad-inv-totals-grand"><td style="text-align:right;">ESTIMADO (USD):</td><td style="text-align:right;">${formatUsd(p.total)}</td></tr></table></div>${p.notas ? `<div class="akad-inv-box"><b>DIAGNÓSTICO / NOTAS:</b> ${esc(p.notas)}</div>` : ""}</div></div>`;
+  const extraRows = `${p.extraDiag > 0 ? `<tr><td style="text-align:center;">1</td><td><b>DIAGNÓSTICO / EXTRA INICIAL</b></td><td style="text-align:right;">${formatUsd(p.extraDiag)}</td><td style="text-align:right;"><b>${formatUsd(p.extraDiag)}</b></td></tr>` : ""}${p.subidaEst > 0 ? `<tr><td style="text-align:center;">1</td><td><b>SUBIDA / AJUSTE DE PRESUPUESTO</b></td><td style="text-align:right;">${formatUsd(p.subidaEst)}</td><td style="text-align:right;"><b>${formatUsd(p.subidaEst)}</b></td></tr>` : ""}`;
+  const rows = (p.lines.length ? p.lines.map(l => `<tr><td style="text-align:center;">${l.qty}</td><td><b>${esc(l.desc || "Diagnóstico").toUpperCase()}</b></td><td style="text-align:right;">${formatUsd(l.unit)}</td><td style="text-align:right;"><b>${formatUsd(l.total)}</b></td></tr>`).join("") : "") + extraRows;
+  const bodyRows = rows || `<tr><td colspan="4" style="text-align:center;color:#64748B;">Sin conceptos</td></tr>`;
+  return `${buildDocBrandHeader(logoSrc, rightHtml, subLine)}<div class="akad-inv-body"><div class="akad-inv-banner"><span>PRE-FACTURA / PRESUPUESTO</span><span>SIN NÚMERO DE FACTURA</span></div><div class="akad-inv-info-grid"><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>CLIENTE:</b> ${esc(p.cliente || "—")}</div><div class="akad-inv-info-row"><b>TELÉFONO:</b> ${esc(p.tel || "—")}</div></div><div class="akad-inv-info-col"><div class="akad-inv-info-row"><b>FECHA:</b> ${esc(p.fecha)}</div><div class="akad-inv-info-row"><b>VEHÍCULO / PLACA:</b> ${esc(p.vehiculo || "—")} ${p.placa ? `(${esc(p.placa)})` : ""}</div></div></div><div class="akad-inv-table-wrap"><table class="akad-inv-table"><thead><tr><th style="width:62px;text-align:center;">CANT</th><th>DESCRIPCIÓN</th><th style="width:98px;text-align:right;">UNIT.</th><th style="width:92px;text-align:right;">TOTAL</th></tr></thead><tbody>${bodyRows}</tbody></table></div><div class="akad-inv-totals-wrap"><table class="akad-inv-totals-tbl"><tr><td style="text-align:right;font-weight:700;">SUBTOTAL:</td><td style="text-align:right;font-weight:800;">${formatUsd(p.subtotal)}</td></tr><tr><td style="text-align:right;font-weight:700;">${p.applyTax ? "6.5% FL TAX (EST.):" : "0% TAX (EXENTO):"}</td><td style="text-align:right;font-weight:800;">${formatUsd(p.tax)}</td></tr><tr class="akad-inv-totals-grand"><td style="text-align:right;">ESTIMADO (USD):</td><td style="text-align:right;">${formatUsd(p.total)}</td></tr></table></div>${p.notas ? `<div class="akad-inv-box"><b>DIAGNÓSTICO / NOTAS:</b> ${esc(p.notas)}</div>` : ""}</div></div>`;
 }
 
 const renderPrefacturaPreview = () => { if ($("prePreviewSheet")) $("prePreviewSheet").innerHTML = buildPrefacturaHtml(calcularDatosPrefactura()); };
@@ -822,13 +845,17 @@ function convertirPrefacturaAFactura() {
   prefacturasAdmin = [p, ...prefacturasAdmin.filter(x => x.id !== p.id)];
   cerrarModalPrefactura(); abrirModalFacturaLibre();
   invoiceOrderId = p.orden_id || "";
-  setFields({ invFecha: p.fecha, invClienteNombre: p.cliente, invClienteTel: p.tel, invVehiculo: p.vehiculo, invPlaca: p.placa, invNotas: p.notas });
+  setFields({ invFecha: p.fecha, invClienteNombre: p.cliente, invClienteTel: p.tel, invVehiculo: p.vehiculo, invPlaca: p.placa, invNotas: p.notas, invEstatus: "PENDIENTE" });
   if ($("invTaxExempt")) $("invTaxExempt").checked = p.taxExempt === "yes";
   toggleInvTaxExempt();
   if ($("invLinesContainer")) $("invLinesContainer").innerHTML = "";
-  (p.lines.length ? p.lines : [{ desc: "Servicio", type: "labor", qty: 1, unit: 0 }]).forEach(l => agregarLineaFactura(l.desc, l.type, "", l.qty, l.unit));
+  const linesToAdd = p.lines.length ? p.lines.slice() : [{ desc: "Servicio", type: "labor", qty: 1, unit: 0 }];
+  if (p.extraDiag > 0) linesToAdd.push({ desc: "Diagnóstico / extra inicial", type: "labor", qty: 1, unit: p.extraDiag });
+  if (p.subidaEst > 0) linesToAdd.push({ desc: "Subida / ajuste de presupuesto", type: "part", qty: 1, unit: p.subidaEst });
+  linesToAdd.forEach(l => agregarLineaFactura(l.desc, l.type, "", l.qty, l.unit));
   recalcularTotalesFactura();
-  showToast(`Factura #${$("invNumberLabel")?.textContent || ""} asignada desde Pre-factura.`, "success");
+  renderTablaPrefacturasAdmin();
+  showToast(`Factura #${$("invNumberLabel")?.textContent || ""} asignada en estado PENDIENTE.`, "success");
 }
 
 // ==================== INSPECCIÓN DIGITAL (DVI) ====================
