@@ -313,7 +313,7 @@ const INVOICE_MODAL_HTML = `<div class="modal-backdrop" id="invoiceModalBackdrop
         </div>
       </div>
       ${mixtoHtml("invPagoMixtoBox", "invMixto", "💳 Cantidad por cada método (Pago Mixto):", "recalcularTotalesFactura", "invMixtoSumaInfo")}
-      ${fld("invGarantia", "Garantía (visible en factura)", inp("invGarantia", "text", 'value="Repuestos: 1 año o 12,000 millas (Parts: 1 Yr / 12,000 mi). Mano de obra: 30 días o 1,000 millas (Labor: 30 Days / 1,000 mi)." oninput="recalcularTotalesFactura()"'), 6)}
+      ${fld("invGarantia", "Garantía (visible en factura)", inp("invGarantia", "text", 'value="La garantía aplicable se especificará por escrito en esta factura acorde al servicio y repuestos suministrados por AKAD." oninput="recalcularTotalesFactura()"'), 6)}
       ${fld("invNotas", "Observaciones adicionales (opcional)", inp("invNotas", "text", 'placeholder="Notas técnicas o recomendaciones..." oninput="recalcularTotalesFactura()"'), 6)}
       ${fld("invCostoInterno", "🔒 Costo interno de repuestos ($ — NO sale en el PDF)", inp("invCostoInterno", "number", 'min="0" step="0.01" value="0" oninput="recalcularTotalesFactura()"'), 4)}
       <div class="akad-inv-profit-box" id="invProfitBox"></div>
@@ -664,7 +664,9 @@ const toggleInvTaxExempt = () => {
 function cargarDatosEnModalFactura(f, o, idOvr) {
   poblarSelectCatalogoFactura(); invoiceOrderId = f?.orden_id || o?.id || "";
   $("invNumberLabel").textContent = idOvr || f?.factura_id || getNextInvoiceNumber();
-  const defGarantia = "Repuestos: 1 año o 12,000 millas (Parts: 1 Yr / 12,000 mi). Mano de obra: 30 días o 1,000 millas (Labor: 30 Days / 1,000 mi).";
+  const defGarantia = akadDocLang === "en"
+    ? "Any applicable warranty is specified in writing on this invoice according to the service and parts supplied by AKAD."
+    : "La garantía aplicable se especificará por escrito en esta factura acorde al servicio y repuestos suministrados por AKAD.";
   setFields({ invFecha: f?.fecha || o?.fecha_cobro || formatIsoDate(new Date()), invClienteNombre: f?.cliente_nombre ?? o?.cliente_nombre ?? "", invClienteTel: f?.cliente_telefono ?? o?.cliente_telefono ?? "", invClienteDir: f?.cliente_dir ?? o?.direccion_referencia ?? "", invVehiculo: f?.vehiculo ?? o?.modelo ?? "", invPlaca: f?.placa ?? o?.placa ?? "", invMillaje: f?.millaje || "", invShopFee: f?.shopFee ?? "0", invCostoInterno: f?.costo_repuestos ?? o?.costo_repuestos ?? "0", invGarantia: f?.garantia || defGarantia, invNotas: f?.notas || "", invTaxMode: f?.taxMode || "exclusive", invTaxExemptRef: f?.taxExemptRef || "", invEstatus: (f?.estatus || "PAGADA").toUpperCase() });
   if ($("invTaxExempt")) $("invTaxExempt").checked = Boolean(f?.taxExempt);
   if ($("invTaxExemptRefWrap")) $("invTaxExemptRefWrap").style.display = f?.taxExempt ? "block" : "none";
@@ -1328,4 +1330,3 @@ async function sincronizarCatalogoLocalANube() {
 }
 
 const sincronizarFotosADrive = async () => isMasterAdmin() && (await openConfirmModal("Sincronizar fotos a Google Drive", "Se revisará la carpeta AKAD_Imagenes en Google Drive para enlazar y ordenar tus fotos. ¿Continuar?", "Sí, sincronizar")) && runAdminAction({ btnId: "btnSyncFotosDrive", statusId: "srvAdminStatusMsg", allowGet: true, loadingMsg: "Sincronizando imágenes con AKAD_Imagenes...", errFallback: "Error al sincronizar fotos.", payload: { action: "syncFotosDrive" }, okMsg: r => `¡Listo! ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`, toastMsg: r => `Fotos sincronizadas (${r.subidas} nuevas).`, onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); } });
- 
