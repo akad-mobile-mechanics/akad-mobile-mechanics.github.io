@@ -137,6 +137,12 @@
     .us-phone-badge{display:inline-flex;align-items:center;gap:5px;padding:10px 11px;border-radius:10px;border:1.5px solid var(--border);background:#EFEAE3;color:var(--ink);font-size:12.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
     .us-phone-wrap input{flex:1}
     .notice-box{background:#FFF7ED;border:1px solid #FDBA74;color:#7C2D12;padding:10px 12px;border-radius:10px;font-size:12.5px;font-weight:600;margin-top:6px;line-height:1.4}
+    .legal-consent-box{background:#FFF;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;color:var(--ink)}
+    .legal-inline-note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:8px}
+    .legal-inline-note a,.legal-consent-box a,.site-footer a{color:var(--accent-dark);font-weight:800;text-decoration:none}
+    .legal-inline-note a:hover,.legal-consent-box a:hover,.site-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+    .site-footer{max-width:1180px;margin:18px auto 0;padding:16px 14px 4px;text-align:center;color:#C8C0B8;font-size:12px;line-height:1.55;border-top:1px solid rgba(255,255,255,.12)}
+    .site-footer a{color:#FFB996;margin:0 6px}
     .time-closed-alert{display:none;background:#FEE2E2;border:1px solid #FCA5A5;color:#991B1B;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:700;margin-top:8px}.time-closed-alert.show{display:block}
     .ticket-box{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46}.ticket-code{font-size:20px;font-weight:900;letter-spacing:.5px}
     .order-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
@@ -281,11 +287,11 @@
 
       <section id="tabFidelidad" class="panel">
         <div class="card-light">
-          <h2 id="tLoyaltyTabTitle">Client Registration &amp; Oil Change Loyalty (5 + 6th FREE)</h2>
+          <h2 id="tLoyaltyTabTitle">Oil Change Loyalty Club (5 + 6th FREE)</h2>
           <div class="loyalty-grid">
             <div class="loyalty-subcard">
-              <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;" id="tRegCardTitle">Register as an AKAD Client</h3>
-              <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;" id="tRegCardDesc">Register with your full name to get your AKAD Oil Change Card (5 paid + 6th FREE). Valid for multiple vehicles under your name. Condition: valid only when the client brings NO supplies—all oil, filter &amp; materials are provided by the shop.</p>
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;" id="tRegCardTitle">Join for free and get your digital pass</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;" id="tRegCardDesc">No registration is required to book services with AKAD. This sign-up is optional and exclusively for earning oil change rewards (5 paid + 6th FREE). Personal multi-vehicle pass: start with 1 vehicle (or leave blank)—our operator or admin can add more vehicles later to your same card.</p>
               <form id="formRegistroCliente" onsubmit="registrarClientePublico(event)">
                 <div class="field"><label for="regNombre" id="lblRegNombre">Full Name *</label><input type="text" id="regNombre" required /></div>
                 <div class="field"><label for="regPhoneLocal" id="lblRegTelefono">WhatsApp (10 US digits — required if no Plate)</label><div class="us-phone-wrap"><span class="us-phone-badge" aria-hidden="true">🇺🇸 10 digits</span><input type="tel" id="regPhoneLocal" maxlength="10" placeholder="3219146552" inputmode="numeric" autocomplete="tel-national" oninput="sanitizeUs10DigitsInput('regPhoneLocal')" /></div></div>
@@ -293,9 +299,15 @@
                   <div class="field"><label for="regEmail" id="lblRegEmail">Email (Optional)</label><input type="email" id="regEmail" placeholder="name@email.com" /></div>
                   <div class="field"><label for="regPlaca" id="lblRegPlaca">License Plate (Optional if WhatsApp given)</label><input type="text" id="regPlaca" placeholder="ABC1234" /></div>
                 </div>
-                <div class="field"><label for="regVehiculo" id="lblRegVehiculo">Vehicle Model / Year (Optional)</label><input type="text" id="regVehiculo" placeholder="e.g. 2019 Honda Civic" /></div>
-                <div class="field"><label for="regOilLoyaltyCheck" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="regOilLoyaltyCheck" checked style="width:auto;margin-top:3px;" /><span id="lblRegOilCheck">Enroll me in the Oil Change Loyalty Program (5 paid + 6th FREE)</span></label></div>
+                <div class="field"><label for="regVehiculo" id="lblRegVehiculo">Vehicle(s) (Optional — 1 default or add more later)</label><input type="text" id="regVehiculo" placeholder="e.g. 2019 Honda Civic" /></div>
+                <div class="field">
+                  <label class="legal-consent-box" for="regOilLoyaltyCheck" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);">
+                    <input type="checkbox" id="regOilLoyaltyCheck" required style="width:auto;margin-top:3px;flex-shrink:0;" />
+                    <span id="lblRegOilCheck">I agree to the Club terms: (1) stamps apply only when AKAD supplies all materials (oil, filter, and supplies) and the customer provides no parts or fluids; and (2) I authorize AKAD Mobile Mechanics to store my contact and vehicle history in its digital database solely to track and validate my loyalty pass.</span>
+                  </label>
+                </div>
                 <button type="submit" class="btn btn-primary" id="btnRegCliente">Register &amp; Get Virtual Card</button>
+                <div class="legal-inline-note" id="tRegPrivacyNote">By registering, you also accept our <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Terms of Service</a> and <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Privacy Policy (Florida)</a>.</div>
                 <div class="status-msg" id="regClienteMsg"></div>
               </form>
             </div>
@@ -313,6 +325,28 @@
         </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div>AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC · 549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219 · FL LLC Doc #: L25000086994 · FL Sales Tax #: 58-8020199366-3</div>
+      <div style="margin-top:5px;">
+        <a href="javascript:void(0)" id="footerTermsLink" onclick="abrirModalLegal('terms')">Terms of Service</a> ·
+        <a href="javascript:void(0)" id="footerPrivacyLink" onclick="abrirModalLegal('privacy')">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+  <div class="modal-backdrop" id="legalModalBackdrop" onclick="if(event.target===this)cerrarModalLegal()">
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title" id="legalModalTitle">Terms &amp; Privacy</div>
+          <button type="button" class="modal-close" onclick="cerrarModalLegal()" aria-label="Close">✕</button>
+        </div>
+        <div id="legalModalBody" style="font-size:13px;line-height:1.58;color:#1E293B;"></div>
+        <div class="modal-footer" style="margin-top:14px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnLegalModalClose" onclick="cerrarModalLegal()">Close</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="confirmModalBackdrop" onclick="if(event.target===this)resolverConfirmModal(false)">
@@ -389,7 +423,8 @@
             <div class="field"><label for="cliPlaca" id="lblCliPlaca">License Plate (Optional — auto-fills if registered)</label><input type="text" id="cliPlaca" placeholder="ABC1234" onblur="autocompletarPorPlaca()" /></div>
           </div>
           <div class="field"><label for="cliInscribirFidelidad" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;color:var(--ink);"><input type="checkbox" id="cliInscribirFidelidad" style="width:auto;margin-top:3px;" /><span id="lblCliFidelidad">Also register me in the Oil Change Loyalty Program (5 paid + 6th FREE)</span></label></div>
-          <div style="margin-top:14px;"><button class="btn btn-primary" id="btnCrearTurno" type="submit">Submit Order &amp; View Queue</button></div>
+          <div class="legal-inline-note" id="tBookingConsentNote" style="margin-bottom:10px;">By booking, you agree to our <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Terms of Service</a> and <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Privacy Policy</a>, and authorize AKAD to contact you via WhatsApp/SMS regarding your appointment or service.</div>
+          <div style="margin-top:10px;"><button class="btn btn-primary" id="btnCrearTurno" type="submit">Submit Order &amp; View Queue</button></div>
           <div class="status-msg" id="turnoStatusMsg"></div>
         </form>
         <div class="ticket-box" id="ticketBox">
@@ -458,12 +493,15 @@
         htmlLang: "en", docTitle: "AKAD Mobile Mechanics — Services, Loyalty & Queue", subtitle: "Reliable Mobile & Shop Mechanics · Quality Service & Fair Prices",
         locationLink: "📍 AKAD Location · Google Maps", locationInfoLabel: "Location", locationChipText: "Open in Google Maps 📍",
         smsClientMessage: SHARED_MSG, waClientMessage: SHARED_MSG, tabServicios: "1. AKAD Services", tabCola: "2. Live Queue", tabFidelidad: "3. Oil Loyalty (5+1 Free)",
-        loyaltyBannerTitle: "Oil Change Loyalty Club — Buy 5, Get the 6th FREE!", loyaltyBannerDesc: "Register with your name for multi-vehicle accumulation (5 paid + 6th FREE). Rule: valid only when the client brings NO supplies—all oil & filter provided by AKAD.",
-        btnBannerLoyalty: "Register / View My Card", loyaltyTabTitle: "Client Registration & Oil Change Loyalty (5 + 6th FREE)", regCardTitle: "Register as an AKAD Client",
-        regCardDesc: "Register with your full name to get your AKAD Oil Change Card (5 paid + 6th FREE). Valid for multiple vehicles under your name. Condition: valid only when the client brings NO supplies—all oil, filter & materials are provided by the shop.",
+        loyaltyBannerTitle: "Oil Change Loyalty Club — Buy 5, Get the 6th FREE!", loyaltyBannerDesc: "No sign-up needed to book services. Optional club for multi-vehicle accumulation (5 paid + 6th FREE). Valid only when AKAD provides all oil & filter.",
+        btnBannerLoyalty: "Join / View My Card", loyaltyTabTitle: "Oil Change Loyalty Club (5 + 6th FREE)", regCardTitle: "Join for free and get your digital pass",
+        regCardDesc: "No registration is required to book services with AKAD. This sign-up is optional and exclusively for earning oil change rewards (5 paid + 6th FREE). Personal multi-vehicle pass: start with 1 vehicle (or leave blank)—our operator or admin can add more vehicles later to your same card.",
         lblRegNombre: "Full Name *", lblRegTelefono: "WhatsApp (10 US digits — required if no Plate)", lblRegEmail: "Email (Optional)", lblRegPlaca: "License Plate (Optional if WhatsApp given)",
-        lblRegVehiculo: "Vehicle Model / Year (Optional)", errLoyaltyPhoneOrPlate: "To join the Oil Change Loyalty Club, you must enter your License Plate or WhatsApp number (10 digits).",
-        lblRegOilCheck: "Enroll me in the Oil Change Loyalty Program (5 paid + 6th FREE)", btnRegCliente: "Register & Get Virtual Card",
+        lblRegVehiculo: "Vehicle(s) (Optional — 1 default or add more later)", errLoyaltyPhoneOrPlate: "To join the Oil Change Loyalty Club, you must enter your License Plate or WhatsApp number (10 digits).",
+        lblRegOilCheck: "I agree to the Club terms: (1) stamps apply only when AKAD supplies all materials (oil, filter, and supplies) and the customer provides no parts or fluids; and (2) I authorize AKAD Mobile Mechanics to store my contact and vehicle history in its digital database solely to track and validate my loyalty pass.", btnRegCliente: "Register & Get Virtual Card",
+        regPrivacyNoteHtml: `By registering, you also accept our <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Terms of Service</a> and <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Privacy Policy (Florida)</a>.`,
+        bookingConsentNoteHtml: `By booking, you agree to our <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Terms of Service</a> and <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Privacy Policy</a>, and authorize AKAD to contact you via WhatsApp/SMS regarding your appointment or service.`,
+        footerTerms: "Terms of Service", footerPrivacy: "Privacy Policy", legalClose: "Close",
         lookupCardTitle: "Check My Virtual Loyalty Card", lookupCardDesc: "Already registered? Search by your name, phone number, license plate, vehicle, or 12-char AKAD Card ID.",
         btnLookupCliente: "Check Card", regSuccessMsg: "Client profile ready! Here is your Oil Change Loyalty virtual card.", lookupNotFound: "No registered client found with that name, phone, plate, vehicle, or ID.",
         vcDownloadJpg: "⬇️ Download GIFT Card (.JPG)", openCartLabel: "Cart & Schedule", addMoreLabel: "Keep adding services", formTitle: "Cart & Appointment Schedule",
@@ -500,12 +538,15 @@
         htmlLang: "es", docTitle: "AKAD Mobile Mechanics — Servicios, Fidelidad y Cola", subtitle: "Mecánica Confiable a Domicilio y en Taller · Servicio, Calidad y Buenos Precios",
         locationLink: "📍 Ubicación AKAD · Google Maps", locationInfoLabel: "Ubicación", locationChipText: "Ver en Google Maps 📍",
         smsClientMessage: SHARED_MSG_ES, waClientMessage: SHARED_MSG_ES, tabServicios: "1. Servicios de AKAD", tabCola: "2. Cola en Vivo", tabFidelidad: "3. Fidelidad (5+1 Gratis)",
-        loyaltyBannerTitle: "Club de Fidelidad Cambio de Aceite — ¡5 servicios y el 6° es GRATIS!", loyaltyBannerDesc: "Regístrate con tu nombre y acumula sellos con varios vehículos (5 pagados + 6° GRATIS). Regla: el cliente no trae ningún suministro; todo lo aporta el taller.",
-        btnBannerLoyalty: "Registrarme / Ver Tarjeta", loyaltyTabTitle: "Registro de Cliente y Fidelidad de Cambio de Aceite (5 + 6° Gratis)", regCardTitle: "Regístrate como Cliente AKAD",
-        regCardDesc: "Regístrate con tu nombre para obtener tu tiquera AKAD (5 cambios pagados + 6° GRATIS). Puedes traer varios vehículos y acumularlos en tu misma tiquera. Condición: aplica solo cuando el cliente NO trae ningún suministro; todo lo aporta el taller.",
+        loyaltyBannerTitle: "Club de Fidelidad Cambio de Aceite — ¡5 servicios y el 6° es GRATIS!", loyaltyBannerDesc: "No necesitas inscribirte para ser atendido. Club opcional multi-vehículo (5 pagados + 6° GRATIS). Aplica solo cuando AKAD aporta todos los materiales.",
+        btnBannerLoyalty: "Registrarme / Ver Tarjeta", loyaltyTabTitle: "Club de Fidelidad: Cambio de Aceite (5 + 6° Gratis)", regCardTitle: "Inscríbete gratis y obtén tu tarjeta digital",
+        regCardDesc: "No necesitas registrarte para agendar servicios en AKAD. Esta inscripción es opcional y exclusiva para acumular cambios de aceite (5 pagados + 6° GRATIS). Tarjeta personal multi-vehículo: puedes empezar con 1 vehículo (o dejarlo vacío) y nuestro operador o admin agregará otros después.",
         lblRegNombre: "Nombre completo *", lblRegTelefono: "WhatsApp (10 dígitos EE. UU. — obligatorio si no pones Placa)", lblRegEmail: "Correo (Opcional)", lblRegPlaca: "Placa (Opcional si pones WhatsApp)",
-        lblRegVehiculo: "Vehículo / Año (Opcional)", errLoyaltyPhoneOrPlate: "Para ser miembro del Club de Cambio de Aceite es obligatorio registrar tu Placa o tu número de WhatsApp (10 dígitos).",
-        lblRegOilCheck: "Inscribirme en el Programa de Fidelidad de Cambio de Aceite (5 pagados + 6° GRATIS)", btnRegCliente: "Registrarme y Ver Mi Tarjeta",
+        lblRegVehiculo: "Vehículo(s) (Opcional — 1 por defecto o agregar otros después)", errLoyaltyPhoneOrPlate: "Para ser miembro del Club de Cambio de Aceite es obligatorio registrar tu Placa o tu número de WhatsApp (10 dígitos).",
+        lblRegOilCheck: "Acepto los términos del Club: (1) los sellos aplican únicamente cuando AKAD suministra todos los materiales (aceite, filtro e insumos) y el cliente no aporta ninguno; y (2) autorizo a AKAD Mobile Mechanics a almacenar mis datos y el historial de vehículos en su base de datos digital para llevar el control y validación de mi tarjeta de fidelidad.", btnRegCliente: "Registrarme y Ver Mi Tarjeta",
+        regPrivacyNoteHtml: `Al registrarte, también aceptas nuestros <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Términos de Servicio</a> y <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Política de Privacidad (Florida)</a>.`,
+        bookingConsentNoteHtml: `Al agendar, aceptas nuestros <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Términos de Servicio</a> y <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Política de Privacidad</a>, y autorizas a AKAD a contactarte por WhatsApp/SMS sobre tu cita o servicio.`,
+        footerTerms: "Términos de Servicio", footerPrivacy: "Política de Privacidad", legalClose: "Cerrar",
         lookupCardTitle: "Consultar Mi Tarjeta Virtual", lookupCardDesc: "¿Ya estás registrado? Busca por tu nombre, teléfono, placa, vehículo o código AKAD de 12 letras.",
         btnLookupCliente: "Ver Mi Tarjeta", regSuccessMsg: "¡Registro listo! Aquí tienes tu tarjeta virtual de fidelidad.", lookupNotFound: "No encontramos un cliente registrado con ese nombre, teléfono, placa, vehículo o código.",
         vcDownloadJpg: "⬇️ Descargar Tarjeta GIFT (.JPG)", openCartLabel: "Carrito y Agenda", addMoreLabel: "Seguir agregando servicios", formTitle: "Carrito y Agenda de Citas",
@@ -559,6 +600,47 @@
     const formatIsoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const badgeClass = est => `badge st-${String(est || "Recibida").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}`;
     const formatUsd = num => "$" + (Number(num) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function abrirModalLegal(kind) {
+      const isEs = currentLang === "es", isPrivacy = kind === "privacy";
+      $("legalModalTitle").textContent = isPrivacy
+        ? (isEs ? "Política de Privacidad — AKAD Mobile Mechanics LLC" : "Privacy Policy — AKAD Mobile Mechanics LLC")
+        : (isEs ? "Términos de Servicio — AKAD Mobile Mechanics LLC" : "Terms of Service — AKAD Mobile Mechanics LLC");
+      if (isPrivacy) {
+        $("legalModalBody").innerHTML = isEs
+          ? `<p style="margin-bottom:8px;"><b>Última actualización:</b> Diciembre 2026 · <b>AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</b> (549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219).</p>
+             <p style="margin-bottom:8px;"><b>1. Datos que recopilamos:</b> nombre completo, número de teléfono / WhatsApp (llamadas y SMS), correo electrónico (opcional), dirección exacta o referencia (en servicios a domicilio), datos del vehículo (año, marca, modelo, placa, odómetro), fotografías e informes de inspección digital (DVI) e historial de órdenes, facturas y sellos.</p>
+             <p style="margin-bottom:8px;"><b>2. Uso de la información:</b> usamos tus datos exclusivamente para agendar y ejecutar citas en taller o a domicilio, enviar estimados, facturas y reportes DVI por WhatsApp/SMS, administrar el Club de Fidelidad de Cambio de Aceite y cumplir obligaciones fiscales y contables en Florida.</p>
+             <p style="margin-bottom:8px;"><b>3. Almacenamiento y protección:</b> tus datos se almacenan en plataformas en la nube con acceso restringido (Google Workspace / Sheets / Drive). No vendemos, alquilamos ni compartimos tu información con terceros con fines comerciales.</p>
+             <p style="margin-bottom:8px;"><b>4. Comunicaciones por WhatsApp y SMS:</b> al proporcionar tu número, autorizas mensajes transaccionales sobre tu cita, diagnóstico, entrega o tarjeta de fidelidad. Puedes responder <b>STOP</b> o avisarnos por WhatsApp para dejar de recibir mensajes no esenciales.</p>
+             <p><b>5. Derechos y eliminación de datos:</b> puedes solicitar acceso, corrección o eliminación escribiendo a <b>${esc(akadEmailConfig)}</b> o al WhatsApp <b>+1 321-914-6552</b> (conservando únicamente los registros contables exigidos por ley).</p>`
+          : `<p style="margin-bottom:8px;"><b>Last updated:</b> December 2026 · <b>AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</b> (549 N Goldenrod Rd Ste 5, Orlando, FL 32807-8219).</p>
+             <p style="margin-bottom:8px;"><b>1. Information We Collect:</b> full name, phone / WhatsApp number (calls and SMS), email (optional), service address or landmark (for mobile appointments), vehicle details (year, make, model, license plate, odometer), digital vehicle inspection (DVI) photos/reports, and order, invoice, and stamp history.</p>
+             <p style="margin-bottom:8px;"><b>2. How We Use Your Information:</b> strictly to schedule and perform shop or mobile services, send estimates, invoices, and DVI reports via WhatsApp/SMS, manage the Oil Change Loyalty Club, and comply with Florida tax and recordkeeping obligations.</p>
+             <p style="margin-bottom:8px;"><b>3. Storage &amp; Security:</b> data is stored in restricted-access cloud systems (Google Workspace / Sheets / Drive). We do not sell, rent, or share your personal data with third parties for marketing.</p>
+             <p style="margin-bottom:8px;"><b>4. WhatsApp &amp; SMS Communications:</b> by providing your phone number, you authorize transactional messages about your appointment, diagnostics, repair status, or loyalty pass. Reply <b>STOP</b> or contact us on WhatsApp to opt out of non-essential messages.</p>
+             <p><b>5. Rights &amp; Data Deletion:</b> request access, correction, or deletion at <b>${esc(akadEmailConfig)}</b> or WhatsApp <b>+1 321-914-6552</b> (excluding accounting records required to be retained by law).</p>`;
+      } else {
+        $("legalModalBody").innerHTML = isEs
+          ? `<p style="margin-bottom:8px;"><b>Última actualización:</b> Diciembre 2026 · <b>AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</b>.</p>
+             <p style="margin-bottom:8px;"><b>1. Citas y Servicios a Domicilio:</b> no es necesario inscribirse en el club para ser atendido. En servicios a domicilio, el cliente debe proporcionar una dirección correcta, segura y accesible (y contar con permisos de HOA o propiedad privada si aplican).</p>
+             <p style="margin-bottom:8px;"><b>2. Estimados y Pre-facturas (Florida):</b> toda pre-factura o cotización es un estimado preliminar sujeto a inspección física. Cualquier trabajo adicional detectado se informará al cliente para su autorización.</p>
+             <p style="margin-bottom:8px;"><b>3. Reportes Digitales (DVI) y Fotografías:</b> el cliente autoriza la toma de fotografías del vehículo con fines técnicos, de diagnóstico y respaldo documental.</p>
+             <p style="margin-bottom:8px;"><b>4. Garantía de Servicios y Repuestos:</b> la garantía aplicable (si corresponde) <b>se especificará por escrito en cada factura individual</b> al momento de facturar, acorde al servicio y repuestos suministrados por AKAD. No aplica garantía sobre piezas o fluidos aportados directamente por el cliente ni sobre fallas derivadas de reparaciones recomendadas que el cliente haya decidido omitir.</p>
+             <p style="margin-bottom:8px;"><b>5. Club de Fidelidad de Cambio de Aceite (5 + 6° Gratis):</b> inscripción voluntaria y gratuita. La tarjeta digital es personal y <b>multi-vehículo</b> (puedes iniciar con 1 vehículo o dejarlo vacío; el operador o admin agregará otros después). <b>Condición indispensable:</b> los sellos aplican únicamente cuando AKAD suministra todos los materiales (aceite, filtro e insumos) y el cliente no aporta ninguno.</p>
+             <p><b>6. Pagos, Impuestos y Ley Aplicable:</b> los repuestos aplicables están sujetos al Florida Sales Tax (6.5%). Estos términos se rigen por las leyes del Estado de Florida (incluyendo F.S. § 559.911 cuando corresponda). AKAD no se responsabiliza por objetos personales dejados dentro del vehículo.</p>`
+          : `<p style="margin-bottom:8px;"><b>Last updated:</b> December 2026 · <b>AKAD Mobile Mechanics Car Repair &amp; Maintenance LLC</b>.</p>
+             <p style="margin-bottom:8px;"><b>1. Appointments &amp; Mobile Services:</b> club registration is not required to be served. For mobile services, the customer must provide an accurate, safe, and accessible address (including HOA or private property permissions if applicable).</p>
+             <p style="margin-bottom:8px;"><b>2. Estimates &amp; Pre-Invoices (Florida):</b> any pre-invoice or quote is a preliminary estimate subject to physical inspection. Additional repairs will be communicated for approval before work proceeds.</p>
+             <p style="margin-bottom:8px;"><b>3. Digital Inspections (DVI) &amp; Photos:</b> customers authorize vehicle photos strictly for diagnostic and documentation purposes.</p>
+             <p style="margin-bottom:8px;"><b>4. Parts &amp; Labor Warranty:</b> any applicable warranty <b>will be specified in writing on each individual invoice</b> at the time of billing, according to the service and parts supplied by AKAD. No warranty applies to customer-supplied parts/fluids or failures resulting from declined repairs.</p>
+             <p style="margin-bottom:8px;"><b>5. Oil Change Loyalty Club (5 + 6th Free):</b> enrollment is voluntary and free. The digital pass is personal and <b>multi-vehicle</b> (start with 1 vehicle or leave blank; our operator or admin can add others later). <b>Mandatory condition:</b> stamps apply only when AKAD supplies all materials (oil, filter, and supplies) and the customer provides none.</p>
+             <p><b>6. Payments, Taxes &amp; Governing Law:</b> applicable parts are subject to Florida Sales Tax (6.5%). These terms are governed by the laws of the State of Florida (including F.S. § 559.911 where applicable). AKAD is not responsible for personal items left inside the vehicle.</p>`;
+      }
+      $("btnLegalModalClose").textContent = tClient(currentLang).legalClose;
+      $("legalModalBackdrop").classList.add("open");
+    }
+    const cerrarModalLegal = () => $("legalModalBackdrop")?.classList.remove("open");
 
     function loadAdminModule() {
       if (window.__AKAD_ADMIN_READY__) return Promise.resolve();
@@ -888,8 +970,11 @@
         lblVehiculo: d.lblVehiculo, lblCliPlaca: d.lblCliPlaca, lblCliFidelidad: d.lblCliFidelidad, lblPago: d.lblPago, lblMixtoHint: d.lblMixtoHint, tCartTitle: d.cartTitle, tCartTotalLabel: d.cartTotalLabel,
         cartPostServiceNote: d.cartPostServiceNote, btnCrearTurno: d.btnCrearTurno, btnViewMyOrder: d.btnViewMyOrder, btnCopyCode: d.btnCopyCode, btnViewQueue: d.btnViewQueue,
         tServicesTitle: d.servicesTitle, tQueueTitle: d.queueTitle, btnRefreshQueue: d.btnRefreshQueue, lblSearchQueue: d.lblSearchQueue, btnLookupOrderDirect: d.btnLookupOrderDirect,
-        thOrder: d.thOrder, thApproxTime: d.thApproxTime, thStatus: d.thStatus, thOrderAction: d.thOrderAction
+        thOrder: d.thOrder, thApproxTime: d.thApproxTime, thStatus: d.thStatus, thOrderAction: d.thOrderAction,
+        footerTermsLink: d.footerTerms, footerPrivacyLink: d.footerPrivacy, btnLegalModalClose: d.legalClose
       });
+      if ($("tRegPrivacyNote")) $("tRegPrivacyNote").innerHTML = d.regPrivacyNoteHtml;
+      if ($("tBookingConsentNote")) $("tBookingConsentNote").innerHTML = d.bookingConsentNoteHtml;
       $("tLocationLink").href = $("tLocationChipLink").href = AKAD_MAPS_URL;
       $("tHeaderWaLink").href = $("floatingWaBtn").href = `https://wa.me/${AKAD_WA_NUMBER}?text=${encodeURIComponent(d.waClientMessage)}`;
       if ($("tHeaderSmsLink")) $("tHeaderSmsLink").href = `sms:+1${AKAD_SMS_NUMBER}?body=${encodeURIComponent(d.smsClientMessage)}`;
@@ -909,7 +994,7 @@
     const setLang = lang => { currentLang = lang === "es" ? "es" : "en"; applyTranslations(); };
 
     function switchTab(id, btn) {
-      cerrarVentanaCarrito(); cerrarModalServicio(); cerrarModalOrden();
+      cerrarVentanaCarrito(); cerrarModalServicio(); cerrarModalOrden(); cerrarModalLegal();
       if (typeof cerrarModalFactura === "function") cerrarModalFactura();
       document.querySelectorAll(".panel, .tab-btn").forEach(el => el.classList.remove("active"));
       $(id)?.classList.add("active"); (btn || document.querySelector(`.tab-btn[onclick*="${id}"]`))?.classList.add("active");
@@ -1128,13 +1213,17 @@
     async function registrarClientePublico(ev) {
       ev.preventDefault();
       const d = tClient(currentLang), btn = $("btnRegCliente"); setStatus("regClienteMsg", "");
+      if (!$("regOilLoyaltyCheck")?.checked) {
+        setStatus("regClienteMsg", currentLang === "es" ? "Debes aceptar los términos del Club y el manejo de datos para registrarte." : "Please accept the Club terms and data handling notice to register.", true);
+        return $("regOilLoyaltyCheck")?.focus();
+      }
       const digitsLocal = sanitizeUs10DigitsValue($("regPhoneLocal").value), placa = $("regPlaca").value.trim().toUpperCase();
       $("regPhoneLocal").value = digitsLocal;
       if (digitsLocal.length > 0 && digitsLocal.length !== 10) { setStatus("regClienteMsg", d.errPhoneUsCa, true); return $("regPhoneLocal").focus(); }
       if (digitsLocal.length !== 10 && normalizarPlaca(placa).length < 3) { setStatus("regClienteMsg", d.errLoyaltyPhoneOrPlate, true); return $("regPlaca").focus(); }
       btn.disabled = true; setStatus("regClienteMsg", currentLang === "es" ? "Registrando en la base de datos..." : "Registering in the database...");
       try {
-        const res = await postApi({ action: "registerCliente", nombre: $("regNombre").value.trim(), telefono: digitsLocal.length === 10 ? `+1 ${digitsLocal}` : "", email: $("regEmail").value.trim(), vehiculo: $("regVehiculo").value.trim(), placa, en_fidelidad_aceite: Boolean($("regOilLoyaltyCheck").checked) }, { allowGetFallback: true });
+        const res = await postApi({ action: "registerCliente", nombre: $("regNombre").value.trim(), telefono: digitsLocal.length === 10 ? `+1 ${digitsLocal}` : "", email: $("regEmail").value.trim(), vehiculo: $("regVehiculo").value.trim(), placa, en_fidelidad_aceite: true }, { allowGetFallback: true });
         if (!res?.ok || !res.client) throw new Error(res?.error || "Error al registrar cliente.");
         lastPublicClientCard = res.client; renderPublicVirtualCard(res.client); $("lookupClienteInput").value = res.client.id || res.client.nombre;
         setStatus("regClienteMsg", d.regSuccessMsg); showToast(d.regSuccessMsg, "success");
