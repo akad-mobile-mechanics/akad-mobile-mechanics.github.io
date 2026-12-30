@@ -214,7 +214,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button type="submit" class="btn btn-primary btn-sm" id="btnGuardarCliAdmin">+ Registrar / Actualizar Cliente</button><button type="button" class="btn btn-soft btn-sm" id="btnCancelarCliAdmin" style="display:none;" onclick="limpiarFormClienteAdmin()">Cancelar</button><span class="status-msg" id="admCliStatusMsg" style="margin-top:0;"></span></div>
       </form>
       ${fld("filtroClientesAdmin", "Buscar cliente por nombre, teléfono, placa, vehículo o código", inp("filtroClientesAdmin", "text", 'placeholder="Buscar cliente..." oninput="renderTablaClientesAdmin()"'), 10)}
-      <div class="table-wrap"><table><thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>Tarjeta .JPG / WhatsApp</th></tr></thead><tbody id="adminClientesBody"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>WhatsApp / Acciones</th></tr></thead><tbody id="adminClientesBody"></tbody></table></div>
     </div></div>
 
     <div id="admSecLotes" class="admin-section" data-master-only="true"><div class="logo-admin-box" style="margin-top:0;">
@@ -549,11 +549,23 @@ async function cambiarEstatusRapidoOrden(orderId, nuevoEstatus) {
   renderTablaTaller();
 
   const payload = Object.assign({ action: "updateTurno", id: orderId, estatus: nuevoEstatus }, isMasterAdmin() && patch.pagado !== undefined ? { pagado: true, fecha_cobro: patch.fecha_cobro } : {});
-  const res = await runAdminAction({ payload, toastMsg: `${orderId} → ${nuevoEstatus}`, errFallback: "No se pudo actualizar el estatus." });
+  const res = await runAdminAction({ payload, toastMsg: `${orderId} -> ${nuevoEstatus}`, errFallback: "No se pudo actualizar el estatus." });
   if (!res) {
     ordenesAdmin[idx] = prev;
     renderTablaTaller();
   }
+}
+
+function buildOrderWhatsAppMsg(o) {
+  return [
+    `Hola ${o.cliente_nombre || "cliente"}, te escribimos de *AKAD Mobile Mechanics*.`,
+    `Orden: *${o.id}* · Estatus: *${o.estatus}*`,
+    o.hora_aproximada && `Agenda: ${o.hora_aproximada}`,
+    o.modalidad && `Modalidad: ${o.modalidad}`,
+    (o.modelo || o.placa) && `Vehículo: ${o.modelo || "—"}${o.placa ? ` (${o.placa})` : ""}`,
+    `Consulta tu avance en: ${PUBLIC_PORTAL_URL}?ticket=${encodeURIComponent(o.id)}`,
+    `Si necesitas confirmar o reprogramar, responde por este medio. (+1 321-914-6552)`
+  ].filter(Boolean).join("\n");
 }
 
 function renderTablaTaller() {
@@ -563,7 +575,7 @@ function renderTablaTaller() {
   const rows = ordenesAdmin.filter(o => (!stF || o.estatus === stF) && (!q || `${o.id} ${o.cliente_nombre} ${o.cliente_telefono} ${o.modelo} ${o.placa} ${o.direccion_referencia} ${o.servicios}`.toLowerCase().includes(q)));
   body.innerHTML = rows.length ? rows.map(o => {
     const t10 = normalizarTel(o.cliente_telefono), k = t10 || normalizarPlaca(o.placa), v = k ? (vc[k] || 1) : 1;
-    const wa = t10.length === 10 ? `<a class="btn-wa-mini" href="https://wa.me/1${t10}?text=${encodeURIComponent(`Hola ${o.cliente_nombre}, te escribimos de AKAD Mobile Mechanics sobre tu orden ${o.id} (${o.estatus}).`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "";
+    const wa = t10.length === 10 ? `<a class="btn-wa-mini" href="https://wa.me/1${t10}?text=${encodeURIComponent(buildOrderWhatsAppMsg(o))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "";
     const statusOpts = STATUS_KEYS.includes(o.estatus) ? STATUS_KEYS : [o.estatus, ...STATUS_KEYS];
     return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${m && o.pagado ? `<span class="badge st-completada" style="margin-top:4px;">💵 Cobrada</span>` : ""}</td><td><b>${esc(o.cliente_nombre)}</b>${v > 1 ? `<span class="visits-pill">${v} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${wa}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${m && parseMoneyAmount(o.monto_extra) > 0 ? `<div class="extra-cat-pill">+Extra: ${formatUsd(parseMoneyAmount(o.monto_extra))}</div>` : ""}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><select class="akad-status-select" aria-label="Cambiar estatus de ${esc(o.id)}" style="${statusSelectStyle(o.estatus)}" onchange="cambiarEstatusRapidoOrden('${esc(o.id)}', this.value)">${optsHtml(statusOpts, o.estatus)}</select></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button><button type="button" class="btn btn-soft btn-sm" title="Inspección DVI" onclick="abrirModalDviDesdeOrden('${esc(o.id)}')">🩺</button>${m ? `<button type="button" class="btn btn-soft btn-sm" title="Pre-factura" onclick="abrirModalPrefacturaDesdeOrden('${esc(o.id)}')">📋</button>` : ""}${s ? `<button type="button" class="btn btn-dark btn-sm" title="Factura" onclick="abrirModalFactura('${esc(o.id)}')">🧾</button>` : ""}${v > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
   }).join("") : emptyRow(6, "No hay órdenes que coincidan con el filtro.");
@@ -671,7 +683,7 @@ function cargarDatosEnModalFactura(f, o, idOvr) {
   if ($("invTaxExempt")) $("invTaxExempt").checked = Boolean(f?.taxExempt);
   if ($("invTaxExemptRefWrap")) $("invTaxExemptRefWrap").style.display = f?.taxExempt ? "block" : "none";
   const mp = f?.metodo_pago || o?.metodo_pago || "Cash";
-  $("invMetodoPago").value = ["Cash", "POS", "PayPal", "Cash App", "Mixto"].includes(mp) ? mp : (String(mp).startsWith("Mixto") ? "Mixto" : "Cash");
+  $("invMetodoPago").value = ["Cash", "POS", "PayPal", "Cash App", "Mixto"].includes(mp) ? mp : (String(mp || "").startsWith("Mixto") ? "Mixto" : "Cash");
   setMixtoInputs("invMixto", f?.pago_desglose || parseJsonSafe(o?.pago_desglose_json, {}));
   $("invLinesContainer").innerHTML = "";
   if (Array.isArray(f?.lines) && f.lines.length) f.lines.forEach(l => agregarLineaFactura(l.desc, l.type, "", l.qty, l.unit));
@@ -1153,7 +1165,7 @@ async function renderFinanzasPanel() {
   $("finExtrasCatBody").innerHTML = exRows.length ? exRows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.count}</td><td><b>${formatUsd(v.total)}</b></td></tr>`).join("") : emptyRow(3, "Sin extras en el periodo.");
   $("finCuentasBody").innerHTML = Object.entries(cuentas).map(([k, c]) => `<tr><td><b>${esc(k)}</b></td><td>${formatUsd(c.in)}</td><td>${formatUsd(c.out)}</td><td>${formatUsd(c.xfer)}</td><td><b>${formatUsd(c.in - c.out + c.xfer)}</b></td></tr>`).join("");
   $("finGastosBody").innerHTML = fGastos.length ? fGastos.map(g => `<tr><td><b>${esc(g.concepto)}</b><div style="font-size:11px;color:var(--muted);">${esc(g.fecha)} · ${esc(g.categoria)}</div></td><td>${esc(g.metodo_pago)}</td><td><b>${formatUsd(g.monto)}</b></td><td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarGastoAdmin('${esc(g.id)}')">✕</button></td></tr>`).join("") : emptyRow(4, "Sin gastos en el periodo.");
-  $("finCrucesBody").innerHTML = fCruces.length ? fCruces.map(c => `<tr><td><b>${esc(c.origen)} → ${esc(c.destino)}</b><div style="font-size:11px;color:var(--muted);">${esc(c.fecha)} ${c.nota ? `· ${esc(c.nota)}` : ""}</div></td><td><b>${formatUsd(c.monto)}</b></td><td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarCruceAdmin('${esc(c.id)}')">✕</button></td></tr>`).join("") : emptyRow(3, "Sin cruces en el periodo.");
+  $("finCrucesBody").innerHTML = fCruces.length ? fCruces.map(c => `<tr><td><b>${esc(c.origen)} -> ${esc(c.destino)}</b><div style="font-size:11px;color:var(--muted);">${esc(c.fecha)} ${c.nota ? `· ${esc(c.nota)}` : ""}</div></td><td><b>${formatUsd(c.monto)}</b></td><td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarCruceAdmin('${esc(c.id)}')">✕</button></td></tr>`).join("") : emptyRow(3, "Sin cruces en el periodo.");
 
   try {
     await loadChartJs();
@@ -1171,13 +1183,21 @@ const eliminarGastoAdmin = async id => (await openConfirmModal("Eliminar gasto",
 const guardarCruceAdmin = ev => (ev.preventDefault(), runAdminAction({ btnId: "btnGuardarCruce", statusId: "cruceStatusMsg", toastMsg: "Cruce de caja registrado.", payload: { action: "saveCruceCaja", fecha: $("cruceFecha").value, monto: $("cruceMonto").value, origen: $("cruceOrigen").value, destino: $("cruceDestino").value, nota: $("cruceNota").value.trim() }, onOk: r => { $("formAdminCruce").reset(); $("cruceFecha").value = formatIsoDate(new Date()); crucesAdmin = r.cruces || []; renderFinanzasPanel(); } }));
 const eliminarCruceAdmin = async id => (await openConfirmModal("Eliminar cruce", "¿Eliminar este movimiento?", "Sí, eliminar")) && runAdminAction({ allowGet: true, payload: { action: "deleteCruceCaja", id }, onOk: r => { crucesAdmin = r.cruces || []; renderFinanzasPanel(); } });
 
+function enviarTarjetaWhatsAppAdmin(id) {
+  const c = clientesAdmin.find(x => x.id === id);
+  if (!c) return;
+  if (!normalizarTel(c.telefono)) return showToast("El cliente no tiene un número de WhatsApp válido registrado.", "error");
+  const wa = buildGiftCardWhatsappInfo(c);
+  window.open(wa.waHref, "_blank", "noopener,noreferrer");
+}
+
 function renderTablaClientesAdmin() {
   const body = $("adminClientesBody"); if (!body) return;
   const q = ($("filtroClientesAdmin")?.value || "").trim().toLowerCase();
   const rows = clientesAdmin.filter(c => !q || `${c.nombre} ${c.telefono} ${c.placa} ${c.vehiculo} ${c.id}`.toLowerCase().includes(q));
   body.innerHTML = rows.length ? rows.map(c => {
-    const wa = buildGiftCardWhatsappInfo(c), stamps = [1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="stamp-check-btn ${n === 6 ? "free-btn" : ""} ${n <= c.sellos_aceite ? "checked" : ""}" onclick="setSellosClienteAdmin('${esc(c.id)}',${n === c.sellos_aceite ? n - 1 : n})">${n === 6 ? "🎁" : n}</button>`).join("");
-    return `<tr><td><b>${esc(c.nombre)}</b><div style="font-size:11.5px;color:var(--muted);">ID: <b>${esc(c.id)}</b> · ${esc(c.telefono || "Sin tel")} ${c.placa ? `· ${esc(c.placa)}` : ""}${c.vehiculo ? ` · ${esc(c.vehiculo)}` : ""}</div></td><td><label class="check-pill-label"><input type="checkbox" ${c.en_fidelidad_aceite ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}',this.checked)" /><span>${c.en_fidelidad_aceite ? "Activo" : "Inactivo"}</span></label><div style="font-size:11px;color:var(--muted);margin-top:3px;">Canjes: ${c.canjes_gratis || 0}</div></td><td><div class="admin-stamp-bar">${stamps}</div>${c.sellos_aceite >= 5 ? `<button type="button" class="btn btn-soft btn-sm" style="margin-top:5px;" onclick="resetCicloClienteAdmin('${esc(c.id)}')">🔄 Canjear y reiniciar</button>` : ""}</td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaClienteAdmin('${esc(c.id)}')">JPG</button><a class="btn btn-wa-mini" style="margin-top:0;" href="${esc(wa.waHref)}" target="_blank" rel="noopener noreferrer">💬</a><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="borrarClienteAdmin('${esc(c.id)}')">✕</button></div></td></tr>`;
+    const stamps = [1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="stamp-check-btn ${n === 6 ? "free-btn" : ""} ${n <= c.sellos_aceite ? "checked" : ""}" onclick="setSellosClienteAdmin('${esc(c.id)}',${n === c.sellos_aceite ? n - 1 : n})">${n === 6 ? "🎁" : n}</button>`).join("");
+    return `<tr><td><b>${esc(c.nombre)}</b><div style="font-size:11.5px;color:var(--muted);">ID: <b>${esc(c.id)}</b> · ${esc(c.telefono || "Sin tel")} ${c.placa ? `· ${esc(c.placa)}` : ""}${c.vehiculo ? ` · ${esc(c.vehiculo)}` : ""}</div></td><td><label class="check-pill-label"><input type="checkbox" ${c.en_fidelidad_aceite ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}',this.checked)" /><span>${c.en_fidelidad_aceite ? "Activo" : "Inactivo"}</span></label><div style="font-size:11px;color:var(--muted);margin-top:3px;">Canjes: ${c.canjes_gratis || 0}</div></td><td><div class="admin-stamp-bar">${stamps}</div>${c.sellos_aceite >= 5 ? `<button type="button" class="btn btn-soft btn-sm" style="margin-top:5px;" onclick="resetCicloClienteAdmin('${esc(c.id)}')">🔄 Canjear y reiniciar</button>` : ""}</td><td><div class="action-btns"><button type="button" class="btn btn-wa-mini" style="margin-top:0;" onclick="enviarTarjetaWhatsAppAdmin('${esc(c.id)}')">💬 Enviar Tarjeta</button><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="borrarClienteAdmin('${esc(c.id)}')">✕</button></div></td></tr>`;
   }).join("") : emptyRow(4, "No hay clientes registrados.");
 }
 
@@ -1205,7 +1225,6 @@ const setSellosClienteAdmin = (id, sellos_aceite) => updateClienteCampo(id, { en
 const toggleFidelidadClienteAdmin = (id, en_fidelidad_aceite) => updateClienteCampo(id, { en_fidelidad_aceite });
 const resetCicloClienteAdmin = async id => canUseLoyalty() && (await openConfirmModal("Canjear 6° cambio gratis", "¿Registrar canje gratis y reiniciar los sellos a 0?", "Sí, canjear")) && runAdminAction({ allowGet: true, payload: { action: "resetCicloFidelidad", id, sumar_canje: true }, toastMsg: "Ciclo reiniciado.", onOk: async r => { if (r?.client) syncClienteLocal(id, r.client); await cargarPanelTaller(false); } });
 const borrarClienteAdmin = async id => canUseLoyalty() && (await openConfirmModal("Eliminar cliente", `¿Eliminar al cliente ${id} del club de fidelidad?`, "Sí, eliminar")) && runAdminAction({ allowGet: true, payload: { action: "deleteCliente", id }, toastMsg: "Cliente eliminado.", onOk: async () => { clientesAdmin = clientesAdmin.filter(x => x.id !== id); renderTablaClientesAdmin(); await cargarPanelTaller(false); } });
-const descargarTarjetaClienteAdmin = id => { const c = clientesAdmin.find(x => x.id === id); if (c) generarTarjetaFidelidadJPG(c); };
 
 async function guardarPinesAdmin() {
   const staff = ($("cfgPinStaff")?.value || "").trim(), master = ($("cfgPinMaster")?.value || "").trim();
