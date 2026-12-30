@@ -258,8 +258,8 @@
             <div class="info-chip"><strong id="tLocationInfoLabel">Location</strong><a id="tLocationChipLink" href="https://maps.app.goo.gl/8nC92cRb75KRz2Sa7" target="_blank" rel="noopener noreferrer">Open in Google Maps 📍</a></div>
           </div>
           <div class="loyalty-promo-banner">
-            <div><strong id="tLoyaltyBannerTitle">🛢️ Oil Change Loyalty Club — Buy 5, Get the 6th FREE!</strong><p id="tLoyaltyBannerDesc">Register with your name for multi-vehicle accumulation (5 paid + 6th FREE). Rule: valid only when the client brings NO supplies—all oil &amp; filter provided by AKAD.</p></div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnBannerLoyalty" onclick="switchTab('tabFidelidad', document.getElementById('tabBtnFidelidad'))">Register / View My Card</button>
+            <div><strong id="tLoyaltyBannerTitle">🛢️ Oil Change Loyalty Club — Buy 5, Get the 6th FREE!</strong><p id="tLoyaltyBannerDesc">No sign-up needed to book services. Optional club for multi-vehicle accumulation (5 paid + 6th FREE). Valid only when AKAD provides all oil &amp; filter.</p></div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnBannerLoyalty" onclick="switchTab('tabFidelidad', document.getElementById('tabBtnFidelidad'))">Join / View My Card</button>
           </div>
           <div class="avail-board" id="publicAvailabilityBox">
             <div class="avail-board-head">
@@ -503,8 +503,8 @@
         bookingConsentNoteHtml: `By booking, you agree to our <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Terms of Service</a> and <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Privacy Policy</a>, and authorize AKAD to contact you via WhatsApp/SMS regarding your appointment or service.`,
         footerTerms: "Terms of Service", footerPrivacy: "Privacy Policy", legalClose: "Close",
         lookupCardTitle: "Check My Virtual Loyalty Card", lookupCardDesc: "Already registered? Search by your name, phone number, license plate, vehicle, or 12-char AKAD Card ID.",
-        btnLookupCliente: "Check Card", regSuccessMsg: "Client profile ready! Here is your Oil Change Loyalty virtual card.", lookupNotFound: "No registered client found with that name, phone, plate, vehicle, or ID.",
-        vcDownloadJpg: "⬇️ Download GIFT Card (.JPG)", openCartLabel: "Cart & Schedule", addMoreLabel: "Keep adding services", formTitle: "Cart & Appointment Schedule",
+        btnLookupCliente: "Check Card", regSuccessMsg: "User created! Here is your virtual loyalty card and code.", lookupNotFound: "No registered client found with that name, phone, plate, vehicle, or ID.",
+        openCartLabel: "Cart & Schedule", addMoreLabel: "Keep adding services", formTitle: "Cart & Appointment Schedule",
         hoursLabel: "Business Hours", hoursValue: "Mon – Sat · 8:00 AM – 6:30 PM", emailInfoLabel: "Email", lblNombre: "Name *",
         lblTelefono: "WhatsApp / Phone Number (10 US digits — no \"1\") *", phPhoneUsCa: "3219146552", usPhoneBadge: "🇺🇸 10 digits",
         errPhoneUsCa: "Please enter a valid 10-digit US phone number (do not include 1).", availTitle: "📅 Live Shop Availability", availSubtitle: "Live slots combining online bookings & shop walk-ins. Click an available slot to book.",
@@ -548,8 +548,8 @@
         bookingConsentNoteHtml: `Al agendar, aceptas nuestros <a href="javascript:void(0)" onclick="abrirModalLegal('terms')">Términos de Servicio</a> y <a href="javascript:void(0)" onclick="abrirModalLegal('privacy')">Política de Privacidad</a>, y autorizas a AKAD a contactarte por WhatsApp/SMS sobre tu cita o servicio.`,
         footerTerms: "Términos de Servicio", footerPrivacy: "Política de Privacidad", legalClose: "Cerrar",
         lookupCardTitle: "Consultar Mi Tarjeta Virtual", lookupCardDesc: "¿Ya estás registrado? Busca por tu nombre, teléfono, placa, vehículo o código AKAD de 12 letras.",
-        btnLookupCliente: "Ver Mi Tarjeta", regSuccessMsg: "¡Registro listo! Aquí tienes tu tarjeta virtual de fidelidad.", lookupNotFound: "No encontramos un cliente registrado con ese nombre, teléfono, placa, vehículo o código.",
-        vcDownloadJpg: "⬇️ Descargar Tarjeta GIFT (.JPG)", openCartLabel: "Carrito y Agenda", addMoreLabel: "Seguir agregando servicios", formTitle: "Carrito y Agenda de Citas",
+        btnLookupCliente: "Ver Mi Tarjeta", regSuccessMsg: "¡Usuario creado! Esta es tu tarjeta virtual y tu código.", lookupNotFound: "No encontramos un cliente registrado con ese nombre, teléfono, placa, vehículo o código.",
+        openCartLabel: "Carrito y Agenda", addMoreLabel: "Seguir agregando servicios", formTitle: "Carrito y Agenda de Citas",
         hoursLabel: "Horario de Atención", hoursValue: "Lun – Sáb · 8:00 AM – 6:30 PM", emailInfoLabel: "Correo", lblNombre: "Nombre *",
         lblTelefono: "WhatsApp / Teléfono (10 dígitos EE. UU., sin el 1) *", phPhoneUsCa: "3219146552", usPhoneBadge: "🇺🇸 10 dígitos",
         errPhoneUsCa: "Ingresa un número válido de 10 dígitos de EE. UU. (sin incluir el 1).", availTitle: "📅 Disponibilidad del Taller en Vivo", availSubtitle: "Horarios reales combinando citas web y clientes que llegan sin cita. Toca un horario libre para agendar.",
@@ -584,7 +584,7 @@
     let colaPublica = [], colaCargadaDesdeSheets = false, ordenesAdmin = [], clientesAdmin = [], gastosAdmin = [], crucesAdmin = [], facturasAdmin = [], inventarioAdmin = [];
     let availabilityState = { maxPerSlot: 3, slots: {} }, servicesCatalog = INITIAL_SERVICES.slice();
     let akadEmailConfig = DEFAULT_AKAD_EMAIL, akadLogoConfig = "", akadLoyaltyLogoConfig = "", akadFdacsConfig = "";
-    let cartItems = [], ordenActivaId = null, invoiceOrderId = null, ultimoCodigoGenerado = "", lastCreatedOrderObj = null, lastPublicClientCard = null;
+    let cartItems = [], ordenActivaId = null, invoiceOrderId = null, ultimoCodigoGenerado = "", lastCreatedOrderObj = null, lastPublicClientCard = null, justRegisteredClientId = "";
     let modalServicioId = null, confirmResolver = null, toastTimer = null, cachedLoyaltyLogoUrl = "", cachedLoyaltyLogoImg = null;
     let localCachedServicesSnapshot = [], chartJsPromise = null, adminScriptPromise = null, lastServicesSig = "";
     const chartInstances = {};
@@ -725,21 +725,6 @@
     function roundRectPath(ctx, x, y, w, h, r) {
       const rad = Math.min(r, w / 2, h / 2);
       ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
-    }
-
-    function drawOilLampEngineCanvas(ctx, cx, cy, size) {
-      ctx.save(); ctx.translate(cx - size / 2, cy - size / 2); ctx.scale(size / 64, size / 64);
-      ctx.fillStyle = "#CBD5E1"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.4; roundRectPath(ctx, 6, 42, 38, 16, 3.5); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#E2E8F0"; roundRectPath(ctx, 10, 36, 28, 7, 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(19, 36, 5.5, 2.4, 0, 0, Math.PI * 2); ctx.fillStyle = "#1E293B"; ctx.fill(); ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(13, 48); ctx.lineTo(36, 48); ctx.moveTo(13, 53); ctx.lineTo(28, 53); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(19, 22); ctx.bezierCurveTo(19, 22, 23.4, 28.2, 23.4, 31.4); ctx.arc(19, 31.4, 4.4, 0, Math.PI, false); ctx.bezierCurveTo(14.6, 28.2, 19, 22, 19, 22); ctx.closePath();
-      ctx.fillStyle = "#F59E0B"; ctx.fill(); ctx.strokeStyle = "#FDE047"; ctx.lineWidth = 1.4; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(47, 11.5); ctx.bezierCurveTo(54, 11.5, 58, 15, 57.5, 19.8); ctx.bezierCurveTo(57, 23, 53.5, 24.5, 50, 23.2); ctx.strokeStyle = "#F26522"; ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(29, 15); ctx.lineTo(45, 12); ctx.quadraticCurveTo(52, 12, 51, 19.5); ctx.lineTo(48.5, 25.5); ctx.quadraticCurveTo(45, 29.5, 36, 28.5); ctx.lineTo(26, 24.2); ctx.lineTo(19.2, 20.5); ctx.lineTo(21.4, 17.5); ctx.lineTo(28, 19.2); ctx.closePath();
-      ctx.fillStyle = "#F26522"; ctx.fill(); ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(33, 17.5); ctx.quadraticCurveTo(38, 16, 44.5, 17.5); ctx.strokeStyle = "#FFD7C2"; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.fillStyle = "#FFB996"; roundRectPath(ctx, 34, 8.5, 9, 4, 1.5); ctx.fill(); ctx.restore();
     }
 
     function sanitizeUs10DigitsInput(inputId) { const input = $(inputId); if (!input) return; input.maxLength = 10; input.placeholder = tClient(currentLang).phPhoneUsCa; input.value = sanitizeUs10DigitsValue(input.value); }
@@ -1194,20 +1179,33 @@
       const sellos = Math.max(0, Math.min(6, Number(cliente?.sellos_aceite) || 0)), rawName = String(cliente?.nombre || "").trim() || "Cliente AKAD";
       const clientName = rawName.toUpperCase(), cardId = String(cliente?.id || "").trim().toUpperCase() || "AKAD-CARD";
       const plateText = String(cliente?.placa || "").trim().toUpperCase() || "—", changesDisplay = sellos >= 6 ? "5 / 5 + GIFT ✓" : `${Math.min(5, sellos)} / 5 PAID`;
-      const fileName = `AKAD-GIFT-${clientName.toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "client"}-${sellos}of6.jpg`, shareUrl = getLoyaltyShareUrl(cardId);
-      const saldoTexto = sellos >= 6 ? "Tu tiquera tiene 6 de 6 sellos completos (¡6° cambio de aceite GRATIS desbloqueado!)." : sellos === 5 ? "Tu tiquera cuenta con 5 de 5 cambios pagados. ¡Tu próximo (6°) cambio de aceite es GRATIS!" : `Tu tiquera cuenta actualmente con ${sellos} de 5 cambios pagados (faltan ${5 - sellos} para tu 6° cambio GRATIS).`;
-      const text = [`¡Hola ${rawName}! 👋 Te compartimos el estado actual de tu tiquera de Cambio de Aceite de *AKAD Mobile Mechanics*.`, "", `• Código único: ${cardId}`, `• Saldo actual: ${saldoTexto}`, "", "Consulta tu tiquera y sellos con un clic aquí:", shareUrl, "", "⚠️ Condición: Válida para varios vehículos bajo tu nombre. Aplica solo cuando todo el aceite y filtro son aportados por AKAD.", "", "¡Escríbenos o agenda tu próximo cambio de aceite cuando desees! 🛢️🔧"].join("\n");
+      const shareUrl = getLoyaltyShareUrl(cardId);
+      const saldoTexto = sellos >= 6 ? "Tu tiquera tiene 6 de 6 sellos completos (6° cambio de aceite GRATIS desbloqueado)." : sellos === 5 ? "Tu tiquera cuenta con 5 de 5 cambios pagados. Tu próximo (6°) cambio de aceite es GRATIS." : `Tu tiquera cuenta actualmente con ${sellos} de 5 cambios pagados (faltan ${5 - sellos} para tu 6° cambio GRATIS).`;
+      const text = [
+        `Hola ${rawName}, te compartimos el estado actual de tu tiquera de Cambio de Aceite de *AKAD Mobile Mechanics*.`,
+        "",
+        `• Código único: ${cardId}`,
+        `• Saldo actual: ${saldoTexto}`,
+        "",
+        "Consulta tu tiquera y sellos en tiempo real aquí:",
+        shareUrl,
+        "",
+        "Condición: Válida para varios vehículos bajo tu nombre. Aplica solo cuando todo el aceite y filtro son aportados por AKAD."
+      ].join("\n");
       const tel10 = normalizarTel(cliente?.telefono || "");
-      return { clientName, cardId, plateText, sellos, changesDisplay, fileName, text, waHref: `https://wa.me/${tel10.length === 10 ? "1" + tel10 : ""}?text=${encodeURIComponent(text)}`, shareUrl };
+      return { clientName, cardId, plateText, sellos, changesDisplay, text, waHref: `https://wa.me/${tel10.length === 10 ? "1" + tel10 : ""}?text=${encodeURIComponent(text)}`, shareUrl };
     }
 
     function renderPublicVirtualCard(c) {
       const box = $("publicVirtualCardContainer"); if (!box) return;
       if (!c) { box.innerHTML = ""; return; }
-      const d = tClient(currentLang), sellos = Math.max(0, Math.min(6, Number(c.sellos_aceite) || 0)), enrolled = Boolean(c.en_fidelidad_aceite), waInfo = buildGiftCardWhatsappInfo(c);
+      const sellos = Math.max(0, Math.min(6, Number(c.sellos_aceite) || 0)), enrolled = Boolean(c.en_fidelidad_aceite), waInfo = buildGiftCardWhatsappInfo(c);
+      const createdBannerHtml = justRegisteredClientId && justRegisteredClientId === waInfo.cardId
+        ? `<div class="notice-box" style="margin:0 0 10px;background:#DCFCE7;border-color:#86EFAC;color:#166534;">${currentLang === "es" ? `Usuario creado. Esta es tu tarjeta y código: <b>${esc(waInfo.cardId)}</b>` : `User created. Here is your card and code: <b>${esc(waInfo.cardId)}</b>`}</div>`
+        : "";
       const slotsHtml = [1, 2, 3, 4, 5, 6].map(num => `<div class="vc-stamp ${num <= sellos ? "filled" : ""} ${num === 6 ? "free-slot" : ""}"><div class="vc-stamp-icon">${num <= sellos ? (num === 6 ? "🎁" : getLoyaltyEmblemHtml(26)) : (num === 6 ? "🎁" : num)}</div><div>${num === 6 ? "GIFT" : `#${num}`}</div></div>`).join("");
       const bannerHtml = enrolled && sellos === 5 ? `<div class="notice-box" style="margin:8px 0;">🎁 5/5 Oil Changes completed! Your 6th Oil Change is a GIFT!</div>` : enrolled && sellos >= 6 ? `<div class="notice-box" style="margin:8px 0;background:#DCFCE7;border-color:#86EFAC;color:#166534;">🏆 6/6 GIFT Card Complete!</div>` : "";
-      box.innerHTML = `<div class="virtual-card"><div class="vc-head"><div style="display:flex;align-items:center;gap:11px;"><div style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.1);border:1.5px solid rgba(242,101,34,0.55);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${getLoyaltyEmblemHtml(32)}</div><div><div class="vc-title">AKAD OIL CHANGE GIFT CARD</div><div class="vc-sub">Card ID: <b>${esc(waInfo.cardId)}</b></div></div></div><span class="vc-pill ${enrolled ? "active" : "inactive"}">GIFT CARD</span></div><div class="vc-meta" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:11px 14px;"><div><div style="font-size:10.5px;letter-spacing:0.6px;color:#FFB996;font-weight:800;">CLIENT NAME · MULTI-VEHICLE</div><div style="font-size:19px;font-weight:900;letter-spacing:0.5px;color:#FFF;">${esc(waInfo.clientName)}</div><div style="font-size:11px;color:#E5DDD5;margin-top:2px;">${c.placa ? `Ref. Plate: ${esc(waInfo.plateText)} · ` : ""}Valid for multiple vehicles under your name</div></div><div style="text-align:right;"><div style="font-size:10.5px;letter-spacing:0.6px;color:#FFB996;font-weight:800;">OIL CHANGES</div><div style="font-size:18px;font-weight:900;color:#86EFAC;">${esc(waInfo.changesDisplay)}</div></div></div><div style="font-size:11px;color:#FDE68A;background:rgba(242,101,34,0.14);border:1px solid rgba(242,101,34,0.35);border-radius:8px;padding:7px 10px;margin-bottom:10px;line-height:1.35;">⚠️ <b>${currentLang === "es" ? "Condición:" : "Condition:"}</b> ${currentLang === "es" ? "Válida para varios vehículos del titular. Aplica únicamente cuando el cliente no trae ningún suministro (todo el aceite y filtro lo aporta el taller)." : "Valid for multiple vehicles under the holder's name. Applies only when the client brings NO supplies (all oil & filter provided by the shop)."}</div><div class="vc-stamps-grid">${slotsHtml}</div>${bannerHtml}<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;"><span style="font-size:12px;color:#FFD7C2;font-weight:700;">${sellos} / 6 · 6th GIFT</span><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaFidelidadPublica()">${esc(d.vcDownloadJpg)}</button><a class="btn btn-wa-mini" style="padding:7px 12px;font-size:12px;margin-top:0;" href="${esc(waInfo.waHref)}" target="_blank" rel="noopener noreferrer">💬 ${currentLang === "es" ? "Compartir enlace WhatsApp" : "Share Link via WhatsApp"}</a></div></div><div id="publicJpgPreviewWrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.16);"><img id="publicJpgPreviewImg" alt="AKAD GIFT Card JPG" style="width:100%;border-radius:10px;border:1px solid rgba(255,255,255,0.24);display:block;" /><div style="margin-top:8px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;"><a id="publicJpgManualLink" class="btn btn-soft btn-sm" href="#" download="AKAD-GIFT-Card.jpg">Save .JPG GIFT Card</a></div></div></div>`;
+      box.innerHTML = `${createdBannerHtml}<div class="virtual-card"><div class="vc-head"><div style="display:flex;align-items:center;gap:11px;"><div style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.1);border:1.5px solid rgba(242,101,34,0.55);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${getLoyaltyEmblemHtml(32)}</div><div><div class="vc-title">AKAD OIL CHANGE GIFT CARD</div><div class="vc-sub">Card ID: <b>${esc(waInfo.cardId)}</b></div></div></div><span class="vc-pill ${enrolled ? "active" : "inactive"}">GIFT CARD</span></div><div class="vc-meta" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:11px 14px;"><div><div style="font-size:10.5px;letter-spacing:0.6px;color:#FFB996;font-weight:800;">CLIENT NAME · MULTI-VEHICLE</div><div style="font-size:19px;font-weight:900;letter-spacing:0.5px;color:#FFF;">${esc(waInfo.clientName)}</div><div style="font-size:11px;color:#E5DDD5;margin-top:2px;">${c.placa ? `Ref. Plate: ${esc(waInfo.plateText)} · ` : ""}Valid for multiple vehicles under your name</div></div><div style="text-align:right;"><div style="font-size:10.5px;letter-spacing:0.6px;color:#FFB996;font-weight:800;">OIL CHANGES</div><div style="font-size:18px;font-weight:900;color:#86EFAC;">${esc(waInfo.changesDisplay)}</div></div></div><div style="font-size:11px;color:#FDE68A;background:rgba(242,101,34,0.14);border:1px solid rgba(242,101,34,0.35);border-radius:8px;padding:7px 10px;margin-bottom:10px;line-height:1.35;">⚠️ <b>${currentLang === "es" ? "Condición:" : "Condition:"}</b> ${currentLang === "es" ? "Válida para varios vehículos del titular. Aplica únicamente cuando el cliente no trae ningún suministro (todo el aceite y filtro lo aporta el taller)." : "Valid for multiple vehicles under the holder's name. Applies only when the client brings NO supplies (all oil & filter provided by the shop)."}</div><div class="vc-stamps-grid">${slotsHtml}</div>${bannerHtml}<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;"><span style="font-size:12px;color:#FFD7C2;font-weight:700;">${sellos} / 6 · 6th GIFT</span></div></div>`;
     }
 
     async function registrarClientePublico(ev) {
@@ -1225,77 +1223,25 @@
       try {
         const res = await postApi({ action: "registerCliente", nombre: $("regNombre").value.trim(), telefono: digitsLocal.length === 10 ? `+1 ${digitsLocal}` : "", email: $("regEmail").value.trim(), vehiculo: $("regVehiculo").value.trim(), placa, en_fidelidad_aceite: true }, { allowGetFallback: true });
         if (!res?.ok || !res.client) throw new Error(res?.error || "Error al registrar cliente.");
-        lastPublicClientCard = res.client; renderPublicVirtualCard(res.client); $("lookupClienteInput").value = res.client.id || res.client.nombre;
-        setStatus("regClienteMsg", d.regSuccessMsg); showToast(d.regSuccessMsg, "success");
+        lastPublicClientCard = res.client;
+        justRegisteredClientId = String(res.client.id || "").trim().toUpperCase();
+        renderPublicVirtualCard(res.client);
+        $("lookupClienteInput").value = res.client.id || res.client.nombre;
+        setStatus("regClienteMsg", `${d.regSuccessMsg} (${justRegisteredClientId})`);
+        showToast(d.regSuccessMsg, "success");
       } catch (err) { setStatus("regClienteMsg", formatGasActionError(err, "Error al registrar."), true); }
       finally { btn.disabled = false; }
     }
 
     async function buscarTarjetaFidelidadPublica() {
       const d = tClient(currentLang), q = ($("lookupClienteInput").value || "").trim(); if (!q) return;
+      justRegisteredClientId = "";
       setStatus("lookupClienteMsg", currentLang === "es" ? "Buscando tarjeta..." : "Searching...");
       try {
         const res = await apiGet({ action: "lookupCliente", query: q }); if (!res?.ok) throw new Error(res?.error || "Error");
         if (!res.found || !res.client) { lastPublicClientCard = null; renderPublicVirtualCard(null); return setStatus("lookupClienteMsg", d.lookupNotFound, true); }
         lastPublicClientCard = res.client; renderPublicVirtualCard(res.client); setStatus("lookupClienteMsg", "");
       } catch (err) { setStatus("lookupClienteMsg", formatGasActionError(err, "Error al consultar tarjeta."), true); }
-    }
-
-    const descargarTarjetaFidelidadPublica = () => lastPublicClientCard && generarTarjetaFidelidadJPG(lastPublicClientCard);
-
-    function buildGiftCardCanvasSync(cliente, customLogoImg) {
-      const info = buildGiftCardWhatsappInfo(cliente), sellos = info.sellos, font = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif";
-      const canvas = Object.assign(document.createElement("canvas"), { width: 1080, height: 640 }), ctx = canvas.getContext("2d");
-      const txt = (str, x, y, f, c, align = "left") => { ctx.textAlign = align; ctx.fillStyle = c; ctx.font = `${f} ${font}`; ctx.fillText(str, x, y); };
-      const grad = ctx.createLinearGradient(0, 0, 1080, 640); grad.addColorStop(0, "#0E0E12"); grad.addColorStop(0.62, "#241913"); grad.addColorStop(1, "#4E220D");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 640);
-      roundRectPath(ctx, 26, 26, 1028, 588, 28); ctx.strokeStyle = "#F26522"; ctx.lineWidth = 4; ctx.stroke();
-      roundRectPath(ctx, 64, 52, 76, 76, 18); ctx.fillStyle = "rgba(255,255,255,0.09)"; ctx.fill(); ctx.strokeStyle = "rgba(242,101,34,0.75)"; ctx.lineWidth = 2; ctx.stroke();
-      if (customLogoImg) ctx.drawImage(customLogoImg, 72, 60, 60, 60); else drawOilLampEngineCanvas(ctx, 102, 90, 56);
-      txt("AKAD MOBILE MECHANICS", 156, 86, "900 32px", "#F26522"); txt(`OIL CHANGE GIFT CARD · ID: ${info.cardId}`, 156, 118, "700 18px", "#E7DFD8");
-      roundRectPath(ctx, 816, 58, 200, 44, 22); ctx.fillStyle = "#16A34A"; ctx.fill(); txt("🎁 GIFT CARD", 916, 86, "900 17px", "#FFFFFF", "center");
-      roundRectPath(ctx, 64, 154, 952, 122, 18); ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.5; ctx.stroke();
-      txt("CLIENT NAME · VALID FOR MULTIPLE VEHICLES", 96, 190, "800 14.5px", "#FFB996"); txt(info.clientName.slice(0, 22), 96, 244, "900 38px", "#FFFFFF");
-      txt("OIL CHANGES", 984, 190, "800 14.5px", "#FFB996", "right"); txt(info.changesDisplay, 984, 244, "900 40px", "#86EFAC", "right");
-      for (let i = 1; i <= 6; i++) {
-        const cx = 128 + (i - 1) * 165, cy = 392, filled = i <= sellos, isSixth = i === 6;
-        ctx.beginPath(); ctx.arc(cx, cy, 62, 0, Math.PI * 2);
-        if (filled) { ctx.fillStyle = isSixth ? "#16A34A" : "#221611"; ctx.fill(); ctx.strokeStyle = isSixth ? "#86EFAC" : "#F26522"; ctx.lineWidth = 4.5; ctx.stroke(); }
-        else { ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill(); ctx.setLineDash([7, 6]); ctx.strokeStyle = isSixth ? "#FACC15" : "rgba(255,255,255,0.35)"; ctx.lineWidth = 3; ctx.stroke(); ctx.setLineDash([]); }
-        if (filled) {
-          if (isSixth) { txt("GIFT", cx, cy + 7, "900 32px", "#FFFFFF", "center"); txt("6TH GIFT ✓", cx, cy + 33, "800 13px", "#FFFFFF", "center"); }
-          else { if (customLogoImg) ctx.drawImage(customLogoImg, cx - 22, cy - 34, 44, 44); else drawOilLampEngineCanvas(ctx, cx, cy - 12, 46); txt(`#${i} OIL ✓`, cx, cy + 36, "900 13px", "#FFD7C2", "center"); }
-        } else {
-          txt(isSixth ? "GIFT" : String(i), cx, cy + 6, "900 26px", isSixth ? "#FDE047" : "rgba(255,255,255,0.65)", "center");
-          txt(isSixth ? "6TH GIFT" : `CHANGE ${i}`, cx, cy + 31, "800 12px", isSixth ? "#FDE047" : "rgba(255,255,255,0.65)", "center");
-        }
-      }
-      roundRectPath(ctx, 64, 496, 952, 86, 14); ctx.fillStyle = sellos >= 5 ? "rgba(22, 163, 74, 0.22)" : "rgba(255,255,255,0.06)"; ctx.fill();
-      txt(sellos >= 6 ? "🏆 6/6 COMPLETE — 6TH OIL CHANGE GIFT UNLOCKED!" : sellos === 5 ? "🎁 5/5 OIL CHANGES COMPLETE — YOUR NEXT (6TH) OIL CHANGE IS A GIFT!" : `${sellos} / 5 OIL CHANGES RECORDED · ${5 - sellos} MORE TO EARN YOUR 6TH GIFT`, 90, 532, "800 18.5px", "#FFFFFF");
-      txt("CONDITION: Valid only when all oil & supplies are provided by AKAD (no customer-supplied parts).", 90, 562, "700 13.5px", "#FDE68A");
-      return canvas;
-    }
-
-    function renderGiftCardCanvasWithLogo(cliente, onReady) {
-      if (!akadLoyaltyLogoConfig) return onReady(buildGiftCardCanvasSync(cliente, null));
-      if (cachedLoyaltyLogoUrl === akadLoyaltyLogoConfig && cachedLoyaltyLogoImg) return onReady(buildGiftCardCanvasSync(cliente, cachedLoyaltyLogoImg));
-      const img = new Image(); img.crossOrigin = "anonymous";
-      img.onload = () => { cachedLoyaltyLogoUrl = akadLoyaltyLogoConfig; cachedLoyaltyLogoImg = img; onReady(buildGiftCardCanvasSync(cliente, img)); };
-      img.onerror = () => onReady(buildGiftCardCanvasSync(cliente, null)); img.src = imgUrl(akadLoyaltyLogoConfig, 180);
-    }
-
-    function downloadAndPreviewGiftUrl(hrefUrl, fileName) {
-      if ($("publicJpgPreviewWrap") && $("publicJpgPreviewImg") && $("publicJpgManualLink")) { $("publicJpgPreviewImg").src = hrefUrl; $("publicJpgManualLink").href = hrefUrl; $("publicJpgManualLink").download = fileName; $("publicJpgPreviewWrap").style.display = "block"; }
-      const link = Object.assign(document.createElement("a"), { href: hrefUrl, download: fileName }); document.body.appendChild(link); link.click(); link.remove();
-    }
-
-    function generarTarjetaFidelidadJPG(cliente) {
-      if (!cliente) return;
-      const info = buildGiftCardWhatsappInfo(cliente);
-      renderGiftCardCanvasWithLogo(cliente, canvas => {
-        const done = href => { downloadAndPreviewGiftUrl(href, info.fileName); showToast(currentLang === "es" ? `Tarjeta GIFT JPG lista (${info.sellos}/6).` : `GIFT Card JPG ready (${info.sellos}/6).`, "success"); };
-        if (canvas.toBlob) canvas.toBlob(b => done(b ? URL.createObjectURL(b) : canvas.toDataURL("image/jpeg", 0.94)), "image/jpeg", 0.94); else done(canvas.toDataURL("image/jpeg", 0.94));
-      });
     }
 
     applySavedLogo(); renderPublicAvailabilityBoard(); cargarBootstrapDesdeCacheLocal().then(hadCache => { if (!hadCache) renderServicesCatalog(); });
