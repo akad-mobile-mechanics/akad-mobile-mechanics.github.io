@@ -744,6 +744,22 @@
       return d;
     }
 
+    function getOrlandoClockParts() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.filter(p => p.type !== "literal").map(p => [p.type, p.value]));
+      const iso = `${map.year}-${map.month}-${map.day}`;
+      const nowMin = (Number(map.hour) % 24) * 60 + Number(map.minute);
+      return { iso, nowMin };
+    }
+
     function applyAvailabilityData(avail) {
       if (!avail || typeof avail !== "object") return;
       const cap = parseInt(String(avail.maxPerSlot || "3"), 10);
@@ -759,12 +775,12 @@
       return { online, walkins, total, maxPerSlot, manualBusy, busy: Boolean(manualBusy || total >= maxPerSlot), remaining: Math.max(0, maxPerSlot - total) };
     }
 
-    const isSlotPastForDate = (isoDate, slotObj) => { const now = new Date(), todayIso = formatIsoDate(now); return Boolean(isoDate && isoDate <= todayIso) && (isoDate < todayIso || slotObj.startMin <= now.getHours() * 60 + now.getMinutes()); };
-
     function getAvailableSlotsForDate(isoDate) {
-      const now = new Date(), todayIso = formatIsoDate(now); if (isoDate && isoDate < todayIso) return [];
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      return BUSINESS_TIME_SLOTS.filter(s => !isoDate || isoDate > todayIso || s.startMin > nowMin).map(s => { const avail = getSlotAvailability(isoDate, s.value); return Object.assign({}, s, { avail, busy: avail.busy }); });
+      const { iso: todayIso, nowMin } = getOrlandoClockParts();
+      if (isoDate && isoDate < todayIso) return [];
+      return BUSINESS_TIME_SLOTS
+        .filter(s => !isoDate || isoDate > todayIso || s.startMin > nowMin)
+        .map(s => { const avail = getSlotAvailability(isoDate, s.value); return Object.assign({}, s, { avail, busy: avail.busy }); });
     }
 
     function agendarEnFranjaDisponible(isoDate, franja) {
@@ -776,13 +792,39 @@
 
     function renderPublicAvailabilityBoard() {
       const grid = $("publicAvailabilityGrid"); if (!grid) return;
-      const d = tClient(currentLang), now = new Date();
-      let target = new Date(now.getFullYear(), now.getMonth(), now.getDate()), sundayNote = false;
-      if (target.getDay() === 0) { target.setDate(target.getDate() + 1); sundayNote = true; }
-      const targetIso = formatIsoDate(target);
-      setTextMap({ tAvailTitle: `${d.availTitle} (${targetIso})`, tAvailSubtitle: sundayNote ? d.availSundayMsg : d.availSubtitle, btnRefreshAvail: d.availRefresh });
+      const d = tClient(currentLang);
+      const { iso: todayIso, nowMin } = getOrlandoClockParts();
+      const [y, m, day] = todayIso.split("-").map(Number);
+
+      let target = new Date(y, m - 1, day);
+      let rolledOver = false;
+
+      if (target.getDay() === 0) {
+        target.setDate(target.getDate() + 1);
+        rolledOver = true;
+      }
+
+      let targetIso = formatIsoDate(target);
+      const hasFutureSlotsToday = targetIso === todayIso && BUSINESS_TIME_SLOTS.some(s => s.endMin > nowMin);
+
+      if (!hasFutureSlotsToday) {
+        target.setDate(target.getDate() + 1);
+        if (target.getDay() === 0) target.setDate(target.getDate() + 1);
+        targetIso = formatIsoDate(target);
+        rolledOver = true;
+      }
+
+      const subtitle = rolledOver
+        ? (currentLang === "es"
+            ? "Horario cerrado por hoy (hora Orlando) — mostrando los cupos del próximo día laboral. Toca uno para agendar."
+            : "Shop hours ended for today (Orlando time) — showing next business day slots. Click one to book.")
+        : d.availSubtitle;
+
+      setTextMap({ tAvailTitle: `${d.availTitle} (${targetIso})`, tAvailSubtitle: subtitle, btnRefreshAvail: d.availRefresh });
+
       grid.innerHTML = BUSINESS_TIME_SLOTS.map(slot => {
-        if (isSlotPastForDate(targetIso, slot)) return `<div class="avail-pill avail-past"><div class="avail-slot-time">${esc(slot.value)}</div><div class="avail-badge"><span>${esc(d.availPastLabel)}</span></div></div>`;
+        const isPast = targetIso < todayIso || (targetIso === todayIso && slot.startMin <= nowMin);
+        if (isPast) return `<div class="avail-pill avail-past"><div class="avail-slot-time">${esc(slot.value)}</div><div class="avail-badge"><span>${esc(d.availPastLabel)}</span></div></div>`;
         const info = getSlotAvailability(targetIso, slot.value);
         if (info.busy) return `<div class="avail-pill avail-busy"><div class="avail-slot-time">${esc(slot.value)}</div><div class="avail-badge"><span>⛔ ${esc(d.availBusyLabel)}</span><span>${esc(info.manualBusy && info.total < info.maxPerSlot ? d.availBusyLabel : `${info.total}/${info.maxPerSlot}`)}</span></div></div>`;
         return `<button type="button" class="avail-pill avail-open" onclick="agendarEnFranjaDisponible('${esc(targetIso)}', '${esc(slot.value)}')"><div class="avail-slot-time">${esc(slot.value)}</div><div class="avail-badge"><span>✅ ${esc(d.availOpenLabel)}</span><span>${info.remaining}/${info.maxPerSlot} ${esc(d.availLeftSuffix)}</span></div></button>`;
@@ -804,7 +846,8 @@
     }
 
     function configurarRangoFechaAgenda() {
-      const input = $("cliFecha"), now = new Date(), hoy = new Date(now.getFullYear(), now.getMonth(), now.getDate()), maxFecha = new Date(hoy);
+      const input = $("cliFecha"), { iso: todayIso } = getOrlandoClockParts(), [y, m, day] = todayIso.split("-").map(Number);
+      const hoy = new Date(y, m - 1, day), maxFecha = new Date(hoy);
       maxFecha.setDate(maxFecha.getDate() + 15); input.min = formatIsoDate(hoy); input.max = formatIsoDate(maxFecha);
       let inicial = ajustarSiEsDomingo(hoy, maxFecha);
       if (!getAvailableSlotsForDate(formatIsoDate(inicial)).some(s => !s.busy)) { const manana = new Date(inicial); manana.setDate(manana.getDate() + 1); inicial = ajustarSiEsDomingo(manana, maxFecha); }
