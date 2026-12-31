@@ -9,8 +9,6 @@
   <meta property="og:title" content="AKAD Mobile Mechanics — Services, Loyalty & Queue" />
   <meta property="og:description" content="Book shop or mobile mechanic services, track your order, and join our 5+1 FREE oil change loyalty program." />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://script.google.com" crossorigin />
-  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111114'/%3E%3Cpath d='M39 17a2.5 2.5 0 0 0 0 3.5l4 4a2.5 2.5 0 0 0 3.5 0l8.2-8.2a14 14 0 0 1-18.5 18.5L20 51a5 5 0 1 1-7-7l16.2-16.2A14 14 0 0 1 47.7 9.3L39 17z' fill='none' stroke='%23F26522' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>window.addEventListener("error",e=>{if(e&&typeof e.filename==="string"&&e.filename.startsWith("chrome-extension://")){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
@@ -38,6 +36,10 @@
     .tab-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#FFF;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
     .tab-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
     .tab-btn.active{background:var(--accent);border-color:var(--accent);color:#FFF;box-shadow:0 4px 14px rgba(242,101,34,.35)}
+    .bell-btn{border:1px solid rgba(242,101,34,.55);background:rgba(242,101,34,.14);color:#FFF;padding:8px 11px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s,transform .12s;white-space:nowrap}
+    .bell-btn:hover{background:rgba(242,101,34,.28);transform:translateY(-1px)}
+    .bell-btn.push-on{background:#15803D;border-color:#22C55E;color:#FFF}
+    .bell-btn:disabled{opacity:.6;cursor:not-allowed}
     .panel,.admin-section{display:none}.panel.active,.admin-section.active{display:block}
     .card-light{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.28);margin-bottom:18px;min-width:0}
     .card-light h2{font-size:18px;font-weight:900;margin-bottom:12px}
@@ -236,6 +238,10 @@
       </div>
 
       <div class="header-controls">
+        <button type="button" id="btnPushAlerts" class="bell-btn" onclick="togglePushAlerts()" aria-label="Enable notifications" title="Enable alerts for open slots &amp; oil loyalty">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+          <span id="pushBellLabel">Alerts</span>
+        </button>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" id="btnLangEn" onclick="setLang('en')">🇺🇸 EN</button>
           <button type="button" class="lang-btn" id="btnLangEs" onclick="setLang('es')">🇪🇸 ES</button>
@@ -449,7 +455,8 @@
     </button>
   </div>
   <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbzwu5GoBL6h83rPoI05NZfsbZT9PBoaaQToiZUZ4spWvORYjwSdSfYQDnFaSXyO69DX/exec";
+    const GAS_URL = "/api/portal";
+    const PUSH_SUB_KEY = "akad_push_subscribed_v1";
     const PUBLIC_PORTAL_URL = "https://akad-mobile-mechanics.github.io/", EXPECTED_GAS_VERSION = "2026.12.12";
     const AKAD_WA_NUMBER = "13219146552", AKAD_SMS_NUMBER = "3219146552", AKAD_MAPS_URL = "https://maps.app.goo.gl/8nC92cRb75KRz2Sa7", DEFAULT_AKAD_EMAIL = "akadmechanics@gmail.com";
     const BOOT_CACHE_KEY = "akad_swr_boot_v2", FL_TAX_RATE = 0.065;
@@ -1063,18 +1070,84 @@
     }
 
     async function apiGet(params) {
-      const url = `${GAS_URL}?${new URLSearchParams(Object.assign({}, params, { _ts: String(Date.now()) }))}`;
-      if (typeof fetch === "function") { try { const resp = await fetch(url, { method: "GET", cache: "no-store", redirect: "follow" }); if (resp.ok) return parseGasResponseText(await resp.text()); } catch (err) { if (String(err?.message || "").includes("respuesta inválida")) throw err; } }
-      try { return await xhrRequest("GET", url, null); } catch (_) {}
-      return callGasJsonp(params);
+      const cacheable = (params?.action === "bootstrap" || params?.action === "queue") && !params?._nocache;
+      const qsObj = cacheable ? Object.assign({}, params) : Object.assign({}, params, { _ts: String(Date.now()) });
+      delete qsObj._nocache;
+      const url = `${GAS_URL}?${new URLSearchParams(qsObj)}`;
+      const resp = await fetch(url, cacheable ? { method: "GET" } : { method: "GET", cache: "no-store" });
+      if (!resp.ok) throw new Error(`Error HTTP ${resp.status} en el servidor.`);
+      return parseGasResponseText(await resp.text());
     }
 
-    async function postApi(payload, options) {
-      const allowGetFallback = !options || options.allowGetFallback !== false, bodyStr = JSON.stringify(payload);
-      if (typeof fetch === "function") { try { const resp = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: bodyStr, redirect: "follow" }); if (resp.ok) return parseGasResponseText(await resp.text()); throw new Error(`Error HTTP ${resp.status} en la base de datos.`); } catch (err) { if (/respuesta inválida|Error HTTP/.test(String(err?.message || ""))) throw err; } }
-      try { return await xhrRequest("POST", GAS_URL, bodyStr); } catch (err) { if (/respuesta inválida|Error HTTP/.test(String(err?.message || "")) || !allowGetFallback) throw err; }
-      if (allowGetFallback && new URLSearchParams(payload).toString().length < 1800) return apiGet(payload);
-      throw new Error("No se pudo conectar con la base de datos.");
+    async function postApi(payload) {
+      const resp = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!resp.ok) throw new Error(`Error HTTP ${resp.status} en el servidor.`);
+      return parseGasResponseText(await resp.text());
+    }
+
+    let pushSubscribed = false, pushBusy = false;
+    function actualizarBotonPushAkad() {
+      const btn = $("btnPushAlerts"), lbl = $("pushBellLabel");
+      if (!btn) return;
+      btn.disabled = pushBusy;
+      btn.classList.toggle("push-on", pushSubscribed);
+      const isEs = currentLang === "es";
+      if (lbl) lbl.textContent = pushBusy ? "..." : (pushSubscribed ? (isEs ? "Alertas ✓" : "Alerts ✓") : (isEs ? "Alertas" : "Alerts"));
+    }
+    function urlBase64ToUint8Array(base64String) {
+      const pad = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const b64 = (base64String + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const raw = atob(b64), out = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    async function togglePushAlerts() {
+      if (pushBusy) return;
+      const isEs = currentLang === "es";
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        return showToast(isEs ? 'En iPhone/iPad: toca Compartir → "Agregar a inicio" y abre la app para activar alertas.' : 'On iPhone/iPad: tap Share → "Add to Home Screen" and open the app to enable alerts.', "error");
+      }
+      pushBusy = true; actualizarBotonPushAkad();
+      try {
+        await navigator.serviceWorker.register("./sw.js", { scope: "/" });
+        const reg = await navigator.serviceWorker.ready;
+        const existing = await reg.pushManager.getSubscription();
+        if (existing) {
+          const ep = existing.endpoint;
+          await existing.unsubscribe();
+          postApi({ action: "unsubscribePush", endpoint: ep }).catch(() => {});
+          pushSubscribed = false;
+          try { localStorage.removeItem(PUSH_SUB_KEY); } catch (_) {}
+          showToast(isEs ? "Alertas desactivadas." : "Alerts disabled.");
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") {
+          showToast(isEs ? "Permiso de notificaciones bloqueado en tu navegador." : "Notification permission blocked in your browser.", "error");
+          return;
+        }
+        const keyRes = await apiGet({ action: "vapidPublicKey" });
+        const pubKey = String(keyRes?.publicKey || "").trim();
+        if (!keyRes?.ok || !pubKey) {
+          showToast(keyRes?.error || (isEs ? "Alertas no configuradas aún en el servidor." : "Alerts not configured on server yet."), "error");
+          return;
+        }
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(pubKey) });
+        const subJson = sub.toJSON();
+        const saveRes = await postApi({ action: "subscribePush", endpoint: subJson.endpoint, keys: subJson.keys || {}, userAgent: navigator.userAgent || "" });
+        if (!saveRes?.ok) {
+          await sub.unsubscribe().catch(() => {});
+          showToast(saveRes?.error || (isEs ? "No se pudo guardar la suscripción." : "Could not save subscription."), "error");
+          return;
+        }
+        pushSubscribed = true;
+        try { localStorage.setItem(PUSH_SUB_KEY, "1"); } catch (_) {}
+        showToast(isEs ? "¡Alertas activadas!" : "Alerts enabled!", "success");
+      } catch (_) {
+        showToast(isEs ? "No se pudieron configurar las alertas en este navegador." : "Could not set up alerts in this browser.", "error");
+      } finally {
+        pushBusy = false; actualizarBotonPushAkad();
+      }
     }
 
     function applyCloudConfig(cfg) {
@@ -1287,6 +1360,8 @@
       } catch (err) { setStatus("lookupClienteMsg", formatGasActionError(err, "Error al consultar tarjeta."), true); }
     }
 
+    try { if (localStorage.getItem(PUSH_SUB_KEY) === "1" && typeof Notification !== "undefined" && Notification.permission === "granted") pushSubscribed = true; } catch (_) {}
+    actualizarBotonPushAkad();
     applySavedLogo(); renderPublicAvailabilityBoard(); cargarBootstrapDesdeCacheLocal().then(hadCache => { if (!hadCache) renderServicesCatalog(); });
     const initDeferredForms = () => { configurarRangoFechaAgenda(); initPhoneInputs(); renderStaticOilEngineSlots(); toggleDireccionDomicilio(); renderCart(); };
     if (typeof requestIdleCallback === "function") requestIdleCallback(initDeferredForms, { timeout: 1500 }); else setTimeout(initDeferredForms, 300);

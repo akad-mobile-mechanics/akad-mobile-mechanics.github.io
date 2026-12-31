@@ -2,7 +2,26 @@ window.__AKAD_ADMIN_READY__ = true;
 
 const ADMIN_EXTRA_CSS = `.modal-card-invoice{max-width:98vw;width:98vw;max-height:94vh;overflow-y:auto;border-radius:14px}.modal-card-invoice .modal-header{position:sticky;top:0;z-index:20;background:#FFF;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.akad-modal-toolbar{display:flex;gap:5px;flex-wrap:nowrap;align-items:center;overflow-x:auto;max-width:100%}.akad-modal-toolbar .akad-doc-action-btn,.akad-modal-toolbar .btn-sm{padding:6px 9px;font-size:11.5px;gap:4px}.akad-doc-action-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:9px;font-size:12px;font-weight:800;border:1.5px solid #CBD5E1;background:#F1F5F9;color:#0F172A;cursor:pointer;white-space:nowrap;line-height:1.1}.akad-doc-action-btn:hover{background:#E2E8F0}.akad-doc-action-btn.wa{background:#16A34A;border-color:#15803D;color:#FFF}.akad-doc-action-btn.wa:hover{background:#15803D}.akad-btn-back{background:#F1F5F9;color:#0F172A;border:1.5px solid #CBD5E1;font-weight:800;font-size:12px;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.akad-btn-back:hover{background:#E2E8F0}.akad-status-select{border:none;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;cursor:pointer;outline:none;max-width:155px}.akad-inv-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}.akad-inv-line-row{display:grid;grid-template-columns:2.1fr .95fr .65fr .85fr auto;gap:5px;align-items:center;margin-bottom:6px}.akad-inv-line-row input,.akad-inv-line-row select{padding:6px 8px;border-radius:8px;border:1px solid var(--border);font-size:12px;background:#FFF;width:100%}.akad-inv-profit-box{background:#ECFDF5;border:1.5px solid #6EE7B7;color:#065F46;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.akad-inv-sheet{position:relative;background:#FFF;color:#1E293B;width:100%;max-width:215.9mm;min-height:252mm;margin:0 auto;padding:0 0 10mm;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12)}.akad-inv-wm{position:absolute;top:54%;left:50%;width:62%;max-width:400px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0;object-fit:contain}.akad-inv-wm-txt{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:52px;font-weight:900;color:#1E293B;opacity:.05;letter-spacing:4px;white-space:nowrap;pointer-events:none;z-index:0}.akad-inv-content{position:relative;z-index:1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.akad-inv-head{background:linear-gradient(135deg,#0F172A 0%,#1E293B 65%,#293548 100%);color:#FFF;border-bottom:4px solid #F26522;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.akad-inv-logo{height:52px;width:52px;object-fit:contain;display:block;border-radius:10px;background:rgba(255,255,255,.06);padding:3px}.akad-inv-body{padding:14px 22px 0}.akad-inv-banner{background:#1E293B;color:#FFF;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;font-weight:800}.akad-inv-pill{background:#F26522;color:#FFF;padding:3px 9px;border-radius:6px;font-family:"Courier New",monospace;font-weight:900;font-size:11.5px}.akad-inv-status-paid,.akad-inv-status-void,.akad-inv-status-quote{color:#FFF;font-weight:900;font-size:11px;padding:4px 12px;border-radius:6px;display:inline-block;margin-top:6px}.akad-inv-status-paid{background:#22C55E;border:1.5px solid #86EFAC}.akad-inv-status-void{background:#DC2626;border:1.5px solid #FCA5A5}.akad-inv-status-quote{background:#334155;color:#F8FAFC;border:1.5px solid #94A3B8}.akad-inv-info-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;margin-bottom:12px;background:rgba(255,255,255,.88)}.akad-inv-info-col{padding:8px 12px;display:flex;flex-direction:column;gap:6px;font-size:11px}.akad-inv-info-col:first-child{border-right:1px solid #CBD5E1}.akad-inv-info-row{border-left:3px solid #F26522;padding-left:7px;border-bottom:1px solid #F1F5F9;padding-bottom:4px}.akad-inv-info-row:last-child{border-bottom:none;padding-bottom:0}.akad-inv-table-wrap{border:1px solid #CBD5E1;border-radius:8px 8px 0 8px;overflow:hidden;background:rgba(255,255,255,.88)}.akad-inv-table{width:100%;border-collapse:collapse;font-size:11px}.akad-inv-table th{background:#1E293B;color:#FFF;padding:7px 8px;font-weight:800;font-size:10.5px;text-align:left;border-right:1px solid #334155}.akad-inv-table th:last-child,.akad-inv-table td:last-child{border-right:none}.akad-inv-table td{padding:7px 8px;border-bottom:1px solid #E2E8F0;border-right:1px solid #E2E8F0;vertical-align:middle}.akad-inv-totals-wrap{display:flex;justify-content:flex-end;margin-bottom:10px}.akad-inv-totals-tbl{width:54%;border-collapse:collapse;font-size:11.5px;border:1px solid #CBD5E1;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;background:rgba(255,255,255,.92)}.akad-inv-totals-tbl td{padding:6px 10px;border-bottom:1px solid #E2E8F0}.akad-inv-totals-grand{background:#FFF7ED;color:#C84D12;font-weight:900;font-size:12.5px;border-top:2px solid #F26522}.akad-inv-box{border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;font-size:11px;line-height:1.45;margin-bottom:8px;background:rgba(255,255,255,.9)}.akad-inv-warranty{display:flex;align-items:center;gap:10px}.akad-inv-w-icon{width:28px;height:28px;border-radius:50%;background:#F26522;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}.akad-inv-sigs{display:flex;justify-content:space-between;gap:36px;margin-top:28px;padding:0 18px;font-size:10.5px;text-align:center}.akad-inv-sig-line{flex:1;border-top:1.5px dashed #94A3B8;padding-top:6px}.dvi-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.dvi-sum-card{border-radius:10px;padding:9px 11px;border:1.5px solid #E2E8F0;background:#FFF;font-size:11.5px}.dvi-sum-card.ok{border-top:3px solid #16A34A;background:#F0FDF4;color:#166534}.dvi-sum-card.warn{border-top:3px solid #F59E0B;background:#FFFBEB;color:#92400E}.dvi-sum-card.urgent{border-top:3px solid #DC2626;background:#FEF2F2;color:#991B1B}.dvi-item-card{border:1px solid #E2E8F0;border-left:4px solid #94A3B8;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#FFF;break-inside:avoid}.dvi-item-card.ok{border-left-color:#16A34A}.dvi-item-card.warn{border-left-color:#F59E0B}.dvi-item-card.urgent{border-left-color:#DC2626}.dvi-photos-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dvi-photo-thumb{width:84px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #CBD5E1}.dvi-ed-item{background:#FFF;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}@media(max-width:960px){.akad-inv-layout{grid-template-columns:1fr}.akad-inv-sheet{min-height:auto}.akad-modal-toolbar{flex-wrap:wrap}}@media(max-width:640px){.akad-inv-line-row{grid-template-columns:1fr 1fr}.akad-inv-info-grid,.dvi-summary-grid{grid-template-columns:1fr}.akad-inv-totals-tbl{width:100%}}`;
 
-let akadDocLang = "es", dvisAdmin = [], dviActiveOrderId = "", dviActiveDriveUrl = "", dviItemsState = [];
+let akadDocLang = "es", currentAdminToken = "", dvisAdmin = [], dviActiveOrderId = "", dviActiveDriveUrl = "", dviItemsState = [];
+try { currentAdminToken = sessionStorage.getItem("akad_admin_token_v1") || ""; } catch (_) {}
+const AKAD_PUSH_TEMPLATES = {
+  oil: {
+    title: "🛢️ Oil Change Loyalty (5+1 FREE) · AKAD",
+    body: "Time for an oil change? Book at AKAD Mobile Mechanics and earn stamps toward your 6th oil change FREE!"
+  },
+  slots: {
+    title: "📅 Open Shop Slots Today · AKAD",
+    body: "We have open mechanic slots today (8:00 AM – 6:30 PM). Tap to book your appointment in seconds!"
+  },
+  mobile: {
+    title: "🚗 Mobile Mechanic Available · Orlando",
+    body: "Need service at your home or workplace? Book our mobile mechanic team directly from our portal."
+  },
+  promo: {
+    title: "🔧 Maintenance Reminder · AKAD",
+    body: "Keep your vehicle running smoothly: brakes, A/C, diagnostics, and full inspections available Mon–Sat."
+  }
+};
 let prefacturaActivaId = "", prefacturaOrdenId = "", prefacturasAdmin = [], invoiceSourcePrefacturaId = "";
 const PAY_OPTS_4 = [["Cash", "Cash (Efectivo)"], ["POS", "POS / Tarjeta"], ["Cash App", "Cash App"], ["PayPal", "PayPal"]];
 const PAY_OPTS_5 = [...PAY_OPTS_4, ["Mixto", "Mixto (Desglose por método)"]];
@@ -67,7 +86,8 @@ async function runAdminAction({ btnId, statusId, payload, allowGet = false, load
   if (btn) btn.disabled = true;
   if (statusId && loadingMsg) setStatus(statusId, loadingMsg);
   try {
-    const res = await postApi(Object.assign({ pin: currentAdminPin }, payload), { allowGetFallback: allowGet });
+    const authPayload = currentAdminToken ? { token: currentAdminToken } : { pin: currentAdminPin };
+    const res = await postApi(Object.assign(authPayload, payload), { allowGetFallback: allowGet });
     if (!res?.ok) throw new Error(res?.error || errFallback);
     if (onOk) await onOk(res);
     if (statusId && okMsg !== undefined) setStatus(statusId, typeof okMsg === "function" ? okMsg(res) : okMsg);
@@ -107,9 +127,44 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
     </div>
     <div class="gas-outdated-banner" id="gasOutdatedBanner">⚠️ <b>Actualización pendiente en la base de datos:</b> publica la nueva versión de tu <code>Codigo.gs</code> para habilitar Facturas, Anulación e Inspección DVI.</div>
     <div class="admin-subtabs" id="adminSubTabs">
-      ${[["admTabBtnCitas", "admSecCitas", "📋 Citas y Órdenes", 0], ["admTabBtnDvi", "admSecDvi", "🩺 Inspección DVI", 0], ["admTabBtnFacturas", "admSecFacturas", "🧾 Facturas (Drive)", 0], ["admTabBtnFidelidad", "admSecFidelidad", "Club Fidelidad Aceite", 0], ["admTabBtnLotes", "admSecLotes", "📦 Lotes / Piezas", 1], ["admTabBtnFinanzas", "admSecFinanzas", "📊 Balance y Gráficas", 1], ["admTabBtnInventario", "admSecInventario", "🛠️ Servicios y Config", 1]].map(([id, sec, lbl, m], i) => `<button type="button" class="admin-subtab-btn${i === 0 ? " active" : ""}" id="${id}"${m ? ' data-master-only="true"' : ""} onclick="switchAdminSection('${sec}', this)">${lbl}</button>`).join("")}
+      ${[["admTabBtnCitas", "admSecCitas", "📋 Citas y Órdenes", 0], ["admTabBtnDvi", "admSecDvi", "🩺 Inspección DVI", 0], ["admTabBtnFacturas", "admSecFacturas", "🧾 Facturas (Drive)", 0], ["admTabBtnFidelidad", "admSecFidelidad", "Club Fidelidad Aceite", 0], ["admTabBtnPush", "admSecNotificaciones", "🔔 Notificaciones", 0], ["admTabBtnLotes", "admSecLotes", "📦 Lotes / Piezas", 1], ["admTabBtnFinanzas", "admSecFinanzas", "📊 Balance y Gráficas", 1], ["admTabBtnInventario", "admSecInventario", "🛠️ Servicios y Config", 1]].map(([id, sec, lbl, m], i) => `<button type="button" class="admin-subtab-btn${i === 0 ? " active" : ""}" id="${id}"${m ? ' data-master-only="true"' : ""} onclick="switchAdminSection('${sec}', this)">${lbl}</button>`).join("")}
     </div>
     <div class="status-msg" id="tallerStatusMsg" style="margin-bottom:10px;"></div>
+
+    <div id="admSecNotificaciones" class="admin-section">
+      <div class="grid-2" style="align-items:start;">
+        <div class="loyalty-subcard">
+          <h3 style="font-size:15px;font-weight:900;margin-bottom:6px;">🔔 Enviar Alerta Push a Clientes Suscritos</h3>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Envía notificaciones directas al celular o navegador de los clientes que activaron la campana. Gratis e ilimitado.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="aplicarPlantillaPushAkad('oil')">🛢️ Oil Loyalty 5+1</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="aplicarPlantillaPushAkad('slots')">📅 Open Slots Today</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="aplicarPlantillaPushAkad('mobile')">🚗 Mobile Mechanic</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="aplicarPlantillaPushAkad('promo')">🔧 Maintenance</button>
+          </div>
+          ${fld("akadPushTitle", "Título de la notificación *", inp("akadPushTitle", "text", 'maxlength="100" value="🛢️ Oil Change Loyalty (5+1 FREE) · AKAD" oninput="actualizarVistaPreviaPushAkad()"'))}
+          ${fld("akadPushBody", "Mensaje *", '<textarea id="akadPushBody" rows="3" maxlength="240" oninput="actualizarVistaPreviaPushAkad()">Time for an oil change? Book at AKAD Mobile Mechanics and earn stamps toward your 6th oil change FREE!</textarea>')}
+          <div class="field" style="margin-bottom:8px;">
+            <label class="check-pill-label" for="akadPushUseImg"><input type="checkbox" id="akadPushUseImg" onchange="toggleImagenPushAkad()" /><span>Incluir imagen en la alerta (opcional)</span></label>
+          </div>
+          <div id="akadPushImgWrap" style="display:none;">
+            ${fld("akadPushImgUrl", "URL de imagen (https://...)", inp("akadPushImgUrl", "url", 'placeholder="https://lh3.googleusercontent.com/d/..." oninput="actualizarVistaPreviaPushAkad()"'))}
+          </div>
+          <button type="button" class="btn btn-primary" id="btnAkadSendPush" style="width:100%;" onclick="enviarNotificacionPushAkad()">🔔 Enviar notificación ahora</button>
+          <div class="status-msg" id="akadPushStatusMsg"></div>
+        </div>
+        <div class="loyalty-subcard" style="background:#141417;color:#FFF;border-color:rgba(242,101,34,.45);">
+          <div style="font-size:11px;font-weight:800;color:#FFB996;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Vista previa en celular</div>
+          <div style="background:#FFF;color:#141417;border-radius:14px;padding:13px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#5E5954;font-weight:700;margin-bottom:5px;"><span>Chrome · AKAD Mobile Mechanics</span><span>now</span></div>
+            <div id="akadPushPrevTitle" style="font-size:14px;font-weight:900;line-height:1.3;margin-bottom:4px;">🛢️ Oil Change Loyalty (5+1 FREE) · AKAD</div>
+            <div id="akadPushPrevBody" style="font-size:12.5px;color:#5E5954;line-height:1.45;">Time for an oil change? Book at AKAD Mobile Mechanics and earn stamps toward your 6th oil change FREE!</div>
+            <img id="akadPushPrevImg" src="" alt="Preview" style="display:none;width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid #E4DDD4;" />
+          </div>
+          <p style="font-size:11.5px;color:#D6CEC6;margin-top:10px;line-height:1.45;">Al tocar la alerta, el cliente abre directamente el portal de AKAD para agendar o ver su tarjeta de fidelidad.</p>
+        </div>
+      </div>
+    </div>
 
     <div id="admSecCitas" class="admin-section active">
       <div class="logo-admin-box" id="adminAddCitaBox" style="margin-top:0;margin-bottom:14px;">
@@ -214,7 +269,7 @@ const ADMIN_PANEL_HTML = `<section id="tabTaller" class="panel"><div class="card
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button type="submit" class="btn btn-primary btn-sm" id="btnGuardarCliAdmin">+ Registrar / Actualizar Cliente</button><button type="button" class="btn btn-soft btn-sm" id="btnCancelarCliAdmin" style="display:none;" onclick="limpiarFormClienteAdmin()">Cancelar</button><span class="status-msg" id="admCliStatusMsg" style="margin-top:0;"></span></div>
       </form>
       ${fld("filtroClientesAdmin", "Buscar cliente por nombre, teléfono, placa, vehículo o código", inp("filtroClientesAdmin", "text", 'placeholder="Buscar cliente..." oninput="renderTablaClientesAdmin()"'), 10)}
-      <div class="table-wrap"><table><thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>WhatsApp / Acciones</th></tr></thead><tbody id="adminClientesBody"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Cliente / Código AKAD</th><th>Check Fidelidad Aceite</th><th>Sellos (1–5 + 6° Gratis)</th><th>Tarjeta .JPG / WhatsApp</th></tr></thead><tbody id="adminClientesBody"></tbody></table></div>
     </div></div>
 
     <div id="admSecLotes" class="admin-section" data-master-only="true"><div class="logo-admin-box" style="margin-top:0;">
@@ -442,7 +497,9 @@ async function iniciarSesionAdmin(ev) {
     loadingMsg: "Entrando y cargando citas...", okMsg: "", errFallback: "Clave incorrecta.",
     onOk: r => {
       if (!r.role) throw new Error("Clave incorrecta.");
-      currentAdminPin = pin; currentAdminRole = r.role; $("adminPinInput").value = "";
+      currentAdminPin = pin; currentAdminRole = r.role;
+      if (r.adminToken) { currentAdminToken = r.adminToken; try { sessionStorage.setItem("akad_admin_token_v1", currentAdminToken); } catch (_) {} }
+      $("adminPinInput").value = "";
       $("adminLoginBox").style.display = "none"; $("tallerWorkspace").style.display = "block";
       aplicarPermisosRolAdmin(); $("gasOutdatedBanner")?.classList.toggle("show", r.version !== EXPECTED_GAS_VERSION);
       ordenesAdmin = r.orders || []; if (r.availability) applyAvailabilityData(r.availability);
@@ -452,14 +509,17 @@ async function iniciarSesionAdmin(ev) {
 }
 
 function cerrarSesionAdmin() {
-  currentAdminPin = currentAdminRole = "";
+  const tok = currentAdminToken;
+  currentAdminPin = currentAdminRole = currentAdminToken = "";
+  try { sessionStorage.removeItem("akad_admin_token_v1"); } catch (_) {}
+  if (tok) postApi({ action: "logoutAdmin", token: tok }, { allowGetFallback: false }).catch(() => {});
   ordenesAdmin = clientesAdmin = gastosAdmin = crucesAdmin = facturasAdmin = inventarioAdmin = dvisAdmin = prefacturasAdmin = [];
   prefacturaOrdenId = invoiceSourcePrefacturaId = "";
   cerrarEditor(); $("tallerWorkspace").style.display = "none"; $("adminLoginBox").style.display = "block"; setStatus("tallerStatusMsg", "");
 }
 
 function switchAdminSection(secId, btn) {
-  if (!isMasterAdmin() && !["admSecCitas", "admSecDvi", "admSecFacturas", "admSecFidelidad"].includes(secId)) return;
+  if (!isMasterAdmin() && !["admSecCitas", "admSecDvi", "admSecFacturas", "admSecFidelidad", "admSecNotificaciones"].includes(secId)) return;
   activeAdminSection = secId;
   document.querySelectorAll(".admin-section, .admin-subtab-btn").forEach(el => el.classList.remove("active"));
   $(secId)?.classList.add("active"); btn?.classList.add("active");
@@ -549,23 +609,11 @@ async function cambiarEstatusRapidoOrden(orderId, nuevoEstatus) {
   renderTablaTaller();
 
   const payload = Object.assign({ action: "updateTurno", id: orderId, estatus: nuevoEstatus }, isMasterAdmin() && patch.pagado !== undefined ? { pagado: true, fecha_cobro: patch.fecha_cobro } : {});
-  const res = await runAdminAction({ payload, toastMsg: `${orderId} -> ${nuevoEstatus}`, errFallback: "No se pudo actualizar el estatus." });
+  const res = await runAdminAction({ payload, toastMsg: `${orderId} → ${nuevoEstatus}`, errFallback: "No se pudo actualizar el estatus." });
   if (!res) {
     ordenesAdmin[idx] = prev;
     renderTablaTaller();
   }
-}
-
-function buildOrderWhatsAppMsg(o) {
-  return [
-    `Hola ${o.cliente_nombre || "cliente"}, te escribimos de *AKAD Mobile Mechanics*.`,
-    `Orden: *${o.id}* · Estatus: *${o.estatus}*`,
-    o.hora_aproximada && `Agenda: ${o.hora_aproximada}`,
-    o.modalidad && `Modalidad: ${o.modalidad}`,
-    (o.modelo || o.placa) && `Vehículo: ${o.modelo || "—"}${o.placa ? ` (${o.placa})` : ""}`,
-    `Consulta tu avance en: ${PUBLIC_PORTAL_URL}?ticket=${encodeURIComponent(o.id)}`,
-    `Si necesitas confirmar o reprogramar, responde por este medio. (+1 321-914-6552)`
-  ].filter(Boolean).join("\n");
 }
 
 function renderTablaTaller() {
@@ -575,7 +623,7 @@ function renderTablaTaller() {
   const rows = ordenesAdmin.filter(o => (!stF || o.estatus === stF) && (!q || `${o.id} ${o.cliente_nombre} ${o.cliente_telefono} ${o.modelo} ${o.placa} ${o.direccion_referencia} ${o.servicios}`.toLowerCase().includes(q)));
   body.innerHTML = rows.length ? rows.map(o => {
     const t10 = normalizarTel(o.cliente_telefono), k = t10 || normalizarPlaca(o.placa), v = k ? (vc[k] || 1) : 1;
-    const wa = t10.length === 10 ? `<a class="btn-wa-mini" href="https://wa.me/1${t10}?text=${encodeURIComponent(buildOrderWhatsAppMsg(o))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "";
+    const wa = t10.length === 10 ? `<a class="btn-wa-mini" href="https://wa.me/1${t10}?text=${encodeURIComponent(`Hola ${o.cliente_nombre}, te escribimos de AKAD Mobile Mechanics sobre tu orden ${o.id} (${o.estatus}).`)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "";
     const statusOpts = STATUS_KEYS.includes(o.estatus) ? STATUS_KEYS : [o.estatus, ...STATUS_KEYS];
     return `<tr><td><b>${esc(o.id)}</b><div style="font-size:11.5px;color:var(--muted);">${esc(o.hora_aproximada)}</div>${m && o.pagado ? `<span class="badge st-completada" style="margin-top:4px;">💵 Cobrada</span>` : ""}</td><td><b>${esc(o.cliente_nombre)}</b>${v > 1 ? `<span class="visits-pill">${v} visitas</span>` : ""}<div style="font-size:12px;">${esc(o.cliente_telefono)}</div>${wa}</td><td><div>${esc(o.servicios || "—")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(o.metodo_pago)} · ${esc(o.modalidad)}${o.precio_final ? ` · <b>${esc(o.precio_final)}</b>` : ""}</div>${o.direccion_referencia ? `<div style="font-size:11px;color:#9A3412;">📍 ${esc(o.direccion_referencia)}</div>` : ""}${m && parseMoneyAmount(o.monto_extra) > 0 ? `<div class="extra-cat-pill">+Extra: ${formatUsd(parseMoneyAmount(o.monto_extra))}</div>` : ""}</td><td><div>${esc(o.modelo || "—")}</div><div style="font-size:12px;font-weight:700;">${esc(o.placa || "—")}</div></td><td><select class="akad-status-select" aria-label="Cambiar estatus de ${esc(o.id)}" style="${statusSelectStyle(o.estatus)}" onchange="cambiarEstatusRapidoOrden('${esc(o.id)}', this.value)">${optsHtml(statusOpts, o.estatus)}</select></td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="editarOrden('${esc(o.id)}')">Editar</button><button type="button" class="btn btn-soft btn-sm" title="Inspección DVI" onclick="abrirModalDviDesdeOrden('${esc(o.id)}')">🩺</button>${m ? `<button type="button" class="btn btn-soft btn-sm" title="Pre-factura" onclick="abrirModalPrefacturaDesdeOrden('${esc(o.id)}')">📋</button>` : ""}${s ? `<button type="button" class="btn btn-dark btn-sm" title="Factura" onclick="abrirModalFactura('${esc(o.id)}')">🧾</button>` : ""}${v > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="verHistorialCliente('${esc(o.id)}')">Historial</button>` : ""}</div></td></tr>`;
   }).join("") : emptyRow(6, "No hay órdenes que coincidan con el filtro.");
@@ -683,7 +731,7 @@ function cargarDatosEnModalFactura(f, o, idOvr) {
   if ($("invTaxExempt")) $("invTaxExempt").checked = Boolean(f?.taxExempt);
   if ($("invTaxExemptRefWrap")) $("invTaxExemptRefWrap").style.display = f?.taxExempt ? "block" : "none";
   const mp = f?.metodo_pago || o?.metodo_pago || "Cash";
-  $("invMetodoPago").value = ["Cash", "POS", "PayPal", "Cash App", "Mixto"].includes(mp) ? mp : (String(mp || "").startsWith("Mixto") ? "Mixto" : "Cash");
+  $("invMetodoPago").value = ["Cash", "POS", "PayPal", "Cash App", "Mixto"].includes(mp) ? mp : (String(mp).startsWith("Mixto") ? "Mixto" : "Cash");
   setMixtoInputs("invMixto", f?.pago_desglose || parseJsonSafe(o?.pago_desglose_json, {}));
   $("invLinesContainer").innerHTML = "";
   if (Array.isArray(f?.lines) && f.lines.length) f.lines.forEach(l => agregarLineaFactura(l.desc, l.type, "", l.qty, l.unit));
@@ -1165,7 +1213,7 @@ async function renderFinanzasPanel() {
   $("finExtrasCatBody").innerHTML = exRows.length ? exRows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.count}</td><td><b>${formatUsd(v.total)}</b></td></tr>`).join("") : emptyRow(3, "Sin extras en el periodo.");
   $("finCuentasBody").innerHTML = Object.entries(cuentas).map(([k, c]) => `<tr><td><b>${esc(k)}</b></td><td>${formatUsd(c.in)}</td><td>${formatUsd(c.out)}</td><td>${formatUsd(c.xfer)}</td><td><b>${formatUsd(c.in - c.out + c.xfer)}</b></td></tr>`).join("");
   $("finGastosBody").innerHTML = fGastos.length ? fGastos.map(g => `<tr><td><b>${esc(g.concepto)}</b><div style="font-size:11px;color:var(--muted);">${esc(g.fecha)} · ${esc(g.categoria)}</div></td><td>${esc(g.metodo_pago)}</td><td><b>${formatUsd(g.monto)}</b></td><td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarGastoAdmin('${esc(g.id)}')">✕</button></td></tr>`).join("") : emptyRow(4, "Sin gastos en el periodo.");
-  $("finCrucesBody").innerHTML = fCruces.length ? fCruces.map(c => `<tr><td><b>${esc(c.origen)} -> ${esc(c.destino)}</b><div style="font-size:11px;color:var(--muted);">${esc(c.fecha)} ${c.nota ? `· ${esc(c.nota)}` : ""}</div></td><td><b>${formatUsd(c.monto)}</b></td><td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarCruceAdmin('${esc(c.id)}')">✕</button></td></tr>`).join("") : emptyRow(3, "Sin cruces en el periodo.");
+  $("finCrucesBody").innerHTML = fCruces.length ? fCruces.map(c => `<tr><td><b>${esc(c.origen)} → ${esc(c.destino)}</b><div style="font-size:11px;color:var(--muted);">${esc(c.fecha)} ${c.nota ? `· ${esc(c.nota)}` : ""}</div></td><td><b>${formatUsd(c.monto)}</b></td><td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarCruceAdmin('${esc(c.id)}')">✕</button></td></tr>`).join("") : emptyRow(3, "Sin cruces en el periodo.");
 
   try {
     await loadChartJs();
@@ -1183,21 +1231,13 @@ const eliminarGastoAdmin = async id => (await openConfirmModal("Eliminar gasto",
 const guardarCruceAdmin = ev => (ev.preventDefault(), runAdminAction({ btnId: "btnGuardarCruce", statusId: "cruceStatusMsg", toastMsg: "Cruce de caja registrado.", payload: { action: "saveCruceCaja", fecha: $("cruceFecha").value, monto: $("cruceMonto").value, origen: $("cruceOrigen").value, destino: $("cruceDestino").value, nota: $("cruceNota").value.trim() }, onOk: r => { $("formAdminCruce").reset(); $("cruceFecha").value = formatIsoDate(new Date()); crucesAdmin = r.cruces || []; renderFinanzasPanel(); } }));
 const eliminarCruceAdmin = async id => (await openConfirmModal("Eliminar cruce", "¿Eliminar este movimiento?", "Sí, eliminar")) && runAdminAction({ allowGet: true, payload: { action: "deleteCruceCaja", id }, onOk: r => { crucesAdmin = r.cruces || []; renderFinanzasPanel(); } });
 
-function enviarTarjetaWhatsAppAdmin(id) {
-  const c = clientesAdmin.find(x => x.id === id);
-  if (!c) return;
-  if (!normalizarTel(c.telefono)) return showToast("El cliente no tiene un número de WhatsApp válido registrado.", "error");
-  const wa = buildGiftCardWhatsappInfo(c);
-  window.open(wa.waHref, "_blank", "noopener,noreferrer");
-}
-
 function renderTablaClientesAdmin() {
   const body = $("adminClientesBody"); if (!body) return;
   const q = ($("filtroClientesAdmin")?.value || "").trim().toLowerCase();
   const rows = clientesAdmin.filter(c => !q || `${c.nombre} ${c.telefono} ${c.placa} ${c.vehiculo} ${c.id}`.toLowerCase().includes(q));
   body.innerHTML = rows.length ? rows.map(c => {
-    const stamps = [1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="stamp-check-btn ${n === 6 ? "free-btn" : ""} ${n <= c.sellos_aceite ? "checked" : ""}" onclick="setSellosClienteAdmin('${esc(c.id)}',${n === c.sellos_aceite ? n - 1 : n})">${n === 6 ? "🎁" : n}</button>`).join("");
-    return `<tr><td><b>${esc(c.nombre)}</b><div style="font-size:11.5px;color:var(--muted);">ID: <b>${esc(c.id)}</b> · ${esc(c.telefono || "Sin tel")} ${c.placa ? `· ${esc(c.placa)}` : ""}${c.vehiculo ? ` · ${esc(c.vehiculo)}` : ""}</div></td><td><label class="check-pill-label"><input type="checkbox" ${c.en_fidelidad_aceite ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}',this.checked)" /><span>${c.en_fidelidad_aceite ? "Activo" : "Inactivo"}</span></label><div style="font-size:11px;color:var(--muted);margin-top:3px;">Canjes: ${c.canjes_gratis || 0}</div></td><td><div class="admin-stamp-bar">${stamps}</div>${c.sellos_aceite >= 5 ? `<button type="button" class="btn btn-soft btn-sm" style="margin-top:5px;" onclick="resetCicloClienteAdmin('${esc(c.id)}')">🔄 Canjear y reiniciar</button>` : ""}</td><td><div class="action-btns"><button type="button" class="btn btn-wa-mini" style="margin-top:0;" onclick="enviarTarjetaWhatsAppAdmin('${esc(c.id)}')">💬 Enviar Tarjeta</button><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="borrarClienteAdmin('${esc(c.id)}')">✕</button></div></td></tr>`;
+    const wa = buildGiftCardWhatsappInfo(c), stamps = [1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="stamp-check-btn ${n === 6 ? "free-btn" : ""} ${n <= c.sellos_aceite ? "checked" : ""}" onclick="setSellosClienteAdmin('${esc(c.id)}',${n === c.sellos_aceite ? n - 1 : n})">${n === 6 ? "🎁" : n}</button>`).join("");
+    return `<tr><td><b>${esc(c.nombre)}</b><div style="font-size:11.5px;color:var(--muted);">ID: <b>${esc(c.id)}</b> · ${esc(c.telefono || "Sin tel")} ${c.placa ? `· ${esc(c.placa)}` : ""}${c.vehiculo ? ` · ${esc(c.vehiculo)}` : ""}</div></td><td><label class="check-pill-label"><input type="checkbox" ${c.en_fidelidad_aceite ? "checked" : ""} onchange="toggleFidelidadClienteAdmin('${esc(c.id)}',this.checked)" /><span>${c.en_fidelidad_aceite ? "Activo" : "Inactivo"}</span></label><div style="font-size:11px;color:var(--muted);margin-top:3px;">Canjes: ${c.canjes_gratis || 0}</div></td><td><div class="admin-stamp-bar">${stamps}</div>${c.sellos_aceite >= 5 ? `<button type="button" class="btn btn-soft btn-sm" style="margin-top:5px;" onclick="resetCicloClienteAdmin('${esc(c.id)}')">🔄 Canjear y reiniciar</button>` : ""}</td><td><div class="action-btns"><button type="button" class="btn btn-primary btn-sm" onclick="descargarTarjetaClienteAdmin('${esc(c.id)}')">JPG</button><a class="btn btn-wa-mini" style="margin-top:0;" href="${esc(wa.waHref)}" target="_blank" rel="noopener noreferrer">💬</a><button type="button" class="btn btn-soft btn-sm" onclick="editarClienteAdmin('${esc(c.id)}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="borrarClienteAdmin('${esc(c.id)}')">✕</button></div></td></tr>`;
   }).join("") : emptyRow(4, "No hay clientes registrados.");
 }
 
@@ -1225,6 +1265,7 @@ const setSellosClienteAdmin = (id, sellos_aceite) => updateClienteCampo(id, { en
 const toggleFidelidadClienteAdmin = (id, en_fidelidad_aceite) => updateClienteCampo(id, { en_fidelidad_aceite });
 const resetCicloClienteAdmin = async id => canUseLoyalty() && (await openConfirmModal("Canjear 6° cambio gratis", "¿Registrar canje gratis y reiniciar los sellos a 0?", "Sí, canjear")) && runAdminAction({ allowGet: true, payload: { action: "resetCicloFidelidad", id, sumar_canje: true }, toastMsg: "Ciclo reiniciado.", onOk: async r => { if (r?.client) syncClienteLocal(id, r.client); await cargarPanelTaller(false); } });
 const borrarClienteAdmin = async id => canUseLoyalty() && (await openConfirmModal("Eliminar cliente", `¿Eliminar al cliente ${id} del club de fidelidad?`, "Sí, eliminar")) && runAdminAction({ allowGet: true, payload: { action: "deleteCliente", id }, toastMsg: "Cliente eliminado.", onOk: async () => { clientesAdmin = clientesAdmin.filter(x => x.id !== id); renderTablaClientesAdmin(); await cargarPanelTaller(false); } });
+const descargarTarjetaClienteAdmin = id => { const c = clientesAdmin.find(x => x.id === id); if (c) generarTarjetaFidelidadJPG(c); };
 
 async function guardarPinesAdmin() {
   const staff = ($("cfgPinStaff")?.value || "").trim(), master = ($("cfgPinMaster")?.value || "").trim();
@@ -1349,3 +1390,47 @@ async function sincronizarCatalogoLocalANube() {
 }
 
 const sincronizarFotosADrive = async () => isMasterAdmin() && (await openConfirmModal("Sincronizar fotos a Google Drive", "Se revisará la carpeta AKAD_Imagenes en Google Drive para enlazar y ordenar tus fotos. ¿Continuar?", "Sí, sincronizar")) && runAdminAction({ btnId: "btnSyncFotosDrive", statusId: "srvAdminStatusMsg", allowGet: true, loadingMsg: "Sincronizando imágenes con AKAD_Imagenes...", errFallback: "Error al sincronizar fotos.", payload: { action: "syncFotosDrive" }, okMsg: r => `¡Listo! ${r.folder}: ${r.subidas} subida(s), ${r.reconectadas} reconectada(s), ${r.yaEnDrive} ya enlazada(s).`, toastMsg: r => `Fotos sincronizadas (${r.subidas} nuevas).`, onOk: async () => { await cargarPanelTaller(); await sincronizarBootstrapNube(true); } });
+
+function aplicarPlantillaPushAkad(key) {
+  const t = AKAD_PUSH_TEMPLATES[key]; if (!t) return;
+  if ($("akadPushTitle")) $("akadPushTitle").value = t.title;
+  if ($("akadPushBody")) $("akadPushBody").value = t.body;
+  setStatus("akadPushStatusMsg", "");
+  actualizarVistaPreviaPushAkad();
+}
+
+function toggleImagenPushAkad() {
+  const on = Boolean($("akadPushUseImg")?.checked);
+  if ($("akadPushImgWrap")) $("akadPushImgWrap").style.display = on ? "block" : "none";
+  actualizarVistaPreviaPushAkad();
+}
+
+function actualizarVistaPreviaPushAkad() {
+  const title = ($("akadPushTitle")?.value || "").trim() || "AKAD Mobile Mechanics";
+  const body = ($("akadPushBody")?.value || "").trim() || "Your message will appear here.";
+  const useImg = Boolean($("akadPushUseImg")?.checked);
+  const img = useImg ? ($("akadPushImgUrl")?.value || "").trim() : "";
+  if ($("akadPushPrevTitle")) $("akadPushPrevTitle").textContent = title;
+  if ($("akadPushPrevBody")) $("akadPushPrevBody").textContent = body;
+  const imgEl = $("akadPushPrevImg");
+  if (imgEl) {
+    if (img && img.startsWith("https://")) { imgEl.src = img; imgEl.style.display = "block"; }
+    else { imgEl.removeAttribute("src"); imgEl.style.display = "none"; }
+  }
+}
+
+async function enviarNotificacionPushAkad() {
+  const title = ($("akadPushTitle")?.value || "").trim();
+  const body = ($("akadPushBody")?.value || "").trim();
+  const image = $("akadPushUseImg")?.checked ? ($("akadPushImgUrl")?.value || "").trim() : "";
+  if (!title || !body) return setStatus("akadPushStatusMsg", "Completa el título y el mensaje antes de enviar.", true);
+  await runAdminAction({
+    btnId: "btnAkadSendPush",
+    statusId: "akadPushStatusMsg",
+    loadingMsg: "Enviando alertas a clientes suscritos...",
+    errFallback: "No se pudo enviar la notificación.",
+    payload: { action: "sendPushNotification", title, body, image },
+    okMsg: r => r.total === 0 ? "Aún no hay clientes suscritos a las alertas." : `Notificación enviada a ${r.sent} de ${r.total} cliente(s)${r.pruned ? ` (${r.pruned} vencidas limpiadas)` : ""}.`,
+    toastMsg: r => r.total === 0 ? "Sin suscriptores aún." : `Enviada a ${r.sent}/${r.total} clientes.`
+  });
+}
