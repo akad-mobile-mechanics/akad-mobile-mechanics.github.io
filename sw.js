@@ -12,7 +12,7 @@ self.addEventListener('push', (event) => {
     body: String(data.body || 'Check our live availability and oil change loyalty rewards.').slice(0, 260),
     tag: 'akad-push-alert',
     renotify: true,
-    data: { url: typeof data.url === 'string' && data.url.startsWith('https://') ? data.url : '/' }
+    data: { url: typeof data.url === 'string' && data.url.startsWith('https://') ? data.url : 'https://www.akad.repair/' }
   };
 
   if (typeof data.image === 'string' && data.image.startsWith('https://')) {
@@ -24,7 +24,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification && event.notification.data && event.notification.data.url) || '/';
+  const targetUrl = (event.notification && event.notification.data && event.notification.data.url) || 'https://www.akad.repair/';
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
       for (const client of windowClients) {

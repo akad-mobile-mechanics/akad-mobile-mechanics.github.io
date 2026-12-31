@@ -189,7 +189,7 @@ module.exports = async function handler(req, res) {
       }
 
       webpush.setVapidDetails('mailto:akadmechanics@gmail.com', pubKey, privKey);
-      const payloadObj = { title, body: msgBody, url: '/' };
+      const payloadObj = { title, body: msgBody, url: 'https://www.akad.repair/' };
       if (image) payloadObj.image = image;
       const pushPayload = JSON.stringify(payloadObj);
 
